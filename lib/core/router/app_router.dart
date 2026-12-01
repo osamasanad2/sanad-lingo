@@ -1,0 +1,166 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../features/auth/screens/login_screen.dart';
+import '../../features/auth/screens/register_screen.dart';
+import '../../features/home/screens/home_screen.dart';
+import '../../features/leaderboard/screens/leaderboard_screen.dart';
+import '../../features/onboarding/screens/onboarding_screen.dart';
+import '../../features/profile/screens/profile_screen.dart';
+import '../../features/quiz/bloc/quiz_bloc.dart';
+import '../../features/quiz/screens/lesson_screen.dart';
+import '../../features/quiz/screens/quiz_screen.dart';
+import '../../features/shop/screens/shop_screen.dart';
+import '../../features/splash/screens/splash_screen.dart';
+import '../theme/app_localizations.dart';
+import '../../services/auth_service.dart';
+import '../../services/course_data_service.dart';
+import '../../services/firestore_service.dart';
+import 'app_routes.dart';
+
+final _rootNavigatorKey = GlobalKey<NavigatorState>();
+final _shellNavigatorKey = GlobalKey<NavigatorState>();
+
+final appRouter = GoRouter(
+  navigatorKey: _rootNavigatorKey,
+  initialLocation: AppRoutes.splash,
+  routes: [
+    GoRoute(
+      path: AppRoutes.splash,
+      builder: (context, state) => const SplashScreen(),
+    ),
+    GoRoute(
+      path: AppRoutes.onboarding,
+      builder: (context, state) => const OnboardingScreen(),
+    ),
+    GoRoute(
+      path: AppRoutes.login,
+      builder: (context, state) => const LoginScreen(),
+    ),
+    GoRoute(
+      path: AppRoutes.register,
+      builder: (context, state) => const RegisterScreen(),
+    ),
+    ShellRoute(
+      navigatorKey: _shellNavigatorKey,
+      builder: (context, state, child) => ScaffoldWithNavBar(child: child),
+      routes: [
+        GoRoute(
+          path: AppRoutes.home,
+          pageBuilder: (context, state) => const NoTransitionPage(
+            child: HomeScreen(),
+          ),
+        ),
+        GoRoute(
+          path: AppRoutes.leaderboard,
+          pageBuilder: (context, state) => const NoTransitionPage(
+            child: LeaderboardScreen(),
+          ),
+        ),
+        GoRoute(
+          path: AppRoutes.shop,
+          pageBuilder: (context, state) => const NoTransitionPage(
+            child: ShopScreen(),
+          ),
+        ),
+        GoRoute(
+          path: AppRoutes.profile,
+          pageBuilder: (context, state) => const NoTransitionPage(
+            child: ProfileScreen(),
+          ),
+        ),
+      ],
+    ),
+    GoRoute(
+      path: AppRoutes.lesson,
+      builder: (context, state) {
+        final lessonId = state.pathParameters['lessonId'] ?? '';
+        final courseId = state.pathParameters['courseId'] ?? '';
+        return LessonScreen(lessonId: lessonId, courseId: courseId);
+      },
+    ),
+    GoRoute(
+      path: AppRoutes.quiz,
+      builder: (context, state) {
+        final lessonId = state.pathParameters['lessonId'] ?? '';
+        final courseId = state.pathParameters['courseId'] ?? '';
+        final authService = context.read<AuthService>();
+        final firestoreService = context.read<FirestoreService>();
+        return BlocProvider(
+          create: (_) => QuizBloc(
+            courseDataService: CourseDataService(),
+            firestoreService: firestoreService,
+            authService: authService,
+          ),
+          child: QuizScreen(lessonId: lessonId, courseId: courseId),
+        );
+      },
+    ),
+  ],
+);
+
+class ScaffoldWithNavBar extends StatelessWidget {
+  final Widget child;
+  const ScaffoldWithNavBar({super.key, required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context);
+
+    return Scaffold(
+      body: child,
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: _calculateSelectedIndex(context),
+        onTap: (index) => _onItemTapped(index, context),
+        items: [
+          BottomNavigationBarItem(
+            icon: const Icon(Icons.school_rounded),
+            label: localizations.translate('learn'),
+          ),
+          BottomNavigationBarItem(
+            icon: const Icon(Icons.leaderboard_rounded),
+            label: localizations.translate('leaderboard'),
+          ),
+          BottomNavigationBarItem(
+            icon: const Icon(Icons.store_rounded),
+            label: localizations.translate('shop'),
+          ),
+          BottomNavigationBarItem(
+            icon: const Icon(Icons.person_rounded),
+            label: localizations.translate('profile'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  int _calculateSelectedIndex(BuildContext context) {
+    final location = GoRouterState.of(context).uri.path;
+    if (location.startsWith(AppRoutes.home)) return 0;
+    if (location.startsWith(AppRoutes.leaderboard)) return 1;
+    if (location.startsWith(AppRoutes.shop)) return 2;
+    if (location.startsWith(AppRoutes.profile)) return 3;
+    return 0;
+  }
+
+  void _onItemTapped(int index, BuildContext context) {
+    switch (index) {
+      case 0:
+        context.go(AppRoutes.home);
+        break;
+      case 1:
+        context.go(AppRoutes.leaderboard);
+        break;
+      case 2:
+        context.go(AppRoutes.shop);
+        break;
+      case 3:
+        context.go(AppRoutes.profile);
+        break;
+      default:
+        context.go(AppRoutes.home);
+        break;
+    }
+  }
+}

@@ -1,0 +1,388 @@
+{
+  "id": "java",
+  "name": "Java",
+  "description": "Learn Java programming from scratch to object-oriented mastery",
+  "icon": "java",
+  "color": "#ED8B00",
+  "category": "desktop",
+  "difficulty": "beginner",
+  "totalLessons": 35,
+  "totalXP": 350,
+  "skills": ["System.out.println", "variables", "OOP", "classes", "inheritance", "collections"],
+  "units": [
+    {
+      "id": "java_unit1",
+      "name": "Basics",
+      "description": "Java fundamentals - output, variables, and data types",
+      "requiredCrowns": 0,
+      "lessons": [
+        {
+          "id": "java_l1",
+          "name": "Hello World",
+          "xpReward": 10,
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "jv_q1_1",
+              "type": "multipleChoice",
+              "questionText": "How do you print text in Java?",
+              "code": null,
+              "options": ["System.out.println(\"Hello\")", "print(\"Hello\")", "console.log(\"Hello\")", "echo \"Hello\""],
+              "correctAnswer": "System.out.println(\"Hello\")",
+              "explanation": "Java uses System.out.println() to print text to the console.",
+              "hint": "It's part of the System class.",
+              "difficulty": 1
+            },
+            {
+              "id": "jv_q1_2",
+              "type": "fillInBlank",
+              "questionText": "Complete the code to print 'Hello':",
+              "code": "System.out.____(\"Hello\");",
+              "options": [],
+              "correctAnswer": "println",
+              "explanation": "println() prints text followed by a new line.",
+              "hint": "print + line = ?",
+              "difficulty": 1
+            },
+            {
+              "id": "jv_q1_3",
+              "type": "trueFalse",
+              "questionText": "Every Java program must have a main method.",
+              "code": null,
+              "options": ["True", "False"],
+              "correctAnswer": "True",
+              "explanation": "The main method (public static void main(String[] args)) is the entry point of every Java application.",
+              "hint": "It's where the program starts running.",
+              "difficulty": 1
+            },
+            {
+              "id": "jv_q1_4",
+              "type": "multipleChoice",
+              "questionText": "What is the correct file extension for Java source code?",
+              "code": null,
+              "options": [".java", ".js", ".jav", ".class"],
+              "correctAnswer": ".java",
+              "explanation": "Java source files use the .java extension. Compiled files use .class.",
+              "hint": "It's the full language name.",
+              "difficulty": 1
+            },
+            {
+              "id": "jv_q1_5",
+              "type": "trueFalse",
+              "questionText": "Java is case-sensitive.",
+              "code": null,
+              "options": ["True", "False"],
+              "correctAnswer": "True",
+              "explanation": "Java is case-sensitive. 'String' and 'string' are different identifiers.",
+              "hint": "Most programming languages are.",
+              "difficulty": 1
+            }
+          ]
+        },
+        {
+          "id": "java_l2",
+          "name": "Variables & Types",
+          "xpReward": 10,
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "jv_q2_1",
+              "type": "multipleChoice",
+              "questionText": "Which keyword declares an integer variable in Java?",
+              "code": null,
+              "options": ["int", "integer", "num", "var"],
+              "correctAnswer": "int",
+              "explanation": "The 'int' keyword declares a 32-bit integer variable in Java.",
+              "hint": "It's a 3-letter abbreviation.",
+              "difficulty": 1
+            },
+            {
+              "id": "jv_q2_2",
+              "type": "fillInBlank",
+              "questionText": "Declare a String variable:",
+              "code": "____ name = \"Alice\";",
+              "options": [],
+              "correctAnswer": "String",
+              "explanation": "String (with capital S) is the type for text values in Java.",
+              "hint": "It starts with a capital letter.",
+              "difficulty": 1
+            },
+            {
+              "id": "jv_q2_3",
+              "type": "outputPrediction",
+              "questionText": "What is the output?",
+              "code": "int a = 10;\nint b = 3;\nSystem.out.println(a / b);",
+              "options": ["3", "3.33", "3.0", "Error"],
+              "correctAnswer": "3",
+              "explanation": "Integer division in Java truncates the decimal part. 10 / 3 = 3.",
+              "hint": "Both operands are integers.",
+              "difficulty": 2
+            },
+            {
+              "id": "jv_q2_4",
+              "type": "trueFalse",
+              "questionText": "In Java, you must declare the type of every variable.",
+              "code": null,
+              "options": ["True", "False"],
+              "correctAnswer": "True",
+              "explanation": "Java is statically typed. You must declare the type (int, String, etc.) of every variable.",
+              "hint": "Java is a statically typed language.",
+              "difficulty": 1
+            },
+            {
+              "id": "jv_q2_5",
+              "type": "multipleChoice",
+              "questionText": "Which data type stores decimal numbers in Java?",
+              "code": null,
+              "options": ["double", "int", "String", "char"],
+              "correctAnswer": "double",
+              "explanation": "The 'double' type stores 64-bit floating-point (decimal) numbers.",
+              "hint": "It's for 'double precision' numbers.",
+              "difficulty": 1
+            }
+          ]
+        },
+        {
+          "id": "java_l3",
+          "name": "Operators",
+          "xpReward": 10,
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "jv_q3_1",
+              "type": "outputPrediction",
+              "questionText": "What is the output?",
+              "code": "int x = 10;\nSystem.out.println(x % 3);",
+              "options": ["1", "3", "0", "3.33"],
+              "correctAnswer": "1",
+              "explanation": "The % (modulo) operator returns the remainder. 10 % 3 = 1.",
+              "hint": "% gives the remainder of division.",
+              "difficulty": 2
+            },
+            {
+              "id": "jv_q3_2",
+              "type": "multipleChoice",
+              "questionText": "What does the ++ operator do?",
+              "code": null,
+              "options": ["Increments by 1", "Doubles the value", "Adds 2", "Squares the value"],
+              "correctAnswer": "Increments by 1",
+              "explanation": "x++ is equivalent to x = x + 1. It increments the variable by 1.",
+              "hint": "It's the increment operator.",
+              "difficulty": 1
+            },
+            {
+              "id": "jv_q3_3",
+              "type": "fillInBlank",
+              "questionText": "Use the logical AND operator:",
+              "code": "if (x > 0 ____ x < 100) {\n  System.out.println(\"Valid\");\n}",
+              "options": [],
+              "correctAnswer": "&&",
+              "explanation": "&& is the logical AND operator. Both conditions must be true.",
+              "hint": "It uses two ampersand symbols.",
+              "difficulty": 2
+            },
+            {
+              "id": "jv_q3_4",
+              "type": "outputPrediction",
+              "questionText": "What is the output?",
+              "code": "String s = \"Hello\";\nSystem.out.println(s.length());",
+              "options": ["5", "4", "6", "Error"],
+              "correctAnswer": "5",
+              "explanation": "The length() method returns the number of characters in the string. \"Hello\" has 5 characters.",
+              "hint": "Count the letters.",
+              "difficulty": 1
+            },
+            {
+              "id": "jv_q3_5",
+              "type": "trueFalse",
+              "questionText": "In Java, == compares the content of two Strings correctly.",
+              "code": null,
+              "options": ["True", "False"],
+              "correctAnswer": "False",
+              "explanation": "For Strings, == compares references (memory addresses). Use .equals() to compare content.",
+              "hint": "There's a special method for comparing String content.",
+              "difficulty": 2
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "java_cp1",
+        "name": "Basics Checkpoint",
+        "xpReward": 20,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "jv_cp1_1",
+            "type": "outputPrediction",
+            "questionText": "What is the output?",
+            "code": "int x = 5;\nx += 3;\nSystem.out.println(x);",
+            "options": ["8", "53", "15", "Error"],
+            "correctAnswer": "8",
+            "explanation": "x += 3 is shorthand for x = x + 3. So 5 + 3 = 8.",
+            "hint": "+= adds and assigns.",
+            "difficulty": 2
+          },
+          {
+            "id": "jv_cp1_2",
+            "type": "multipleChoice",
+            "questionText": "What happens if you try to assign a double to an int variable?",
+            "code": null,
+            "options": ["Compilation error", "Automatic conversion", "Runtime error", "Nothing"],
+            "correctAnswer": "Compilation error",
+            "explanation": "Java doesn't allow implicit narrowing. You need to cast: int x = (int) 3.14;",
+            "hint": "Java is strict about types.",
+            "difficulty": 2
+          },
+          {
+            "id": "jv_cp1_3",
+            "type": "fillInBlank",
+            "questionText": "Compare two strings correctly:",
+            "code": "String a = \"hello\";\nString b = \"hello\";\nSystem.out.println(a.____(b));",
+            "options": [],
+            "correctAnswer": "equals",
+            "explanation": "Use .equals() to compare the content of two String objects.",
+            "hint": "It checks if two values are equal.",
+            "difficulty": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "java_unit2",
+      "name": "Control Flow",
+      "description": "Conditionals, loops, and switch statements",
+      "requiredCrowns": 3,
+      "lessons": [
+        {
+          "id": "java_l4",
+          "name": "If/Else Statements",
+          "xpReward": 15,
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "jv_q4_1",
+              "type": "outputPrediction",
+              "questionText": "What is the output?",
+              "code": "int score = 85;\nif (score >= 90) {\n  System.out.println(\"A\");\n} else if (score >= 80) {\n  System.out.println(\"B\");\n} else {\n  System.out.println(\"C\");\n}",
+              "options": ["B", "A", "C", "Error"],
+              "correctAnswer": "B",
+              "explanation": "85 is not >= 90 but it is >= 80, so 'B' is printed.",
+              "hint": "Check each condition from top to bottom.",
+              "difficulty": 2
+            },
+            {
+              "id": "jv_q4_2",
+              "type": "fillInBlank",
+              "questionText": "Complete the if statement:",
+              "code": "____ (temperature > 30) {\n  System.out.println(\"Hot!\");\n}",
+              "options": [],
+              "correctAnswer": "if",
+              "explanation": "The 'if' keyword starts a conditional statement.",
+              "hint": "It's the most basic conditional keyword.",
+              "difficulty": 1
+            },
+            {
+              "id": "jv_q4_3",
+              "type": "multipleChoice",
+              "questionText": "What is a ternary operator in Java?",
+              "code": null,
+              "options": ["condition ? valueIfTrue : valueIfFalse", "condition -> value", "if condition then value", "condition ?? value"],
+              "correctAnswer": "condition ? valueIfTrue : valueIfFalse",
+              "explanation": "The ternary operator (?:) is a shorthand for simple if/else statements.",
+              "hint": "It uses ? and : symbols.",
+              "difficulty": 2
+            },
+            {
+              "id": "jv_q4_4",
+              "type": "outputPrediction",
+              "questionText": "What is the output?",
+              "code": "int x = 5;\nString result = (x > 3) ? \"Yes\" : \"No\";\nSystem.out.println(result);",
+              "options": ["Yes", "No", "Error", "null"],
+              "correctAnswer": "Yes",
+              "explanation": "5 > 3 is true, so the ternary operator returns \"Yes\".",
+              "hint": "Is 5 greater than 3?",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "java_l5",
+          "name": "Loops",
+          "xpReward": 15,
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "jv_q5_1",
+              "type": "outputPrediction",
+              "questionText": "What is the output?",
+              "code": "for (int i = 0; i < 4; i++) {\n  System.out.print(i + \" \");\n}",
+              "options": ["0 1 2 3", "1 2 3 4", "0 1 2 3 4", "1 2 3"],
+              "correctAnswer": "0 1 2 3",
+              "explanation": "The loop starts at 0 and runs while i < 4, printing 0, 1, 2, 3.",
+              "hint": "i starts at 0 and stops before 4.",
+              "difficulty": 2
+            },
+            {
+              "id": "jv_q5_2",
+              "type": "multipleChoice",
+              "questionText": "What is the enhanced for loop (for-each) used for?",
+              "code": null,
+              "options": ["Iterating over arrays/collections", "Running a fixed number of times", "Running infinitely", "Conditional looping"],
+              "correctAnswer": "Iterating over arrays/collections",
+              "explanation": "The enhanced for loop (for-each) iterates over every element in an array or collection.",
+              "hint": "It makes iterating over collections easier.",
+              "difficulty": 2
+            },
+            {
+              "id": "jv_q5_3",
+              "type": "fillInBlank",
+              "questionText": "Complete the for-each loop:",
+              "code": "int[] nums = {1, 2, 3};\n____ (int n : nums) {\n  System.out.println(n);\n}",
+              "options": [],
+              "correctAnswer": "for",
+              "explanation": "The enhanced for loop uses the same 'for' keyword but with a colon (:) syntax.",
+              "hint": "Same keyword as a regular loop.",
+              "difficulty": 2
+            },
+            {
+              "id": "jv_q5_4",
+              "type": "outputPrediction",
+              "questionText": "How many times does 'Hi' print?",
+              "code": "int i = 0;\nwhile (i < 3) {\n  System.out.println(\"Hi\");\n  i++;\n}",
+              "options": ["3", "4", "2", "Infinite"],
+              "correctAnswer": "3",
+              "explanation": "The loop runs while i < 3. i goes: 0, 1, 2 (3 iterations).",
+              "hint": "Count from 0 to 2.",
+              "difficulty": 2
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "java_cp2",
+        "name": "Control Flow Checkpoint",
+        "xpReward": 25,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "jv_cp2_1",
+            "type": "outputPrediction",
+            "questionText": "What is the output?",
+            "code": "int sum = 0;\nfor (int i = 1; i <= 4; i++) {\n  sum += i;\n}\nSystem.out.println(sum);",
+            "options": ["10", "4", "6", "15"],
+            "correctAnswer": "10",
+            "explanation": "sum = 1 + 2 + 3 + 4 = 10.",
+            "hint": "Add up 1 through 4.",
+            "difficulty": 3
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,613 @@
+{
+  "id": "python",
+  "name": "Python",
+  "description": "Build useful Python skills through short, practical missions.",
+  "icon": "python",
+  "color": "#3776AB",
+  "category": "scripting",
+  "difficulty": "beginner",
+  "totalLessons": 7,
+  "totalXP": 175,
+  "skills": ["print", "variables", "data types", "conditions", "loops", "functions", "lists"],
+  "units": [
+    {
+      "id": "python_unit1",
+      "name": "Basics",
+      "description": "Python fundamentals - print, variables, and data types",
+      "nameAr": "الأساسيات",
+      "descriptionAr": "أساسيات بايثون: الطباعة والمتغيرات وأنواع البيانات",
+      "requiredCrowns": 0,
+      "lessons": [
+        {
+          "id": "python_l1",
+          "name": "Hello World",
+          "nameAr": "أهلاً بالعالم",
+          "xpReward": 10,
+          "introduction": "Every program starts by telling the computer exactly what to do. In this mission, you will make your first message appear.",
+          "introductionAr": "يبدأ كل برنامج بتعليمات واضحة. في هذه المهمة، ستجعل أول رسالة تظهر على الشاشة.",
+          "exampleCode": "print(\"Hello, learner!\")",
+          "keyTakeaway": "print() displays a value, and each call starts a new line by default.",
+          "keyTakeawayAr": "تعرض الدالة print() قيمةً على الشاشة، وتبدأ كل مرة سطراً جديداً افتراضياً.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "py_q1_1",
+              "type": "multipleChoice",
+              "questionText": "What is the correct way to print text in Python?",
+              "code": null,
+              "options": ["print(\"Hello\")", "echo \"Hello\"", "Console.WriteLine(\"Hello\")", "printf(\"Hello\")"],
+              "correctAnswer": "print(\"Hello\")",
+              "explanation": "Python uses the print() function to output text to the console.",
+              "hint": "Think about the simplest output function in Python.",
+              "difficulty": 1
+            },
+            {
+              "id": "py_q1_2",
+              "type": "fillInBlank",
+              "questionText": "Complete the code to print 'Hello, World!':",
+              "code": "____(\"Hello, World!\")",
+              "options": [],
+              "correctAnswer": "print",
+              "explanation": "The print() function outputs text to the console in Python.",
+              "hint": "It starts with 'p' and ends with 't'.",
+              "difficulty": 1
+            },
+            {
+              "id": "py_q1_3",
+              "type": "trueFalse",
+              "questionText": "In Python, every statement must end with a semicolon (;).",
+              "code": null,
+              "options": ["True", "False"],
+              "correctAnswer": "False",
+              "explanation": "Python does not require semicolons. They are optional and rarely used.",
+              "hint": "Unlike C, Java, or JavaScript...",
+              "difficulty": 1
+            },
+            {
+              "id": "py_q1_4",
+              "type": "outputPrediction",
+              "questionText": "What is the output of this code?",
+              "code": "print(\"Hello\")\nprint(\"World\")",
+              "options": ["Hello World", "Hello\\nWorld", "HelloWorld", "Error"],
+              "correctAnswer": "Hello\\nWorld",
+              "explanation": "Each print() call outputs on a new line, so you get 'Hello' then 'World' on the next line.",
+              "hint": "print() adds a newline by default.",
+              "difficulty": 1
+            },
+            {
+              "id": "py_q1_5",
+              "type": "multipleChoice",
+              "questionText": "Which symbol is used for comments in Python?",
+              "code": null,
+              "options": ["#", "//", "/* */", "--"],
+              "correctAnswer": "#",
+              "explanation": "In Python, single-line comments start with the # symbol.",
+              "hint": "It's the number sign or hash.",
+              "difficulty": 1
+            }
+          ]
+        },
+        {
+          "id": "python_l2",
+          "name": "Variables",
+          "nameAr": "المتغيرات",
+          "xpReward": 10,
+          "introduction": "Variables are labeled boxes for information. Give a value a clear name, then reuse it wherever your program needs it.",
+          "introductionAr": "المتغير مثل صندوق يحمل اسماً وقيمة. خزّن فيه معلومة، ثم استخدمها كلما احتاجها برنامجك.",
+          "exampleCode": "score = 7\nbonus = 3\nprint(score + bonus)",
+          "keyTakeaway": "Use = to store a value in a variable. Python works out the value's type for you.",
+          "keyTakeawayAr": "استخدم = لإسناد قيمة إلى متغير. وتستنتج بايثون نوع القيمة تلقائياً.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "py_q2_1",
+              "type": "multipleChoice",
+              "questionText": "Which is a valid variable name in Python?",
+              "code": null,
+              "options": ["my_var", "2var", "my-var", "my var"],
+              "correctAnswer": "my_var",
+              "explanation": "Variable names can contain letters, numbers, and underscores. They cannot start with a number or contain spaces/hyphens.",
+              "hint": "Underscores are allowed in Python variable names.",
+              "difficulty": 1
+            },
+            {
+              "id": "py_q2_2",
+              "type": "outputPrediction",
+              "questionText": "What is the output?",
+              "code": "x = 10\ny = 5\nprint(x + y)",
+              "options": ["15", "105", "50", "Error"],
+              "correctAnswer": "15",
+              "explanation": "The + operator adds the two numbers: 10 + 5 = 15.",
+              "hint": "Think about numeric addition.",
+              "difficulty": 1
+            },
+            {
+              "id": "py_q2_3",
+              "type": "fillInBlank",
+              "questionText": "Assign the value 42 to a variable named 'age':",
+              "code": "age = ____",
+              "options": [],
+              "correctAnswer": "42",
+              "explanation": "Use = to assign a value to a variable in Python.",
+              "hint": "It's a two-digit number.",
+              "difficulty": 1
+            },
+            {
+              "id": "py_q2_4",
+              "type": "trueFalse",
+              "questionText": "In Python, you must declare a variable type before using it.",
+              "code": null,
+              "options": ["True", "False"],
+              "correctAnswer": "False",
+              "explanation": "Python is dynamically typed - you don't need to declare variable types.",
+              "hint": "Python figures out the type automatically.",
+              "difficulty": 1
+            },
+            {
+              "id": "py_q2_5",
+              "type": "outputPrediction",
+              "questionText": "What is the output?",
+              "code": "name = \"Alice\"\nprint(name)",
+              "options": ["Alice", "name", "\"Alice\"", "Error"],
+              "correctAnswer": "Alice",
+              "explanation": "The variable 'name' holds the string 'Alice', and print() displays its value.",
+              "hint": "print() shows the value, not the variable name.",
+              "difficulty": 1
+            }
+          ]
+        },
+        {
+          "id": "python_l3",
+          "name": "Data Types",
+          "nameAr": "أنواع البيانات",
+          "xpReward": 10,
+          "introduction": "Programs handle different kinds of information. Numbers, text, and yes-or-no values each have a type.",
+          "introductionAr": "تتعامل البرامج مع معلومات مختلفة؛ فللأرقام والنصوص والقيم المنطقية أنواع بيانات تميّزها.",
+          "exampleCode": "points = 12\nplayer = \"Mina\"\nready = True",
+          "keyTakeaway": "int is a whole number, float has a decimal, str is text, and bool is True or False.",
+          "keyTakeawayAr": "يمثل int عدداً صحيحاً، وfloat عدداً عشرياً، وstr نصاً، وbool قيمة True أو False.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "py_q3_1",
+              "type": "multipleChoice",
+              "questionText": "What is the type of the value 3.14 in Python?",
+              "code": null,
+              "options": ["int", "float", "double", "decimal"],
+              "correctAnswer": "float",
+              "explanation": "Numbers with decimal points are of type 'float' in Python.",
+              "hint": "It has a decimal point.",
+              "difficulty": 1
+            },
+            {
+              "id": "py_q3_2",
+              "type": "matching",
+              "questionText": "Match each value with its Python type:",
+              "code": null,
+              "options": ["int", "float", "str", "bool"],
+              "correctAnswer": "int",
+              "explanation": "42 is an integer (int), 3.14 is a float, 'hello' is a string (str), True is a boolean (bool).",
+              "hint": "Think about what each data type represents.",
+              "difficulty": 1
+            },
+            {
+              "id": "py_q3_3",
+              "type": "outputPrediction",
+              "questionText": "What is the output?",
+              "code": "print(type(42))",
+              "options": ["<class 'int'>", "<class 'float'>", "<class 'str'>", "42"],
+              "correctAnswer": "<class 'int'>",
+              "explanation": "The type() function returns the type of a value. 42 is an integer.",
+              "hint": "42 is a whole number without decimal.",
+              "difficulty": 1
+            },
+            {
+              "id": "py_q3_4",
+              "type": "trueFalse",
+              "questionText": "In Python, 'True' and 'true' are the same.",
+              "code": null,
+              "options": ["True", "False"],
+              "correctAnswer": "False",
+              "explanation": "Python booleans are capitalized: True and False (not true/false).",
+              "hint": "Python is case-sensitive.",
+              "difficulty": 1
+            },
+            {
+              "id": "py_q3_5",
+              "type": "multipleChoice",
+              "questionText": "Which function converts a string to an integer?",
+              "code": null,
+              "options": ["int()", "str()", "float()", "bool()"],
+              "correctAnswer": "int()",
+              "explanation": "The int() function converts a value to an integer type.",
+              "hint": "The function name matches the type.",
+              "difficulty": 1
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "python_cp1",
+        "name": "Basics Checkpoint",
+        "xpReward": 20,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "py_cp1_1",
+            "type": "multipleChoice",
+            "questionText": "What will this code print?",
+            "code": "x = 5\ny = x * 2\nprint(y)",
+            "options": ["10", "7", "52", "Error"],
+            "correctAnswer": "10",
+            "explanation": "5 * 2 = 10. The * operator performs multiplication.",
+            "hint": "Think about multiplication.",
+            "difficulty": 2
+          },
+          {
+            "id": "py_cp1_2",
+            "type": "fillInBlank",
+            "questionText": "Complete the code to swap two variables:",
+            "code": "a = 1\nb = 2\n____, b = b, a\nprint(a, b)",
+            "options": [],
+            "correctAnswer": "a",
+            "explanation": "Python supports tuple unpacking: a, b = b, a swaps the values.",
+            "hint": "Which variable should come first in the swap?",
+            "difficulty": 2
+          },
+          {
+            "id": "py_cp1_3",
+            "type": "outputPrediction",
+            "questionText": "What is the output?",
+            "code": "print(\"3\" + \"4\")",
+            "options": ["34", "7", "Error", "3 4"],
+            "correctAnswer": "34",
+            "explanation": "The + operator concatenates strings. \"3\" + \"4\" = \"34\".",
+            "hint": "Both values are strings.",
+            "difficulty": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "python_unit2",
+      "name": "Control Flow",
+      "description": "If/else statements, loops, and conditionals",
+      "nameAr": "التحكم في سير البرنامج",
+      "descriptionAr": "اتخاذ القرارات وتكرار التعليمات باستخدام الشروط والحلقات",
+      "requiredCrowns": 3,
+      "lessons": [
+        {
+          "id": "python_l4",
+          "name": "If/Else Statements",
+          "nameAr": "الشروط",
+          "xpReward": 15,
+          "introduction": "Teach your program to choose. A condition checks what is true, then Python follows the matching path.",
+          "introductionAr": "علّم برنامجك كيف يختار: يفحص الشرط أولاً، ثم ينفذ المسار المناسب للنتيجة.",
+          "exampleCode": "score = 8\nif score >= 5:\n    print(\"Level up!\")\nelse:\n    print(\"Try again\")",
+          "keyTakeaway": "A condition ends with a colon, and indentation marks the code that belongs to it.",
+          "keyTakeawayAr": "ينتهي الشرط بنقطتين رأسيتين (:)، ويحدد الإزاحة الأسطر التي تنتمي إليه.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "py_q4_1",
+              "type": "multipleChoice",
+              "questionText": "What is the output?",
+              "code": "x = 10\nif x > 5:\n    print(\"Big\")\nelse:\n    print(\"Small\")",
+              "options": ["Big", "Small", "Error", "Nothing"],
+              "correctAnswer": "Big",
+              "explanation": "10 > 5 is True, so the 'if' block executes.",
+              "hint": "Is 10 greater than 5?",
+              "difficulty": 2
+            },
+            {
+              "id": "py_q4_2",
+              "type": "fillInBlank",
+              "questionText": "Complete the conditional:",
+              "code": "age = 20\n____ age >= 18:\n    print(\"Adult\")",
+              "options": [],
+              "correctAnswer": "if",
+              "explanation": "The 'if' keyword starts a conditional statement in Python.",
+              "hint": "It's a 2-letter keyword.",
+              "difficulty": 2
+            },
+            {
+              "id": "py_q4_3",
+              "type": "outputPrediction",
+              "questionText": "What is the output?",
+              "code": "x = 3\nif x == 5:\n    print(\"Five\")\nelif x == 3:\n    print(\"Three\")\nelse:\n    print(\"Other\")",
+              "options": ["Five", "Three", "Other", "Error"],
+              "correctAnswer": "Three",
+              "explanation": "x is 3, so the elif condition is True and 'Three' is printed.",
+              "hint": "Check each condition in order.",
+              "difficulty": 2
+            },
+            {
+              "id": "py_q4_4",
+              "type": "trueFalse",
+              "questionText": "In Python, 'elif' is used instead of 'else if'.",
+              "code": null,
+              "options": ["True", "False"],
+              "correctAnswer": "True",
+              "explanation": "Python uses 'elif' as a shorthand for 'else if'.",
+              "hint": "It's a Python-specific keyword.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "python_l5",
+          "name": "Loops",
+          "nameAr": "الحلقات التكرارية",
+          "xpReward": 15,
+          "introduction": "Loops save you from repeating the same instruction. Let Python repeat a small action and keep count for you.",
+          "introductionAr": "توفّر الحلقات إعادة كتابة التعليمة نفسها؛ اطلب من بايثون تكرار إجراء صغير وعدّ مرات تنفيذه.",
+          "exampleCode": "for step in range(3):\n    print(\"Step\", step + 1)",
+          "keyTakeaway": "range(3) gives 0, 1, and 2, so the loop runs three times.",
+          "keyTakeawayAr": "تعطي range(3) القيم 0 و1 و2؛ لذلك تنفذ الحلقة ثلاث مرات.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "py_q5_1",
+              "type": "outputPrediction",
+              "questionText": "What is the output?",
+              "code": "for i in range(3):\n    print(i)",
+              "options": ["0 1 2", "1 2 3", "0 1 2 3", "1 2"],
+              "correctAnswer": "0 1 2",
+              "explanation": "range(3) generates 0, 1, 2. The loop prints each value.",
+              "hint": "range(3) starts at 0.",
+              "difficulty": 2
+            },
+            {
+              "id": "py_q5_2",
+              "type": "fillInBlank",
+              "questionText": "Complete the while loop:",
+              "code": "count = 0\n____ count < 5:\n    print(count)\n    count += 1",
+              "options": [],
+              "correctAnswer": "while",
+              "explanation": "The 'while' keyword creates a loop that runs as long as the condition is True.",
+              "hint": "It's a 5-letter keyword.",
+              "difficulty": 2
+            },
+            {
+              "id": "py_q5_3",
+              "type": "outputPrediction",
+              "questionText": "How many times will 'Hello' be printed?",
+              "code": "for i in range(4):\n    print(\"Hello\")",
+              "options": ["4", "3", "5", "Infinite"],
+              "correctAnswer": "4",
+              "explanation": "range(4) produces 4 values (0,1,2,3), so the loop runs 4 times.",
+              "hint": "range(4) has 4 numbers.",
+              "difficulty": 2
+            },
+            {
+              "id": "py_q5_4",
+              "type": "multipleChoice",
+              "questionText": "Which keyword is used to exit a loop early?",
+              "code": null,
+              "options": ["break", "exit", "stop", "return"],
+              "correctAnswer": "break",
+              "explanation": "The 'break' keyword exits the current loop immediately.",
+              "hint": "It 'breaks' out of the loop.",
+              "difficulty": 2
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "python_cp2",
+        "name": "Control Flow Checkpoint",
+        "xpReward": 25,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "py_cp2_1",
+            "type": "outputPrediction",
+            "questionText": "What is the output?",
+            "code": "for i in range(5):\n    if i == 3:\n        break\n    print(i)",
+            "options": ["0 1 2", "0 1 2 3", "0 1 2 3 4", "3"],
+            "correctAnswer": "0 1 2",
+            "explanation": "When i equals 3, break exits the loop. So 0, 1, 2 are printed.",
+            "hint": "break stops the loop immediately.",
+            "difficulty": 3
+          }
+        ]
+      }
+    },
+{
+      "id": "python_unit3",
+      "name": "Reusable Tools",
+      "description": "Create reusable functions and organize related values into lists.",
+      "nameAr": "أدوات قابلة لإعادة الاستخدام",
+      "descriptionAr": "أنشئ دوالاً قابلة لإعادة الاستخدام ونظّم القيم ذات الصلة في قوائم.",
+      "requiredCrowns": 5,
+      "lessons": [
+        {
+          "id": "python_l6",
+          "name": "Functions",
+          "nameAr": "الدوال",
+          "xpReward": 20,
+          "introduction": "A function is a reusable recipe: give it an input, let it do one job, and use the result again.",
+          "introductionAr": "الدالة وصفة قابلة لإعادة الاستخدام: أعطها مدخلاً، ودعها تنفذ مهمة واحدة، ثم استخدم النتيجة.",
+          "exampleCode": "def greet(name):\n    return \"Hello, \" + name\n\nprint(greet(\"Mina\"))",
+          "keyTakeaway": "def creates a function. return sends a result back to the code that called it.",
+          "keyTakeawayAr": "تنشئ def دالةً، وتعيد return النتيجة إلى الجزء الذي استدعاها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "py_q6_1",
+              "type": "multipleChoice",
+              "questionText": "Which keyword begins a Python function definition?",
+              "code": null,
+              "options": ["def", "make", "function", "return"],
+              "correctAnswer": "def",
+              "explanation": "Python uses def to define a named function, followed by its name and parentheses.",
+              "hint": "It is a short, three-letter keyword.",
+              "difficulty": 1
+            },
+            {
+              "id": "py_q6_2",
+              "type": "fillInBlank",
+              "questionText": "Complete the function header:",
+              "code": "____ add(a, b):\n    return a + b",
+              "options": [],
+              "correctAnswer": "def",
+              "explanation": "The def keyword starts the function. The indented return line sends the sum back.",
+              "hint": "The keyword starts every function definition.",
+              "difficulty": 1
+            },
+            {
+              "id": "py_q6_3",
+              "type": "outputPrediction",
+              "questionText": "What does this function print?",
+              "code": "def double(number):\n    return number * 2\n\nprint(double(4))",
+              "options": ["8", "4", "44", "Error"],
+              "correctAnswer": "8",
+              "explanation": "double(4) returns 4 multiplied by 2, so print displays 8.",
+              "hint": "Replace number with 4, then multiply by 2.",
+              "difficulty": 2
+            },
+            {
+              "id": "py_q6_4",
+              "type": "trueFalse",
+              "questionText": "A return statement can send a function's result back to its caller.",
+              "code": null,
+              "options": ["True", "False"],
+              "correctAnswer": "True",
+              "explanation": "return sends a value out of the function so the calling code can use it.",
+              "hint": "Think about what happens to the value after the function runs.",
+              "difficulty": 2
+            },
+            {
+              "id": "py_q6_5",
+              "type": "outputPrediction",
+              "questionText": "What is stored in message?",
+              "code": "def greet(name):\n    return \"Hi \" + name\n\nmessage = greet(\"Ari\")\nprint(message)",
+              "options": ["Hi Ari", "Ari Hi", "name", "Error"],
+              "correctAnswer": "Hi Ari",
+              "explanation": "The argument \"Ari\" becomes name, and the function returns \"Hi \" joined with it.",
+              "hint": "Read the returned text before the name.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "python_l7",
+          "name": "Lists",
+          "nameAr": "القوائم",
+          "xpReward": 20,
+          "introduction": "Lists keep related values together. One name can hold a whole set of scores, steps, or favorite things.",
+          "introductionAr": "تجمع القوائم قيماً مرتبطة تحت اسم واحد، مثل النتائج أو الخطوات أو الأشياء المفضلة.",
+          "exampleCode": "scores = [8, 10, 7]\nprint(scores[0])",
+          "keyTakeaway": "List positions start at 0. Use append() to add a value to the end.",
+          "keyTakeawayAr": "تبدأ فهارس القائمة من 0. استخدم append() لإضافة قيمة إلى نهايتها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "py_q7_1",
+              "type": "multipleChoice",
+              "questionText": "Which line creates a list in Python?",
+              "code": null,
+              "options": ["colors = [\"blue\", \"gold\"]", "colors = \"blue, gold\"", "colors = (\"blue\"; \"gold\")", "colors = {\"blue\"}"],
+              "correctAnswer": "colors = [\"blue\", \"gold\"]",
+              "explanation": "Square brackets create a list, and commas separate its items.",
+              "hint": "Look for square brackets around both values.",
+              "difficulty": 1
+            },
+            {
+              "id": "py_q7_2",
+              "type": "outputPrediction",
+              "questionText": "What does the first list position contain?",
+              "code": "tools = [\"pen\", \"book\", \"lamp\"]\nprint(tools[0])",
+              "options": ["pen", "book", "lamp", "Error"],
+              "correctAnswer": "pen",
+              "explanation": "Python counts list positions from zero, so tools[0] is the first item: \"pen\".",
+              "hint": "The first position is index 0.",
+              "difficulty": 1
+            },
+            {
+              "id": "py_q7_3",
+              "type": "fillInBlank",
+              "questionText": "Add 12 to the end of the scores list:",
+              "code": "scores = [8, 10, 7]\nscores.____(12)",
+              "options": [],
+              "correctAnswer": "append",
+              "explanation": "append(value) adds one new item to the end of a list.",
+              "hint": "The method means to attach one more item.",
+              "difficulty": 2
+            },
+            {
+              "id": "py_q7_4",
+              "type": "outputPrediction",
+              "questionText": "How many items are in this list?",
+              "code": "items = [\"tea\", \"code\"]\nprint(len(items))",
+              "options": ["2", "1", "3", "Error"],
+              "correctAnswer": "2",
+              "explanation": "len() returns the number of items. This list contains two strings.",
+              "hint": "Count the values between the brackets.",
+              "difficulty": 1
+            },
+            {
+              "id": "py_q7_5",
+              "type": "trueFalse",
+              "questionText": "The first item in a Python list has index 1.",
+              "code": null,
+              "options": ["True", "False"],
+              "correctAnswer": "False",
+              "explanation": "Python uses zero-based indexing, so the first item has index 0.",
+              "hint": "The first index is one less than the first position number.",
+              "difficulty": 2
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "python_cp3",
+        "name": "Build with Functions and Lists",
+        "xpReward": 30,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "py_cp3_1",
+            "type": "outputPrediction",
+            "questionText": "What does badge(\"Sam\") return?",
+            "code": "def badge(name):\n    return \"Coder: \" + name\n\nprint(badge(\"Sam\"))",
+            "options": ["Coder: Sam", "Sam: Coder", "name", "Error"],
+            "correctAnswer": "Coder: Sam",
+            "explanation": "The function joins its label with the name passed as its argument.",
+            "hint": "Substitute \"Sam\" for name.",
+            "difficulty": 3
+          },
+          {
+            "id": "py_cp3_2",
+            "type": "outputPrediction",
+            "questionText": "What does scores[-1] select?",
+            "code": "scores = [4, 8, 12]\nprint(scores[-1])",
+            "options": ["12", "4", "8", "Error"],
+            "correctAnswer": "12",
+            "explanation": "Index -1 selects the last item in a Python list.",
+            "hint": "Negative one points from the end of the list.",
+            "difficulty": 3
+          },
+          {
+            "id": "py_cp3_3",
+            "type": "fillInBlank",
+            "questionText": "Start a function named total:",
+            "code": "____ total(a, b):\n    return a + b",
+            "options": [],
+            "correctAnswer": "def",
+            "explanation": "A function definition starts with def, followed by its name and parameters.",
+            "hint": "Use the same keyword that begins every function.",
+            "difficulty": 2
+          }
+        ]
+      }
+    }
+  ]
+}

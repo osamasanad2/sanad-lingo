@@ -1,0 +1,543 @@
+{
+  "id": "javascript",
+  "name": "JavaScript",
+  "description": "Learn JavaScript programming from scratch to advanced concepts",
+  "icon": "javascript",
+  "color": "#F7DF1E",
+  "category": "web",
+  "difficulty": "beginner",
+  "totalLessons": 30,
+  "totalXP": 300,
+  "skills": ["console.log", "variables", "functions", "DOM", "events", "arrays", "objects"],
+  "units": [
+    {
+      "id": "js_unit1",
+      "name": "Basics",
+      "description": "JavaScript fundamentals - output, variables, and data types",
+      "requiredCrowns": 0,
+      "lessons": [
+        {
+          "id": "js_l1",
+          "name": "Hello World",
+          "xpReward": 10,
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "js_q1_1",
+              "type": "multipleChoice",
+              "questionText": "How do you print text to the console in JavaScript?",
+              "code": null,
+              "options": ["console.log(\"Hello\")", "print(\"Hello\")", "echo \"Hello\"", "System.out.println(\"Hello\")"],
+              "correctAnswer": "console.log(\"Hello\")",
+              "explanation": "JavaScript uses console.log() to output text to the browser console.",
+              "hint": "Think about the browser developer console.",
+              "difficulty": 1
+            },
+            {
+              "id": "js_q1_2",
+              "type": "fillInBlank",
+              "questionText": "Complete the code to print 'Hello, World!':",
+              "code": "console.____(\"Hello, World!\");",
+              "options": [],
+              "correctAnswer": "log",
+              "explanation": "console.log() is the standard way to output messages in JavaScript.",
+              "hint": "It's a 3-letter word meaning 'record'.",
+              "difficulty": 1
+            },
+            {
+              "id": "js_q1_3",
+              "type": "trueFalse",
+              "questionText": "JavaScript statements must end with a semicolon (;).",
+              "code": null,
+              "options": ["True", "False"],
+              "correctAnswer": "False",
+              "explanation": "Semicolons are optional in JavaScript due to Automatic Semicolon Insertion (ASI), but they are recommended.",
+              "hint": "JavaScript has a feature called ASI.",
+              "difficulty": 1
+            },
+            {
+              "id": "js_q1_4",
+              "type": "outputPrediction",
+              "questionText": "What is the output of this code?",
+              "code": "console.log(\"Hello\");\nconsole.log(\"World\");",
+              "options": ["Hello World", "Hello\\nWorld", "HelloWorld", "Error"],
+              "correctAnswer": "Hello\\nWorld",
+              "explanation": "Each console.log() outputs on a new line.",
+              "hint": "Each log call prints on its own line.",
+              "difficulty": 1
+            },
+            {
+              "id": "js_q1_5",
+              "type": "multipleChoice",
+              "questionText": "Which symbol is used for single-line comments in JavaScript?",
+              "code": null,
+              "options": ["//", "#", "/* */", "--"],
+              "correctAnswer": "//",
+              "explanation": "JavaScript uses // for single-line comments and /* */ for multi-line comments.",
+              "hint": "It uses two forward slashes.",
+              "difficulty": 1
+            }
+          ]
+        },
+        {
+          "id": "js_l2",
+          "name": "Variables",
+          "xpReward": 10,
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "js_q2_1",
+              "type": "multipleChoice",
+              "questionText": "Which keyword is the recommended way to declare a variable in modern JavaScript?",
+              "code": null,
+              "options": ["let", "var", "dim", "define"],
+              "correctAnswer": "let",
+              "explanation": "In modern JavaScript (ES6+), 'let' is used for variables that can be reassigned, and 'const' for constants.",
+              "hint": "It was introduced in ES6.",
+              "difficulty": 1
+            },
+            {
+              "id": "js_q2_2",
+              "type": "outputPrediction",
+              "questionText": "What is the output?",
+              "code": "let x = 10;\nlet y = 5;\nconsole.log(x + y);",
+              "options": ["15", "105", "50", "Error"],
+              "correctAnswer": "15",
+              "explanation": "The + operator adds the two numbers: 10 + 5 = 15.",
+              "hint": "Both are numbers, so + performs addition.",
+              "difficulty": 1
+            },
+            {
+              "id": "js_q2_3",
+              "type": "fillInBlank",
+              "questionText": "Declare a constant named PI with value 3.14:",
+              "code": "____ PI = 3.14;",
+              "options": [],
+              "correctAnswer": "const",
+              "explanation": "The 'const' keyword declares a variable whose value cannot be reassigned.",
+              "hint": "Short for 'constant'.",
+              "difficulty": 1
+            },
+            {
+              "id": "js_q2_4",
+              "type": "trueFalse",
+              "questionText": "A variable declared with 'const' can be reassigned later.",
+              "code": null,
+              "options": ["True", "False"],
+              "correctAnswer": "False",
+              "explanation": "Variables declared with 'const' cannot be reassigned after initialization.",
+              "hint": "const means constant - it doesn't change.",
+              "difficulty": 1
+            },
+            {
+              "id": "js_q2_5",
+              "type": "outputPrediction",
+              "questionText": "What is the output?",
+              "code": "let name = \"Alice\";\nconsole.log(\"Hello, \" + name);",
+              "options": ["Hello, Alice", "Hello, name", "Hello, + name", "Error"],
+              "correctAnswer": "Hello, Alice",
+              "explanation": "The + operator concatenates strings. It joins 'Hello, ' with the value of name.",
+              "hint": "+ joins strings together.",
+              "difficulty": 1
+            }
+          ]
+        },
+        {
+          "id": "js_l3",
+          "name": "Data Types",
+          "xpReward": 10,
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "js_q3_1",
+              "type": "multipleChoice",
+              "questionText": "What is the type of the value 42 in JavaScript?",
+              "code": null,
+              "options": ["number", "int", "integer", "float"],
+              "correctAnswer": "number",
+              "explanation": "JavaScript has a single 'number' type for all numeric values (no separate int/float).",
+              "hint": "JavaScript doesn't distinguish between integers and floats.",
+              "difficulty": 1
+            },
+            {
+              "id": "js_q3_2",
+              "type": "outputPrediction",
+              "questionText": "What is the output?",
+              "code": "console.log(typeof \"Hello\");",
+              "options": ["string", "String", "text", "char"],
+              "correctAnswer": "string",
+              "explanation": "The typeof operator returns 'string' for text values (lowercase).",
+              "hint": "typeof returns the type name in lowercase.",
+              "difficulty": 1
+            },
+            {
+              "id": "js_q3_3",
+              "type": "trueFalse",
+              "questionText": "In JavaScript, null and undefined are the same thing.",
+              "code": null,
+              "options": ["True", "False"],
+              "correctAnswer": "False",
+              "explanation": "null means 'intentionally empty', while undefined means 'not yet assigned'. They are different.",
+              "hint": "They have different meanings.",
+              "difficulty": 1
+            },
+            {
+              "id": "js_q3_4",
+              "type": "outputPrediction",
+              "questionText": "What is the output?",
+              "code": "console.log(typeof true);",
+              "options": ["boolean", "bool", "true", "Boolean"],
+              "correctAnswer": "boolean",
+              "explanation": "The typeof operator returns 'boolean' for true/false values.",
+              "hint": "It's the full word, not abbreviated.",
+              "difficulty": 1
+            },
+            {
+              "id": "js_q3_5",
+              "type": "multipleChoice",
+              "questionText": "Which value is NOT a primitive type in JavaScript?",
+              "code": null,
+              "options": ["array", "string", "number", "boolean"],
+              "correctAnswer": "array",
+              "explanation": "Arrays are objects in JavaScript. The primitive types are: string, number, boolean, null, undefined, symbol, bigint.",
+              "hint": "It's a collection type.",
+              "difficulty": 2
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "js_cp1",
+        "name": "Basics Checkpoint",
+        "xpReward": 20,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "js_cp1_1",
+            "type": "outputPrediction",
+            "questionText": "What is the output?",
+            "code": "let a = \"5\";\nlet b = 3;\nconsole.log(a + b);",
+            "options": ["53", "8", "Error", "undefined"],
+            "correctAnswer": "53",
+            "explanation": "When you use + with a string and a number, JavaScript converts the number to a string and concatenates them.",
+            "hint": "One is a string and one is a number.",
+            "difficulty": 2
+          },
+          {
+            "id": "js_cp1_2",
+            "type": "fillInBlank",
+            "questionText": "Use template literals to print a greeting:",
+            "code": "let name = \"Sam\";\nconsole.log(____Hello, ${name}!____);",
+            "options": [],
+            "correctAnswer": "`",
+            "explanation": "Template literals use backticks (`) to allow string interpolation with ${variable}.",
+            "hint": "It's not a regular quote.",
+            "difficulty": 2
+          },
+          {
+            "id": "js_cp1_3",
+            "type": "multipleChoice",
+            "questionText": "What does NaN stand for?",
+            "code": null,
+            "options": ["Not a Number", "Null and None", "No available Number", "New assigned Number"],
+            "correctAnswer": "Not a Number",
+            "explanation": "NaN means 'Not a Number' and results from invalid math operations like 0/0.",
+            "hint": "It appears when math goes wrong.",
+            "difficulty": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "js_unit2",
+      "name": "Control Flow",
+      "description": "If/else statements, loops, and switch/case",
+      "requiredCrowns": 3,
+      "lessons": [
+        {
+          "id": "js_l4",
+          "name": "If/Else Statements",
+          "xpReward": 15,
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "js_q4_1",
+              "type": "outputPrediction",
+              "questionText": "What is the output?",
+              "code": "let age = 20;\nif (age >= 18) {\n  console.log(\"Adult\");\n} else {\n  console.log(\"Minor\");\n}",
+              "options": ["Adult", "Minor", "Error", "undefined"],
+              "correctAnswer": "Adult",
+              "explanation": "20 >= 18 is true, so the if block executes and prints 'Adult'.",
+              "hint": "Is 20 greater than or equal to 18?",
+              "difficulty": 2
+            },
+            {
+              "id": "js_q4_2",
+              "type": "fillInBlank",
+              "questionText": "Complete the ternary operator:",
+              "code": "let age = 16;\nlet status = age >= 18 ____ \"Adult\" : \"Minor\";",
+              "options": [],
+              "correctAnswer": "?",
+              "explanation": "The ternary operator uses ? and : as shorthand for if/else.",
+              "hint": "It's a single character.",
+              "difficulty": 2
+            },
+            {
+              "id": "js_q4_3",
+              "type": "multipleChoice",
+              "questionText": "Which operator checks both value AND type equality?",
+              "code": null,
+              "options": ["===", "==", "=", "!="],
+              "correctAnswer": "===",
+              "explanation": "=== is the strict equality operator. It checks both value and type without type conversion.",
+              "hint": "It uses three equal signs.",
+              "difficulty": 2
+            },
+            {
+              "id": "js_q4_4",
+              "type": "outputPrediction",
+              "questionText": "What is the output?",
+              "code": "console.log(\"5\" == 5);\nconsole.log(\"5\" === 5);",
+              "options": ["true\\nfalse", "true\\ntrue", "false\\nfalse", "false\\ntrue"],
+              "correctAnswer": "true\\nfalse",
+              "explanation": "== converts types before comparing (so \"5\" == 5 is true). === does not convert (so \"5\" === 5 is false).",
+              "hint": "== is loose, === is strict.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "js_l5",
+          "name": "Loops",
+          "xpReward": 15,
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "js_q5_1",
+              "type": "outputPrediction",
+              "questionText": "What is the output?",
+              "code": "for (let i = 0; i < 3; i++) {\n  console.log(i);\n}",
+              "options": ["0 1 2", "1 2 3", "0 1 2 3", "1 2"],
+              "correctAnswer": "0 1 2",
+              "explanation": "The loop starts at 0 and runs while i < 3, so it prints 0, 1, 2.",
+              "hint": "i starts at 0 and stops before 3.",
+              "difficulty": 2
+            },
+            {
+              "id": "js_q5_2",
+              "type": "fillInBlank",
+              "questionText": "Complete the while loop:",
+              "code": "let count = 0;\n____ (count < 5) {\n  console.log(count);\n  count++;\n}",
+              "options": [],
+              "correctAnswer": "while",
+              "explanation": "The 'while' keyword creates a loop that runs as long as the condition is true.",
+              "hint": "It's a 5-letter keyword.",
+              "difficulty": 2
+            },
+            {
+              "id": "js_q5_3",
+              "type": "multipleChoice",
+              "questionText": "Which loop is guaranteed to execute at least once?",
+              "code": null,
+              "options": ["do...while", "for", "while", "for...in"],
+              "correctAnswer": "do...while",
+              "explanation": "A do...while loop checks the condition after each iteration, so it always runs at least once.",
+              "hint": "It checks the condition at the end.",
+              "difficulty": 2
+            },
+            {
+              "id": "js_q5_4",
+              "type": "outputPrediction",
+              "questionText": "What is the output?",
+              "code": "for (let i = 0; i < 5; i++) {\n  if (i === 3) break;\n  console.log(i);\n}",
+              "options": ["0 1 2", "0 1 2 3", "3", "0 1 2 3 4"],
+              "correctAnswer": "0 1 2",
+              "explanation": "When i equals 3, the break statement exits the loop. So 0, 1, 2 are printed.",
+              "hint": "break stops the loop immediately.",
+              "difficulty": 2
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "js_cp2",
+        "name": "Control Flow Checkpoint",
+        "xpReward": 25,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "js_cp2_1",
+            "type": "outputPrediction",
+            "questionText": "What is the output?",
+            "code": "let sum = 0;\nfor (let i = 1; i <= 3; i++) {\n  sum += i;\n}\nconsole.log(sum);",
+            "options": ["6", "3", "10", "0"],
+            "correctAnswer": "6",
+            "explanation": "The loop adds 1 + 2 + 3 = 6.",
+            "hint": "Add up 1, 2, and 3.",
+            "difficulty": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "js_unit3",
+      "name": "Functions",
+      "description": "Defining functions, parameters, return values, and arrow functions",
+      "requiredCrowns": 6,
+      "lessons": [
+        {
+          "id": "js_l6",
+          "name": "Defining Functions",
+          "xpReward": 15,
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "js_q6_1",
+              "type": "multipleChoice",
+              "questionText": "Which keyword is used to define a function in JavaScript?",
+              "code": null,
+              "options": ["function", "def", "func", "fn"],
+              "correctAnswer": "function",
+              "explanation": "JavaScript uses the 'function' keyword to declare a function.",
+              "hint": "It's the full English word.",
+              "difficulty": 2
+            },
+            {
+              "id": "js_q6_2",
+              "type": "fillInBlank",
+              "questionText": "Complete the function definition:",
+              "code": "____ greet(name) {\n  console.log(\"Hello, \" + name);\n}",
+              "options": [],
+              "correctAnswer": "function",
+              "explanation": "Functions are declared with the 'function' keyword followed by the function name.",
+              "hint": "It's the keyword for declaring functions.",
+              "difficulty": 2
+            },
+            {
+              "id": "js_q6_3",
+              "type": "outputPrediction",
+              "questionText": "What is the output?",
+              "code": "function add(a, b) {\n  return a + b;\n}\nconsole.log(add(3, 4));",
+              "options": ["7", "34", "undefined", "Error"],
+              "correctAnswer": "7",
+              "explanation": "The function adds 3 + 4 and returns 7.",
+              "hint": "The function adds two numbers.",
+              "difficulty": 2
+            },
+            {
+              "id": "js_q6_4",
+              "type": "trueFalse",
+              "questionText": "Arrow functions (=>) are a shorter syntax for writing functions.",
+              "code": null,
+              "options": ["True", "False"],
+              "correctAnswer": "True",
+              "explanation": "Arrow functions provide a concise way to write functions: const add = (a, b) => a + b;",
+              "hint": "They were introduced in ES6.",
+              "difficulty": 2
+            },
+            {
+              "id": "js_q6_5",
+              "type": "outputPrediction",
+              "questionText": "What is the output?",
+              "code": "const double = (n) => n * 2;\nconsole.log(double(5));",
+              "options": ["10", "25", "55", "Error"],
+              "correctAnswer": "10",
+              "explanation": "The arrow function multiplies n by 2. double(5) returns 5 * 2 = 10.",
+              "hint": "It multiplies the input by 2.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "js_l7",
+          "name": "Arrays",
+          "xpReward": 15,
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "js_q7_1",
+              "type": "multipleChoice",
+              "questionText": "How do you create an array in JavaScript?",
+              "code": null,
+              "options": ["let arr = [1, 2, 3]", "let arr = (1, 2, 3)", "let arr = {1, 2, 3}", "let arr = <1, 2, 3>"],
+              "correctAnswer": "let arr = [1, 2, 3]",
+              "explanation": "Arrays are created using square brackets [].",
+              "hint": "Square brackets are the key.",
+              "difficulty": 2
+            },
+            {
+              "id": "js_q7_2",
+              "type": "outputPrediction",
+              "questionText": "What is the output?",
+              "code": "let fruits = [\"apple\", \"banana\", \"cherry\"];\nconsole.log(fruits[1]);",
+              "options": ["banana", "apple", "cherry", "Error"],
+              "correctAnswer": "banana",
+              "explanation": "Array indices start at 0. fruits[1] is the second element: 'banana'.",
+              "hint": "Arrays are zero-indexed.",
+              "difficulty": 2
+            },
+            {
+              "id": "js_q7_3",
+              "type": "fillInBlank",
+              "questionText": "Add 'orange' to the end of the array:",
+              "code": "let fruits = [\"apple\"];\nfruits.____(\"orange\");",
+              "options": [],
+              "correctAnswer": "push",
+              "explanation": "The push() method adds elements to the end of an array.",
+              "hint": "You 'push' items onto the array.",
+              "difficulty": 2
+            },
+            {
+              "id": "js_q7_4",
+              "type": "outputPrediction",
+              "questionText": "What is the output?",
+              "code": "let arr = [1, 2, 3, 4, 5];\nconsole.log(arr.length);",
+              "options": ["5", "4", "6", "Error"],
+              "correctAnswer": "5",
+              "explanation": "The length property returns the number of elements in the array.",
+              "hint": "Count the elements.",
+              "difficulty": 2
+            },
+            {
+              "id": "js_q7_5",
+              "type": "trueFalse",
+              "questionText": "In JavaScript, arrays can contain elements of different types.",
+              "code": null,
+              "options": ["True", "False"],
+              "correctAnswer": "True",
+              "explanation": "JavaScript arrays are flexible - they can hold numbers, strings, objects, and other arrays.",
+              "hint": "JavaScript is a dynamically typed language.",
+              "difficulty": 2
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "js_cp3",
+        "name": "Functions Checkpoint",
+        "xpReward": 25,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "js_cp3_1",
+            "type": "outputPrediction",
+            "questionText": "What is the output?",
+            "code": "const nums = [1, 2, 3];\nconst doubled = nums.map(n => n * 2);\nconsole.log(doubled);",
+            "options": ["[2, 4, 6]", "[1, 2, 3]", "[1, 4, 9]", "Error"],
+            "correctAnswer": "[2, 4, 6]",
+            "explanation": "map() creates a new array by applying the function to each element. Each element is multiplied by 2.",
+            "hint": "map transforms each element.",
+            "difficulty": 3
+          }
+        ]
+      }
+    }
+  ]
+}
