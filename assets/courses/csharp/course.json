@@ -1,0 +1,836 @@
+{
+  "id": "csharp",
+  "name": "C#",
+  "description": "Learn C# fundamentals through concise, hands-on programming missions.",
+  "icon": "csharp",
+  "color": "#68217A",
+  "category": "desktop",
+  "difficulty": "beginner",
+  "totalLessons": 7,
+  "totalXP": 175,
+  "skills": [
+    "Console.WriteLine",
+    "variables",
+    "strings",
+    "conditions",
+    "loops",
+    "methods",
+    "arrays"
+  ],
+  "units": [
+    {
+      "id": "csharp_unit1",
+      "name": "C# Foundations",
+      "nameAr": "أساسيات C#",
+      "description": "Print output, declare variables, and build strings.",
+      "descriptionAr": "تعرّف على أساسيات C# من خلال أمثلة قصيرة وتدريبات متدرجة.",
+      "requiredCrowns": 0,
+      "lessons": [
+        {
+          "id": "csharp_l1",
+          "name": "Console Output",
+          "nameAr": "عرض النصوص",
+          "xpReward": 10,
+          "introduction": "Learn how to write a message to the console. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على عرض النصوص في C#. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "Console.WriteLine(\"Hello, learner!\");",
+          "keyTakeaway": "Use Console.WriteLine correctly when you need to write a message to the console.",
+          "keyTakeawayAr": "تذكّر أن عرض النصوص تساعدك على كتابة برامج واضحة ويمكن تطويرها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "csharp_l1_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this lesson: write a message to the console?",
+              "code": null,
+              "options": [
+                "Console.WriteLine",
+                "int",
+                "$\"Hi, {name}\"",
+                "if"
+              ],
+              "correctAnswer": "Console.WriteLine",
+              "explanation": "The example uses Console.WriteLine as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 1
+            },
+            {
+              "id": "csharp_l1_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to write a message to the console:",
+              "code": "____(\"Hello, learner!\");",
+              "options": [],
+              "correctAnswer": "Console.WriteLine",
+              "explanation": "Console.WriteLine is the syntax needed to write a message to the console.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 1
+            },
+            {
+              "id": "csharp_l1_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "Console.WriteLine(\"Hello, learner!\");",
+              "options": [
+                "Hello, learner!",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "Hello, learner!",
+              "explanation": "The example demonstrates how to write a message to the console. Result: Hello, learner!.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 1
+            },
+            {
+              "id": "csharp_l1_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example uses Console.WriteLine to write a message to the console.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. Console.WriteLine is used here to write a message to the console.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 1
+            },
+            {
+              "id": "csharp_l1_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of console output?",
+              "code": null,
+              "options": [
+                "write a message to the console",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "write a message to the console",
+              "explanation": "Console Output is useful when you need to write a message to the console.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 1
+            }
+          ]
+        },
+        {
+          "id": "csharp_l2",
+          "name": "Integer Variables",
+          "nameAr": "المتغيرات الصحيحة",
+          "xpReward": 10,
+          "introduction": "Learn how to declare and print an integer variable. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على المتغيرات الصحيحة في C#. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "int score = 8;\nConsole.WriteLine(score);",
+          "keyTakeaway": "Use int correctly when you need to declare and print an integer variable.",
+          "keyTakeawayAr": "تذكّر أن المتغيرات الصحيحة تساعدك على كتابة برامج واضحة ويمكن تطويرها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "csharp_l2_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this lesson: declare and print an integer variable?",
+              "code": null,
+              "options": [
+                "int",
+                "Console.WriteLine",
+                "$\"Hi, {name}\"",
+                "if"
+              ],
+              "correctAnswer": "int",
+              "explanation": "The example uses int as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 1
+            },
+            {
+              "id": "csharp_l2_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to declare and print an integer variable:",
+              "code": "____ score = 8;\nConsole.WriteLine(score);",
+              "options": [],
+              "correctAnswer": "int",
+              "explanation": "int is the syntax needed to declare and print an integer variable.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 1
+            },
+            {
+              "id": "csharp_l2_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "int score = 8;\nConsole.WriteLine(score);",
+              "options": [
+                "8",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "8",
+              "explanation": "The example demonstrates how to declare and print an integer variable. Result: 8.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 1
+            },
+            {
+              "id": "csharp_l2_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example does not use int to declare and print an integer variable.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "False. int is used here to declare and print an integer variable.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 1
+            },
+            {
+              "id": "csharp_l2_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of integer variables?",
+              "code": null,
+              "options": [
+                "declare and print an integer variable",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "declare and print an integer variable",
+              "explanation": "Integer Variables is useful when you need to declare and print an integer variable.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 1
+            }
+          ]
+        },
+        {
+          "id": "csharp_l3",
+          "name": "String Interpolation",
+          "nameAr": "إدراج القيم في النصوص",
+          "xpReward": 10,
+          "introduction": "Learn how to insert a variable into a string. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على إدراج القيم في النصوص في C#. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "string name = \"Mina\";\nConsole.WriteLine($\"Hi, {name}\");",
+          "keyTakeaway": "Use $\"Hi, {name}\" correctly when you need to insert a variable into a string.",
+          "keyTakeawayAr": "تذكّر أن إدراج القيم في النصوص تساعدك على كتابة برامج واضحة ويمكن تطويرها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "csharp_l3_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this lesson: insert a variable into a string?",
+              "code": null,
+              "options": [
+                "$\"Hi, {name}\"",
+                "Console.WriteLine",
+                "int",
+                "if"
+              ],
+              "correctAnswer": "$\"Hi, {name}\"",
+              "explanation": "The example uses $\"Hi, {name}\" as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 1
+            },
+            {
+              "id": "csharp_l3_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to insert a variable into a string:",
+              "code": "string name = \"Mina\";\nConsole.WriteLine(____);",
+              "options": [],
+              "correctAnswer": "$\"Hi, {name}\"",
+              "explanation": "$\"Hi, {name}\" is the syntax needed to insert a variable into a string.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 1
+            },
+            {
+              "id": "csharp_l3_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "string name = \"Mina\";\nConsole.WriteLine($\"Hi, {name}\");",
+              "options": [
+                "Hi, Mina",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "Hi, Mina",
+              "explanation": "The example demonstrates how to insert a variable into a string. Result: Hi, Mina.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 1
+            },
+            {
+              "id": "csharp_l3_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example uses $\"Hi, {name}\" to insert a variable into a string.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. $\"Hi, {name}\" is used here to insert a variable into a string.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 1
+            },
+            {
+              "id": "csharp_l3_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of string interpolation?",
+              "code": null,
+              "options": [
+                "insert a variable into a string",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "insert a variable into a string",
+              "explanation": "String Interpolation is useful when you need to insert a variable into a string.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 1
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "csharp_checkpoint1",
+        "name": "C# Foundations Checkpoint",
+        "questions": [
+          {
+            "id": "csharp_cp1_q1",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Console Output” designed to help with?",
+            "code": null,
+            "options": [
+              "write a message to the console",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "write a message to the console",
+            "explanation": "The lesson introduces how to write a message to the console.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 1
+          },
+          {
+            "id": "csharp_cp1_q2",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Integer Variables” designed to help with?",
+            "code": null,
+            "options": [
+              "declare and print an integer variable",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "declare and print an integer variable",
+            "explanation": "The lesson introduces how to declare and print an integer variable.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 1
+          },
+          {
+            "id": "csharp_cp1_q3",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “String Interpolation” designed to help with?",
+            "code": null,
+            "options": [
+              "insert a variable into a string",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "insert a variable into a string",
+            "explanation": "The lesson introduces how to insert a variable into a string.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 1
+          }
+        ],
+        "xpReward": 20,
+        "isCompleted": false
+      }
+    },
+    {
+      "id": "csharp_unit2",
+      "name": "Program Flow",
+      "nameAr": "تدفق البرنامج",
+      "description": "Use conditions and loops to control program behavior.",
+      "descriptionAr": "تعرّف على تدفق البرنامج من خلال أمثلة قصيرة وتدريبات متدرجة.",
+      "requiredCrowns": 3,
+      "lessons": [
+        {
+          "id": "csharp_l4",
+          "name": "If and Else",
+          "nameAr": "الشروط",
+          "xpReward": 15,
+          "introduction": "Learn how to choose a block based on a condition. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على الشروط في C#. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "int score = 8;\nif (score >= 10) { Console.WriteLine(\"Pass\"); } else { Console.WriteLine(\"Keep going\"); }",
+          "keyTakeaway": "Use if correctly when you need to choose a block based on a condition.",
+          "keyTakeawayAr": "تذكّر أن الشروط تساعدك على كتابة برامج واضحة ويمكن تطويرها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "csharp_l4_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this lesson: choose a block based on a condition?",
+              "code": null,
+              "options": [
+                "if",
+                "Console.WriteLine",
+                "int",
+                "$\"Hi, {name}\""
+              ],
+              "correctAnswer": "if",
+              "explanation": "The example uses if as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 2
+            },
+            {
+              "id": "csharp_l4_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to choose a block based on a condition:",
+              "code": "int score = 8;\n____ (score >= 10) { Console.WriteLine(\"Pass\"); } else { Console.WriteLine(\"Keep going\"); }",
+              "options": [],
+              "correctAnswer": "if",
+              "explanation": "if is the syntax needed to choose a block based on a condition.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 2
+            },
+            {
+              "id": "csharp_l4_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "int score = 8;\nif (score >= 10) { Console.WriteLine(\"Pass\"); } else { Console.WriteLine(\"Keep going\"); }",
+              "options": [
+                "Keep going",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "Keep going",
+              "explanation": "The example demonstrates how to choose a block based on a condition. Result: Keep going.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 2
+            },
+            {
+              "id": "csharp_l4_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example does not use if to choose a block based on a condition.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "False. if is used here to choose a block based on a condition.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 2
+            },
+            {
+              "id": "csharp_l4_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of if and else?",
+              "code": null,
+              "options": [
+                "choose a block based on a condition",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "choose a block based on a condition",
+              "explanation": "If and Else is useful when you need to choose a block based on a condition.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "csharp_l5",
+          "name": "For Loops",
+          "nameAr": "حلقات التكرار",
+          "xpReward": 15,
+          "introduction": "Learn how to repeat instructions across a counted sequence. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على حلقات التكرار في C#. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "for (int i = 1; i <= 3; i++) { Console.Write(i); }",
+          "keyTakeaway": "Use for correctly when you need to repeat instructions across a counted sequence.",
+          "keyTakeawayAr": "تذكّر أن حلقات التكرار تساعدك على كتابة برامج واضحة ويمكن تطويرها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "csharp_l5_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this lesson: repeat instructions across a counted sequence?",
+              "code": null,
+              "options": [
+                "for",
+                "Console.WriteLine",
+                "int",
+                "$\"Hi, {name}\""
+              ],
+              "correctAnswer": "for",
+              "explanation": "The example uses for as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 2
+            },
+            {
+              "id": "csharp_l5_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to repeat instructions across a counted sequence:",
+              "code": "____ (int i = 1; i <= 3; i++) { Console.Write(i); }",
+              "options": [],
+              "correctAnswer": "for",
+              "explanation": "for is the syntax needed to repeat instructions across a counted sequence.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 2
+            },
+            {
+              "id": "csharp_l5_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "for (int i = 1; i <= 3; i++) { Console.Write(i); }",
+              "options": [
+                "123",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "123",
+              "explanation": "The example demonstrates how to repeat instructions across a counted sequence. Result: 123.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 2
+            },
+            {
+              "id": "csharp_l5_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example uses for to repeat instructions across a counted sequence.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. for is used here to repeat instructions across a counted sequence.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 2
+            },
+            {
+              "id": "csharp_l5_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of for loops?",
+              "code": null,
+              "options": [
+                "repeat instructions across a counted sequence",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "repeat instructions across a counted sequence",
+              "explanation": "For Loops is useful when you need to repeat instructions across a counted sequence.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 2
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "csharp_checkpoint2",
+        "name": "Program Flow Checkpoint",
+        "questions": [
+          {
+            "id": "csharp_cp2_q1",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “If and Else” designed to help with?",
+            "code": null,
+            "options": [
+              "choose a block based on a condition",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "choose a block based on a condition",
+            "explanation": "The lesson introduces how to choose a block based on a condition.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 2
+          },
+          {
+            "id": "csharp_cp2_q2",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “For Loops” designed to help with?",
+            "code": null,
+            "options": [
+              "repeat instructions across a counted sequence",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "repeat instructions across a counted sequence",
+            "explanation": "The lesson introduces how to repeat instructions across a counted sequence.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 2
+          },
+          {
+            "id": "csharp_cp2_q3",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “If and Else” designed to help with?",
+            "code": null,
+            "options": [
+              "choose a block based on a condition",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "choose a block based on a condition",
+            "explanation": "The lesson introduces how to choose a block based on a condition.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 2
+          }
+        ],
+        "xpReward": 25,
+        "isCompleted": false
+      }
+    },
+    {
+      "id": "csharp_unit3",
+      "name": "Methods and Arrays",
+      "nameAr": "الدوال والمصفوفات",
+      "description": "Write reusable methods and access array elements.",
+      "descriptionAr": "تعرّف على الدوال والمصفوفات من خلال أمثلة قصيرة وتدريبات متدرجة.",
+      "requiredCrowns": 5,
+      "lessons": [
+        {
+          "id": "csharp_l6",
+          "name": "Methods and Return Values",
+          "nameAr": "الدوال والقيم المعادة",
+          "xpReward": 20,
+          "introduction": "Learn how to return a calculated value from a method. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على الدوال والقيم المعادة في C#. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "static int Double(int value) { return value * 2; }\nConsole.WriteLine(Double(4));",
+          "keyTakeaway": "Use return correctly when you need to return a calculated value from a method.",
+          "keyTakeawayAr": "تذكّر أن الدوال والقيم المعادة تساعدك على كتابة برامج واضحة ويمكن تطويرها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "csharp_l6_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this lesson: return a calculated value from a method?",
+              "code": null,
+              "options": [
+                "return",
+                "Console.WriteLine",
+                "int",
+                "$\"Hi, {name}\""
+              ],
+              "correctAnswer": "return",
+              "explanation": "The example uses return as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 3
+            },
+            {
+              "id": "csharp_l6_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to return a calculated value from a method:",
+              "code": "static int Double(int value) { ____ value * 2; }\nConsole.WriteLine(Double(4));",
+              "options": [],
+              "correctAnswer": "return",
+              "explanation": "return is the syntax needed to return a calculated value from a method.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 3
+            },
+            {
+              "id": "csharp_l6_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "static int Double(int value) { return value * 2; }\nConsole.WriteLine(Double(4));",
+              "options": [
+                "8",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "8",
+              "explanation": "The example demonstrates how to return a calculated value from a method. Result: 8.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 3
+            },
+            {
+              "id": "csharp_l6_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example does not use return to return a calculated value from a method.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "False. return is used here to return a calculated value from a method.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 3
+            },
+            {
+              "id": "csharp_l6_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of methods and return values?",
+              "code": null,
+              "options": [
+                "return a calculated value from a method",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "return a calculated value from a method",
+              "explanation": "Methods and Return Values is useful when you need to return a calculated value from a method.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 3
+            }
+          ]
+        },
+        {
+          "id": "csharp_l7",
+          "name": "Arrays and Indexes",
+          "nameAr": "المصفوفات والفهارس",
+          "xpReward": 20,
+          "introduction": "Learn how to store values in an array and read one by index. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على المصفوفات والفهارس في C#. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "int[] scores = { 4, 7 };\nConsole.WriteLine(scores[1]);",
+          "keyTakeaway": "Use int[] correctly when you need to store values in an array and read one by index.",
+          "keyTakeawayAr": "تذكّر أن المصفوفات والفهارس تساعدك على كتابة برامج واضحة ويمكن تطويرها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "csharp_l7_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this lesson: store values in an array and read one by index?",
+              "code": null,
+              "options": [
+                "int[]",
+                "Console.WriteLine",
+                "int",
+                "$\"Hi, {name}\""
+              ],
+              "correctAnswer": "int[]",
+              "explanation": "The example uses int[] as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 3
+            },
+            {
+              "id": "csharp_l7_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to store values in an array and read one by index:",
+              "code": "____ scores = { 4, 7 };\nConsole.WriteLine(scores[1]);",
+              "options": [],
+              "correctAnswer": "int[]",
+              "explanation": "int[] is the syntax needed to store values in an array and read one by index.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 3
+            },
+            {
+              "id": "csharp_l7_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "int[] scores = { 4, 7 };\nConsole.WriteLine(scores[1]);",
+              "options": [
+                "7",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "7",
+              "explanation": "The example demonstrates how to store values in an array and read one by index. Result: 7.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 3
+            },
+            {
+              "id": "csharp_l7_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example uses int[] to store values in an array and read one by index.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. int[] is used here to store values in an array and read one by index.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 3
+            },
+            {
+              "id": "csharp_l7_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of arrays and indexes?",
+              "code": null,
+              "options": [
+                "store values in an array and read one by index",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "store values in an array and read one by index",
+              "explanation": "Arrays and Indexes is useful when you need to store values in an array and read one by index.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 3
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "csharp_checkpoint3",
+        "name": "Methods and Arrays Checkpoint",
+        "questions": [
+          {
+            "id": "csharp_cp3_q1",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Methods and Return Values” designed to help with?",
+            "code": null,
+            "options": [
+              "return a calculated value from a method",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "return a calculated value from a method",
+            "explanation": "The lesson introduces how to return a calculated value from a method.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 3
+          },
+          {
+            "id": "csharp_cp3_q2",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Arrays and Indexes” designed to help with?",
+            "code": null,
+            "options": [
+              "store values in an array and read one by index",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "store values in an array and read one by index",
+            "explanation": "The lesson introduces how to store values in an array and read one by index.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 3
+          },
+          {
+            "id": "csharp_cp3_q3",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Methods and Return Values” designed to help with?",
+            "code": null,
+            "options": [
+              "return a calculated value from a method",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "return a calculated value from a method",
+            "explanation": "The lesson introduces how to return a calculated value from a method.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 3
+          }
+        ],
+        "xpReward": 30,
+        "isCompleted": false
+      }
+    }
+  ]
+}

@@ -6,19 +6,29 @@
   "color": "#F7DF1E",
   "category": "web",
   "difficulty": "beginner",
-  "totalLessons": 30,
-  "totalXP": 300,
+  "totalLessons": 7,
+  "totalXP": 160,
   "skills": ["console.log", "variables", "functions", "DOM", "events", "arrays", "objects"],
   "units": [
     {
       "id": "js_unit1",
       "name": "Basics",
+      "nameAr": "أساسيات JavaScript",
+      "descriptionAr": "ابدأ بالمخرجات والمتغيرات وأنواع القيم في JavaScript.",
+
       "description": "JavaScript fundamentals - output, variables, and data types",
       "requiredCrowns": 0,
       "lessons": [
         {
           "id": "js_l1",
           "name": "Hello World",
+          "nameAr": "أهلاً بالعالم",
+          "introduction": "Send your first message to the JavaScript console. The console is a useful place to inspect what a program is doing.",
+          "introductionAr": "أرسل رسالتك الأولى إلى وحدة تحكم JavaScript؛ فهي مكان مفيد لملاحظة ما يفعله البرنامج.",
+          "exampleCode": "console.log(\"Hello, learner!\");",
+          "keyTakeaway": "console.log() displays a value in the developer console.",
+          "keyTakeawayAr": "تعرض console.log() قيمة في وحدة تحكم المطور.",
+
           "xpReward": 10,
           "isCompleted": false,
           "crownsEarned": 0,
@@ -83,6 +93,13 @@
         {
           "id": "js_l2",
           "name": "Variables",
+          "nameAr": "المتغيرات",
+          "introduction": "Store a value under a name so you can reuse it. Prefer const when the binding will not be reassigned, and use let when it will.",
+          "introductionAr": "خزّن قيمة باسم لتعيد استخدامها. فضّل const إذا لن تعيد إسناد المتغير، واستخدم let عند الحاجة.",
+          "exampleCode": "const learner = \"Mina\";\nlet lessons = 1;\nlessons += 1;",
+          "keyTakeaway": "const prevents reassignment of the binding; it does not deeply freeze an object.",
+          "keyTakeawayAr": "تمنع const إعادة إسناد المتغير، لكنها لا تجعل الكائنات غير قابلة للتغيير بعمق.",
+
           "xpReward": 10,
           "isCompleted": false,
           "crownsEarned": 0,
@@ -147,6 +164,13 @@
         {
           "id": "js_l3",
           "name": "Data Types",
+          "nameAr": "أنواع البيانات",
+          "introduction": "JavaScript values include strings, numbers, booleans, null, and undefined. Learn to identify a value before using an operation.",
+          "introductionAr": "تشمل قيم JavaScript النصوص والأرقام والقيم المنطقية وnull وundefined. تعرّف على القيمة قبل إجراء العمليات عليها.",
+          "exampleCode": "const name = \"Rana\";\nconst active = true;\nconsole.log(typeof name);",
+          "keyTakeaway": "typeof reports a value category, though null is a historical special case.",
+          "keyTakeawayAr": "تعرض typeof فئة القيمة، مع ملاحظة أن null حالة خاصة تاريخية.",
+
           "xpReward": 10,
           "isCompleted": false,
           "crownsEarned": 0,
@@ -254,12 +278,22 @@
     {
       "id": "js_unit2",
       "name": "Control Flow",
+      "nameAr": "التحكم في سير البرنامج",
+      "descriptionAr": "استخدم الشروط والحلقات لتوجيه سلوك برنامجك.",
+
       "description": "If/else statements, loops, and switch/case",
       "requiredCrowns": 3,
       "lessons": [
         {
           "id": "js_l4",
           "name": "If/Else Statements",
+          "nameAr": "الشروط",
+          "introduction": "Use if and else to select a path based on a boolean condition. Comparisons such as >= produce true or false.",
+          "introductionAr": "استخدم if وelse لاختيار مسار وفق شرط منطقي. تنتج المقارنات مثل >= قيمة true أو false.",
+          "exampleCode": "const score = 82;\nif (score >= 80) {\n  console.log(\"Pass\");\n} else {\n  console.log(\"Retry\");\n}",
+          "keyTakeaway": "An if block runs only when its condition is truthy.",
+          "keyTakeawayAr": "تُنفذ كتلة if عندما تكون نتيجتها صحيحة وفق قواعد truthy.",
+
           "xpReward": 15,
           "isCompleted": false,
           "crownsEarned": 0,
@@ -307,12 +341,30 @@
               "explanation": "== converts types before comparing (so \"5\" == 5 is true). === does not convert (so \"5\" === 5 is false).",
               "hint": "== is loose, === is strict.",
               "difficulty": 2
+            },
+            {
+              "id": "js_q4_5",
+              "type": "trueFalse",
+              "questionText": "The strict equality operator === compares without converting operand types.",
+              "code": null,
+              "options": ["True", "False"],
+              "correctAnswer": "True",
+              "explanation": "=== checks both value and type without the coercion performed by ==.",
+              "hint": "The extra equals sign makes the comparison strict.",
+              "difficulty": 2
             }
           ]
         },
         {
           "id": "js_l5",
           "name": "Loops",
+          "nameAr": "الحلقات",
+          "introduction": "Loops repeat instructions. A for loop is useful when you can describe the starting value, stopping condition, and update.",
+          "introductionAr": "تكرر الحلقات التعليمات. تفيد for عندما تعرف قيمة البداية وشرط التوقف وخطوة التحديث.",
+          "exampleCode": "for (let step = 1; step <= 3; step++) {\n  console.log(step);\n}",
+          "keyTakeaway": "Check the loop condition and update together to avoid an unintended infinite loop.",
+          "keyTakeawayAr": "تحقق من شرط الحلقة وتحديثها معًا لتجنب التكرار غير المنتهي.",
+
           "xpReward": 15,
           "isCompleted": false,
           "crownsEarned": 0,
@@ -360,6 +412,17 @@
               "explanation": "When i equals 3, the break statement exits the loop. So 0, 1, 2 are printed.",
               "hint": "break stops the loop immediately.",
               "difficulty": 2
+            },
+            {
+              "id": "js_q5_5",
+              "type": "outputPrediction",
+              "questionText": "What value is printed?",
+              "code": "let total = 0;\nfor (let n = 1; n <= 3; n++) total += n;\nconsole.log(total);",
+              "options": ["6", "3", "5", "0"],
+              "correctAnswer": "6",
+              "explanation": "The loop adds 1, 2, and 3 to total.",
+              "hint": "Add the values from n = 1 through n = 3.",
+              "difficulty": 2
             }
           ]
         }
@@ -380,6 +443,28 @@
             "explanation": "The loop adds 1 + 2 + 3 = 6.",
             "hint": "Add up 1, 2, and 3.",
             "difficulty": 3
+          },
+          {
+            "id": "js_cp2_2",
+            "type": "multipleChoice",
+            "questionText": "Which keyword skips to the next loop iteration?",
+            "code": null,
+            "options": ["continue", "break", "return", "const"],
+            "correctAnswer": "continue",
+            "explanation": "continue skips the remaining statements in the current iteration.",
+            "hint": "It continues with the next iteration.",
+            "difficulty": 2
+          },
+          {
+            "id": "js_cp2_3",
+            "type": "outputPrediction",
+            "questionText": "What is printed?",
+            "code": "let total = 0;\nfor (let n = 1; n <= 3; n++) total += n;\nconsole.log(total);",
+            "options": ["6", "3", "5", "0"],
+            "correctAnswer": "6",
+            "explanation": "The loop adds 1, 2, and 3 to total.",
+            "hint": "Add the three values from n.",
+            "difficulty": 2
           }
         ]
       }
@@ -387,12 +472,22 @@
     {
       "id": "js_unit3",
       "name": "Functions",
+      "nameAr": "الدوال والمصفوفات",
+      "descriptionAr": "قسّم العمل إلى دوال ونظّم القيم باستخدام المصفوفات.",
+
       "description": "Defining functions, parameters, return values, and arrow functions",
       "requiredCrowns": 6,
       "lessons": [
         {
           "id": "js_l6",
           "name": "Defining Functions",
+          "nameAr": "تعريف الدوال",
+          "introduction": "Functions package reusable behavior. Parameters receive inputs, and return sends a result back to the caller.",
+          "introductionAr": "تجمع الدوال سلوكًا قابلًا لإعادة الاستخدام؛ تستقبل المعاملات المدخلات وتعيد return النتيجة.",
+          "exampleCode": "function double(value) {\n  return value * 2;\n}\nconsole.log(double(4));",
+          "keyTakeaway": "A function call evaluates its body and may return a value.",
+          "keyTakeawayAr": "يستدعي البرنامج الدالة لتنفيذ جسمها وقد يستقبل قيمة معادة.",
+
           "xpReward": 15,
           "isCompleted": false,
           "crownsEarned": 0,
@@ -457,6 +552,13 @@
         {
           "id": "js_l7",
           "name": "Arrays",
+          "nameAr": "المصفوفات",
+          "introduction": "Arrays keep ordered values together. Use indexes to access elements and array methods to transform or update them.",
+          "introductionAr": "تجمع المصفوفات قيمًا مرتبة؛ استخدم الفهارس للوصول إلى العناصر والطرائق لمعالجتها.",
+          "exampleCode": "const colors = [\"blue\", \"green\"];\nconsole.log(colors[0]);",
+          "keyTakeaway": "JavaScript array indexes start at zero; length counts elements.",
+          "keyTakeawayAr": "تبدأ فهارس مصفوفات JavaScript من صفر، ويحسب length عدد العناصر.",
+
           "xpReward": 15,
           "isCompleted": false,
           "crownsEarned": 0,
@@ -535,6 +637,28 @@
             "explanation": "map() creates a new array by applying the function to each element. Each element is multiplied by 2.",
             "hint": "map transforms each element.",
             "difficulty": 3
+          },
+          {
+            "id": "js_cp3_2",
+            "type": "outputPrediction",
+            "questionText": "What value is returned by getScore(9)?",
+            "code": "const getScore = score => score + 1;\nconsole.log(getScore(9));",
+            "options": ["10", "9", "8", "Error"],
+            "correctAnswer": "10",
+            "explanation": "The arrow function returns its parameter plus one.",
+            "hint": "Substitute 9 for score.",
+            "difficulty": 2
+          },
+          {
+            "id": "js_cp3_3",
+            "type": "multipleChoice",
+            "questionText": "Which array method creates a new array by transforming every element?",
+            "code": null,
+            "options": ["map()", "push()", "pop()", "includes()"],
+            "correctAnswer": "map()",
+            "explanation": "map() calls a callback for each element and returns a new transformed array.",
+            "hint": "It maps each input item to an output item.",
+            "difficulty": 2
           }
         ]
       }

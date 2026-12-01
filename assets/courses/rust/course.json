@@ -1,0 +1,836 @@
+{
+  "id": "rust",
+  "name": "Rust",
+  "description": "Explore Rust fundamentals with safe, focused coding exercises.",
+  "icon": "rust",
+  "color": "#DEA584",
+  "category": "systems",
+  "difficulty": "beginner",
+  "totalLessons": 7,
+  "totalXP": 175,
+  "skills": [
+    "println!",
+    "let",
+    "types",
+    "conditions",
+    "loops",
+    "functions",
+    "vectors"
+  ],
+  "units": [
+    {
+      "id": "rust_unit1",
+      "name": "Rust Foundations",
+      "nameAr": "أساسيات Rust",
+      "description": "Print output, bind values, and create owned strings.",
+      "descriptionAr": "تعرّف على أساسيات Rust من خلال أمثلة قصيرة وتدريبات متدرجة.",
+      "requiredCrowns": 0,
+      "lessons": [
+        {
+          "id": "rust_l1",
+          "name": "Printing with a Macro",
+          "nameAr": "الطباعة باستخدام الماكرو",
+          "xpReward": 10,
+          "introduction": "Learn how to print formatted text with the println! macro. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على الطباعة باستخدام الماكرو في Rust. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "fn main() { println!(\"Hello, learner!\"); }",
+          "keyTakeaway": "Use println! correctly when you need to print formatted text with the println! macro.",
+          "keyTakeawayAr": "تذكّر أن الطباعة باستخدام الماكرو تساعدك على كتابة برامج واضحة ويمكن تطويرها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "rust_l1_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this lesson: print formatted text with the println! macro?",
+              "code": null,
+              "options": [
+                "println!",
+                "let",
+                "String::from",
+                "if"
+              ],
+              "correctAnswer": "println!",
+              "explanation": "The example uses println! as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 1
+            },
+            {
+              "id": "rust_l1_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to print formatted text with the println! macro:",
+              "code": "fn main() { ____(\"Hello, learner!\"); }",
+              "options": [],
+              "correctAnswer": "println!",
+              "explanation": "println! is the syntax needed to print formatted text with the println! macro.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 1
+            },
+            {
+              "id": "rust_l1_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "fn main() { println!(\"Hello, learner!\"); }",
+              "options": [
+                "Hello, learner!",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "Hello, learner!",
+              "explanation": "The example demonstrates how to print formatted text with the println! macro. Result: Hello, learner!.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 1
+            },
+            {
+              "id": "rust_l1_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example uses println! to print formatted text with the println! macro.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. println! is used here to print formatted text with the println! macro.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 1
+            },
+            {
+              "id": "rust_l1_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of printing with a macro?",
+              "code": null,
+              "options": [
+                "print formatted text with the println! macro",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "print formatted text with the println! macro",
+              "explanation": "Printing with a Macro is useful when you need to print formatted text with the println! macro.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 1
+            }
+          ]
+        },
+        {
+          "id": "rust_l2",
+          "name": "Immutable Bindings",
+          "nameAr": "المتغيرات غير القابلة للتغيير",
+          "xpReward": 10,
+          "introduction": "Learn how to bind a value to an immutable variable. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على المتغيرات غير القابلة للتغيير في Rust. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "fn main() { let score = 8; println!(\"{score}\"); }",
+          "keyTakeaway": "Use let correctly when you need to bind a value to an immutable variable.",
+          "keyTakeawayAr": "تذكّر أن المتغيرات غير القابلة للتغيير تساعدك على كتابة برامج واضحة ويمكن تطويرها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "rust_l2_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this lesson: bind a value to an immutable variable?",
+              "code": null,
+              "options": [
+                "let",
+                "println!",
+                "String::from",
+                "if"
+              ],
+              "correctAnswer": "let",
+              "explanation": "The example uses let as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 1
+            },
+            {
+              "id": "rust_l2_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to bind a value to an immutable variable:",
+              "code": "fn main() { ____ score = 8; println!(\"{score}\"); }",
+              "options": [],
+              "correctAnswer": "let",
+              "explanation": "let is the syntax needed to bind a value to an immutable variable.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 1
+            },
+            {
+              "id": "rust_l2_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "fn main() { let score = 8; println!(\"{score}\"); }",
+              "options": [
+                "8",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "8",
+              "explanation": "The example demonstrates how to bind a value to an immutable variable. Result: 8.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 1
+            },
+            {
+              "id": "rust_l2_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example does not use let to bind a value to an immutable variable.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "False. let is used here to bind a value to an immutable variable.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 1
+            },
+            {
+              "id": "rust_l2_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of immutable bindings?",
+              "code": null,
+              "options": [
+                "bind a value to an immutable variable",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "bind a value to an immutable variable",
+              "explanation": "Immutable Bindings is useful when you need to bind a value to an immutable variable.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 1
+            }
+          ]
+        },
+        {
+          "id": "rust_l3",
+          "name": "Owned Strings",
+          "nameAr": "النصوص المملوكة",
+          "xpReward": 10,
+          "introduction": "Learn how to create a String value from a string literal. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على النصوص المملوكة في Rust. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "fn main() { let name = String::from(\"Mina\"); println!(\"Hi, {name}\"); }",
+          "keyTakeaway": "Use String::from correctly when you need to create a String value from a string literal.",
+          "keyTakeawayAr": "تذكّر أن النصوص المملوكة تساعدك على كتابة برامج واضحة ويمكن تطويرها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "rust_l3_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this lesson: create a String value from a string literal?",
+              "code": null,
+              "options": [
+                "String::from",
+                "println!",
+                "let",
+                "if"
+              ],
+              "correctAnswer": "String::from",
+              "explanation": "The example uses String::from as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 1
+            },
+            {
+              "id": "rust_l3_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to create a String value from a string literal:",
+              "code": "fn main() { let name = ____(\"Mina\"); println!(\"Hi, {name}\"); }",
+              "options": [],
+              "correctAnswer": "String::from",
+              "explanation": "String::from is the syntax needed to create a String value from a string literal.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 1
+            },
+            {
+              "id": "rust_l3_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "fn main() { let name = String::from(\"Mina\"); println!(\"Hi, {name}\"); }",
+              "options": [
+                "Hi, Mina",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "Hi, Mina",
+              "explanation": "The example demonstrates how to create a String value from a string literal. Result: Hi, Mina.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 1
+            },
+            {
+              "id": "rust_l3_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example uses String::from to create a String value from a string literal.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. String::from is used here to create a String value from a string literal.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 1
+            },
+            {
+              "id": "rust_l3_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of owned strings?",
+              "code": null,
+              "options": [
+                "create a String value from a string literal",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "create a String value from a string literal",
+              "explanation": "Owned Strings is useful when you need to create a String value from a string literal.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 1
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "rust_checkpoint1",
+        "name": "Rust Foundations Checkpoint",
+        "questions": [
+          {
+            "id": "rust_cp1_q1",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Printing with a Macro” designed to help with?",
+            "code": null,
+            "options": [
+              "print formatted text with the println! macro",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "print formatted text with the println! macro",
+            "explanation": "The lesson introduces how to print formatted text with the println! macro.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 1
+          },
+          {
+            "id": "rust_cp1_q2",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Immutable Bindings” designed to help with?",
+            "code": null,
+            "options": [
+              "bind a value to an immutable variable",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "bind a value to an immutable variable",
+            "explanation": "The lesson introduces how to bind a value to an immutable variable.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 1
+          },
+          {
+            "id": "rust_cp1_q3",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Owned Strings” designed to help with?",
+            "code": null,
+            "options": [
+              "create a String value from a string literal",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "create a String value from a string literal",
+            "explanation": "The lesson introduces how to create a String value from a string literal.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 1
+          }
+        ],
+        "xpReward": 20,
+        "isCompleted": false
+      }
+    },
+    {
+      "id": "rust_unit2",
+      "name": "Control Flow",
+      "nameAr": "تدفق التحكم",
+      "description": "Use conditions and ranges to guide repetition.",
+      "descriptionAr": "تعرّف على تدفق التحكم من خلال أمثلة قصيرة وتدريبات متدرجة.",
+      "requiredCrowns": 3,
+      "lessons": [
+        {
+          "id": "rust_l4",
+          "name": "If and Else",
+          "nameAr": "الشروط",
+          "xpReward": 15,
+          "introduction": "Learn how to choose a branch based on a boolean condition. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على الشروط في Rust. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "fn main() { let score = 8; if score >= 10 { println!(\"Pass\"); } else { println!(\"Keep going\"); } }",
+          "keyTakeaway": "Use if correctly when you need to choose a branch based on a boolean condition.",
+          "keyTakeawayAr": "تذكّر أن الشروط تساعدك على كتابة برامج واضحة ويمكن تطويرها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "rust_l4_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this lesson: choose a branch based on a boolean condition?",
+              "code": null,
+              "options": [
+                "if",
+                "println!",
+                "let",
+                "String::from"
+              ],
+              "correctAnswer": "if",
+              "explanation": "The example uses if as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 2
+            },
+            {
+              "id": "rust_l4_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to choose a branch based on a boolean condition:",
+              "code": "fn main() { let score = 8; ____ score >= 10 { println!(\"Pass\"); } else { println!(\"Keep going\"); } }",
+              "options": [],
+              "correctAnswer": "if",
+              "explanation": "if is the syntax needed to choose a branch based on a boolean condition.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 2
+            },
+            {
+              "id": "rust_l4_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "fn main() { let score = 8; if score >= 10 { println!(\"Pass\"); } else { println!(\"Keep going\"); } }",
+              "options": [
+                "Keep going",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "Keep going",
+              "explanation": "The example demonstrates how to choose a branch based on a boolean condition. Result: Keep going.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 2
+            },
+            {
+              "id": "rust_l4_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example does not use if to choose a branch based on a boolean condition.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "False. if is used here to choose a branch based on a boolean condition.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 2
+            },
+            {
+              "id": "rust_l4_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of if and else?",
+              "code": null,
+              "options": [
+                "choose a branch based on a boolean condition",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "choose a branch based on a boolean condition",
+              "explanation": "If and Else is useful when you need to choose a branch based on a boolean condition.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "rust_l5",
+          "name": "For Loops and Ranges",
+          "nameAr": "حلقات for والنطاقات",
+          "xpReward": 15,
+          "introduction": "Learn how to repeat an action for every value in an inclusive range. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على حلقات for والنطاقات في Rust. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "fn main() { for i in 1..=3 { print!(\"{i}\"); } }",
+          "keyTakeaway": "Use for correctly when you need to repeat an action for every value in an inclusive range.",
+          "keyTakeawayAr": "تذكّر أن حلقات for والنطاقات تساعدك على كتابة برامج واضحة ويمكن تطويرها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "rust_l5_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this lesson: repeat an action for every value in an inclusive range?",
+              "code": null,
+              "options": [
+                "for",
+                "println!",
+                "let",
+                "String::from"
+              ],
+              "correctAnswer": "for",
+              "explanation": "The example uses for as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 2
+            },
+            {
+              "id": "rust_l5_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to repeat an action for every value in an inclusive range:",
+              "code": "fn main() { ____ i in 1..=3 { print!(\"{i}\"); } }",
+              "options": [],
+              "correctAnswer": "for",
+              "explanation": "for is the syntax needed to repeat an action for every value in an inclusive range.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 2
+            },
+            {
+              "id": "rust_l5_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "fn main() { for i in 1..=3 { print!(\"{i}\"); } }",
+              "options": [
+                "123",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "123",
+              "explanation": "The example demonstrates how to repeat an action for every value in an inclusive range. Result: 123.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 2
+            },
+            {
+              "id": "rust_l5_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example uses for to repeat an action for every value in an inclusive range.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. for is used here to repeat an action for every value in an inclusive range.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 2
+            },
+            {
+              "id": "rust_l5_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of for loops and ranges?",
+              "code": null,
+              "options": [
+                "repeat an action for every value in an inclusive range",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "repeat an action for every value in an inclusive range",
+              "explanation": "For Loops and Ranges is useful when you need to repeat an action for every value in an inclusive range.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 2
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "rust_checkpoint2",
+        "name": "Control Flow Checkpoint",
+        "questions": [
+          {
+            "id": "rust_cp2_q1",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “If and Else” designed to help with?",
+            "code": null,
+            "options": [
+              "choose a branch based on a boolean condition",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "choose a branch based on a boolean condition",
+            "explanation": "The lesson introduces how to choose a branch based on a boolean condition.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 2
+          },
+          {
+            "id": "rust_cp2_q2",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “For Loops and Ranges” designed to help with?",
+            "code": null,
+            "options": [
+              "repeat an action for every value in an inclusive range",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "repeat an action for every value in an inclusive range",
+            "explanation": "The lesson introduces how to repeat an action for every value in an inclusive range.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 2
+          },
+          {
+            "id": "rust_cp2_q3",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “If and Else” designed to help with?",
+            "code": null,
+            "options": [
+              "choose a branch based on a boolean condition",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "choose a branch based on a boolean condition",
+            "explanation": "The lesson introduces how to choose a branch based on a boolean condition.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 2
+          }
+        ],
+        "xpReward": 25,
+        "isCompleted": false
+      }
+    },
+    {
+      "id": "rust_unit3",
+      "name": "Functions and Vectors",
+      "nameAr": "الدوال والمتجهات",
+      "description": "Define functions and store ordered values in vectors.",
+      "descriptionAr": "تعرّف على الدوال والمتجهات من خلال أمثلة قصيرة وتدريبات متدرجة.",
+      "requiredCrowns": 5,
+      "lessons": [
+        {
+          "id": "rust_l6",
+          "name": "Functions",
+          "nameAr": "الدوال",
+          "xpReward": 20,
+          "introduction": "Learn how to define a function that returns a calculated value. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على الدوال في Rust. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "fn double_score(value: i32) -> i32 { value * 2 }\nfn main() { println!(\"{}\", double_score(4)); }",
+          "keyTakeaway": "Use fn double_score correctly when you need to define a function that returns a calculated value.",
+          "keyTakeawayAr": "تذكّر أن الدوال تساعدك على كتابة برامج واضحة ويمكن تطويرها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "rust_l6_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this lesson: define a function that returns a calculated value?",
+              "code": null,
+              "options": [
+                "fn double_score",
+                "println!",
+                "let",
+                "String::from"
+              ],
+              "correctAnswer": "fn double_score",
+              "explanation": "The example uses fn double_score as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 3
+            },
+            {
+              "id": "rust_l6_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to define a function that returns a calculated value:",
+              "code": "____(value: i32) -> i32 { value * 2 }\nfn main() { println!(\"{}\", double_score(4)); }",
+              "options": [],
+              "correctAnswer": "fn double_score",
+              "explanation": "fn double_score is the syntax needed to define a function that returns a calculated value.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 3
+            },
+            {
+              "id": "rust_l6_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "fn double_score(value: i32) -> i32 { value * 2 }\nfn main() { println!(\"{}\", double_score(4)); }",
+              "options": [
+                "8",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "8",
+              "explanation": "The example demonstrates how to define a function that returns a calculated value. Result: 8.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 3
+            },
+            {
+              "id": "rust_l6_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example does not use fn double_score to define a function that returns a calculated value.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "False. fn double_score is used here to define a function that returns a calculated value.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 3
+            },
+            {
+              "id": "rust_l6_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of functions?",
+              "code": null,
+              "options": [
+                "define a function that returns a calculated value",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "define a function that returns a calculated value",
+              "explanation": "Functions is useful when you need to define a function that returns a calculated value.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 3
+            }
+          ]
+        },
+        {
+          "id": "rust_l7",
+          "name": "Vectors and Indexes",
+          "nameAr": "المتجهات والفهارس",
+          "xpReward": 20,
+          "introduction": "Learn how to create a vector and access an element by index. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على المتجهات والفهارس في Rust. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "fn main() { let scores = vec![4, 7]; println!(\"{}\", scores[1]); }",
+          "keyTakeaway": "Use vec! correctly when you need to create a vector and access an element by index.",
+          "keyTakeawayAr": "تذكّر أن المتجهات والفهارس تساعدك على كتابة برامج واضحة ويمكن تطويرها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "rust_l7_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this lesson: create a vector and access an element by index?",
+              "code": null,
+              "options": [
+                "vec!",
+                "println!",
+                "let",
+                "String::from"
+              ],
+              "correctAnswer": "vec!",
+              "explanation": "The example uses vec! as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 3
+            },
+            {
+              "id": "rust_l7_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to create a vector and access an element by index:",
+              "code": "fn main() { let scores = ____[4, 7]; println!(\"{}\", scores[1]); }",
+              "options": [],
+              "correctAnswer": "vec!",
+              "explanation": "vec! is the syntax needed to create a vector and access an element by index.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 3
+            },
+            {
+              "id": "rust_l7_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "fn main() { let scores = vec![4, 7]; println!(\"{}\", scores[1]); }",
+              "options": [
+                "7",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "7",
+              "explanation": "The example demonstrates how to create a vector and access an element by index. Result: 7.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 3
+            },
+            {
+              "id": "rust_l7_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example uses vec! to create a vector and access an element by index.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. vec! is used here to create a vector and access an element by index.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 3
+            },
+            {
+              "id": "rust_l7_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of vectors and indexes?",
+              "code": null,
+              "options": [
+                "create a vector and access an element by index",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "create a vector and access an element by index",
+              "explanation": "Vectors and Indexes is useful when you need to create a vector and access an element by index.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 3
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "rust_checkpoint3",
+        "name": "Functions and Vectors Checkpoint",
+        "questions": [
+          {
+            "id": "rust_cp3_q1",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Functions” designed to help with?",
+            "code": null,
+            "options": [
+              "define a function that returns a calculated value",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "define a function that returns a calculated value",
+            "explanation": "The lesson introduces how to define a function that returns a calculated value.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 3
+          },
+          {
+            "id": "rust_cp3_q2",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Vectors and Indexes” designed to help with?",
+            "code": null,
+            "options": [
+              "create a vector and access an element by index",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "create a vector and access an element by index",
+            "explanation": "The lesson introduces how to create a vector and access an element by index.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 3
+          },
+          {
+            "id": "rust_cp3_q3",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Functions” designed to help with?",
+            "code": null,
+            "options": [
+              "define a function that returns a calculated value",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "define a function that returns a calculated value",
+            "explanation": "The lesson introduces how to define a function that returns a calculated value.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 3
+          }
+        ],
+        "xpReward": 30,
+        "isCompleted": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,836 @@
+{
+  "id": "ruby",
+  "name": "Ruby",
+  "description": "Explore Ruby basics with readable examples and quick coding missions.",
+  "icon": "ruby",
+  "color": "#CC342D",
+  "category": "scripting",
+  "difficulty": "beginner",
+  "totalLessons": 7,
+  "totalXP": 175,
+  "skills": [
+    "puts",
+    "variables",
+    "strings",
+    "conditions",
+    "loops",
+    "methods",
+    "arrays"
+  ],
+  "units": [
+    {
+      "id": "ruby_unit1",
+      "name": "Ruby Foundations",
+      "nameAr": "أساسيات Ruby",
+      "description": "Print output, assign values, and interpolate strings.",
+      "descriptionAr": "تعرّف على أساسيات Ruby من خلال أمثلة قصيرة وتدريبات متدرجة.",
+      "requiredCrowns": 0,
+      "lessons": [
+        {
+          "id": "ruby_l1",
+          "name": "Printing with puts",
+          "nameAr": "الطباعة",
+          "xpReward": 10,
+          "introduction": "Learn how to display a value followed by a newline. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على الطباعة في Ruby. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "puts \"Hello, learner!\"",
+          "keyTakeaway": "Use puts correctly when you need to display a value followed by a newline.",
+          "keyTakeawayAr": "تذكّر أن الطباعة تساعدك على كتابة برامج واضحة ويمكن تطويرها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "ruby_l1_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this task: display a value followed by a newline?",
+              "code": null,
+              "options": [
+                "puts",
+                "score =",
+                "#{name}",
+                "if"
+              ],
+              "correctAnswer": "puts",
+              "explanation": "The example uses puts as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 1
+            },
+            {
+              "id": "ruby_l1_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to display a value followed by a newline:",
+              "code": "____ \"Hello, learner!\"",
+              "options": [],
+              "correctAnswer": "puts",
+              "explanation": "puts is the syntax needed to display a value followed by a newline.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 1
+            },
+            {
+              "id": "ruby_l1_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "puts \"Hello, learner!\"",
+              "options": [
+                "Hello, learner!",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "Hello, learner!",
+              "explanation": "The example demonstrates how to display a value followed by a newline. Result: Hello, learner!.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 1
+            },
+            {
+              "id": "ruby_l1_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example uses puts to display a value followed by a newline.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. puts is used here to display a value followed by a newline.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 1
+            },
+            {
+              "id": "ruby_l1_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of printing with puts?",
+              "code": null,
+              "options": [
+                "display a value followed by a newline",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "display a value followed by a newline",
+              "explanation": "Printing with puts is useful when you need to display a value followed by a newline.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 1
+            }
+          ]
+        },
+        {
+          "id": "ruby_l2",
+          "name": "Variables and Assignment",
+          "nameAr": "المتغيرات والإسناد",
+          "xpReward": 10,
+          "introduction": "Learn how to assign a value to a clearly named variable. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على المتغيرات والإسناد في Ruby. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "score = 8\nputs score",
+          "keyTakeaway": "Use score = correctly when you need to assign a value to a clearly named variable.",
+          "keyTakeawayAr": "تذكّر أن المتغيرات والإسناد تساعدك على كتابة برامج واضحة ويمكن تطويرها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "ruby_l2_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this task: assign a value to a clearly named variable?",
+              "code": null,
+              "options": [
+                "score =",
+                "puts",
+                "#{name}",
+                "if"
+              ],
+              "correctAnswer": "score =",
+              "explanation": "The example uses score = as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 1
+            },
+            {
+              "id": "ruby_l2_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to assign a value to a clearly named variable:",
+              "code": "____ 8\nputs score",
+              "options": [],
+              "correctAnswer": "score =",
+              "explanation": "score = is the syntax needed to assign a value to a clearly named variable.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 1
+            },
+            {
+              "id": "ruby_l2_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "score = 8\nputs score",
+              "options": [
+                "8",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "8",
+              "explanation": "The example demonstrates how to assign a value to a clearly named variable. Result: 8.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 1
+            },
+            {
+              "id": "ruby_l2_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example does not use score = to assign a value to a clearly named variable.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "False. score = is used here to assign a value to a clearly named variable.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 1
+            },
+            {
+              "id": "ruby_l2_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of variables and assignment?",
+              "code": null,
+              "options": [
+                "assign a value to a clearly named variable",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "assign a value to a clearly named variable",
+              "explanation": "Variables and Assignment is useful when you need to assign a value to a clearly named variable.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 1
+            }
+          ]
+        },
+        {
+          "id": "ruby_l3",
+          "name": "String Interpolation",
+          "nameAr": "إدراج القيم في النصوص",
+          "xpReward": 10,
+          "introduction": "Learn how to insert an expression into a double-quoted string. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على إدراج القيم في النصوص في Ruby. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "name = \"Mina\"\nputs \"Hi, #{name}\"",
+          "keyTakeaway": "Use #{name} correctly when you need to insert an expression into a double-quoted string.",
+          "keyTakeawayAr": "تذكّر أن إدراج القيم في النصوص تساعدك على كتابة برامج واضحة ويمكن تطويرها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "ruby_l3_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this task: insert an expression into a double-quoted string?",
+              "code": null,
+              "options": [
+                "#{name}",
+                "puts",
+                "score =",
+                "if"
+              ],
+              "correctAnswer": "#{name}",
+              "explanation": "The example uses #{name} as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 1
+            },
+            {
+              "id": "ruby_l3_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to insert an expression into a double-quoted string:",
+              "code": "name = \"Mina\"\nputs \"Hi, ____\"",
+              "options": [],
+              "correctAnswer": "#{name}",
+              "explanation": "#{name} is the syntax needed to insert an expression into a double-quoted string.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 1
+            },
+            {
+              "id": "ruby_l3_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "name = \"Mina\"\nputs \"Hi, #{name}\"",
+              "options": [
+                "Hi, Mina",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "Hi, Mina",
+              "explanation": "The example demonstrates how to insert an expression into a double-quoted string. Result: Hi, Mina.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 1
+            },
+            {
+              "id": "ruby_l3_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example uses #{name} to insert an expression into a double-quoted string.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. #{name} is used here to insert an expression into a double-quoted string.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 1
+            },
+            {
+              "id": "ruby_l3_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of string interpolation?",
+              "code": null,
+              "options": [
+                "insert an expression into a double-quoted string",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "insert an expression into a double-quoted string",
+              "explanation": "String Interpolation is useful when you need to insert an expression into a double-quoted string.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 1
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "ruby_checkpoint1",
+        "name": "Ruby Foundations Checkpoint",
+        "questions": [
+          {
+            "id": "ruby_cp1_q1",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Printing with puts” designed to help with?",
+            "code": null,
+            "options": [
+              "display a value followed by a newline",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "display a value followed by a newline",
+            "explanation": "The lesson introduces how to display a value followed by a newline.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 1
+          },
+          {
+            "id": "ruby_cp1_q2",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Variables and Assignment” designed to help with?",
+            "code": null,
+            "options": [
+              "assign a value to a clearly named variable",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "assign a value to a clearly named variable",
+            "explanation": "The lesson introduces how to assign a value to a clearly named variable.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 1
+          },
+          {
+            "id": "ruby_cp1_q3",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “String Interpolation” designed to help with?",
+            "code": null,
+            "options": [
+              "insert an expression into a double-quoted string",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "insert an expression into a double-quoted string",
+            "explanation": "The lesson introduces how to insert an expression into a double-quoted string.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 1
+          }
+        ],
+        "xpReward": 20,
+        "isCompleted": false
+      }
+    },
+    {
+      "id": "ruby_unit2",
+      "name": "Control Flow",
+      "nameAr": "تدفق التحكم",
+      "description": "Choose branches and repeat actions in Ruby.",
+      "descriptionAr": "تعرّف على تدفق التحكم من خلال أمثلة قصيرة وتدريبات متدرجة.",
+      "requiredCrowns": 3,
+      "lessons": [
+        {
+          "id": "ruby_l4",
+          "name": "If and Else",
+          "nameAr": "الشروط",
+          "xpReward": 15,
+          "introduction": "Learn how to choose which branch runs based on a condition. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على الشروط في Ruby. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "score = 8\nif score >= 10\n  puts \"Pass\"\nelse\n  puts \"Keep going\"\nend",
+          "keyTakeaway": "Use if correctly when you need to choose which branch runs based on a condition.",
+          "keyTakeawayAr": "تذكّر أن الشروط تساعدك على كتابة برامج واضحة ويمكن تطويرها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "ruby_l4_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this task: choose which branch runs based on a condition?",
+              "code": null,
+              "options": [
+                "if",
+                "puts",
+                "score =",
+                "#{name}"
+              ],
+              "correctAnswer": "if",
+              "explanation": "The example uses if as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 2
+            },
+            {
+              "id": "ruby_l4_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to choose which branch runs based on a condition:",
+              "code": "score = 8\n____ score >= 10\n  puts \"Pass\"\nelse\n  puts \"Keep going\"\nend",
+              "options": [],
+              "correctAnswer": "if",
+              "explanation": "if is the syntax needed to choose which branch runs based on a condition.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 2
+            },
+            {
+              "id": "ruby_l4_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "score = 8\nif score >= 10\n  puts \"Pass\"\nelse\n  puts \"Keep going\"\nend",
+              "options": [
+                "Keep going",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "Keep going",
+              "explanation": "The example demonstrates how to choose which branch runs based on a condition. Result: Keep going.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 2
+            },
+            {
+              "id": "ruby_l4_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example does not use if to choose which branch runs based on a condition.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "False. if is used here to choose which branch runs based on a condition.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 2
+            },
+            {
+              "id": "ruby_l4_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of if and else?",
+              "code": null,
+              "options": [
+                "choose which branch runs based on a condition",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "choose which branch runs based on a condition",
+              "explanation": "If and Else is useful when you need to choose which branch runs based on a condition.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "ruby_l5",
+          "name": "Times Loops",
+          "nameAr": "حلقات times",
+          "xpReward": 15,
+          "introduction": "Learn how to repeat a block a fixed number of times. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على حلقات times في Ruby. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "3.times { |i| print i + 1 }",
+          "keyTakeaway": "Use 3.times correctly when you need to repeat a block a fixed number of times.",
+          "keyTakeawayAr": "تذكّر أن حلقات times تساعدك على كتابة برامج واضحة ويمكن تطويرها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "ruby_l5_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this task: repeat a block a fixed number of times?",
+              "code": null,
+              "options": [
+                "3.times",
+                "puts",
+                "score =",
+                "#{name}"
+              ],
+              "correctAnswer": "3.times",
+              "explanation": "The example uses 3.times as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 2
+            },
+            {
+              "id": "ruby_l5_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to repeat a block a fixed number of times:",
+              "code": "____ { |i| print i + 1 }",
+              "options": [],
+              "correctAnswer": "3.times",
+              "explanation": "3.times is the syntax needed to repeat a block a fixed number of times.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 2
+            },
+            {
+              "id": "ruby_l5_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "3.times { |i| print i + 1 }",
+              "options": [
+                "123",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "123",
+              "explanation": "The example demonstrates how to repeat a block a fixed number of times. Result: 123.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 2
+            },
+            {
+              "id": "ruby_l5_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example uses 3.times to repeat a block a fixed number of times.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. 3.times is used here to repeat a block a fixed number of times.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 2
+            },
+            {
+              "id": "ruby_l5_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of times loops?",
+              "code": null,
+              "options": [
+                "repeat a block a fixed number of times",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "repeat a block a fixed number of times",
+              "explanation": "Times Loops is useful when you need to repeat a block a fixed number of times.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 2
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "ruby_checkpoint2",
+        "name": "Control Flow Checkpoint",
+        "questions": [
+          {
+            "id": "ruby_cp2_q1",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “If and Else” designed to help with?",
+            "code": null,
+            "options": [
+              "choose which branch runs based on a condition",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "choose which branch runs based on a condition",
+            "explanation": "The lesson introduces how to choose which branch runs based on a condition.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 2
+          },
+          {
+            "id": "ruby_cp2_q2",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Times Loops” designed to help with?",
+            "code": null,
+            "options": [
+              "repeat a block a fixed number of times",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "repeat a block a fixed number of times",
+            "explanation": "The lesson introduces how to repeat a block a fixed number of times.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 2
+          },
+          {
+            "id": "ruby_cp2_q3",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “If and Else” designed to help with?",
+            "code": null,
+            "options": [
+              "choose which branch runs based on a condition",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "choose which branch runs based on a condition",
+            "explanation": "The lesson introduces how to choose which branch runs based on a condition.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 2
+          }
+        ],
+        "xpReward": 25,
+        "isCompleted": false
+      }
+    },
+    {
+      "id": "ruby_unit3",
+      "name": "Methods and Arrays",
+      "nameAr": "الدوال والمصفوفات",
+      "description": "Define methods and retrieve values from arrays.",
+      "descriptionAr": "تعرّف على الدوال والمصفوفات من خلال أمثلة قصيرة وتدريبات متدرجة.",
+      "requiredCrowns": 5,
+      "lessons": [
+        {
+          "id": "ruby_l6",
+          "name": "Methods",
+          "nameAr": "الدوال",
+          "xpReward": 20,
+          "introduction": "Learn how to define a reusable method that returns a value. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على الدوال في Ruby. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "def double_score(value)\n  value * 2\nend\nputs double_score(4)",
+          "keyTakeaway": "Use def correctly when you need to define a reusable method that returns a value.",
+          "keyTakeawayAr": "تذكّر أن الدوال تساعدك على كتابة برامج واضحة ويمكن تطويرها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "ruby_l6_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this task: define a reusable method that returns a value?",
+              "code": null,
+              "options": [
+                "def",
+                "puts",
+                "score =",
+                "#{name}"
+              ],
+              "correctAnswer": "def",
+              "explanation": "The example uses def as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 3
+            },
+            {
+              "id": "ruby_l6_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to define a reusable method that returns a value:",
+              "code": "____ double_score(value)\n  value * 2\nend\nputs double_score(4)",
+              "options": [],
+              "correctAnswer": "def",
+              "explanation": "def is the syntax needed to define a reusable method that returns a value.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 3
+            },
+            {
+              "id": "ruby_l6_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "def double_score(value)\n  value * 2\nend\nputs double_score(4)",
+              "options": [
+                "8",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "8",
+              "explanation": "The example demonstrates how to define a reusable method that returns a value. Result: 8.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 3
+            },
+            {
+              "id": "ruby_l6_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example does not use def to define a reusable method that returns a value.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "False. def is used here to define a reusable method that returns a value.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 3
+            },
+            {
+              "id": "ruby_l6_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of methods?",
+              "code": null,
+              "options": [
+                "define a reusable method that returns a value",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "define a reusable method that returns a value",
+              "explanation": "Methods is useful when you need to define a reusable method that returns a value.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 3
+            }
+          ]
+        },
+        {
+          "id": "ruby_l7",
+          "name": "Arrays and Indexes",
+          "nameAr": "المصفوفات والفهارس",
+          "xpReward": 20,
+          "introduction": "Learn how to retrieve an array item using its zero-based index. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على المصفوفات والفهارس في Ruby. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "scores = [4, 7]\nputs scores[1]",
+          "keyTakeaway": "Use scores[1] correctly when you need to retrieve an array item using its zero-based index.",
+          "keyTakeawayAr": "تذكّر أن المصفوفات والفهارس تساعدك على كتابة برامج واضحة ويمكن تطويرها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "ruby_l7_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this task: retrieve an array item using its zero-based index?",
+              "code": null,
+              "options": [
+                "scores[1]",
+                "puts",
+                "score =",
+                "#{name}"
+              ],
+              "correctAnswer": "scores[1]",
+              "explanation": "The example uses scores[1] as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 3
+            },
+            {
+              "id": "ruby_l7_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to retrieve an array item using its zero-based index:",
+              "code": "scores = [4, 7]\nputs ____",
+              "options": [],
+              "correctAnswer": "scores[1]",
+              "explanation": "scores[1] is the syntax needed to retrieve an array item using its zero-based index.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 3
+            },
+            {
+              "id": "ruby_l7_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "scores = [4, 7]\nputs scores[1]",
+              "options": [
+                "7",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "7",
+              "explanation": "The example demonstrates how to retrieve an array item using its zero-based index. Result: 7.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 3
+            },
+            {
+              "id": "ruby_l7_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example uses scores[1] to retrieve an array item using its zero-based index.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. scores[1] is used here to retrieve an array item using its zero-based index.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 3
+            },
+            {
+              "id": "ruby_l7_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of arrays and indexes?",
+              "code": null,
+              "options": [
+                "retrieve an array item using its zero-based index",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "retrieve an array item using its zero-based index",
+              "explanation": "Arrays and Indexes is useful when you need to retrieve an array item using its zero-based index.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 3
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "ruby_checkpoint3",
+        "name": "Methods and Arrays Checkpoint",
+        "questions": [
+          {
+            "id": "ruby_cp3_q1",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Methods” designed to help with?",
+            "code": null,
+            "options": [
+              "define a reusable method that returns a value",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "define a reusable method that returns a value",
+            "explanation": "The lesson introduces how to define a reusable method that returns a value.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 3
+          },
+          {
+            "id": "ruby_cp3_q2",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Arrays and Indexes” designed to help with?",
+            "code": null,
+            "options": [
+              "retrieve an array item using its zero-based index",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "retrieve an array item using its zero-based index",
+            "explanation": "The lesson introduces how to retrieve an array item using its zero-based index.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 3
+          },
+          {
+            "id": "ruby_cp3_q3",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Methods” designed to help with?",
+            "code": null,
+            "options": [
+              "define a reusable method that returns a value",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "define a reusable method that returns a value",
+            "explanation": "The lesson introduces how to define a reusable method that returns a value.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 3
+          }
+        ],
+        "xpReward": 30,
+        "isCompleted": false
+      }
+    }
+  ]
+}

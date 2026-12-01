@@ -1,0 +1,836 @@
+{
+  "id": "typescript",
+  "name": "TypeScript",
+  "description": "Build TypeScript confidence with typed, practical programming missions.",
+  "icon": "typescript",
+  "color": "#3178C6",
+  "category": "web",
+  "difficulty": "beginner",
+  "totalLessons": 7,
+  "totalXP": 175,
+  "skills": [
+    "console.log",
+    "const",
+    "types",
+    "conditions",
+    "loops",
+    "functions",
+    "arrays"
+  ],
+  "units": [
+    {
+      "id": "typescript_unit1",
+      "name": "TypeScript Basics",
+      "nameAr": "أساسيات TypeScript",
+      "description": "Log values, declare constants, and add explicit types.",
+      "descriptionAr": "تعرّف على أساسيات TypeScript من خلال أمثلة قصيرة وتدريبات متدرجة.",
+      "requiredCrowns": 0,
+      "lessons": [
+        {
+          "id": "typescript_l1",
+          "name": "Console Output",
+          "nameAr": "عرض النصوص",
+          "xpReward": 10,
+          "introduction": "Learn how to write a message to the developer console. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على عرض النصوص في TypeScript. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "console.log(\"Hello, learner!\");",
+          "keyTakeaway": "Use console.log correctly when you need to write a message to the developer console.",
+          "keyTakeawayAr": "تذكّر أن عرض النصوص تساعدك على كتابة برامج واضحة ويمكن تطويرها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "typescript_l1_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this lesson: write a message to the developer console?",
+              "code": null,
+              "options": [
+                "console.log",
+                "const",
+                "string",
+                "if"
+              ],
+              "correctAnswer": "console.log",
+              "explanation": "The example uses console.log as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 1
+            },
+            {
+              "id": "typescript_l1_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to write a message to the developer console:",
+              "code": "____(\"Hello, learner!\");",
+              "options": [],
+              "correctAnswer": "console.log",
+              "explanation": "console.log is the syntax needed to write a message to the developer console.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 1
+            },
+            {
+              "id": "typescript_l1_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "console.log(\"Hello, learner!\");",
+              "options": [
+                "Hello, learner!",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "Hello, learner!",
+              "explanation": "The example demonstrates how to write a message to the developer console. Result: Hello, learner!.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 1
+            },
+            {
+              "id": "typescript_l1_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example uses console.log to write a message to the developer console.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. console.log is used here to write a message to the developer console.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 1
+            },
+            {
+              "id": "typescript_l1_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of console output?",
+              "code": null,
+              "options": [
+                "write a message to the developer console",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "write a message to the developer console",
+              "explanation": "Console Output is useful when you need to write a message to the developer console.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 1
+            }
+          ]
+        },
+        {
+          "id": "typescript_l2",
+          "name": "Constants",
+          "nameAr": "الثوابت",
+          "xpReward": 10,
+          "introduction": "Learn how to declare a value that should not be reassigned. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على الثوابت في TypeScript. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "const score = 8;\nconsole.log(score);",
+          "keyTakeaway": "Use const correctly when you need to declare a value that should not be reassigned.",
+          "keyTakeawayAr": "تذكّر أن الثوابت تساعدك على كتابة برامج واضحة ويمكن تطويرها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "typescript_l2_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this lesson: declare a value that should not be reassigned?",
+              "code": null,
+              "options": [
+                "const",
+                "console.log",
+                "string",
+                "if"
+              ],
+              "correctAnswer": "const",
+              "explanation": "The example uses const as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 1
+            },
+            {
+              "id": "typescript_l2_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to declare a value that should not be reassigned:",
+              "code": "____ score = 8;\nconsole.log(score);",
+              "options": [],
+              "correctAnswer": "const",
+              "explanation": "const is the syntax needed to declare a value that should not be reassigned.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 1
+            },
+            {
+              "id": "typescript_l2_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "const score = 8;\nconsole.log(score);",
+              "options": [
+                "8",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "8",
+              "explanation": "The example demonstrates how to declare a value that should not be reassigned. Result: 8.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 1
+            },
+            {
+              "id": "typescript_l2_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example does not use const to declare a value that should not be reassigned.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "False. const is used here to declare a value that should not be reassigned.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 1
+            },
+            {
+              "id": "typescript_l2_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of constants?",
+              "code": null,
+              "options": [
+                "declare a value that should not be reassigned",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "declare a value that should not be reassigned",
+              "explanation": "Constants is useful when you need to declare a value that should not be reassigned.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 1
+            }
+          ]
+        },
+        {
+          "id": "typescript_l3",
+          "name": "String Types",
+          "nameAr": "أنواع النصوص",
+          "xpReward": 10,
+          "introduction": "Learn how to annotate a variable with the string type. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على أنواع النصوص في TypeScript. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "const name: string = \"Mina\";\nconsole.log(`Hi, ${name}`);",
+          "keyTakeaway": "Use string correctly when you need to annotate a variable with the string type.",
+          "keyTakeawayAr": "تذكّر أن أنواع النصوص تساعدك على كتابة برامج واضحة ويمكن تطويرها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "typescript_l3_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this lesson: annotate a variable with the string type?",
+              "code": null,
+              "options": [
+                "string",
+                "console.log",
+                "const",
+                "if"
+              ],
+              "correctAnswer": "string",
+              "explanation": "The example uses string as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 1
+            },
+            {
+              "id": "typescript_l3_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to annotate a variable with the string type:",
+              "code": "const name: ____ = \"Mina\";\nconsole.log(`Hi, ${name}`);",
+              "options": [],
+              "correctAnswer": "string",
+              "explanation": "string is the syntax needed to annotate a variable with the string type.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 1
+            },
+            {
+              "id": "typescript_l3_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "const name: string = \"Mina\";\nconsole.log(`Hi, ${name}`);",
+              "options": [
+                "Hi, Mina",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "Hi, Mina",
+              "explanation": "The example demonstrates how to annotate a variable with the string type. Result: Hi, Mina.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 1
+            },
+            {
+              "id": "typescript_l3_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example uses string to annotate a variable with the string type.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. string is used here to annotate a variable with the string type.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 1
+            },
+            {
+              "id": "typescript_l3_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of string types?",
+              "code": null,
+              "options": [
+                "annotate a variable with the string type",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "annotate a variable with the string type",
+              "explanation": "String Types is useful when you need to annotate a variable with the string type.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 1
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "typescript_checkpoint1",
+        "name": "TypeScript Basics Checkpoint",
+        "questions": [
+          {
+            "id": "typescript_cp1_q1",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Console Output” designed to help with?",
+            "code": null,
+            "options": [
+              "write a message to the developer console",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "write a message to the developer console",
+            "explanation": "The lesson introduces how to write a message to the developer console.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 1
+          },
+          {
+            "id": "typescript_cp1_q2",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Constants” designed to help with?",
+            "code": null,
+            "options": [
+              "declare a value that should not be reassigned",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "declare a value that should not be reassigned",
+            "explanation": "The lesson introduces how to declare a value that should not be reassigned.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 1
+          },
+          {
+            "id": "typescript_cp1_q3",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “String Types” designed to help with?",
+            "code": null,
+            "options": [
+              "annotate a variable with the string type",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "annotate a variable with the string type",
+            "explanation": "The lesson introduces how to annotate a variable with the string type.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 1
+          }
+        ],
+        "xpReward": 20,
+        "isCompleted": false
+      }
+    },
+    {
+      "id": "typescript_unit2",
+      "name": "Program Flow",
+      "nameAr": "تدفق البرنامج",
+      "description": "Use conditions and loops to control execution.",
+      "descriptionAr": "تعرّف على تدفق البرنامج من خلال أمثلة قصيرة وتدريبات متدرجة.",
+      "requiredCrowns": 3,
+      "lessons": [
+        {
+          "id": "typescript_l4",
+          "name": "If and Else",
+          "nameAr": "الشروط",
+          "xpReward": 15,
+          "introduction": "Learn how to choose a branch by evaluating a condition. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على الشروط في TypeScript. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "const score = 8;\nif (score >= 10) { console.log(\"Pass\"); } else { console.log(\"Keep going\"); }",
+          "keyTakeaway": "Use if correctly when you need to choose a branch by evaluating a condition.",
+          "keyTakeawayAr": "تذكّر أن الشروط تساعدك على كتابة برامج واضحة ويمكن تطويرها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "typescript_l4_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this lesson: choose a branch by evaluating a condition?",
+              "code": null,
+              "options": [
+                "if",
+                "console.log",
+                "const",
+                "string"
+              ],
+              "correctAnswer": "if",
+              "explanation": "The example uses if as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 2
+            },
+            {
+              "id": "typescript_l4_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to choose a branch by evaluating a condition:",
+              "code": "const score = 8;\n____ (score >= 10) { console.log(\"Pass\"); } else { console.log(\"Keep going\"); }",
+              "options": [],
+              "correctAnswer": "if",
+              "explanation": "if is the syntax needed to choose a branch by evaluating a condition.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 2
+            },
+            {
+              "id": "typescript_l4_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "const score = 8;\nif (score >= 10) { console.log(\"Pass\"); } else { console.log(\"Keep going\"); }",
+              "options": [
+                "Keep going",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "Keep going",
+              "explanation": "The example demonstrates how to choose a branch by evaluating a condition. Result: Keep going.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 2
+            },
+            {
+              "id": "typescript_l4_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example does not use if to choose a branch by evaluating a condition.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "False. if is used here to choose a branch by evaluating a condition.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 2
+            },
+            {
+              "id": "typescript_l4_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of if and else?",
+              "code": null,
+              "options": [
+                "choose a branch by evaluating a condition",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "choose a branch by evaluating a condition",
+              "explanation": "If and Else is useful when you need to choose a branch by evaluating a condition.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "typescript_l5",
+          "name": "For Loops",
+          "nameAr": "حلقات التكرار",
+          "xpReward": 15,
+          "introduction": "Learn how to repeat an action over a counted range. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على حلقات التكرار في TypeScript. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "for (let i = 1; i <= 3; i++) { console.log(i); }",
+          "keyTakeaway": "Use for correctly when you need to repeat an action over a counted range.",
+          "keyTakeawayAr": "تذكّر أن حلقات التكرار تساعدك على كتابة برامج واضحة ويمكن تطويرها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "typescript_l5_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this lesson: repeat an action over a counted range?",
+              "code": null,
+              "options": [
+                "for",
+                "console.log",
+                "const",
+                "string"
+              ],
+              "correctAnswer": "for",
+              "explanation": "The example uses for as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 2
+            },
+            {
+              "id": "typescript_l5_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to repeat an action over a counted range:",
+              "code": "____ (let i = 1; i <= 3; i++) { console.log(i); }",
+              "options": [],
+              "correctAnswer": "for",
+              "explanation": "for is the syntax needed to repeat an action over a counted range.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 2
+            },
+            {
+              "id": "typescript_l5_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "for (let i = 1; i <= 3; i++) { console.log(i); }",
+              "options": [
+                "1\\n2\\n3",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "1\\n2\\n3",
+              "explanation": "The example demonstrates how to repeat an action over a counted range. Result: 1\\n2\\n3.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 2
+            },
+            {
+              "id": "typescript_l5_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example uses for to repeat an action over a counted range.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. for is used here to repeat an action over a counted range.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 2
+            },
+            {
+              "id": "typescript_l5_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of for loops?",
+              "code": null,
+              "options": [
+                "repeat an action over a counted range",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "repeat an action over a counted range",
+              "explanation": "For Loops is useful when you need to repeat an action over a counted range.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 2
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "typescript_checkpoint2",
+        "name": "Program Flow Checkpoint",
+        "questions": [
+          {
+            "id": "typescript_cp2_q1",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “If and Else” designed to help with?",
+            "code": null,
+            "options": [
+              "choose a branch by evaluating a condition",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "choose a branch by evaluating a condition",
+            "explanation": "The lesson introduces how to choose a branch by evaluating a condition.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 2
+          },
+          {
+            "id": "typescript_cp2_q2",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “For Loops” designed to help with?",
+            "code": null,
+            "options": [
+              "repeat an action over a counted range",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "repeat an action over a counted range",
+            "explanation": "The lesson introduces how to repeat an action over a counted range.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 2
+          },
+          {
+            "id": "typescript_cp2_q3",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “If and Else” designed to help with?",
+            "code": null,
+            "options": [
+              "choose a branch by evaluating a condition",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "choose a branch by evaluating a condition",
+            "explanation": "The lesson introduces how to choose a branch by evaluating a condition.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 2
+          }
+        ],
+        "xpReward": 25,
+        "isCompleted": false
+      }
+    },
+    {
+      "id": "typescript_unit3",
+      "name": "Functions and Arrays",
+      "nameAr": "الدوال والمصفوفات",
+      "description": "Define typed functions and work with arrays.",
+      "descriptionAr": "تعرّف على الدوال والمصفوفات من خلال أمثلة قصيرة وتدريبات متدرجة.",
+      "requiredCrowns": 5,
+      "lessons": [
+        {
+          "id": "typescript_l6",
+          "name": "Typed Functions",
+          "nameAr": "الدوال ذات الأنواع",
+          "xpReward": 20,
+          "introduction": "Learn how to declare a function with typed input and return values. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على الدوال ذات الأنواع في TypeScript. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "function doubleScore(value: number): number { return value * 2; }\nconsole.log(doubleScore(4));",
+          "keyTakeaway": "Use function correctly when you need to declare a function with typed input and return values.",
+          "keyTakeawayAr": "تذكّر أن الدوال ذات الأنواع تساعدك على كتابة برامج واضحة ويمكن تطويرها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "typescript_l6_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this lesson: declare a function with typed input and return values?",
+              "code": null,
+              "options": [
+                "function",
+                "console.log",
+                "const",
+                "string"
+              ],
+              "correctAnswer": "function",
+              "explanation": "The example uses function as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 3
+            },
+            {
+              "id": "typescript_l6_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to declare a function with typed input and return values:",
+              "code": "____ doubleScore(value: number): number { return value * 2; }\nconsole.log(doubleScore(4));",
+              "options": [],
+              "correctAnswer": "function",
+              "explanation": "function is the syntax needed to declare a function with typed input and return values.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 3
+            },
+            {
+              "id": "typescript_l6_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "function doubleScore(value: number): number { return value * 2; }\nconsole.log(doubleScore(4));",
+              "options": [
+                "8",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "8",
+              "explanation": "The example demonstrates how to declare a function with typed input and return values. Result: 8.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 3
+            },
+            {
+              "id": "typescript_l6_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example does not use function to declare a function with typed input and return values.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "False. function is used here to declare a function with typed input and return values.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 3
+            },
+            {
+              "id": "typescript_l6_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of typed functions?",
+              "code": null,
+              "options": [
+                "declare a function with typed input and return values",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "declare a function with typed input and return values",
+              "explanation": "Typed Functions is useful when you need to declare a function with typed input and return values.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 3
+            }
+          ]
+        },
+        {
+          "id": "typescript_l7",
+          "name": "Typed Arrays",
+          "nameAr": "المصفوفات ذات الأنواع",
+          "xpReward": 20,
+          "introduction": "Learn how to declare an array whose items share a type. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على المصفوفات ذات الأنواع في TypeScript. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "const scores: number[] = [4, 7];\nconsole.log(scores[1]);",
+          "keyTakeaway": "Use number[] correctly when you need to declare an array whose items share a type.",
+          "keyTakeawayAr": "تذكّر أن المصفوفات ذات الأنواع تساعدك على كتابة برامج واضحة ويمكن تطويرها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "typescript_l7_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this lesson: declare an array whose items share a type?",
+              "code": null,
+              "options": [
+                "number[]",
+                "console.log",
+                "const",
+                "string"
+              ],
+              "correctAnswer": "number[]",
+              "explanation": "The example uses number[] as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 3
+            },
+            {
+              "id": "typescript_l7_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to declare an array whose items share a type:",
+              "code": "const scores: ____ = [4, 7];\nconsole.log(scores[1]);",
+              "options": [],
+              "correctAnswer": "number[]",
+              "explanation": "number[] is the syntax needed to declare an array whose items share a type.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 3
+            },
+            {
+              "id": "typescript_l7_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "const scores: number[] = [4, 7];\nconsole.log(scores[1]);",
+              "options": [
+                "7",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "7",
+              "explanation": "The example demonstrates how to declare an array whose items share a type. Result: 7.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 3
+            },
+            {
+              "id": "typescript_l7_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example uses number[] to declare an array whose items share a type.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. number[] is used here to declare an array whose items share a type.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 3
+            },
+            {
+              "id": "typescript_l7_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of typed arrays?",
+              "code": null,
+              "options": [
+                "declare an array whose items share a type",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "declare an array whose items share a type",
+              "explanation": "Typed Arrays is useful when you need to declare an array whose items share a type.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 3
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "typescript_checkpoint3",
+        "name": "Functions and Arrays Checkpoint",
+        "questions": [
+          {
+            "id": "typescript_cp3_q1",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Typed Functions” designed to help with?",
+            "code": null,
+            "options": [
+              "declare a function with typed input and return values",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "declare a function with typed input and return values",
+            "explanation": "The lesson introduces how to declare a function with typed input and return values.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 3
+          },
+          {
+            "id": "typescript_cp3_q2",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Typed Arrays” designed to help with?",
+            "code": null,
+            "options": [
+              "declare an array whose items share a type",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "declare an array whose items share a type",
+            "explanation": "The lesson introduces how to declare an array whose items share a type.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 3
+          },
+          {
+            "id": "typescript_cp3_q3",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Typed Functions” designed to help with?",
+            "code": null,
+            "options": [
+              "declare a function with typed input and return values",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "declare a function with typed input and return values",
+            "explanation": "The lesson introduces how to declare a function with typed input and return values.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 3
+          }
+        ],
+        "xpReward": 30,
+        "isCompleted": false
+      }
+    }
+  ]
+}

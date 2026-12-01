@@ -6,19 +6,29 @@
   "color": "#ED8B00",
   "category": "desktop",
   "difficulty": "beginner",
-  "totalLessons": 35,
-  "totalXP": 350,
-  "skills": ["System.out.println", "variables", "OOP", "classes", "inheritance", "collections"],
+  "totalLessons": 7,
+  "totalXP": 175,
+  "skills": ["System.out.println", "variables", "conditions", "loops", "methods", "arrays", "ArrayList"],
   "units": [
     {
       "id": "java_unit1",
       "name": "Basics",
+      "nameAr": "أساسيات جافا",
+      "descriptionAr": "تعرف على الطباعة والمتغيرات وأنواع البيانات في جافا.",
+
       "description": "Java fundamentals - output, variables, and data types",
       "requiredCrowns": 0,
       "lessons": [
         {
           "id": "java_l1",
           "name": "Hello World",
+          "nameAr": "أهلاً بالعالم",
+          "introduction": "Every Java program can send a message to the console. Start with println and see how a statement runs.",
+          "introductionAr": "يستطيع برنامج جافا عرض رسالة في الطرفية. ابدأ بـ println ولاحظ كيف تُنفذ التعليمة.",
+          "exampleCode": "System.out.println(\"Hello, learner!\");",
+          "keyTakeaway": "System.out.println() writes text followed by a line break.",
+          "keyTakeawayAr": "تكتب System.out.println() النص ثم تنتقل إلى سطر جديد.",
+
           "xpReward": 10,
           "isCompleted": false,
           "crownsEarned": 0,
@@ -83,6 +93,13 @@
         {
           "id": "java_l2",
           "name": "Variables & Types",
+          "nameAr": "المتغيرات والأنواع",
+          "introduction": "Variables give names to values. Java declares a type so the compiler can check how each value is used.",
+          "introductionAr": "تمنح المتغيرات أسماء للقيم. تحدد جافا نوع القيمة ليتمكن المترجم من التحقق من استخدامها.",
+          "exampleCode": "int lessons = 7;\nString language = \"Java\";\nSystem.out.println(language + \": \" + lessons);",
+          "keyTakeaway": "A variable declaration includes a type, a name, and a value.",
+          "keyTakeawayAr": "يتضمن تعريف المتغير نوعًا واسمًا وقيمة.",
+
           "xpReward": 10,
           "isCompleted": false,
           "crownsEarned": 0,
@@ -147,6 +164,13 @@
         {
           "id": "java_l3",
           "name": "Operators",
+          "nameAr": "العمليات",
+          "introduction": "Use operators to calculate and compare values. Integer division keeps an integer result when both operands are integers.",
+          "introductionAr": "استخدم العمليات للحساب والمقارنة. قسمة عددين صحيحين تعطي عددًا صحيحًا في جافا.",
+          "exampleCode": "int completed = 5;\nint total = 8;\nSystem.out.println(total - completed);",
+          "keyTakeaway": "Arithmetic operators calculate values; comparison operators produce a boolean.",
+          "keyTakeawayAr": "تحسب العمليات الحسابية القيم، بينما تنتج عمليات المقارنة قيمة منطقية.",
+
           "xpReward": 10,
           "isCompleted": false,
           "crownsEarned": 0,
@@ -254,12 +278,22 @@
     {
       "id": "java_unit2",
       "name": "Control Flow",
+      "nameAr": "التحكم في سير البرنامج",
+      "descriptionAr": "اتخذ القرارات وكرر التعليمات باستخدام الشروط والحلقات.",
+
       "description": "Conditionals, loops, and switch statements",
       "requiredCrowns": 3,
       "lessons": [
         {
           "id": "java_l4",
           "name": "If/Else Statements",
+          "nameAr": "الشروط",
+          "introduction": "A conditional chooses which block to run. Java evaluates the condition and follows the matching branch.",
+          "introductionAr": "يختار الشرط كتلة التعليمات المناسبة؛ تقيّم جافا الشرط ثم تنفذ المسار المطابق.",
+          "exampleCode": "int score = 82;\nif (score >= 80) {\n  System.out.println(\"Pass\");\n} else {\n  System.out.println(\"Retry\");\n}",
+          "keyTakeaway": "Use if and else to choose between paths; braces group each block.",
+          "keyTakeawayAr": "استخدم if وelse للاختيار بين المسارات، وتجمع الأقواس المعقوفة تعليمات كل كتلة.",
+
           "xpReward": 15,
           "isCompleted": false,
           "crownsEarned": 0,
@@ -307,12 +341,30 @@
               "explanation": "5 > 3 is true, so the ternary operator returns \"Yes\".",
               "hint": "Is 5 greater than 3?",
               "difficulty": 2
+            },
+            {
+              "id": "jv_q4_5",
+              "type": "multipleChoice",
+              "questionText": "Which Java operator means greater than or equal to?",
+              "code": null,
+              "options": [">=", "=>", ">==", "==>"],
+              "correctAnswer": ">=",
+              "explanation": "Java uses >= to compare whether the left value is greater than or equal to the right value.",
+              "hint": "The equality symbol follows the greater-than symbol.",
+              "difficulty": 1
             }
           ]
         },
         {
           "id": "java_l5",
           "name": "Loops",
+          "nameAr": "الحلقات",
+          "introduction": "Loops repeat work while a condition holds or for each item in a collection. Track the loop variable to know when it stops.",
+          "introductionAr": "تكرر الحلقات التعليمات ما دام الشرط صحيحًا أو لكل عنصر في مجموعة. تابع متغير الحلقة لمعرفة متى تتوقف.",
+          "exampleCode": "for (int step = 1; step <= 3; step++) {\n  System.out.println(step);\n}",
+          "keyTakeaway": "A for loop has initialization, a condition, and an update expression.",
+          "keyTakeawayAr": "تتكون حلقة for من التهيئة والشرط وتعبير التحديث.",
+
           "xpReward": 15,
           "isCompleted": false,
           "crownsEarned": 0,
@@ -360,6 +412,17 @@
               "explanation": "The loop runs while i < 3. i goes: 0, 1, 2 (3 iterations).",
               "hint": "Count from 0 to 2.",
               "difficulty": 2
+            },
+            {
+              "id": "jv_q5_5",
+              "type": "outputPrediction",
+              "questionText": "What value is printed?",
+              "code": "int total = 0;\nfor (int n = 2; n < 5; n++) total += n;\nSystem.out.println(total);",
+              "options": ["9", "7", "12", "5"],
+              "correctAnswer": "9",
+              "explanation": "The loop adds 2, 3, and 4, producing 9.",
+              "hint": "The loop stops before n becomes 5.",
+              "difficulty": 2
             }
           ]
         }
@@ -380,6 +443,220 @@
             "explanation": "sum = 1 + 2 + 3 + 4 = 10.",
             "hint": "Add up 1 through 4.",
             "difficulty": 3
+          },
+          {
+            "id": "jv_cp2_2",
+            "type": "outputPrediction",
+            "questionText": "What is printed?",
+            "code": "int i = 0;\nwhile (i < 2) {\n  System.out.print(i);\n  i++;\n}",
+            "options": ["01", "12", "012", "10"],
+            "correctAnswer": "01",
+            "explanation": "The loop prints 0, then 1. print does not add spaces or a newline.",
+            "hint": "The condition is true for i equal to 0 and 1.",
+            "difficulty": 2
+          },
+          {
+            "id": "jv_cp2_3",
+            "type": "trueFalse",
+            "questionText": "A for-loop condition is checked before each iteration.",
+            "code": null,
+            "options": ["True", "False"],
+            "correctAnswer": "True",
+            "explanation": "A standard Java for loop checks its condition before entering each iteration.",
+            "hint": "The loop stops when its condition becomes false.",
+            "difficulty": 2
+          }
+        ]
+      }
+    },
+{
+      "id": "java_unit3",
+      "name": "Reusable Building Blocks",
+      "nameAr": "بناء برامج قابلة لإعادة الاستخدام",
+      "description": "Create methods and work with Java arrays and lists.",
+      "descriptionAr": "أنشئ الدوال وتعرّف على المصفوفات والقوائم في جافا.",
+      "requiredCrowns": 5,
+      "lessons": [
+        {
+          "id": "java_l6",
+          "name": "Methods",
+          "nameAr": "الدوال",
+          "xpReward": 20,
+          "introduction": "Methods give a name to a useful action. Parameters provide input, and a return value can send a result back.",
+          "introductionAr": "تمنح الدوال اسمًا لعمل مفيد؛ تستقبل المعاملات المدخلات ويمكن للقيمة المعادة إرسال النتيجة.",
+          "exampleCode": "static int add(int left, int right) {\n  return left + right;\n}\n\nSystem.out.println(add(2, 3));",
+          "keyTakeaway": "A method's declared return type must match the value returned; void methods return no value.",
+          "keyTakeawayAr": "يجب أن يطابق نوع الإرجاع المعلن قيمة return، أما void فلا تعيد قيمة.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "jv_q6_1",
+              "type": "multipleChoice",
+              "questionText": "Which keyword sends a value back from a Java method?",
+              "code": null,
+              "options": ["return", "yield", "send", "break"],
+              "correctAnswer": "return",
+              "explanation": "return ends the method and provides its result to the caller.",
+              "hint": "It also appears before a method's result expression.",
+              "difficulty": 1
+            },
+            {
+              "id": "jv_q6_2",
+              "type": "outputPrediction",
+              "questionText": "What does this program print?",
+              "code": "static int triple(int n) { return n * 3; }\nSystem.out.println(triple(4));",
+              "options": ["12", "7", "4", "Error"],
+              "correctAnswer": "12",
+              "explanation": "The method multiplies its argument, 4, by 3.",
+              "hint": "Substitute 4 for n.",
+              "difficulty": 2
+            },
+            {
+              "id": "jv_q6_3",
+              "type": "fillInBlank",
+              "questionText": "Complete the method that returns an integer:",
+              "code": "static int doubleValue(int n) {\n  ____ n * 2;\n}",
+              "options": [],
+              "correctAnswer": "return",
+              "explanation": "The return statement sends the calculated integer back to the caller.",
+              "hint": "This keyword is followed by the value to send back.",
+              "difficulty": 1
+            },
+            {
+              "id": "jv_q6_4",
+              "type": "trueFalse",
+              "questionText": "A Java method declared with return type void must return an int.",
+              "code": null,
+              "options": ["True", "False"],
+              "correctAnswer": "False",
+              "explanation": "void means the method does not return a value.",
+              "hint": "The return type describes whether a value is produced.",
+              "difficulty": 1
+            },
+            {
+              "id": "jv_q6_5",
+              "type": "multipleChoice",
+              "questionText": "In `greet(String name)`, what is `name`?",
+              "code": null,
+              "options": ["A parameter", "A return type", "A class", "A loop"],
+              "correctAnswer": "A parameter",
+              "explanation": "A parameter is a named input declared in the method signature.",
+              "hint": "The caller supplies its value when invoking the method.",
+              "difficulty": 1
+            }
+          ]
+        },
+        {
+          "id": "java_l7",
+          "name": "Arrays and ArrayList",
+          "nameAr": "المصفوفات والقوائم",
+          "xpReward": 20,
+          "introduction": "Arrays and ArrayList keep multiple values under one variable name. Arrays have a fixed length; ArrayList can grow.",
+          "introductionAr": "تجمع المصفوفات وArrayList عدة قيم تحت اسم واحد؛ طول المصفوفة ثابت بينما يمكن للقائمة أن تكبر.",
+          "exampleCode": "int[] scores = {8, 10, 7};\nSystem.out.println(scores[0]);",
+          "keyTakeaway": "Java arrays use zero-based indexes and a fixed length; ArrayList provides resizable collections.",
+          "keyTakeawayAr": "تبدأ فهارس المصفوفات من صفر وطولها ثابت، بينما توفر ArrayList مجموعة قابلة للتوسّع.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "jv_q7_1",
+              "type": "outputPrediction",
+              "questionText": "What does this code print?",
+              "code": "int[] scores = {8, 10, 7};\nSystem.out.println(scores[1]);",
+              "options": ["10", "8", "7", "1"],
+              "correctAnswer": "10",
+              "explanation": "Index 1 refers to the second element, which is 10.",
+              "hint": "The first element is at index 0.",
+              "difficulty": 2
+            },
+            {
+              "id": "jv_q7_2",
+              "type": "multipleChoice",
+              "questionText": "Which expression gives the number of elements in an array named `items`?",
+              "code": null,
+              "options": ["items.length", "items.size()", "length(items)", "items.count"],
+              "correctAnswer": "items.length",
+              "explanation": "Java arrays expose their fixed size through the length field.",
+              "hint": "For arrays, it is a field rather than a method call.",
+              "difficulty": 1
+            },
+            {
+              "id": "jv_q7_3",
+              "type": "fillInBlank",
+              "questionText": "Access the first element of the array:",
+              "code": "int[] values = {4, 9};\nSystem.out.println(values[____]);",
+              "options": [],
+              "correctAnswer": "0",
+              "explanation": "Java collections and arrays use zero-based indexing.",
+              "hint": "The first index is zero.",
+              "difficulty": 1
+            },
+            {
+              "id": "jv_q7_4",
+              "type": "trueFalse",
+              "questionText": "A Java array can change its length after it is created.",
+              "code": null,
+              "options": ["True", "False"],
+              "correctAnswer": "False",
+              "explanation": "An array's length is fixed when the array is created; use ArrayList when you need a resizable list.",
+              "hint": "Compare arrays with ArrayList.",
+              "difficulty": 1
+            },
+            {
+              "id": "jv_q7_5",
+              "type": "multipleChoice",
+              "questionText": "Which method adds an element to an ArrayList named `names`?",
+              "code": null,
+              "options": ["names.add(\"Mina\")", "names.append(\"Mina\")", "names.push(\"Mina\")", "names.insertEnd(\"Mina\")"],
+              "correctAnswer": "names.add(\"Mina\")",
+              "explanation": "ArrayList uses add to append an element.",
+              "hint": "It is the standard collection method for adding an item.",
+              "difficulty": 2
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "java_cp3",
+        "name": "Methods and Collections Checkpoint",
+        "nameAr": "اختبار الدوال والمجموعات",
+        "xpReward": 30,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "jv_cp3_1",
+            "type": "outputPrediction",
+            "questionText": "What does `sum(3, 5)` return?",
+            "code": "static int sum(int a, int b) { return a + b; }",
+            "options": ["8", "15", "35", "Error"],
+            "correctAnswer": "8",
+            "explanation": "The method returns the sum of its two integer arguments.",
+            "hint": "Add the two arguments.",
+            "difficulty": 2
+          },
+          {
+            "id": "jv_cp3_2",
+            "type": "outputPrediction",
+            "questionText": "What does this code print?",
+            "code": "int[] values = {2, 5, 9};\nSystem.out.println(values.length);",
+            "options": ["3", "2", "5", "9"],
+            "correctAnswer": "3",
+            "explanation": "The array contains three elements, so its length is 3.",
+            "hint": "Count the values in the array.",
+            "difficulty": 2
+          },
+          {
+            "id": "jv_cp3_3",
+            "type": "multipleChoice",
+            "questionText": "Which collection can grow when new elements are added?",
+            "code": null,
+            "options": ["ArrayList", "A fixed-length array", "int", "String"],
+            "correctAnswer": "ArrayList",
+            "explanation": "ArrayList is resizable, unlike a Java array.",
+            "hint": "It is part of Java's collections framework.",
+            "difficulty": 2
           }
         ]
       }

@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../config/theme/app_colors.dart';
 import '../../../core/constants/app_constants.dart';
+import '../../../core/theme/app_localizations.dart';
 import '../../../models/course_model.dart';
 
 class CourseSelectionGrid extends StatelessWidget {
@@ -44,15 +45,16 @@ class CourseSelectionGrid extends StatelessWidget {
         crossAxisCount: 2,
         mainAxisSpacing: 12,
         crossAxisSpacing: 12,
-        childAspectRatio: 1.4,
+        childAspectRatio: 1.2,
       ),
       itemCount: availableCourses.length,
       itemBuilder: (context, index) {
         final course = availableCourses[index];
         final info = _languageInfo[course.id] ??
-            _LanguageInfo(color: AppColors.primary, emoji: '💻');
+            const _LanguageInfo(color: AppColors.primary, emoji: '💻');
+        final courseColor = _parseCourseColor(course.color) ?? info.color;
 
-        return _buildLanguageCard(context, course, info);
+        return _buildLanguageCard(context, course, courseColor);
       },
     );
   }
@@ -60,7 +62,7 @@ class CourseSelectionGrid extends StatelessWidget {
   Widget _buildLanguageCard(
     BuildContext context,
     CourseModel course,
-    _LanguageInfo info,
+    Color courseColor,
   ) {
     return GestureDetector(
       onTap: () => onCourseSelected(course.id),
@@ -72,7 +74,7 @@ class CourseSelectionGrid extends StatelessWidget {
           border: Border.all(color: AppColors.borderLight),
           boxShadow: [
             BoxShadow(
-              color: info.color.withOpacity(0.08),
+              color: courseColor.withValues(alpha: 0.08),
               blurRadius: 12,
               offset: const Offset(0, 4),
             ),
@@ -95,7 +97,7 @@ class CourseSelectionGrid extends StatelessWidget {
                     vertical: 3,
                   ),
                   decoration: BoxDecoration(
-                    color: info.color.withOpacity(0.12),
+                    color: courseColor.withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
@@ -103,7 +105,7 @@ class CourseSelectionGrid extends StatelessWidget {
                     style: GoogleFonts.nunito(
                       fontSize: 9,
                       fontWeight: FontWeight.w800,
-                      color: info.color,
+                      color: courseColor,
                     ),
                   ),
                 ),
@@ -127,10 +129,30 @@ class CourseSelectionGrid extends StatelessWidget {
                 color: AppColors.textSecondaryLight,
               ),
             ),
+            const SizedBox(height: 2),
+            Text(
+              AppLocalizations.of(context).translate(
+                'course_lessons',
+                params: {'count': course.totalLessons.toString()},
+              ),
+              style: GoogleFonts.nunito(
+                fontSize: 10,
+                fontWeight: FontWeight.w700,
+                color: courseColor,
+              ),
+            ),
           ],
         ),
       ),
     );
+  }
+
+  Color? _parseCourseColor(String hexColor) {
+    final normalizedColor =
+        hexColor.startsWith('#') ? hexColor.substring(1) : hexColor;
+    if (normalizedColor.length != 6) return null;
+    final value = int.tryParse(normalizedColor, radix: 16);
+    return value == null ? null : Color(0xFF000000 | value);
   }
 
   String _getCategoryBadge(dynamic category) {

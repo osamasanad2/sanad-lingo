@@ -8,11 +8,24 @@ SanadLingo is a Flutter learning app that turns programming fundamentals into bi
 
 | Course | Units | Lessons |
 |---|---:|---:|
-| Python | 3 | 7 |
+| C++ | 3 | 7 |
+| C# | 3 | 7 |
+| CSS | 3 | 7 |
+| Dart | 3 | 7 |
+| Go | 3 | 7 |
+| HTML | 3 | 7 |
+| Java | 3 | 7 |
 | JavaScript | 3 | 7 |
-| Java | 2 | 5 |
+| Kotlin | 3 | 7 |
+| PHP | 3 | 7 |
+| Python | 3 | 7 |
+| Ruby | 3 | 7 |
+| Rust | 3 | 7 |
+| SQL | 3 | 7 |
+| Swift | 3 | 7 |
+| TypeScript | 3 | 7 |
 
-These are the courses with detailed JSON lesson content today. Other language tracks and their curricula are still being developed. The app interface supports English and Arabic; not all course questions have been translated yet.
+Each beginner track has five questions per lesson and a three-question checkpoint per unit: 112 lessons and 704 questions across the catalog. Lesson introductions and course structure include Arabic, while quiz prompts and explanations are currently in English. These are introductory paths, not complete language references.
 
 ## Learning experience
 
@@ -54,10 +67,10 @@ The demo leaderboard is sample data. A real shared leaderboard, production authe
 
 ## Development roadmap
 
-1. Complete and validate the curriculum for every language track.
-2. Expand lesson interactions, practice modes, and Arabic course content.
-3. Polish the learning path, onboarding, accessibility, and small-screen layouts.
-4. Configure production authentication, cloud progress, privacy, and store-readiness.
+1. Extend the introductory paths with intermediate and advanced units.
+2. Translate quiz prompts and explanations and expand Arabic/RTL testing.
+3. Add executable coding practice with safe validation and useful feedback.
+4. Configure production authentication, cloud progress, privacy, payments, and store-readiness.
 
 ## Technology
 

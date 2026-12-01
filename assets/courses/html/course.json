@@ -1,0 +1,836 @@
+{
+  "id": "html",
+  "name": "HTML",
+  "description": "Learn to structure accessible web content with clear HTML examples.",
+  "icon": "html",
+  "color": "#E34F26",
+  "category": "web",
+  "difficulty": "beginner",
+  "totalLessons": 7,
+  "totalXP": 175,
+  "skills": [
+    "elements",
+    "headings",
+    "links",
+    "lists",
+    "images",
+    "forms",
+    "semantic HTML"
+  ],
+  "units": [
+    {
+      "id": "html_unit1",
+      "name": "Document Structure",
+      "nameAr": "بنية المستند",
+      "description": "Create document content with paragraphs and meaningful headings.",
+      "descriptionAr": "تعرّف على بنية المستند من خلال أمثلة قصيرة وتدريبات متدرجة.",
+      "requiredCrowns": 0,
+      "lessons": [
+        {
+          "id": "html_l1",
+          "name": "Paragraph Elements",
+          "nameAr": "عناصر الفقرات",
+          "xpReward": 10,
+          "introduction": "Learn how to mark a paragraph of text with a paragraph element. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على عناصر الفقرات في HTML. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "<p>Hello, learner!</p>",
+          "keyTakeaway": "Use <p> correctly when you need to mark a paragraph of text with a paragraph element.",
+          "keyTakeawayAr": "تذكّر أن عناصر الفقرات تساعدك على بناء صفحات ويب واضحة وسهلة الاستخدام.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "html_l1_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this task: mark a paragraph of text with a paragraph element?",
+              "code": null,
+              "options": [
+                "<p>",
+                "<h1>",
+                "href",
+                "<ul>"
+              ],
+              "correctAnswer": "<p>",
+              "explanation": "The example uses <p> as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 1
+            },
+            {
+              "id": "html_l1_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to mark a paragraph of text with a paragraph element:",
+              "code": "____Hello, learner!</p>",
+              "options": [],
+              "correctAnswer": "<p>",
+              "explanation": "<p> is the syntax needed to mark a paragraph of text with a paragraph element.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 1
+            },
+            {
+              "id": "html_l1_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "<p>Hello, learner!</p>",
+              "options": [
+                "A paragraph containing “Hello, learner!”",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "A paragraph containing “Hello, learner!”",
+              "explanation": "The example demonstrates how to mark a paragraph of text with a paragraph element. Result: A paragraph containing “Hello, learner!”.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 1
+            },
+            {
+              "id": "html_l1_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example uses <p> to mark a paragraph of text with a paragraph element.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. <p> is used here to mark a paragraph of text with a paragraph element.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 1
+            },
+            {
+              "id": "html_l1_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of paragraph elements?",
+              "code": null,
+              "options": [
+                "mark a paragraph of text with a paragraph element",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "mark a paragraph of text with a paragraph element",
+              "explanation": "Paragraph Elements is useful when you need to mark a paragraph of text with a paragraph element.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 1
+            }
+          ]
+        },
+        {
+          "id": "html_l2",
+          "name": "Headings",
+          "nameAr": "العناوين",
+          "xpReward": 10,
+          "introduction": "Learn how to mark the main page heading with an h1 element. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على العناوين في HTML. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "<h1>Welcome</h1>",
+          "keyTakeaway": "Use <h1> correctly when you need to mark the main page heading with an h1 element.",
+          "keyTakeawayAr": "تذكّر أن العناوين تساعدك على بناء صفحات ويب واضحة وسهلة الاستخدام.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "html_l2_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this task: mark the main page heading with an h1 element?",
+              "code": null,
+              "options": [
+                "<h1>",
+                "<p>",
+                "href",
+                "<ul>"
+              ],
+              "correctAnswer": "<h1>",
+              "explanation": "The example uses <h1> as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 1
+            },
+            {
+              "id": "html_l2_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to mark the main page heading with an h1 element:",
+              "code": "____Welcome</h1>",
+              "options": [],
+              "correctAnswer": "<h1>",
+              "explanation": "<h1> is the syntax needed to mark the main page heading with an h1 element.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 1
+            },
+            {
+              "id": "html_l2_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "<h1>Welcome</h1>",
+              "options": [
+                "A level-one heading reading “Welcome”",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "A level-one heading reading “Welcome”",
+              "explanation": "The example demonstrates how to mark the main page heading with an h1 element. Result: A level-one heading reading “Welcome”.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 1
+            },
+            {
+              "id": "html_l2_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example does not use <h1> to mark the main page heading with an h1 element.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "False. <h1> is used here to mark the main page heading with an h1 element.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 1
+            },
+            {
+              "id": "html_l2_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of headings?",
+              "code": null,
+              "options": [
+                "mark the main page heading with an h1 element",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "mark the main page heading with an h1 element",
+              "explanation": "Headings is useful when you need to mark the main page heading with an h1 element.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 1
+            }
+          ]
+        },
+        {
+          "id": "html_l3",
+          "name": "Links and href",
+          "nameAr": "الروابط وhref",
+          "xpReward": 10,
+          "introduction": "Learn how to set the destination of a link with the href attribute. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على الروابط وhref في HTML. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "<a href=\"/home\">Home</a>",
+          "keyTakeaway": "Use href correctly when you need to set the destination of a link with the href attribute.",
+          "keyTakeawayAr": "تذكّر أن الروابط وhref تساعدك على بناء صفحات ويب واضحة وسهلة الاستخدام.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "html_l3_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this task: set the destination of a link with the href attribute?",
+              "code": null,
+              "options": [
+                "href",
+                "<p>",
+                "<h1>",
+                "<ul>"
+              ],
+              "correctAnswer": "href",
+              "explanation": "The example uses href as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 1
+            },
+            {
+              "id": "html_l3_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to set the destination of a link with the href attribute:",
+              "code": "<a ____=\"/home\">Home</a>",
+              "options": [],
+              "correctAnswer": "href",
+              "explanation": "href is the syntax needed to set the destination of a link with the href attribute.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 1
+            },
+            {
+              "id": "html_l3_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "<a href=\"/home\">Home</a>",
+              "options": [
+                "A clickable link labeled “Home” that points to /home",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "A clickable link labeled “Home” that points to /home",
+              "explanation": "The example demonstrates how to set the destination of a link with the href attribute. Result: A clickable link labeled “Home” that points to /home.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 1
+            },
+            {
+              "id": "html_l3_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example uses href to set the destination of a link with the href attribute.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. href is used here to set the destination of a link with the href attribute.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 1
+            },
+            {
+              "id": "html_l3_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of links and href?",
+              "code": null,
+              "options": [
+                "set the destination of a link with the href attribute",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "set the destination of a link with the href attribute",
+              "explanation": "Links and href is useful when you need to set the destination of a link with the href attribute.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 1
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "html_checkpoint1",
+        "name": "Document Structure Checkpoint",
+        "questions": [
+          {
+            "id": "html_cp1_q1",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Paragraph Elements” designed to help with?",
+            "code": null,
+            "options": [
+              "mark a paragraph of text with a paragraph element",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "mark a paragraph of text with a paragraph element",
+            "explanation": "The lesson introduces how to mark a paragraph of text with a paragraph element.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 1
+          },
+          {
+            "id": "html_cp1_q2",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Headings” designed to help with?",
+            "code": null,
+            "options": [
+              "mark the main page heading with an h1 element",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "mark the main page heading with an h1 element",
+            "explanation": "The lesson introduces how to mark the main page heading with an h1 element.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 1
+          },
+          {
+            "id": "html_cp1_q3",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Links and href” designed to help with?",
+            "code": null,
+            "options": [
+              "set the destination of a link with the href attribute",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "set the destination of a link with the href attribute",
+            "explanation": "The lesson introduces how to set the destination of a link with the href attribute.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 1
+          }
+        ],
+        "xpReward": 20,
+        "isCompleted": false
+      }
+    },
+    {
+      "id": "html_unit2",
+      "name": "Links and Media",
+      "nameAr": "الروابط والوسائط",
+      "description": "Connect pages and provide structured lists and image alternatives.",
+      "descriptionAr": "تعرّف على الروابط والوسائط من خلال أمثلة قصيرة وتدريبات متدرجة.",
+      "requiredCrowns": 3,
+      "lessons": [
+        {
+          "id": "html_l4",
+          "name": "Unordered Lists",
+          "nameAr": "القوائم غير المرتبة",
+          "xpReward": 15,
+          "introduction": "Learn how to group list items as a bulleted list. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على القوائم غير المرتبة في HTML. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "<ul><li>Tea</li><li>Coffee</li></ul>",
+          "keyTakeaway": "Use <ul> correctly when you need to group list items as a bulleted list.",
+          "keyTakeawayAr": "تذكّر أن القوائم غير المرتبة تساعدك على بناء صفحات ويب واضحة وسهلة الاستخدام.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "html_l4_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this task: group list items as a bulleted list?",
+              "code": null,
+              "options": [
+                "<ul>",
+                "<p>",
+                "<h1>",
+                "href"
+              ],
+              "correctAnswer": "<ul>",
+              "explanation": "The example uses <ul> as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 2
+            },
+            {
+              "id": "html_l4_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to group list items as a bulleted list:",
+              "code": "____<li>Tea</li><li>Coffee</li></ul>",
+              "options": [],
+              "correctAnswer": "<ul>",
+              "explanation": "<ul> is the syntax needed to group list items as a bulleted list.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 2
+            },
+            {
+              "id": "html_l4_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "<ul><li>Tea</li><li>Coffee</li></ul>",
+              "options": [
+                "A bulleted list with Tea and Coffee",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "A bulleted list with Tea and Coffee",
+              "explanation": "The example demonstrates how to group list items as a bulleted list. Result: A bulleted list with Tea and Coffee.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 2
+            },
+            {
+              "id": "html_l4_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example does not use <ul> to group list items as a bulleted list.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "False. <ul> is used here to group list items as a bulleted list.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 2
+            },
+            {
+              "id": "html_l4_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of unordered lists?",
+              "code": null,
+              "options": [
+                "group list items as a bulleted list",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "group list items as a bulleted list",
+              "explanation": "Unordered Lists is useful when you need to group list items as a bulleted list.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "html_l5",
+          "name": "Images and Alternative Text",
+          "nameAr": "الصور والنص البديل",
+          "xpReward": 15,
+          "introduction": "Learn how to describe an image for users who cannot see it with alt text. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على الصور والنص البديل في HTML. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "<img src=\"cat.png\" alt=\"A cat\">",
+          "keyTakeaway": "Use alt correctly when you need to describe an image for users who cannot see it with alt text.",
+          "keyTakeawayAr": "تذكّر أن الصور والنص البديل تساعدك على بناء صفحات ويب واضحة وسهلة الاستخدام.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "html_l5_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this task: describe an image for users who cannot see it with alt text?",
+              "code": null,
+              "options": [
+                "alt",
+                "<p>",
+                "<h1>",
+                "href"
+              ],
+              "correctAnswer": "alt",
+              "explanation": "The example uses alt as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 2
+            },
+            {
+              "id": "html_l5_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to describe an image for users who cannot see it with alt text:",
+              "code": "<img src=\"cat.png\" ____=\"A cat\">",
+              "options": [],
+              "correctAnswer": "alt",
+              "explanation": "alt is the syntax needed to describe an image for users who cannot see it with alt text.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 2
+            },
+            {
+              "id": "html_l5_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "<img src=\"cat.png\" alt=\"A cat\">",
+              "options": [
+                "An image with alternative text “A cat”",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "An image with alternative text “A cat”",
+              "explanation": "The example demonstrates how to describe an image for users who cannot see it with alt text. Result: An image with alternative text “A cat”.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 2
+            },
+            {
+              "id": "html_l5_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example uses alt to describe an image for users who cannot see it with alt text.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. alt is used here to describe an image for users who cannot see it with alt text.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 2
+            },
+            {
+              "id": "html_l5_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of images and alternative text?",
+              "code": null,
+              "options": [
+                "describe an image for users who cannot see it with alt text",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "describe an image for users who cannot see it with alt text",
+              "explanation": "Images and Alternative Text is useful when you need to describe an image for users who cannot see it with alt text.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 2
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "html_checkpoint2",
+        "name": "Links and Media Checkpoint",
+        "questions": [
+          {
+            "id": "html_cp2_q1",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Unordered Lists” designed to help with?",
+            "code": null,
+            "options": [
+              "group list items as a bulleted list",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "group list items as a bulleted list",
+            "explanation": "The lesson introduces how to group list items as a bulleted list.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 2
+          },
+          {
+            "id": "html_cp2_q2",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Images and Alternative Text” designed to help with?",
+            "code": null,
+            "options": [
+              "describe an image for users who cannot see it with alt text",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "describe an image for users who cannot see it with alt text",
+            "explanation": "The lesson introduces how to describe an image for users who cannot see it with alt text.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 2
+          },
+          {
+            "id": "html_cp2_q3",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Unordered Lists” designed to help with?",
+            "code": null,
+            "options": [
+              "group list items as a bulleted list",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "group list items as a bulleted list",
+            "explanation": "The lesson introduces how to group list items as a bulleted list.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 2
+          }
+        ],
+        "xpReward": 25,
+        "isCompleted": false
+      }
+    },
+    {
+      "id": "html_unit3",
+      "name": "Forms and Semantics",
+      "nameAr": "النماذج والعناصر الدلالية",
+      "description": "Build useful form controls and identify semantic page regions.",
+      "descriptionAr": "تعرّف على النماذج والعناصر الدلالية من خلال أمثلة قصيرة وتدريبات متدرجة.",
+      "requiredCrowns": 5,
+      "lessons": [
+        {
+          "id": "html_l6",
+          "name": "Email Form Controls",
+          "nameAr": "حقول البريد الإلكتروني",
+          "xpReward": 20,
+          "introduction": "Learn how to request an email address with an email input control. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على حقول البريد الإلكتروني في HTML. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "<label for=\"email\">Email</label><input id=\"email\" type=\"email\">",
+          "keyTakeaway": "Use type=\"email\" correctly when you need to request an email address with an email input control.",
+          "keyTakeawayAr": "تذكّر أن حقول البريد الإلكتروني تساعدك على بناء صفحات ويب واضحة وسهلة الاستخدام.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "html_l6_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this task: request an email address with an email input control?",
+              "code": null,
+              "options": [
+                "type=\"email\"",
+                "<p>",
+                "<h1>",
+                "href"
+              ],
+              "correctAnswer": "type=\"email\"",
+              "explanation": "The example uses type=\"email\" as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 3
+            },
+            {
+              "id": "html_l6_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to request an email address with an email input control:",
+              "code": "<label for=\"email\">Email</label><input id=\"email\" ____>",
+              "options": [],
+              "correctAnswer": "type=\"email\"",
+              "explanation": "type=\"email\" is the syntax needed to request an email address with an email input control.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 3
+            },
+            {
+              "id": "html_l6_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "<label for=\"email\">Email</label><input id=\"email\" type=\"email\">",
+              "options": [
+                "A labeled email input field",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "A labeled email input field",
+              "explanation": "The example demonstrates how to request an email address with an email input control. Result: A labeled email input field.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 3
+            },
+            {
+              "id": "html_l6_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example does not use type=\"email\" to request an email address with an email input control.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "False. type=\"email\" is used here to request an email address with an email input control.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 3
+            },
+            {
+              "id": "html_l6_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of email form controls?",
+              "code": null,
+              "options": [
+                "request an email address with an email input control",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "request an email address with an email input control",
+              "explanation": "Email Form Controls is useful when you need to request an email address with an email input control.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 3
+            }
+          ]
+        },
+        {
+          "id": "html_l7",
+          "name": "Semantic Main Content",
+          "nameAr": "المحتوى الدلالي الرئيسي",
+          "xpReward": 20,
+          "introduction": "Learn how to identify the primary content area with the main element. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على المحتوى الدلالي الرئيسي في HTML. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "<main><article><h2>News</h2></article></main>",
+          "keyTakeaway": "Use <main> correctly when you need to identify the primary content area with the main element.",
+          "keyTakeawayAr": "تذكّر أن المحتوى الدلالي الرئيسي تساعدك على بناء صفحات ويب واضحة وسهلة الاستخدام.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "html_l7_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this task: identify the primary content area with the main element?",
+              "code": null,
+              "options": [
+                "<main>",
+                "<p>",
+                "<h1>",
+                "href"
+              ],
+              "correctAnswer": "<main>",
+              "explanation": "The example uses <main> as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 3
+            },
+            {
+              "id": "html_l7_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to identify the primary content area with the main element:",
+              "code": "____<article><h2>News</h2></article></main>",
+              "options": [],
+              "correctAnswer": "<main>",
+              "explanation": "<main> is the syntax needed to identify the primary content area with the main element.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 3
+            },
+            {
+              "id": "html_l7_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "<main><article><h2>News</h2></article></main>",
+              "options": [
+                "A main content region containing a News article",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "A main content region containing a News article",
+              "explanation": "The example demonstrates how to identify the primary content area with the main element. Result: A main content region containing a News article.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 3
+            },
+            {
+              "id": "html_l7_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example uses <main> to identify the primary content area with the main element.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. <main> is used here to identify the primary content area with the main element.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 3
+            },
+            {
+              "id": "html_l7_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of semantic main content?",
+              "code": null,
+              "options": [
+                "identify the primary content area with the main element",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "identify the primary content area with the main element",
+              "explanation": "Semantic Main Content is useful when you need to identify the primary content area with the main element.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 3
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "html_checkpoint3",
+        "name": "Forms and Semantics Checkpoint",
+        "questions": [
+          {
+            "id": "html_cp3_q1",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Email Form Controls” designed to help with?",
+            "code": null,
+            "options": [
+              "request an email address with an email input control",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "request an email address with an email input control",
+            "explanation": "The lesson introduces how to request an email address with an email input control.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 3
+          },
+          {
+            "id": "html_cp3_q2",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Semantic Main Content” designed to help with?",
+            "code": null,
+            "options": [
+              "identify the primary content area with the main element",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "identify the primary content area with the main element",
+            "explanation": "The lesson introduces how to identify the primary content area with the main element.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 3
+          },
+          {
+            "id": "html_cp3_q3",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Email Form Controls” designed to help with?",
+            "code": null,
+            "options": [
+              "request an email address with an email input control",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "request an email address with an email input control",
+            "explanation": "The lesson introduces how to request an email address with an email input control.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 3
+          }
+        ],
+        "xpReward": 30,
+        "isCompleted": false
+      }
+    }
+  ]
+}

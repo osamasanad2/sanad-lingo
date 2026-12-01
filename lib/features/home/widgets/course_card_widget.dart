@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../config/theme/app_colors.dart';
 import '../../../core/constants/app_constants.dart';
+import '../../../core/theme/app_localizations.dart';
 import '../../../core/utils/helpers.dart';
 import '../../../models/course_model.dart';
 
@@ -27,6 +28,9 @@ class CourseCardWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final languageColor = _getLanguageColor(course.color);
+    final localizations = AppLocalizations.of(context);
+
     return GestureDetector(
       onTap: onTap,
       child: AnimatedContainer(
@@ -35,20 +39,18 @@ class CourseCardWidget extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: isSelected
-              ? _getLanguageColor(course.id).withOpacity(0.1)
+              ? languageColor.withValues(alpha: 0.1)
               : AppColors.cardLight,
           borderRadius: BorderRadius.circular(AppConstants.cardBorderRadius),
           border: Border.all(
-            color: isSelected
-                ? _getLanguageColor(course.id)
-                : AppColors.borderLight,
+            color: isSelected ? languageColor : AppColors.borderLight,
             width: isSelected ? 2 : 1,
           ),
           boxShadow: [
             BoxShadow(
               color: isSelected
-                  ? _getLanguageColor(course.id).withOpacity(0.2)
-                  : Colors.black.withOpacity(0.05),
+                  ? languageColor.withValues(alpha: 0.2)
+                  : Colors.black.withValues(alpha: 0.05),
               blurRadius: isSelected ? 12 : 8,
               offset: const Offset(0, 2),
             ),
@@ -63,7 +65,7 @@ class CourseCardWidget extends StatelessWidget {
                   width: 44,
                   height: 44,
                   decoration: BoxDecoration(
-                    color: _getLanguageColor(course.id).withOpacity(0.15),
+                    color: languageColor.withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Center(
@@ -101,13 +103,25 @@ class CourseCardWidget extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 14),
+            Text(
+              localizations.translate(
+                'course_lessons',
+                params: {'count': course.totalLessons.toString()},
+              ),
+              style: GoogleFonts.nunito(
+                fontSize: 12,
+                fontWeight: FontWeight.w700,
+                color: AppColors.textSecondaryLight,
+              ),
+            ),
+            const SizedBox(height: 8),
             ClipRRect(
               borderRadius: BorderRadius.circular(4),
               child: LinearProgressIndicator(
                 value: progress,
                 backgroundColor: AppColors.dividerLight,
                 valueColor: AlwaysStoppedAnimation<Color>(
-                  _getLanguageColor(course.id),
+                  languageColor,
                 ),
                 minHeight: 6,
               ),
@@ -156,30 +170,16 @@ class CourseCardWidget extends StatelessWidget {
     );
   }
 
-  Color _getLanguageColor(String languageCode) {
-    switch (languageCode) {
-      case 'python':
-        return AppColors.python;
-      case 'javascript':
-        return AppColors.javascript;
-      case 'java':
-        return AppColors.java;
-      case 'cpp':
-        return AppColors.cpp;
-      case 'rust':
-        return AppColors.rust;
-      case 'swift':
-        return AppColors.swift;
-      case 'go':
-        return AppColors.go;
-      case 'typescript':
-        return AppColors.typescript;
-      default:
-        return AppColors.primary;
+  Color _getLanguageColor(String hexColor) {
+    final normalizedColor =
+        hexColor.startsWith('#') ? hexColor.substring(1) : hexColor;
+    if (normalizedColor.length != 6) {
+      return AppColors.primary;
     }
+    final colorValue = int.tryParse(normalizedColor, radix: 16);
+    if (colorValue == null) return AppColors.primary;
+    return Color(0xFF000000 | colorValue);
   }
-
-
 
   String _getCategoryLabel(dynamic category) {
     return category.toString().split('.').last.toUpperCase();

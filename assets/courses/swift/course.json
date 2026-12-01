@@ -1,0 +1,839 @@
+{
+  "id": "swift",
+  "name": "Swift",
+  "description": "Build confident Swift foundations for Apple platforms through short, practical coding missions.",
+  "icon": "swift",
+  "color": "#FA7343",
+  "category": "mobile",
+  "difficulty": "beginner",
+  "totalLessons": 7,
+  "totalXP": 175,
+  "skills": [
+    "print",
+    "constants",
+    "types",
+    "optionals",
+    "conditions",
+    "loops",
+    "functions",
+    "arrays",
+    "dictionaries"
+  ],
+  "units": [
+    {
+      "id": "swift_unit1",
+      "name": "Foundations",
+      "nameAr": "الأساسيات",
+      "description": "Learn to display values, store them, and reason about Swift types.",
+      "descriptionAr": "تعلم عرض القيم وتخزينها وفهم أنواع البيانات في Swift.",
+      "requiredCrowns": 0,
+      "lessons": [
+        {
+          "id": "swift_l1",
+          "name": "Printing and Strings",
+          "nameAr": "الطباعة والنصوص",
+          "xpReward": 10,
+          "introduction": "Use print to show a value. Swift string interpolation inserts a value into text with parentheses preceded by a backslash.",
+          "introductionAr": "استخدم print لعرض قيمة، وأدرج القيم داخل النصوص باستيفاء السلاسل باستخدام \\(value).",
+          "exampleCode": "let learner = \"Mina\"\nprint(\"Hello, \\(learner)!\")",
+          "keyTakeaway": "print displays a value, and \\(value) interpolates a value inside a string.",
+          "keyTakeawayAr": "تعرض print قيمة، ويُدرج \\(value) قيمةً داخل سلسلة نصية.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "swift_q1_1",
+              "type": "multipleChoice",
+              "questionText": "Which statement prints text in Swift?",
+              "code": null,
+              "options": [
+                "print(\"Hello\")",
+                "echo \"Hello\"",
+                "console.log(\"Hello\")",
+                "System.out.println(\"Hello\")"
+              ],
+              "correctAnswer": "print(\"Hello\")",
+              "explanation": "Swift uses the print function to write a value to the console.",
+              "hint": "Choose the standard console-output function.",
+              "difficulty": 1
+            },
+            {
+              "id": "swift_q1_2",
+              "type": "outputPrediction",
+              "questionText": "What is printed?",
+              "code": "let learner = \"Mina\"\nprint(\"Hello, \\(learner)!\")",
+              "options": [
+                "Hello, Mina!",
+                "Hello, \\(learner)!",
+                "Mina, Hello!",
+                "Error"
+              ],
+              "correctAnswer": "Hello, Mina!",
+              "explanation": "String interpolation replaces \\(learner) with Mina.",
+              "hint": "Substitute the value of learner.",
+              "difficulty": 2
+            },
+            {
+              "id": "swift_q1_3",
+              "type": "fillInBlank",
+              "questionText": "Complete the output statement:",
+              "code": "____(\"Ready\")",
+              "options": [],
+              "correctAnswer": "print",
+              "explanation": "print is Swift’s standard function for displaying a value.",
+              "hint": "Use the console output function.",
+              "difficulty": 1
+            },
+            {
+              "id": "swift_q1_4",
+              "type": "trueFalse",
+              "questionText": "Swift print adds a line break after the value by default.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "print writes a newline after its output by default.",
+              "hint": "Think about what happens between two print calls.",
+              "difficulty": 1
+            },
+            {
+              "id": "swift_q1_5",
+              "type": "multipleChoice",
+              "questionText": "Which syntax interpolates a variable named score into a Swift string?",
+              "code": null,
+              "options": [
+                "\\(score)",
+                "${score}",
+                "%score%",
+                "+score"
+              ],
+              "correctAnswer": "\\(score)",
+              "explanation": "Swift interpolation places the expression inside parentheses after a backslash.",
+              "hint": "Look for a backslash immediately before parentheses.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "swift_l2",
+          "name": "Constants and Variables",
+          "nameAr": "الثوابت والمتغيرات",
+          "xpReward": 10,
+          "introduction": "Choose let for a value that will not be reassigned and var for one that changes. Swift can infer a type from the initial value.",
+          "introductionAr": "استخدم let للقيمة التي لا يعاد إسنادها وvar للقيمة المتغيرة. تستطيع Swift استنتاج النوع من القيمة الأولى.",
+          "exampleCode": "let course = \"Swift\"\nvar completed = 1\ncompleted += 1",
+          "keyTakeaway": "let bindings cannot be reassigned; var bindings can be updated.",
+          "keyTakeawayAr": "لا يمكن إعادة إسناد قيمة let، بينما يمكن تحديث قيمة var.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "swift_q2_1",
+              "type": "multipleChoice",
+              "questionText": "Which keyword declares a value that cannot be reassigned?",
+              "code": null,
+              "options": [
+                "let",
+                "var",
+                "set",
+                "const"
+              ],
+              "correctAnswer": "let",
+              "explanation": "let creates a constant binding.",
+              "hint": "Choose the keyword used for a constant.",
+              "difficulty": 1
+            },
+            {
+              "id": "swift_q2_2",
+              "type": "outputPrediction",
+              "questionText": "What is printed?",
+              "code": "var points = 4\npoints += 2\nprint(points)",
+              "options": [
+                "6",
+                "4",
+                "2",
+                "Error"
+              ],
+              "correctAnswer": "6",
+              "explanation": "The variable starts at 4 and is increased by 2.",
+              "hint": "Follow the update to points.",
+              "difficulty": 1
+            },
+            {
+              "id": "swift_q2_3",
+              "type": "fillInBlank",
+              "questionText": "Complete a variable declaration that can change:",
+              "code": "____ score = 10",
+              "options": [],
+              "correctAnswer": "var",
+              "explanation": "var declares a mutable variable.",
+              "hint": "Use the keyword for a value that can vary.",
+              "difficulty": 1
+            },
+            {
+              "id": "swift_q2_4",
+              "type": "trueFalse",
+              "questionText": "A value declared with let can later be assigned a different value.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "let creates a binding that cannot be reassigned.",
+              "hint": "Compare let with var.",
+              "difficulty": 1
+            },
+            {
+              "id": "swift_q2_5",
+              "type": "multipleChoice",
+              "questionText": "What type does Swift infer for `let count = 3`?",
+              "code": null,
+              "options": [
+                "Int",
+                "String",
+                "Bool",
+                "Double"
+              ],
+              "correctAnswer": "Int",
+              "explanation": "An integer literal such as 3 is inferred as Int.",
+              "hint": "The value has no decimal point.",
+              "difficulty": 1
+            }
+          ]
+        },
+        {
+          "id": "swift_l3",
+          "name": "Types and Optionals",
+          "nameAr": "الأنواع والقيم الاختيارية",
+          "xpReward": 10,
+          "introduction": "Swift uses explicit types when needed and optionals for values that may be absent. An optional can contain a value or nil.",
+          "introductionAr": "تستخدم Swift الأنواع الصريحة عند الحاجة، وتستخدم القيم الاختيارية للقيم التي قد تكون غائبة؛ ويمكن أن تحتوي قيمة أو nil.",
+          "exampleCode": "let age: Int = 12\nlet nickname: String? = nil",
+          "keyTakeaway": "The ? in a type marks an optional value that may be nil.",
+          "keyTakeawayAr": "تشير ? في النوع إلى قيمة اختيارية قد تكون nil.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "swift_q3_1",
+              "type": "multipleChoice",
+              "questionText": "Which type can represent either a String or no value?",
+              "code": null,
+              "options": [
+                "String?",
+                "String! only",
+                "OptionalStringLiteral",
+                "String[]"
+              ],
+              "correctAnswer": "String?",
+              "explanation": "String? is an optional string and can contain nil.",
+              "hint": "An optional type uses a question mark.",
+              "difficulty": 1
+            },
+            {
+              "id": "swift_q3_2",
+              "type": "outputPrediction",
+              "questionText": "What is printed?",
+              "code": "let first: Int = 3\nlet second = 2\nprint(first + second)",
+              "options": [
+                "5",
+                "32",
+                "3",
+                "Error"
+              ],
+              "correctAnswer": "5",
+              "explanation": "Both operands are Int values, so their sum is 5.",
+              "hint": "Add the two integers.",
+              "difficulty": 1
+            },
+            {
+              "id": "swift_q3_3",
+              "type": "fillInBlank",
+              "questionText": "Complete the integer type annotation:",
+              "code": "let age: ____ = 12",
+              "options": [],
+              "correctAnswer": "Int",
+              "explanation": "Swift spells its integer type Int with a capital I.",
+              "hint": "Use Swift’s standard whole-number type.",
+              "difficulty": 1
+            },
+            {
+              "id": "swift_q3_4",
+              "type": "trueFalse",
+              "questionText": "An optional String can contain nil.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "Optionals represent either a wrapped value or nil.",
+              "hint": "An optional represents a value that may be missing.",
+              "difficulty": 1
+            },
+            {
+              "id": "swift_q3_5",
+              "type": "multipleChoice",
+              "questionText": "Which construct safely unwraps an optional only when it has a value?",
+              "code": null,
+              "options": [
+                "if let",
+                "force cast only",
+                "while var",
+                "guard nil"
+              ],
+              "correctAnswer": "if let",
+              "explanation": "if let performs optional binding and runs the branch when unwrapping succeeds.",
+              "hint": "It combines a condition with a local binding.",
+              "difficulty": 2
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "swift_cp1",
+        "name": "Foundations Checkpoint",
+        "nameAr": "اختبار الأساسيات",
+        "xpReward": 20,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "swift_cp1_1",
+            "type": "outputPrediction",
+            "questionText": "What is printed?",
+            "code": "let learner = \"Lee\"\nprint(\"Hi, \\(learner)\")",
+            "options": [
+              "Hi, Lee",
+              "Hi, \\(learner)",
+              "Lee Hi",
+              "Error"
+            ],
+            "correctAnswer": "Hi, Lee",
+            "explanation": "String interpolation inserts the learner value.",
+            "hint": "Substitute Lee for the interpolation.",
+            "difficulty": 2
+          },
+          {
+            "id": "swift_cp1_2",
+            "type": "multipleChoice",
+            "questionText": "Which declaration can be reassigned?",
+            "code": null,
+            "options": [
+              "var",
+              "let",
+              "type",
+              "case"
+            ],
+            "correctAnswer": "var",
+            "explanation": "var creates a mutable binding.",
+            "hint": "Choose the variable keyword.",
+            "difficulty": 1
+          },
+          {
+            "id": "swift_cp1_3",
+            "type": "trueFalse",
+            "questionText": "An optional value may contain nil.",
+            "code": null,
+            "options": [
+              "True",
+              "False"
+            ],
+            "correctAnswer": "True",
+            "explanation": "Optionals represent a value that may be absent.",
+            "hint": "Think of an optional as a possibly missing value.",
+            "difficulty": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "swift_unit2",
+      "name": "Control Flow",
+      "nameAr": "التحكم في سير البرنامج",
+      "description": "Choose actions with conditions and repeat work with ranges.",
+      "descriptionAr": "اختر الإجراءات بالشروط وكرر العمل باستخدام الحلقات والنطاقات.",
+      "requiredCrowns": 3,
+      "lessons": [
+        {
+          "id": "swift_l4",
+          "name": "Conditions and Switch",
+          "nameAr": "الشروط وعبارة switch",
+          "xpReward": 15,
+          "introduction": "Use if/else to choose a branch and switch to match a value against several cases. Swift switch cases do not fall through by default.",
+          "introductionAr": "استخدم if/else لاختيار مسار وswitch لمطابقة قيمة مع عدة حالات. لا تنتقل حالات switch تلقائيًا إلى الحالة التالية.",
+          "exampleCode": "let score = 82\nif score >= 80 {\n  print(\"Pass\")\n} else {\n  print(\"Retry\")\n}",
+          "keyTakeaway": "A Boolean condition controls which branch runs.",
+          "keyTakeawayAr": "تحدد نتيجة الشرط المنطقي المسار الذي سينفذ.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "swift_q4_1",
+              "type": "multipleChoice",
+              "questionText": "What type does the comparison `score >= 80` produce?",
+              "code": null,
+              "options": [
+                "Bool",
+                "Int",
+                "String",
+                "Optional"
+              ],
+              "correctAnswer": "Bool",
+              "explanation": "A comparison evaluates to true or false, which is a Bool.",
+              "hint": "A condition has a true-or-false result.",
+              "difficulty": 1
+            },
+            {
+              "id": "swift_q4_2",
+              "type": "outputPrediction",
+              "questionText": "What is printed?",
+              "code": "let score = 82\nif score >= 80 { print(\"Pass\") } else { print(\"Retry\") }",
+              "options": [
+                "Pass",
+                "Retry",
+                "82",
+                "Error"
+              ],
+              "correctAnswer": "Pass",
+              "explanation": "82 is greater than or equal to 80, so the if branch runs.",
+              "hint": "Evaluate the comparison first.",
+              "difficulty": 1
+            },
+            {
+              "id": "swift_q4_3",
+              "type": "fillInBlank",
+              "questionText": "Complete the branch keyword:",
+              "code": "if isReady { start() } ____ { wait() }",
+              "options": [],
+              "correctAnswer": "else",
+              "explanation": "else supplies the alternate branch when the if condition is false.",
+              "hint": "This keyword introduces the other path.",
+              "difficulty": 1
+            },
+            {
+              "id": "swift_q4_4",
+              "type": "trueFalse",
+              "questionText": "Both the if and else branches execute during one evaluation.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "Only the branch selected by the condition executes.",
+              "hint": "The branches are alternatives.",
+              "difficulty": 1
+            },
+            {
+              "id": "swift_q4_5",
+              "type": "multipleChoice",
+              "questionText": "What happens when a Swift switch case matches?",
+              "code": null,
+              "options": [
+                "That case runs without implicit fallthrough",
+                "Every later case runs",
+                "The switch always errors",
+                "The first case always runs"
+              ],
+              "correctAnswer": "That case runs without implicit fallthrough",
+              "explanation": "Swift exits the switch after the matching case unless control flow explicitly changes.",
+              "hint": "Swift switch cases do not fall through by default.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "swift_l5",
+          "name": "Loops and Ranges",
+          "nameAr": "الحلقات والنطاقات",
+          "xpReward": 15,
+          "introduction": "A for-in loop visits each element in a sequence. Closed ranges include both ends, while half-open ranges stop before the upper bound.",
+          "introductionAr": "تمر حلقة for-in على عناصر التسلسل. يشمل النطاق المغلق طرفيه، بينما يتوقف النطاق نصف المفتوح قبل الحد الأعلى.",
+          "exampleCode": "for number in 1...3 {\n  print(number)\n}",
+          "keyTakeaway": "The ... range includes its upper bound; ..< excludes it.",
+          "keyTakeawayAr": "يشمل النطاق ... الحد الأعلى، بينما يستثنيه النطاق ..<.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "swift_q5_1",
+              "type": "outputPrediction",
+              "questionText": "Which values are printed?",
+              "code": "for number in 1...3 { print(number) }",
+              "options": [
+                "1 2 3",
+                "1 2",
+                "0 1 2 3",
+                "3"
+              ],
+              "correctAnswer": "1 2 3",
+              "explanation": "The closed range 1...3 includes 1, 2, and 3.",
+              "hint": "The three dots make this a closed range.",
+              "difficulty": 1
+            },
+            {
+              "id": "swift_q5_2",
+              "type": "multipleChoice",
+              "questionText": "What values does `1..<4` contain?",
+              "code": null,
+              "options": [
+                "1, 2, and 3",
+                "1, 2, 3, and 4",
+                "0, 1, 2, and 3",
+                "4 only"
+              ],
+              "correctAnswer": "1, 2, and 3",
+              "explanation": "The half-open range includes its lower bound and excludes 4.",
+              "hint": "The two dots and less-than sign exclude the upper bound.",
+              "difficulty": 1
+            },
+            {
+              "id": "swift_q5_3",
+              "type": "fillInBlank",
+              "questionText": "Complete the loop that visits each item:",
+              "code": "for item ____ items { print(item) }",
+              "options": [],
+              "correctAnswer": "in",
+              "explanation": "Swift for-in loops use in between the loop variable and sequence.",
+              "hint": "The keyword connects the item variable to its sequence.",
+              "difficulty": 1
+            },
+            {
+              "id": "swift_q5_4",
+              "type": "trueFalse",
+              "questionText": "The closed range `2...5` includes 5.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "A closed range includes both its lower and upper bounds.",
+              "hint": "Closed ranges include both endpoints.",
+              "difficulty": 1
+            },
+            {
+              "id": "swift_q5_5",
+              "type": "outputPrediction",
+              "questionText": "How many times does this loop print?",
+              "code": "for _ in 0..<3 { print(\"Hi\") }",
+              "options": [
+                "3",
+                "2",
+                "4",
+                "0"
+              ],
+              "correctAnswer": "3",
+              "explanation": "The loop visits 0, 1, and 2, then stops before 3.",
+              "hint": "The half-open range excludes its upper bound.",
+              "difficulty": 1
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "swift_cp2",
+        "name": "Control Flow Checkpoint",
+        "nameAr": "اختبار التحكم في سير البرنامج",
+        "xpReward": 25,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "swift_cp2_1",
+            "type": "outputPrediction",
+            "questionText": "What is printed?",
+            "code": "let score = 5\nif score >= 5 { print(\"Ready\") } else { print(\"Wait\") }",
+            "options": [
+              "Ready",
+              "Wait",
+              "5",
+              "Error"
+            ],
+            "correctAnswer": "Ready",
+            "explanation": "The value 5 meets the condition score >= 5.",
+            "hint": "Evaluate the condition.",
+            "difficulty": 2
+          },
+          {
+            "id": "swift_cp2_2",
+            "type": "outputPrediction",
+            "questionText": "How many values are visited?",
+            "code": "for _ in 1..<4 { print(\"x\") }",
+            "options": [
+              "3",
+              "4",
+              "2",
+              "1"
+            ],
+            "correctAnswer": "3",
+            "explanation": "The range 1..<4 includes 1, 2, and 3.",
+            "hint": "The upper bound is excluded.",
+            "difficulty": 2
+          },
+          {
+            "id": "swift_cp2_3",
+            "type": "multipleChoice",
+            "questionText": "Which branch runs when an if condition is false?",
+            "code": null,
+            "options": [
+              "else",
+              "then",
+              "case",
+              "repeat"
+            ],
+            "correctAnswer": "else",
+            "explanation": "else provides the alternate branch.",
+            "hint": "It names the alternative path.",
+            "difficulty": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "swift_unit3",
+      "name": "Reusable Code",
+      "nameAr": "الشيفرة القابلة لإعادة الاستخدام",
+      "description": "Build functions and organize related values into collections.",
+      "descriptionAr": "أنشئ الدوال ونظّم القيم المرتبطة في مجموعات.",
+      "requiredCrowns": 5,
+      "lessons": [
+        {
+          "id": "swift_l7",
+          "name": "Functions",
+          "nameAr": "الدوال",
+          "xpReward": 20,
+          "introduction": "Functions package reusable work. Parameters describe inputs, and an arrow introduces a return type.",
+          "introductionAr": "تجمع الدوال تعليمات قابلة لإعادة الاستخدام. تصف المعاملات المدخلات وتشير السهم إلى نوع القيمة المعادة.",
+          "exampleCode": "func double(_ value: Int) -> Int {\n  return value * 2\n}\nprint(double(4))",
+          "keyTakeaway": "Use -> to declare a function return type and return to send back a value.",
+          "keyTakeawayAr": "استخدم -> لإعلان نوع الإرجاع وreturn لإرسال القيمة من الدالة.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "swift_q6_1",
+              "type": "multipleChoice",
+              "questionText": "Which keyword sends a value back from a Swift function?",
+              "code": null,
+              "options": [
+                "return",
+                "yield",
+                "send",
+                "break"
+              ],
+              "correctAnswer": "return",
+              "explanation": "return exits the function and provides its result.",
+              "hint": "It appears before the value being sent back.",
+              "difficulty": 1
+            },
+            {
+              "id": "swift_q6_2",
+              "type": "outputPrediction",
+              "questionText": "What is printed?",
+              "code": "func double(_ value: Int) -> Int { return value * 2 }\nprint(double(4))",
+              "options": [
+                "8",
+                "6",
+                "4",
+                "2"
+              ],
+              "correctAnswer": "8",
+              "explanation": "double multiplies its input, 4, by 2.",
+              "hint": "Substitute 4 for value.",
+              "difficulty": 1
+            },
+            {
+              "id": "swift_q6_3",
+              "type": "fillInBlank",
+              "questionText": "Complete the function return type marker:",
+              "code": "func add(_ a: Int, _ b: Int) ____ Int { return a + b }",
+              "options": [],
+              "correctAnswer": "->",
+              "explanation": "Swift uses an arrow before a function’s return type.",
+              "hint": "It consists of a hyphen followed by a greater-than sign.",
+              "difficulty": 1
+            },
+            {
+              "id": "swift_q6_4",
+              "type": "trueFalse",
+              "questionText": "A function declared with return type Void returns no meaningful value.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "Void is used for a function that does not return a value.",
+              "hint": "Void describes the absence of a return value.",
+              "difficulty": 1
+            },
+            {
+              "id": "swift_q6_5",
+              "type": "multipleChoice",
+              "questionText": "In `func greet(name: String)`, what is `name`?",
+              "code": null,
+              "options": [
+                "A parameter",
+                "A return type",
+                "A loop",
+                "A module"
+              ],
+              "correctAnswer": "A parameter",
+              "explanation": "A parameter is an input declared in the function signature.",
+              "hint": "The caller supplies its value when calling the function.",
+              "difficulty": 1
+            }
+          ]
+        },
+        {
+          "id": "swift_l8",
+          "name": "Arrays and Dictionaries",
+          "nameAr": "المصفوفات والقواميس",
+          "xpReward": 20,
+          "introduction": "Arrays store ordered values, while dictionaries map keys to values. Swift collection indexes begin at zero, and arrays can be changed when declared with var.",
+          "introductionAr": "تخزن المصفوفات قيمًا مرتبة، بينما تربط القواميس المفاتيح بالقيم. تبدأ الفهارس من صفر ويمكن تعديل المصفوفة المعلنة بـ var.",
+          "exampleCode": "var scores = [8, 10, 7]\nscores.append(12)\nprint(scores[0])",
+          "keyTakeaway": "Use append to add an array element and a key to retrieve a dictionary value.",
+          "keyTakeawayAr": "استخدم append لإضافة عنصر إلى المصفوفة والمفتاح لاسترجاع قيمة من القاموس.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "swift_q7_1",
+              "type": "outputPrediction",
+              "questionText": "What is printed?",
+              "code": "let scores = [8, 10, 7]\nprint(scores[0])",
+              "options": [
+                "8",
+                "10",
+                "7",
+                "0"
+              ],
+              "correctAnswer": "8",
+              "explanation": "Index 0 refers to the first array element.",
+              "hint": "Swift collection indexes start at zero.",
+              "difficulty": 1
+            },
+            {
+              "id": "swift_q7_2",
+              "type": "multipleChoice",
+              "questionText": "Which method appends an element to an array?",
+              "code": null,
+              "options": [
+                "append",
+                "insertEnd",
+                "pushBack",
+                "addLast"
+              ],
+              "correctAnswer": "append",
+              "explanation": "append adds a new element at the end of an array.",
+              "hint": "Choose the method whose name describes adding to the end.",
+              "difficulty": 1
+            },
+            {
+              "id": "swift_q7_3",
+              "type": "fillInBlank",
+              "questionText": "Complete the property that returns the number of array elements:",
+              "code": "let numberOfScores = scores.____",
+              "options": [],
+              "correctAnswer": "count",
+              "explanation": "Swift collections expose their number of elements through count.",
+              "hint": "This property counts the elements.",
+              "difficulty": 1
+            },
+            {
+              "id": "swift_q7_4",
+              "type": "trueFalse",
+              "questionText": "The first element of a Swift array is at index zero.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "Swift arrays use zero-based indexing.",
+              "hint": "The first offset is zero.",
+              "difficulty": 1
+            },
+            {
+              "id": "swift_q7_5",
+              "type": "outputPrediction",
+              "questionText": "What value does scores.count produce?",
+              "code": "let scores = [4, 6, 9]\nprint(scores.count)",
+              "options": [
+                "3",
+                "2",
+                "4",
+                "9"
+              ],
+              "correctAnswer": "3",
+              "explanation": "The array contains three values.",
+              "hint": "Count the elements in the array.",
+              "difficulty": 1
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "swift_cp3",
+        "name": "Reusable Code Checkpoint",
+        "nameAr": "اختبار الشيفرة القابلة لإعادة الاستخدام",
+        "xpReward": 30,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "swift_cp3_1",
+            "type": "outputPrediction",
+            "questionText": "What is printed?",
+            "code": "func timesFour(_ value: Int) -> Int { value * 4 }\nprint(timesFour(3))",
+            "options": [
+              "12",
+              "7",
+              "4",
+              "3"
+            ],
+            "correctAnswer": "12",
+            "explanation": "The function returns 3 multiplied by 4.",
+            "hint": "Substitute 3 for value.",
+            "difficulty": 2
+          },
+          {
+            "id": "swift_cp3_2",
+            "type": "outputPrediction",
+            "questionText": "What is printed?",
+            "code": "let points = [6, 10, 14]\nprint(points[1])",
+            "options": [
+              "10",
+              "6",
+              "14",
+              "1"
+            ],
+            "correctAnswer": "10",
+            "explanation": "The second array element is stored at index 1.",
+            "hint": "Indexes begin at zero.",
+            "difficulty": 2
+          },
+          {
+            "id": "swift_cp3_3",
+            "type": "multipleChoice",
+            "questionText": "Which collection stores key-value pairs?",
+            "code": null,
+            "options": [
+              "Dictionary",
+              "Array",
+              "Range",
+              "Tuple"
+            ],
+            "correctAnswer": "Dictionary",
+            "explanation": "Dictionary maps keys to values.",
+            "hint": "It is named for looking up a value by a key.",
+            "difficulty": 2
+          }
+        ]
+      }
+    }
+  ]
+}

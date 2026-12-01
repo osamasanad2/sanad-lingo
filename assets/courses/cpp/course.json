@@ -1,0 +1,836 @@
+{
+  "id": "cpp",
+  "name": "C++",
+  "description": "Build a practical C++ foundation with short programming missions.",
+  "icon": "cpp",
+  "color": "#00599C",
+  "category": "systems",
+  "difficulty": "beginner",
+  "totalLessons": 7,
+  "totalXP": 175,
+  "skills": [
+    "cout",
+    "variables",
+    "types",
+    "conditions",
+    "loops",
+    "functions",
+    "vectors"
+  ],
+  "units": [
+    {
+      "id": "cpp_unit1",
+      "name": "First Steps",
+      "nameAr": "الخطوات الأولى",
+      "description": "Display output, declare values, and work with numeric types.",
+      "descriptionAr": "تعرّف على الخطوات الأولى من خلال أمثلة قصيرة وتدريبات متدرجة.",
+      "requiredCrowns": 0,
+      "lessons": [
+        {
+          "id": "cpp_l1",
+          "name": "Console Output",
+          "nameAr": "عرض النصوص",
+          "xpReward": 10,
+          "introduction": "Learn how to send text to the console. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على عرض النصوص في C++. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "cout << \"Hello, learner!\";",
+          "keyTakeaway": "Use cout correctly when you need to send text to the console.",
+          "keyTakeawayAr": "تذكّر أن عرض النصوص تساعدك على كتابة برامج واضحة ويمكن تطويرها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "cpp_l1_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this lesson: send text to the console?",
+              "code": null,
+              "options": [
+                "cout",
+                "int",
+                "double",
+                "if"
+              ],
+              "correctAnswer": "cout",
+              "explanation": "The example uses cout as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 1
+            },
+            {
+              "id": "cpp_l1_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to send text to the console:",
+              "code": "____ << \"Hello, learner!\";",
+              "options": [],
+              "correctAnswer": "cout",
+              "explanation": "cout is the syntax needed to send text to the console.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 1
+            },
+            {
+              "id": "cpp_l1_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "cout << \"Hello, learner!\";",
+              "options": [
+                "Hello, learner!",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "Hello, learner!",
+              "explanation": "The example demonstrates how to send text to the console. Result: Hello, learner!.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 1
+            },
+            {
+              "id": "cpp_l1_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example uses cout to send text to the console.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. cout is used here to send text to the console.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 1
+            },
+            {
+              "id": "cpp_l1_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of console output?",
+              "code": null,
+              "options": [
+                "send text to the console",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "send text to the console",
+              "explanation": "Console Output is useful when you need to send text to the console.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 1
+            }
+          ]
+        },
+        {
+          "id": "cpp_l2",
+          "name": "Integer Variables",
+          "nameAr": "المتغيرات الصحيحة",
+          "xpReward": 10,
+          "introduction": "Learn how to declare and print a whole-number variable. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على المتغيرات الصحيحة في C++. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "int score = 8;\ncout << score;",
+          "keyTakeaway": "Use int correctly when you need to declare and print a whole-number variable.",
+          "keyTakeawayAr": "تذكّر أن المتغيرات الصحيحة تساعدك على كتابة برامج واضحة ويمكن تطويرها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "cpp_l2_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this lesson: declare and print a whole-number variable?",
+              "code": null,
+              "options": [
+                "int",
+                "cout",
+                "double",
+                "if"
+              ],
+              "correctAnswer": "int",
+              "explanation": "The example uses int as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 1
+            },
+            {
+              "id": "cpp_l2_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to declare and print a whole-number variable:",
+              "code": "____ score = 8;\ncout << score;",
+              "options": [],
+              "correctAnswer": "int",
+              "explanation": "int is the syntax needed to declare and print a whole-number variable.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 1
+            },
+            {
+              "id": "cpp_l2_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "int score = 8;\ncout << score;",
+              "options": [
+                "8",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "8",
+              "explanation": "The example demonstrates how to declare and print a whole-number variable. Result: 8.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 1
+            },
+            {
+              "id": "cpp_l2_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example does not use int to declare and print a whole-number variable.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "False. int is used here to declare and print a whole-number variable.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 1
+            },
+            {
+              "id": "cpp_l2_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of integer variables?",
+              "code": null,
+              "options": [
+                "declare and print a whole-number variable",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "declare and print a whole-number variable",
+              "explanation": "Integer Variables is useful when you need to declare and print a whole-number variable.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 1
+            }
+          ]
+        },
+        {
+          "id": "cpp_l3",
+          "name": "Decimal Types",
+          "nameAr": "الأعداد العشرية",
+          "xpReward": 10,
+          "introduction": "Learn how to store and calculate decimal values. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على الأعداد العشرية في C++. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "double price = 2.5;\ncout << price * 2;",
+          "keyTakeaway": "Use double correctly when you need to store and calculate decimal values.",
+          "keyTakeawayAr": "تذكّر أن الأعداد العشرية تساعدك على كتابة برامج واضحة ويمكن تطويرها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "cpp_l3_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this lesson: store and calculate decimal values?",
+              "code": null,
+              "options": [
+                "double",
+                "cout",
+                "int",
+                "if"
+              ],
+              "correctAnswer": "double",
+              "explanation": "The example uses double as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 1
+            },
+            {
+              "id": "cpp_l3_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to store and calculate decimal values:",
+              "code": "____ price = 2.5;\ncout << price * 2;",
+              "options": [],
+              "correctAnswer": "double",
+              "explanation": "double is the syntax needed to store and calculate decimal values.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 1
+            },
+            {
+              "id": "cpp_l3_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "double price = 2.5;\ncout << price * 2;",
+              "options": [
+                "5",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "5",
+              "explanation": "The example demonstrates how to store and calculate decimal values. Result: 5.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 1
+            },
+            {
+              "id": "cpp_l3_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example uses double to store and calculate decimal values.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. double is used here to store and calculate decimal values.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 1
+            },
+            {
+              "id": "cpp_l3_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of decimal types?",
+              "code": null,
+              "options": [
+                "store and calculate decimal values",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "store and calculate decimal values",
+              "explanation": "Decimal Types is useful when you need to store and calculate decimal values.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 1
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "cpp_checkpoint1",
+        "name": "First Steps Checkpoint",
+        "questions": [
+          {
+            "id": "cpp_cp1_q1",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Console Output” designed to help with?",
+            "code": null,
+            "options": [
+              "send text to the console",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "send text to the console",
+            "explanation": "The lesson introduces how to send text to the console.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 1
+          },
+          {
+            "id": "cpp_cp1_q2",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Integer Variables” designed to help with?",
+            "code": null,
+            "options": [
+              "declare and print a whole-number variable",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "declare and print a whole-number variable",
+            "explanation": "The lesson introduces how to declare and print a whole-number variable.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 1
+          },
+          {
+            "id": "cpp_cp1_q3",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Decimal Types” designed to help with?",
+            "code": null,
+            "options": [
+              "store and calculate decimal values",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "store and calculate decimal values",
+            "explanation": "The lesson introduces how to store and calculate decimal values.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 1
+          }
+        ],
+        "xpReward": 20,
+        "isCompleted": false
+      }
+    },
+    {
+      "id": "cpp_unit2",
+      "name": "Control Flow",
+      "nameAr": "تدفق التحكم",
+      "description": "Choose branches and repeat instructions with control structures.",
+      "descriptionAr": "تعرّف على تدفق التحكم من خلال أمثلة قصيرة وتدريبات متدرجة.",
+      "requiredCrowns": 3,
+      "lessons": [
+        {
+          "id": "cpp_l4",
+          "name": "Conditional Branches",
+          "nameAr": "الشروط",
+          "xpReward": 15,
+          "introduction": "Learn how to run a branch when a condition is true. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على الشروط في C++. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "int score = 8;\nif (score >= 10) { cout << \"Pass\"; } else { cout << \"Keep going\"; }",
+          "keyTakeaway": "Use if correctly when you need to run a branch when a condition is true.",
+          "keyTakeawayAr": "تذكّر أن الشروط تساعدك على كتابة برامج واضحة ويمكن تطويرها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "cpp_l4_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this lesson: run a branch when a condition is true?",
+              "code": null,
+              "options": [
+                "if",
+                "cout",
+                "int",
+                "double"
+              ],
+              "correctAnswer": "if",
+              "explanation": "The example uses if as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 2
+            },
+            {
+              "id": "cpp_l4_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to run a branch when a condition is true:",
+              "code": "int score = 8;\n____ (score >= 10) { cout << \"Pass\"; } else { cout << \"Keep going\"; }",
+              "options": [],
+              "correctAnswer": "if",
+              "explanation": "if is the syntax needed to run a branch when a condition is true.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 2
+            },
+            {
+              "id": "cpp_l4_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "int score = 8;\nif (score >= 10) { cout << \"Pass\"; } else { cout << \"Keep going\"; }",
+              "options": [
+                "Keep going",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "Keep going",
+              "explanation": "The example demonstrates how to run a branch when a condition is true. Result: Keep going.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 2
+            },
+            {
+              "id": "cpp_l4_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example does not use if to run a branch when a condition is true.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "False. if is used here to run a branch when a condition is true.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 2
+            },
+            {
+              "id": "cpp_l4_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of conditional branches?",
+              "code": null,
+              "options": [
+                "run a branch when a condition is true",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "run a branch when a condition is true",
+              "explanation": "Conditional Branches is useful when you need to run a branch when a condition is true.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "cpp_l5",
+          "name": "For Loops",
+          "nameAr": "حلقات التكرار",
+          "xpReward": 15,
+          "introduction": "Learn how to repeat a statement for a counted sequence. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على حلقات التكرار في C++. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "for (int i = 1; i <= 3; i++) { cout << i; }",
+          "keyTakeaway": "Use for correctly when you need to repeat a statement for a counted sequence.",
+          "keyTakeawayAr": "تذكّر أن حلقات التكرار تساعدك على كتابة برامج واضحة ويمكن تطويرها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "cpp_l5_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this lesson: repeat a statement for a counted sequence?",
+              "code": null,
+              "options": [
+                "for",
+                "cout",
+                "int",
+                "double"
+              ],
+              "correctAnswer": "for",
+              "explanation": "The example uses for as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 2
+            },
+            {
+              "id": "cpp_l5_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to repeat a statement for a counted sequence:",
+              "code": "____ (int i = 1; i <= 3; i++) { cout << i; }",
+              "options": [],
+              "correctAnswer": "for",
+              "explanation": "for is the syntax needed to repeat a statement for a counted sequence.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 2
+            },
+            {
+              "id": "cpp_l5_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "for (int i = 1; i <= 3; i++) { cout << i; }",
+              "options": [
+                "123",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "123",
+              "explanation": "The example demonstrates how to repeat a statement for a counted sequence. Result: 123.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 2
+            },
+            {
+              "id": "cpp_l5_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example uses for to repeat a statement for a counted sequence.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. for is used here to repeat a statement for a counted sequence.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 2
+            },
+            {
+              "id": "cpp_l5_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of for loops?",
+              "code": null,
+              "options": [
+                "repeat a statement for a counted sequence",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "repeat a statement for a counted sequence",
+              "explanation": "For Loops is useful when you need to repeat a statement for a counted sequence.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 2
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "cpp_checkpoint2",
+        "name": "Control Flow Checkpoint",
+        "questions": [
+          {
+            "id": "cpp_cp2_q1",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Conditional Branches” designed to help with?",
+            "code": null,
+            "options": [
+              "run a branch when a condition is true",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "run a branch when a condition is true",
+            "explanation": "The lesson introduces how to run a branch when a condition is true.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 2
+          },
+          {
+            "id": "cpp_cp2_q2",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “For Loops” designed to help with?",
+            "code": null,
+            "options": [
+              "repeat a statement for a counted sequence",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "repeat a statement for a counted sequence",
+            "explanation": "The lesson introduces how to repeat a statement for a counted sequence.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 2
+          },
+          {
+            "id": "cpp_cp2_q3",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Conditional Branches” designed to help with?",
+            "code": null,
+            "options": [
+              "run a branch when a condition is true",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "run a branch when a condition is true",
+            "explanation": "The lesson introduces how to run a branch when a condition is true.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 2
+          }
+        ],
+        "xpReward": 25,
+        "isCompleted": false
+      }
+    },
+    {
+      "id": "cpp_unit3",
+      "name": "Functions and Collections",
+      "nameAr": "الدوال والمجموعات",
+      "description": "Create functions and store related values in vectors.",
+      "descriptionAr": "تعرّف على الدوال والمجموعات من خلال أمثلة قصيرة وتدريبات متدرجة.",
+      "requiredCrowns": 5,
+      "lessons": [
+        {
+          "id": "cpp_l6",
+          "name": "Functions and Return Values",
+          "nameAr": "الدوال والقيم المعادة",
+          "xpReward": 20,
+          "introduction": "Learn how to return a computed value from a function. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على الدوال والقيم المعادة في C++. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "int doubleScore(int value) { return value * 2; }\ncout << doubleScore(4);",
+          "keyTakeaway": "Use return correctly when you need to return a computed value from a function.",
+          "keyTakeawayAr": "تذكّر أن الدوال والقيم المعادة تساعدك على كتابة برامج واضحة ويمكن تطويرها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "cpp_l6_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this lesson: return a computed value from a function?",
+              "code": null,
+              "options": [
+                "return",
+                "cout",
+                "int",
+                "double"
+              ],
+              "correctAnswer": "return",
+              "explanation": "The example uses return as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 3
+            },
+            {
+              "id": "cpp_l6_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to return a computed value from a function:",
+              "code": "int doubleScore(int value) { ____ value * 2; }\ncout << doubleScore(4);",
+              "options": [],
+              "correctAnswer": "return",
+              "explanation": "return is the syntax needed to return a computed value from a function.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 3
+            },
+            {
+              "id": "cpp_l6_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "int doubleScore(int value) { return value * 2; }\ncout << doubleScore(4);",
+              "options": [
+                "8",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "8",
+              "explanation": "The example demonstrates how to return a computed value from a function. Result: 8.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 3
+            },
+            {
+              "id": "cpp_l6_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example does not use return to return a computed value from a function.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "False. return is used here to return a computed value from a function.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 3
+            },
+            {
+              "id": "cpp_l6_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of functions and return values?",
+              "code": null,
+              "options": [
+                "return a computed value from a function",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "return a computed value from a function",
+              "explanation": "Functions and Return Values is useful when you need to return a computed value from a function.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 3
+            }
+          ]
+        },
+        {
+          "id": "cpp_l7",
+          "name": "Vectors",
+          "nameAr": "المتجهات",
+          "xpReward": 20,
+          "introduction": "Learn how to store and access an ordered collection of values. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على المتجهات في C++. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "vector<int> scores = {4, 7};\ncout << scores[1];",
+          "keyTakeaway": "Use vector correctly when you need to store and access an ordered collection of values.",
+          "keyTakeawayAr": "تذكّر أن المتجهات تساعدك على كتابة برامج واضحة ويمكن تطويرها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "cpp_l7_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this lesson: store and access an ordered collection of values?",
+              "code": null,
+              "options": [
+                "vector",
+                "cout",
+                "int",
+                "double"
+              ],
+              "correctAnswer": "vector",
+              "explanation": "The example uses vector as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 3
+            },
+            {
+              "id": "cpp_l7_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to store and access an ordered collection of values:",
+              "code": "____<int> scores = {4, 7};\ncout << scores[1];",
+              "options": [],
+              "correctAnswer": "vector",
+              "explanation": "vector is the syntax needed to store and access an ordered collection of values.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 3
+            },
+            {
+              "id": "cpp_l7_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "vector<int> scores = {4, 7};\ncout << scores[1];",
+              "options": [
+                "7",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "7",
+              "explanation": "The example demonstrates how to store and access an ordered collection of values. Result: 7.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 3
+            },
+            {
+              "id": "cpp_l7_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example uses vector to store and access an ordered collection of values.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. vector is used here to store and access an ordered collection of values.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 3
+            },
+            {
+              "id": "cpp_l7_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of vectors?",
+              "code": null,
+              "options": [
+                "store and access an ordered collection of values",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "store and access an ordered collection of values",
+              "explanation": "Vectors is useful when you need to store and access an ordered collection of values.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 3
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "cpp_checkpoint3",
+        "name": "Functions and Collections Checkpoint",
+        "questions": [
+          {
+            "id": "cpp_cp3_q1",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Functions and Return Values” designed to help with?",
+            "code": null,
+            "options": [
+              "return a computed value from a function",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "return a computed value from a function",
+            "explanation": "The lesson introduces how to return a computed value from a function.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 3
+          },
+          {
+            "id": "cpp_cp3_q2",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Vectors” designed to help with?",
+            "code": null,
+            "options": [
+              "store and access an ordered collection of values",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "store and access an ordered collection of values",
+            "explanation": "The lesson introduces how to store and access an ordered collection of values.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 3
+          },
+          {
+            "id": "cpp_cp3_q3",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Functions and Return Values” designed to help with?",
+            "code": null,
+            "options": [
+              "return a computed value from a function",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "return a computed value from a function",
+            "explanation": "The lesson introduces how to return a computed value from a function.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 3
+          }
+        ],
+        "xpReward": 30,
+        "isCompleted": false
+      }
+    }
+  ]
+}

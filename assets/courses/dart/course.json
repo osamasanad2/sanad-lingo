@@ -1,0 +1,836 @@
+{
+  "id": "dart",
+  "name": "Dart",
+  "description": "Build a strong Dart foundation for clear, expressive applications.",
+  "icon": "dart",
+  "color": "#0175C2",
+  "category": "mobile",
+  "difficulty": "beginner",
+  "totalLessons": 7,
+  "totalXP": 175,
+  "skills": [
+    "print",
+    "final",
+    "types",
+    "conditions",
+    "loops",
+    "functions",
+    "lists"
+  ],
+  "units": [
+    {
+      "id": "dart_unit1",
+      "name": "Dart Foundations",
+      "nameAr": "أساسيات Dart",
+      "description": "Display values, create variables, and work with common types.",
+      "descriptionAr": "تعرّف على أساسيات Dart من خلال أمثلة قصيرة وتدريبات متدرجة.",
+      "requiredCrowns": 0,
+      "lessons": [
+        {
+          "id": "dart_l1",
+          "name": "Printing and main",
+          "nameAr": "الطباعة والدالة الرئيسية",
+          "xpReward": 10,
+          "introduction": "Learn how to display a message from the program entry point. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على الطباعة والدالة الرئيسية في Dart. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "void main() { print(\"Hello, learner!\"); }",
+          "keyTakeaway": "Use print correctly when you need to display a message from the program entry point.",
+          "keyTakeawayAr": "تذكّر أن الطباعة والدالة الرئيسية تساعدك على كتابة برامج واضحة ويمكن تطويرها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "dart_l1_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this lesson: display a message from the program entry point?",
+              "code": null,
+              "options": [
+                "print",
+                "final",
+                "String",
+                "if"
+              ],
+              "correctAnswer": "print",
+              "explanation": "The example uses print as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 1
+            },
+            {
+              "id": "dart_l1_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to display a message from the program entry point:",
+              "code": "void main() { ____(\"Hello, learner!\"); }",
+              "options": [],
+              "correctAnswer": "print",
+              "explanation": "print is the syntax needed to display a message from the program entry point.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 1
+            },
+            {
+              "id": "dart_l1_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "void main() { print(\"Hello, learner!\"); }",
+              "options": [
+                "Hello, learner!",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "Hello, learner!",
+              "explanation": "The example demonstrates how to display a message from the program entry point. Result: Hello, learner!.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 1
+            },
+            {
+              "id": "dart_l1_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example uses print to display a message from the program entry point.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. print is used here to display a message from the program entry point.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 1
+            },
+            {
+              "id": "dart_l1_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of printing and main?",
+              "code": null,
+              "options": [
+                "display a message from the program entry point",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "display a message from the program entry point",
+              "explanation": "Printing and main is useful when you need to display a message from the program entry point.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 1
+            }
+          ]
+        },
+        {
+          "id": "dart_l2",
+          "name": "Final Variables",
+          "nameAr": "المتغيرات الثابتة",
+          "xpReward": 10,
+          "introduction": "Learn how to create a local value that cannot be reassigned. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على المتغيرات الثابتة في Dart. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "final score = 8;\nprint(score);",
+          "keyTakeaway": "Use final correctly when you need to create a local value that cannot be reassigned.",
+          "keyTakeawayAr": "تذكّر أن المتغيرات الثابتة تساعدك على كتابة برامج واضحة ويمكن تطويرها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "dart_l2_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this lesson: create a local value that cannot be reassigned?",
+              "code": null,
+              "options": [
+                "final",
+                "print",
+                "String",
+                "if"
+              ],
+              "correctAnswer": "final",
+              "explanation": "The example uses final as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 1
+            },
+            {
+              "id": "dart_l2_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to create a local value that cannot be reassigned:",
+              "code": "____ score = 8;\nprint(score);",
+              "options": [],
+              "correctAnswer": "final",
+              "explanation": "final is the syntax needed to create a local value that cannot be reassigned.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 1
+            },
+            {
+              "id": "dart_l2_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "final score = 8;\nprint(score);",
+              "options": [
+                "8",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "8",
+              "explanation": "The example demonstrates how to create a local value that cannot be reassigned. Result: 8.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 1
+            },
+            {
+              "id": "dart_l2_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example does not use final to create a local value that cannot be reassigned.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "False. final is used here to create a local value that cannot be reassigned.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 1
+            },
+            {
+              "id": "dart_l2_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of final variables?",
+              "code": null,
+              "options": [
+                "create a local value that cannot be reassigned",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "create a local value that cannot be reassigned",
+              "explanation": "Final Variables is useful when you need to create a local value that cannot be reassigned.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 1
+            }
+          ]
+        },
+        {
+          "id": "dart_l3",
+          "name": "String Types",
+          "nameAr": "النصوص",
+          "xpReward": 10,
+          "introduction": "Learn how to declare a value with the String type. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على النصوص في Dart. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "String name = \"Mina\";\nprint(\"Hi, $name\");",
+          "keyTakeaway": "Use String correctly when you need to declare a value with the String type.",
+          "keyTakeawayAr": "تذكّر أن النصوص تساعدك على كتابة برامج واضحة ويمكن تطويرها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "dart_l3_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this lesson: declare a value with the String type?",
+              "code": null,
+              "options": [
+                "String",
+                "print",
+                "final",
+                "if"
+              ],
+              "correctAnswer": "String",
+              "explanation": "The example uses String as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 1
+            },
+            {
+              "id": "dart_l3_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to declare a value with the String type:",
+              "code": "____ name = \"Mina\";\nprint(\"Hi, $name\");",
+              "options": [],
+              "correctAnswer": "String",
+              "explanation": "String is the syntax needed to declare a value with the String type.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 1
+            },
+            {
+              "id": "dart_l3_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "String name = \"Mina\";\nprint(\"Hi, $name\");",
+              "options": [
+                "Hi, Mina",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "Hi, Mina",
+              "explanation": "The example demonstrates how to declare a value with the String type. Result: Hi, Mina.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 1
+            },
+            {
+              "id": "dart_l3_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example uses String to declare a value with the String type.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. String is used here to declare a value with the String type.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 1
+            },
+            {
+              "id": "dart_l3_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of string types?",
+              "code": null,
+              "options": [
+                "declare a value with the String type",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "declare a value with the String type",
+              "explanation": "String Types is useful when you need to declare a value with the String type.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 1
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "dart_checkpoint1",
+        "name": "Dart Foundations Checkpoint",
+        "questions": [
+          {
+            "id": "dart_cp1_q1",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Printing and main” designed to help with?",
+            "code": null,
+            "options": [
+              "display a message from the program entry point",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "display a message from the program entry point",
+            "explanation": "The lesson introduces how to display a message from the program entry point.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 1
+          },
+          {
+            "id": "dart_cp1_q2",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Final Variables” designed to help with?",
+            "code": null,
+            "options": [
+              "create a local value that cannot be reassigned",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "create a local value that cannot be reassigned",
+            "explanation": "The lesson introduces how to create a local value that cannot be reassigned.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 1
+          },
+          {
+            "id": "dart_cp1_q3",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “String Types” designed to help with?",
+            "code": null,
+            "options": [
+              "declare a value with the String type",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "declare a value with the String type",
+            "explanation": "The lesson introduces how to declare a value with the String type.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 1
+          }
+        ],
+        "xpReward": 20,
+        "isCompleted": false
+      }
+    },
+    {
+      "id": "dart_unit2",
+      "name": "Conditions and Loops",
+      "nameAr": "الشروط والحلقات",
+      "description": "Make decisions and repeat useful operations.",
+      "descriptionAr": "تعرّف على الشروط والحلقات من خلال أمثلة قصيرة وتدريبات متدرجة.",
+      "requiredCrowns": 3,
+      "lessons": [
+        {
+          "id": "dart_l4",
+          "name": "If and Else",
+          "nameAr": "الشروط",
+          "xpReward": 15,
+          "introduction": "Learn how to run code only when a condition is satisfied. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على الشروط في Dart. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "final score = 8;\nif (score >= 10) { print(\"Pass\"); } else { print(\"Keep going\"); }",
+          "keyTakeaway": "Use if correctly when you need to run code only when a condition is satisfied.",
+          "keyTakeawayAr": "تذكّر أن الشروط تساعدك على كتابة برامج واضحة ويمكن تطويرها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "dart_l4_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this lesson: run code only when a condition is satisfied?",
+              "code": null,
+              "options": [
+                "if",
+                "print",
+                "final",
+                "String"
+              ],
+              "correctAnswer": "if",
+              "explanation": "The example uses if as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 2
+            },
+            {
+              "id": "dart_l4_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to run code only when a condition is satisfied:",
+              "code": "final score = 8;\n____ (score >= 10) { print(\"Pass\"); } else { print(\"Keep going\"); }",
+              "options": [],
+              "correctAnswer": "if",
+              "explanation": "if is the syntax needed to run code only when a condition is satisfied.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 2
+            },
+            {
+              "id": "dart_l4_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "final score = 8;\nif (score >= 10) { print(\"Pass\"); } else { print(\"Keep going\"); }",
+              "options": [
+                "Keep going",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "Keep going",
+              "explanation": "The example demonstrates how to run code only when a condition is satisfied. Result: Keep going.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 2
+            },
+            {
+              "id": "dart_l4_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example does not use if to run code only when a condition is satisfied.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "False. if is used here to run code only when a condition is satisfied.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 2
+            },
+            {
+              "id": "dart_l4_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of if and else?",
+              "code": null,
+              "options": [
+                "run code only when a condition is satisfied",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "run code only when a condition is satisfied",
+              "explanation": "If and Else is useful when you need to run code only when a condition is satisfied.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "dart_l5",
+          "name": "For Loops",
+          "nameAr": "حلقات التكرار",
+          "xpReward": 15,
+          "introduction": "Learn how to repeat an action for each number in a range. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على حلقات التكرار في Dart. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "for (var i = 1; i <= 3; i++) { print(i); }",
+          "keyTakeaway": "Use for correctly when you need to repeat an action for each number in a range.",
+          "keyTakeawayAr": "تذكّر أن حلقات التكرار تساعدك على كتابة برامج واضحة ويمكن تطويرها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "dart_l5_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this lesson: repeat an action for each number in a range?",
+              "code": null,
+              "options": [
+                "for",
+                "print",
+                "final",
+                "String"
+              ],
+              "correctAnswer": "for",
+              "explanation": "The example uses for as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 2
+            },
+            {
+              "id": "dart_l5_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to repeat an action for each number in a range:",
+              "code": "____ (var i = 1; i <= 3; i++) { print(i); }",
+              "options": [],
+              "correctAnswer": "for",
+              "explanation": "for is the syntax needed to repeat an action for each number in a range.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 2
+            },
+            {
+              "id": "dart_l5_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "for (var i = 1; i <= 3; i++) { print(i); }",
+              "options": [
+                "1\\n2\\n3",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "1\\n2\\n3",
+              "explanation": "The example demonstrates how to repeat an action for each number in a range. Result: 1\\n2\\n3.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 2
+            },
+            {
+              "id": "dart_l5_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example uses for to repeat an action for each number in a range.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. for is used here to repeat an action for each number in a range.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 2
+            },
+            {
+              "id": "dart_l5_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of for loops?",
+              "code": null,
+              "options": [
+                "repeat an action for each number in a range",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "repeat an action for each number in a range",
+              "explanation": "For Loops is useful when you need to repeat an action for each number in a range.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 2
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "dart_checkpoint2",
+        "name": "Conditions and Loops Checkpoint",
+        "questions": [
+          {
+            "id": "dart_cp2_q1",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “If and Else” designed to help with?",
+            "code": null,
+            "options": [
+              "run code only when a condition is satisfied",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "run code only when a condition is satisfied",
+            "explanation": "The lesson introduces how to run code only when a condition is satisfied.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 2
+          },
+          {
+            "id": "dart_cp2_q2",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “For Loops” designed to help with?",
+            "code": null,
+            "options": [
+              "repeat an action for each number in a range",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "repeat an action for each number in a range",
+            "explanation": "The lesson introduces how to repeat an action for each number in a range.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 2
+          },
+          {
+            "id": "dart_cp2_q3",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “If and Else” designed to help with?",
+            "code": null,
+            "options": [
+              "run code only when a condition is satisfied",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "run code only when a condition is satisfied",
+            "explanation": "The lesson introduces how to run code only when a condition is satisfied.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 2
+          }
+        ],
+        "xpReward": 25,
+        "isCompleted": false
+      }
+    },
+    {
+      "id": "dart_unit3",
+      "name": "Functions and Lists",
+      "nameAr": "الدوال والقوائم",
+      "description": "Define reusable behavior and work with ordered data.",
+      "descriptionAr": "تعرّف على الدوال والقوائم من خلال أمثلة قصيرة وتدريبات متدرجة.",
+      "requiredCrowns": 5,
+      "lessons": [
+        {
+          "id": "dart_l6",
+          "name": "Functions",
+          "nameAr": "الدوال",
+          "xpReward": 20,
+          "introduction": "Learn how to define reusable behavior with a function. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على الدوال في Dart. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "int doubleScore(int value) { return value * 2; }\nvoid main() { print(doubleScore(4)); }",
+          "keyTakeaway": "Use return correctly when you need to define reusable behavior with a function.",
+          "keyTakeawayAr": "تذكّر أن الدوال تساعدك على كتابة برامج واضحة ويمكن تطويرها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "dart_l6_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this lesson: define reusable behavior with a function?",
+              "code": null,
+              "options": [
+                "return",
+                "print",
+                "final",
+                "String"
+              ],
+              "correctAnswer": "return",
+              "explanation": "The example uses return as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 3
+            },
+            {
+              "id": "dart_l6_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to define reusable behavior with a function:",
+              "code": "int doubleScore(int value) { ____ value * 2; }\nvoid main() { print(doubleScore(4)); }",
+              "options": [],
+              "correctAnswer": "return",
+              "explanation": "return is the syntax needed to define reusable behavior with a function.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 3
+            },
+            {
+              "id": "dart_l6_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "int doubleScore(int value) { return value * 2; }\nvoid main() { print(doubleScore(4)); }",
+              "options": [
+                "8",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "8",
+              "explanation": "The example demonstrates how to define reusable behavior with a function. Result: 8.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 3
+            },
+            {
+              "id": "dart_l6_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example does not use return to define reusable behavior with a function.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "False. return is used here to define reusable behavior with a function.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 3
+            },
+            {
+              "id": "dart_l6_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of functions?",
+              "code": null,
+              "options": [
+                "define reusable behavior with a function",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "define reusable behavior with a function",
+              "explanation": "Functions is useful when you need to define reusable behavior with a function.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 3
+            }
+          ]
+        },
+        {
+          "id": "dart_l7",
+          "name": "Lists and Indexes",
+          "nameAr": "القوائم والفهارس",
+          "xpReward": 20,
+          "introduction": "Learn how to store ordered values and access an item by index. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على القوائم والفهارس في Dart. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "final scores = [4, 7];\nprint(scores[1]);",
+          "keyTakeaway": "Use scores[1] correctly when you need to store ordered values and access an item by index.",
+          "keyTakeawayAr": "تذكّر أن القوائم والفهارس تساعدك على كتابة برامج واضحة ويمكن تطويرها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "dart_l7_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this lesson: store ordered values and access an item by index?",
+              "code": null,
+              "options": [
+                "scores[1]",
+                "print",
+                "final",
+                "String"
+              ],
+              "correctAnswer": "scores[1]",
+              "explanation": "The example uses scores[1] as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 3
+            },
+            {
+              "id": "dart_l7_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to store ordered values and access an item by index:",
+              "code": "final scores = [4, 7];\nprint(____);",
+              "options": [],
+              "correctAnswer": "scores[1]",
+              "explanation": "scores[1] is the syntax needed to store ordered values and access an item by index.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 3
+            },
+            {
+              "id": "dart_l7_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "final scores = [4, 7];\nprint(scores[1]);",
+              "options": [
+                "7",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "7",
+              "explanation": "The example demonstrates how to store ordered values and access an item by index. Result: 7.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 3
+            },
+            {
+              "id": "dart_l7_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example uses scores[1] to store ordered values and access an item by index.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. scores[1] is used here to store ordered values and access an item by index.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 3
+            },
+            {
+              "id": "dart_l7_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of lists and indexes?",
+              "code": null,
+              "options": [
+                "store ordered values and access an item by index",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "store ordered values and access an item by index",
+              "explanation": "Lists and Indexes is useful when you need to store ordered values and access an item by index.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 3
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "dart_checkpoint3",
+        "name": "Functions and Lists Checkpoint",
+        "questions": [
+          {
+            "id": "dart_cp3_q1",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Functions” designed to help with?",
+            "code": null,
+            "options": [
+              "define reusable behavior with a function",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "define reusable behavior with a function",
+            "explanation": "The lesson introduces how to define reusable behavior with a function.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 3
+          },
+          {
+            "id": "dart_cp3_q2",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Lists and Indexes” designed to help with?",
+            "code": null,
+            "options": [
+              "store ordered values and access an item by index",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "store ordered values and access an item by index",
+            "explanation": "The lesson introduces how to store ordered values and access an item by index.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 3
+          },
+          {
+            "id": "dart_cp3_q3",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Functions” designed to help with?",
+            "code": null,
+            "options": [
+              "define reusable behavior with a function",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "define reusable behavior with a function",
+            "explanation": "The lesson introduces how to define reusable behavior with a function.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 3
+          }
+        ],
+        "xpReward": 30,
+        "isCompleted": false
+      }
+    }
+  ]
+}

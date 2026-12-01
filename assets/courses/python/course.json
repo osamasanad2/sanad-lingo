@@ -335,6 +335,17 @@
               "explanation": "Python uses 'elif' as a shorthand for 'else if'.",
               "hint": "It's a Python-specific keyword.",
               "difficulty": 2
+            },
+            {
+              "id": "py_q4_5",
+              "type": "outputPrediction",
+              "questionText": "What is printed?",
+              "code": "score = 7\nif score >= 8:\n    print(\"Great\")\nelif score >= 5:\n    print(\"Keep going\")\nelse:\n    print(\"Retry\")",
+              "options": ["Keep going", "Great", "Retry", "Nothing"],
+              "correctAnswer": "Keep going",
+              "explanation": "7 is below 8 but at least 5, so the elif branch runs.",
+              "hint": "Check the conditions from top to bottom.",
+              "difficulty": 2
             }
           ]
         },
@@ -394,6 +405,17 @@
               "explanation": "The 'break' keyword exits the current loop immediately.",
               "hint": "It 'breaks' out of the loop.",
               "difficulty": 2
+            },
+            {
+              "id": "py_q5_5",
+              "type": "outputPrediction",
+              "questionText": "What list is printed?",
+              "code": "print(list(range(2, 5)))",
+              "options": ["[2, 3, 4]", "[2, 3, 4, 5]", "[1, 2, 3, 4]", "[5]"],
+              "correctAnswer": "[2, 3, 4]",
+              "explanation": "range(2, 5) starts at 2 and stops before 5.",
+              "hint": "The range stop value is excluded.",
+              "difficulty": 2
             }
           ]
         }
@@ -414,6 +436,28 @@
             "explanation": "When i equals 3, break exits the loop. So 0, 1, 2 are printed.",
             "hint": "break stops the loop immediately.",
             "difficulty": 3
+          },
+          {
+            "id": "py_cp2_2",
+            "type": "outputPrediction",
+            "questionText": "What is the final value of total?",
+            "code": "total = 1\nfor number in range(2, 5):\n    total += number\nprint(total)",
+            "options": ["10", "9", "12", "15"],
+            "correctAnswer": "10",
+            "explanation": "The loop adds 2, 3, and 4 to the starting value 1.",
+            "hint": "Calculate 1 + 2 + 3 + 4.",
+            "difficulty": 2
+          },
+          {
+            "id": "py_cp2_3",
+            "type": "multipleChoice",
+            "questionText": "Which keyword skips the rest of the current loop iteration?",
+            "code": null,
+            "options": ["continue", "break", "return", "def"],
+            "correctAnswer": "continue",
+            "explanation": "continue moves to the next iteration without ending the loop.",
+            "hint": "It continues with the next item.",
+            "difficulty": 2
           }
         ]
       }

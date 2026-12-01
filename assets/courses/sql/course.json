@@ -1,0 +1,836 @@
+{
+  "id": "sql",
+  "name": "SQL",
+  "description": "Query and update relational data with beginner-friendly SQL missions.",
+  "icon": "sql",
+  "color": "#4479A1",
+  "category": "data",
+  "difficulty": "beginner",
+  "totalLessons": 7,
+  "totalXP": 175,
+  "skills": [
+    "SELECT",
+    "WHERE",
+    "ORDER BY",
+    "COUNT",
+    "GROUP BY",
+    "JOIN",
+    "UPDATE"
+  ],
+  "units": [
+    {
+      "id": "sql_unit1",
+      "name": "Reading Data",
+      "nameAr": "قراءة البيانات",
+      "description": "Select columns, filter rows, and sort query results.",
+      "descriptionAr": "تعرّف على قراءة البيانات من خلال أمثلة قصيرة وتدريبات متدرجة.",
+      "requiredCrowns": 0,
+      "lessons": [
+        {
+          "id": "sql_l1",
+          "name": "Selecting Columns",
+          "nameAr": "اختيار الأعمدة",
+          "xpReward": 10,
+          "introduction": "Learn how to read selected columns from a table. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على اختيار الأعمدة في SQL. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "SELECT name FROM learners;",
+          "keyTakeaway": "Use SELECT correctly when you need to read selected columns from a table.",
+          "keyTakeawayAr": "تذكّر أن اختيار الأعمدة تساعدك على تنظيم البيانات واستخراجها وتحديثها بدقة.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "sql_l1_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this task: read selected columns from a table?",
+              "code": null,
+              "options": [
+                "SELECT",
+                "WHERE",
+                "ORDER BY",
+                "COUNT"
+              ],
+              "correctAnswer": "SELECT",
+              "explanation": "The example uses SELECT as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 1
+            },
+            {
+              "id": "sql_l1_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to read selected columns from a table:",
+              "code": "____ name FROM learners;",
+              "options": [],
+              "correctAnswer": "SELECT",
+              "explanation": "SELECT is the syntax needed to read selected columns from a table.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 1
+            },
+            {
+              "id": "sql_l1_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "SELECT name FROM learners;",
+              "options": [
+                "A result set containing the name column for learners",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "A result set containing the name column for learners",
+              "explanation": "The example demonstrates how to read selected columns from a table. Result: A result set containing the name column for learners.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 1
+            },
+            {
+              "id": "sql_l1_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example uses SELECT to read selected columns from a table.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. SELECT is used here to read selected columns from a table.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 1
+            },
+            {
+              "id": "sql_l1_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of selecting columns?",
+              "code": null,
+              "options": [
+                "read selected columns from a table",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "read selected columns from a table",
+              "explanation": "Selecting Columns is useful when you need to read selected columns from a table.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 1
+            }
+          ]
+        },
+        {
+          "id": "sql_l2",
+          "name": "Filtering with WHERE",
+          "nameAr": "التصفية باستخدام WHERE",
+          "xpReward": 10,
+          "introduction": "Learn how to keep only rows that satisfy a condition. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على التصفية باستخدام WHERE في SQL. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "SELECT name FROM learners WHERE age > 18;",
+          "keyTakeaway": "Use WHERE correctly when you need to keep only rows that satisfy a condition.",
+          "keyTakeawayAr": "تذكّر أن التصفية باستخدام WHERE تساعدك على تنظيم البيانات واستخراجها وتحديثها بدقة.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "sql_l2_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this task: keep only rows that satisfy a condition?",
+              "code": null,
+              "options": [
+                "WHERE",
+                "SELECT",
+                "ORDER BY",
+                "COUNT"
+              ],
+              "correctAnswer": "WHERE",
+              "explanation": "The example uses WHERE as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 1
+            },
+            {
+              "id": "sql_l2_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to keep only rows that satisfy a condition:",
+              "code": "SELECT name FROM learners ____ age > 18;",
+              "options": [],
+              "correctAnswer": "WHERE",
+              "explanation": "WHERE is the syntax needed to keep only rows that satisfy a condition.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 1
+            },
+            {
+              "id": "sql_l2_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "SELECT name FROM learners WHERE age > 18;",
+              "options": [
+                "Names of learners whose age is greater than 18",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "Names of learners whose age is greater than 18",
+              "explanation": "The example demonstrates how to keep only rows that satisfy a condition. Result: Names of learners whose age is greater than 18.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 1
+            },
+            {
+              "id": "sql_l2_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example does not use WHERE to keep only rows that satisfy a condition.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "False. WHERE is used here to keep only rows that satisfy a condition.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 1
+            },
+            {
+              "id": "sql_l2_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of filtering with where?",
+              "code": null,
+              "options": [
+                "keep only rows that satisfy a condition",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "keep only rows that satisfy a condition",
+              "explanation": "Filtering with WHERE is useful when you need to keep only rows that satisfy a condition.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 1
+            }
+          ]
+        },
+        {
+          "id": "sql_l3",
+          "name": "Sorting with ORDER BY",
+          "nameAr": "الترتيب باستخدام ORDER BY",
+          "xpReward": 10,
+          "introduction": "Learn how to sort query results by a chosen column. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على الترتيب باستخدام ORDER BY في SQL. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "SELECT name FROM learners ORDER BY score DESC;",
+          "keyTakeaway": "Use ORDER BY correctly when you need to sort query results by a chosen column.",
+          "keyTakeawayAr": "تذكّر أن الترتيب باستخدام ORDER BY تساعدك على تنظيم البيانات واستخراجها وتحديثها بدقة.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "sql_l3_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this task: sort query results by a chosen column?",
+              "code": null,
+              "options": [
+                "ORDER BY",
+                "SELECT",
+                "WHERE",
+                "COUNT"
+              ],
+              "correctAnswer": "ORDER BY",
+              "explanation": "The example uses ORDER BY as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 1
+            },
+            {
+              "id": "sql_l3_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to sort query results by a chosen column:",
+              "code": "SELECT name FROM learners ____ score DESC;",
+              "options": [],
+              "correctAnswer": "ORDER BY",
+              "explanation": "ORDER BY is the syntax needed to sort query results by a chosen column.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 1
+            },
+            {
+              "id": "sql_l3_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "SELECT name FROM learners ORDER BY score DESC;",
+              "options": [
+                "Learners ordered from highest score to lowest",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "Learners ordered from highest score to lowest",
+              "explanation": "The example demonstrates how to sort query results by a chosen column. Result: Learners ordered from highest score to lowest.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 1
+            },
+            {
+              "id": "sql_l3_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example uses ORDER BY to sort query results by a chosen column.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. ORDER BY is used here to sort query results by a chosen column.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 1
+            },
+            {
+              "id": "sql_l3_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of sorting with order by?",
+              "code": null,
+              "options": [
+                "sort query results by a chosen column",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "sort query results by a chosen column",
+              "explanation": "Sorting with ORDER BY is useful when you need to sort query results by a chosen column.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 1
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "sql_checkpoint1",
+        "name": "Reading Data Checkpoint",
+        "questions": [
+          {
+            "id": "sql_cp1_q1",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Selecting Columns” designed to help with?",
+            "code": null,
+            "options": [
+              "read selected columns from a table",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "read selected columns from a table",
+            "explanation": "The lesson introduces how to read selected columns from a table.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 1
+          },
+          {
+            "id": "sql_cp1_q2",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Filtering with WHERE” designed to help with?",
+            "code": null,
+            "options": [
+              "keep only rows that satisfy a condition",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "keep only rows that satisfy a condition",
+            "explanation": "The lesson introduces how to keep only rows that satisfy a condition.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 1
+          },
+          {
+            "id": "sql_cp1_q3",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Sorting with ORDER BY” designed to help with?",
+            "code": null,
+            "options": [
+              "sort query results by a chosen column",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "sort query results by a chosen column",
+            "explanation": "The lesson introduces how to sort query results by a chosen column.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 1
+          }
+        ],
+        "xpReward": 20,
+        "isCompleted": false
+      }
+    },
+    {
+      "id": "sql_unit2",
+      "name": "Summarizing Data",
+      "nameAr": "تلخيص البيانات",
+      "description": "Count records and group rows for useful summaries.",
+      "descriptionAr": "تعرّف على تلخيص البيانات من خلال أمثلة قصيرة وتدريبات متدرجة.",
+      "requiredCrowns": 3,
+      "lessons": [
+        {
+          "id": "sql_l4",
+          "name": "Counting Rows",
+          "nameAr": "عدّ الصفوف",
+          "xpReward": 15,
+          "introduction": "Learn how to count rows that match a query. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على عدّ الصفوف في SQL. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "SELECT COUNT(*) FROM learners;",
+          "keyTakeaway": "Use COUNT correctly when you need to count rows that match a query.",
+          "keyTakeawayAr": "تذكّر أن عدّ الصفوف تساعدك على تنظيم البيانات واستخراجها وتحديثها بدقة.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "sql_l4_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this task: count rows that match a query?",
+              "code": null,
+              "options": [
+                "COUNT",
+                "SELECT",
+                "WHERE",
+                "ORDER BY"
+              ],
+              "correctAnswer": "COUNT",
+              "explanation": "The example uses COUNT as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 2
+            },
+            {
+              "id": "sql_l4_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to count rows that match a query:",
+              "code": "SELECT ____(*) FROM learners;",
+              "options": [],
+              "correctAnswer": "COUNT",
+              "explanation": "COUNT is the syntax needed to count rows that match a query.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 2
+            },
+            {
+              "id": "sql_l4_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "SELECT COUNT(*) FROM learners;",
+              "options": [
+                "The number of rows in the learners table",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "The number of rows in the learners table",
+              "explanation": "The example demonstrates how to count rows that match a query. Result: The number of rows in the learners table.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 2
+            },
+            {
+              "id": "sql_l4_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example does not use COUNT to count rows that match a query.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "False. COUNT is used here to count rows that match a query.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 2
+            },
+            {
+              "id": "sql_l4_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of counting rows?",
+              "code": null,
+              "options": [
+                "count rows that match a query",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "count rows that match a query",
+              "explanation": "Counting Rows is useful when you need to count rows that match a query.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "sql_l5",
+          "name": "Grouping Rows",
+          "nameAr": "تجميع الصفوف",
+          "xpReward": 15,
+          "introduction": "Learn how to summarize rows that share the same group value. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على تجميع الصفوف في SQL. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "SELECT level, COUNT(*) FROM learners GROUP BY level;",
+          "keyTakeaway": "Use GROUP BY correctly when you need to summarize rows that share the same group value.",
+          "keyTakeawayAr": "تذكّر أن تجميع الصفوف تساعدك على تنظيم البيانات واستخراجها وتحديثها بدقة.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "sql_l5_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this task: summarize rows that share the same group value?",
+              "code": null,
+              "options": [
+                "GROUP BY",
+                "SELECT",
+                "WHERE",
+                "ORDER BY"
+              ],
+              "correctAnswer": "GROUP BY",
+              "explanation": "The example uses GROUP BY as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 2
+            },
+            {
+              "id": "sql_l5_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to summarize rows that share the same group value:",
+              "code": "SELECT level, COUNT(*) FROM learners ____ level;",
+              "options": [],
+              "correctAnswer": "GROUP BY",
+              "explanation": "GROUP BY is the syntax needed to summarize rows that share the same group value.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 2
+            },
+            {
+              "id": "sql_l5_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "SELECT level, COUNT(*) FROM learners GROUP BY level;",
+              "options": [
+                "A learner count for each level",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "A learner count for each level",
+              "explanation": "The example demonstrates how to summarize rows that share the same group value. Result: A learner count for each level.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 2
+            },
+            {
+              "id": "sql_l5_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example uses GROUP BY to summarize rows that share the same group value.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. GROUP BY is used here to summarize rows that share the same group value.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 2
+            },
+            {
+              "id": "sql_l5_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of grouping rows?",
+              "code": null,
+              "options": [
+                "summarize rows that share the same group value",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "summarize rows that share the same group value",
+              "explanation": "Grouping Rows is useful when you need to summarize rows that share the same group value.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 2
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "sql_checkpoint2",
+        "name": "Summarizing Data Checkpoint",
+        "questions": [
+          {
+            "id": "sql_cp2_q1",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Counting Rows” designed to help with?",
+            "code": null,
+            "options": [
+              "count rows that match a query",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "count rows that match a query",
+            "explanation": "The lesson introduces how to count rows that match a query.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 2
+          },
+          {
+            "id": "sql_cp2_q2",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Grouping Rows” designed to help with?",
+            "code": null,
+            "options": [
+              "summarize rows that share the same group value",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "summarize rows that share the same group value",
+            "explanation": "The lesson introduces how to summarize rows that share the same group value.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 2
+          },
+          {
+            "id": "sql_cp2_q3",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Counting Rows” designed to help with?",
+            "code": null,
+            "options": [
+              "count rows that match a query",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "count rows that match a query",
+            "explanation": "The lesson introduces how to count rows that match a query.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 2
+          }
+        ],
+        "xpReward": 25,
+        "isCompleted": false
+      }
+    },
+    {
+      "id": "sql_unit3",
+      "name": "Relating and Updating Data",
+      "nameAr": "ربط البيانات وتحديثها",
+      "description": "Join related tables and update selected records.",
+      "descriptionAr": "تعرّف على ربط البيانات وتحديثها من خلال أمثلة قصيرة وتدريبات متدرجة.",
+      "requiredCrowns": 5,
+      "lessons": [
+        {
+          "id": "sql_l6",
+          "name": "Joining Tables",
+          "nameAr": "ربط الجداول",
+          "xpReward": 20,
+          "introduction": "Learn how to combine matching rows from related tables. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على ربط الجداول في SQL. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "SELECT learners.name, courses.title FROM learners JOIN courses ON learners.course_id = courses.id;",
+          "keyTakeaway": "Use JOIN correctly when you need to combine matching rows from related tables.",
+          "keyTakeawayAr": "تذكّر أن ربط الجداول تساعدك على تنظيم البيانات واستخراجها وتحديثها بدقة.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "sql_l6_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this task: combine matching rows from related tables?",
+              "code": null,
+              "options": [
+                "JOIN",
+                "SELECT",
+                "WHERE",
+                "ORDER BY"
+              ],
+              "correctAnswer": "JOIN",
+              "explanation": "The example uses JOIN as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 3
+            },
+            {
+              "id": "sql_l6_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to combine matching rows from related tables:",
+              "code": "SELECT learners.name, courses.title FROM learners ____ courses ON learners.course_id = courses.id;",
+              "options": [],
+              "correctAnswer": "JOIN",
+              "explanation": "JOIN is the syntax needed to combine matching rows from related tables.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 3
+            },
+            {
+              "id": "sql_l6_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "SELECT learners.name, courses.title FROM learners JOIN courses ON learners.course_id = courses.id;",
+              "options": [
+                "Learner names paired with the titles of their matching courses",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "Learner names paired with the titles of their matching courses",
+              "explanation": "The example demonstrates how to combine matching rows from related tables. Result: Learner names paired with the titles of their matching courses.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 3
+            },
+            {
+              "id": "sql_l6_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example does not use JOIN to combine matching rows from related tables.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "False. JOIN is used here to combine matching rows from related tables.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 3
+            },
+            {
+              "id": "sql_l6_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of joining tables?",
+              "code": null,
+              "options": [
+                "combine matching rows from related tables",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "combine matching rows from related tables",
+              "explanation": "Joining Tables is useful when you need to combine matching rows from related tables.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 3
+            }
+          ]
+        },
+        {
+          "id": "sql_l7",
+          "name": "Updating Rows",
+          "nameAr": "تحديث الصفوف",
+          "xpReward": 20,
+          "introduction": "Learn how to change a selected value in matching table rows. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على تحديث الصفوف في SQL. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "UPDATE learners SET active = 1 WHERE id = 7;",
+          "keyTakeaway": "Use UPDATE correctly when you need to change a selected value in matching table rows.",
+          "keyTakeawayAr": "تذكّر أن تحديث الصفوف تساعدك على تنظيم البيانات واستخراجها وتحديثها بدقة.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "sql_l7_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this task: change a selected value in matching table rows?",
+              "code": null,
+              "options": [
+                "UPDATE",
+                "SELECT",
+                "WHERE",
+                "ORDER BY"
+              ],
+              "correctAnswer": "UPDATE",
+              "explanation": "The example uses UPDATE as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 3
+            },
+            {
+              "id": "sql_l7_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to change a selected value in matching table rows:",
+              "code": "____ learners SET active = 1 WHERE id = 7;",
+              "options": [],
+              "correctAnswer": "UPDATE",
+              "explanation": "UPDATE is the syntax needed to change a selected value in matching table rows.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 3
+            },
+            {
+              "id": "sql_l7_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "UPDATE learners SET active = 1 WHERE id = 7;",
+              "options": [
+                "The active value is set to 1 for learner 7",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "The active value is set to 1 for learner 7",
+              "explanation": "The example demonstrates how to change a selected value in matching table rows. Result: The active value is set to 1 for learner 7.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 3
+            },
+            {
+              "id": "sql_l7_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example uses UPDATE to change a selected value in matching table rows.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. UPDATE is used here to change a selected value in matching table rows.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 3
+            },
+            {
+              "id": "sql_l7_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of updating rows?",
+              "code": null,
+              "options": [
+                "change a selected value in matching table rows",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "change a selected value in matching table rows",
+              "explanation": "Updating Rows is useful when you need to change a selected value in matching table rows.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 3
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "sql_checkpoint3",
+        "name": "Relating and Updating Data Checkpoint",
+        "questions": [
+          {
+            "id": "sql_cp3_q1",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Joining Tables” designed to help with?",
+            "code": null,
+            "options": [
+              "combine matching rows from related tables",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "combine matching rows from related tables",
+            "explanation": "The lesson introduces how to combine matching rows from related tables.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 3
+          },
+          {
+            "id": "sql_cp3_q2",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Updating Rows” designed to help with?",
+            "code": null,
+            "options": [
+              "change a selected value in matching table rows",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "change a selected value in matching table rows",
+            "explanation": "The lesson introduces how to change a selected value in matching table rows.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 3
+          },
+          {
+            "id": "sql_cp3_q3",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Joining Tables” designed to help with?",
+            "code": null,
+            "options": [
+              "combine matching rows from related tables",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "combine matching rows from related tables",
+            "explanation": "The lesson introduces how to combine matching rows from related tables.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 3
+          }
+        ],
+        "xpReward": 30,
+        "isCompleted": false
+      }
+    }
+  ]
+}

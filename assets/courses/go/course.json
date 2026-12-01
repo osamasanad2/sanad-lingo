@@ -1,0 +1,836 @@
+{
+  "id": "go",
+  "name": "Go",
+  "description": "Learn Go through compact lessons about clear and reliable programs.",
+  "icon": "go",
+  "color": "#00ADD8",
+  "category": "systems",
+  "difficulty": "beginner",
+  "totalLessons": 7,
+  "totalXP": 175,
+  "skills": [
+    "fmt.Println",
+    "variables",
+    "types",
+    "conditions",
+    "loops",
+    "functions",
+    "slices"
+  ],
+  "units": [
+    {
+      "id": "go_unit1",
+      "name": "Go Foundations",
+      "nameAr": "أساسيات Go",
+      "description": "Print output, declare local values, and format strings.",
+      "descriptionAr": "تعرّف على أساسيات Go من خلال أمثلة قصيرة وتدريبات متدرجة.",
+      "requiredCrowns": 0,
+      "lessons": [
+        {
+          "id": "go_l1",
+          "name": "Printing with fmt",
+          "nameAr": "الطباعة باستخدام fmt",
+          "xpReward": 10,
+          "introduction": "Learn how to write a line of output with fmt.Println. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على الطباعة باستخدام fmt في Go. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "fmt.Println(\"Hello, learner!\")",
+          "keyTakeaway": "Use fmt.Println correctly when you need to write a line of output with fmt.Println.",
+          "keyTakeawayAr": "تذكّر أن الطباعة باستخدام fmt تساعدك على كتابة برامج واضحة ويمكن تطويرها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "go_l1_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this lesson: write a line of output with fmt.Println?",
+              "code": null,
+              "options": [
+                "fmt.Println",
+                ":=",
+                "Printf",
+                "if"
+              ],
+              "correctAnswer": "fmt.Println",
+              "explanation": "The example uses fmt.Println as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 1
+            },
+            {
+              "id": "go_l1_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to write a line of output with fmt.Println:",
+              "code": "____(\"Hello, learner!\")",
+              "options": [],
+              "correctAnswer": "fmt.Println",
+              "explanation": "fmt.Println is the syntax needed to write a line of output with fmt.Println.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 1
+            },
+            {
+              "id": "go_l1_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "fmt.Println(\"Hello, learner!\")",
+              "options": [
+                "Hello, learner!",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "Hello, learner!",
+              "explanation": "The example demonstrates how to write a line of output with fmt.Println. Result: Hello, learner!.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 1
+            },
+            {
+              "id": "go_l1_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example uses fmt.Println to write a line of output with fmt.Println.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. fmt.Println is used here to write a line of output with fmt.Println.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 1
+            },
+            {
+              "id": "go_l1_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of printing with fmt?",
+              "code": null,
+              "options": [
+                "write a line of output with fmt.Println",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "write a line of output with fmt.Println",
+              "explanation": "Printing with fmt is useful when you need to write a line of output with fmt.Println.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 1
+            }
+          ]
+        },
+        {
+          "id": "go_l2",
+          "name": "Short Variable Declarations",
+          "nameAr": "التصريح المختصر عن المتغيرات",
+          "xpReward": 10,
+          "introduction": "Learn how to declare a local variable with the short declaration operator. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على التصريح المختصر عن المتغيرات في Go. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "score := 8\nfmt.Println(score)",
+          "keyTakeaway": "Use := correctly when you need to declare a local variable with the short declaration operator.",
+          "keyTakeawayAr": "تذكّر أن التصريح المختصر عن المتغيرات تساعدك على كتابة برامج واضحة ويمكن تطويرها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "go_l2_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this lesson: declare a local variable with the short declaration operator?",
+              "code": null,
+              "options": [
+                ":=",
+                "fmt.Println",
+                "Printf",
+                "if"
+              ],
+              "correctAnswer": ":=",
+              "explanation": "The example uses := as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 1
+            },
+            {
+              "id": "go_l2_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to declare a local variable with the short declaration operator:",
+              "code": "score ____ 8\nfmt.Println(score)",
+              "options": [],
+              "correctAnswer": ":=",
+              "explanation": ":= is the syntax needed to declare a local variable with the short declaration operator.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 1
+            },
+            {
+              "id": "go_l2_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "score := 8\nfmt.Println(score)",
+              "options": [
+                "8",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "8",
+              "explanation": "The example demonstrates how to declare a local variable with the short declaration operator. Result: 8.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 1
+            },
+            {
+              "id": "go_l2_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example does not use := to declare a local variable with the short declaration operator.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "False. := is used here to declare a local variable with the short declaration operator.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 1
+            },
+            {
+              "id": "go_l2_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of short variable declarations?",
+              "code": null,
+              "options": [
+                "declare a local variable with the short declaration operator",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "declare a local variable with the short declaration operator",
+              "explanation": "Short Variable Declarations is useful when you need to declare a local variable with the short declaration operator.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 1
+            }
+          ]
+        },
+        {
+          "id": "go_l3",
+          "name": "Formatting Strings",
+          "nameAr": "تنسيق النصوص",
+          "xpReward": 10,
+          "introduction": "Learn how to format a string with a value placeholder. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على تنسيق النصوص في Go. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "name := \"Mina\"\nfmt.Printf(\"Hi, %s\", name)",
+          "keyTakeaway": "Use Printf correctly when you need to format a string with a value placeholder.",
+          "keyTakeawayAr": "تذكّر أن تنسيق النصوص تساعدك على كتابة برامج واضحة ويمكن تطويرها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "go_l3_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this lesson: format a string with a value placeholder?",
+              "code": null,
+              "options": [
+                "Printf",
+                "fmt.Println",
+                ":=",
+                "if"
+              ],
+              "correctAnswer": "Printf",
+              "explanation": "The example uses Printf as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 1
+            },
+            {
+              "id": "go_l3_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to format a string with a value placeholder:",
+              "code": "name := \"Mina\"\nfmt.____(\"Hi, %s\", name)",
+              "options": [],
+              "correctAnswer": "Printf",
+              "explanation": "Printf is the syntax needed to format a string with a value placeholder.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 1
+            },
+            {
+              "id": "go_l3_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "name := \"Mina\"\nfmt.Printf(\"Hi, %s\", name)",
+              "options": [
+                "Hi, Mina",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "Hi, Mina",
+              "explanation": "The example demonstrates how to format a string with a value placeholder. Result: Hi, Mina.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 1
+            },
+            {
+              "id": "go_l3_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example uses Printf to format a string with a value placeholder.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. Printf is used here to format a string with a value placeholder.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 1
+            },
+            {
+              "id": "go_l3_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of formatting strings?",
+              "code": null,
+              "options": [
+                "format a string with a value placeholder",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "format a string with a value placeholder",
+              "explanation": "Formatting Strings is useful when you need to format a string with a value placeholder.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 1
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "go_checkpoint1",
+        "name": "Go Foundations Checkpoint",
+        "questions": [
+          {
+            "id": "go_cp1_q1",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Printing with fmt” designed to help with?",
+            "code": null,
+            "options": [
+              "write a line of output with fmt.Println",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "write a line of output with fmt.Println",
+            "explanation": "The lesson introduces how to write a line of output with fmt.Println.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 1
+          },
+          {
+            "id": "go_cp1_q2",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Short Variable Declarations” designed to help with?",
+            "code": null,
+            "options": [
+              "declare a local variable with the short declaration operator",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "declare a local variable with the short declaration operator",
+            "explanation": "The lesson introduces how to declare a local variable with the short declaration operator.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 1
+          },
+          {
+            "id": "go_cp1_q3",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Formatting Strings” designed to help with?",
+            "code": null,
+            "options": [
+              "format a string with a value placeholder",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "format a string with a value placeholder",
+            "explanation": "The lesson introduces how to format a string with a value placeholder.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 1
+          }
+        ],
+        "xpReward": 20,
+        "isCompleted": false
+      }
+    },
+    {
+      "id": "go_unit2",
+      "name": "Control Flow",
+      "nameAr": "تدفق التحكم",
+      "description": "Choose branches and repeat work with Go control structures.",
+      "descriptionAr": "تعرّف على تدفق التحكم من خلال أمثلة قصيرة وتدريبات متدرجة.",
+      "requiredCrowns": 3,
+      "lessons": [
+        {
+          "id": "go_l4",
+          "name": "If Statements",
+          "nameAr": "الشروط",
+          "xpReward": 15,
+          "introduction": "Learn how to run a block when a condition is true. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على الشروط في Go. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "score := 8\nif score >= 10 { fmt.Println(\"Pass\") } else { fmt.Println(\"Keep going\") }",
+          "keyTakeaway": "Use if correctly when you need to run a block when a condition is true.",
+          "keyTakeawayAr": "تذكّر أن الشروط تساعدك على كتابة برامج واضحة ويمكن تطويرها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "go_l4_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this lesson: run a block when a condition is true?",
+              "code": null,
+              "options": [
+                "if",
+                "fmt.Println",
+                ":=",
+                "Printf"
+              ],
+              "correctAnswer": "if",
+              "explanation": "The example uses if as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 2
+            },
+            {
+              "id": "go_l4_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to run a block when a condition is true:",
+              "code": "score := 8\n____ score >= 10 { fmt.Println(\"Pass\") } else { fmt.Println(\"Keep going\") }",
+              "options": [],
+              "correctAnswer": "if",
+              "explanation": "if is the syntax needed to run a block when a condition is true.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 2
+            },
+            {
+              "id": "go_l4_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "score := 8\nif score >= 10 { fmt.Println(\"Pass\") } else { fmt.Println(\"Keep going\") }",
+              "options": [
+                "Keep going",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "Keep going",
+              "explanation": "The example demonstrates how to run a block when a condition is true. Result: Keep going.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 2
+            },
+            {
+              "id": "go_l4_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example does not use if to run a block when a condition is true.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "False. if is used here to run a block when a condition is true.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 2
+            },
+            {
+              "id": "go_l4_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of if statements?",
+              "code": null,
+              "options": [
+                "run a block when a condition is true",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "run a block when a condition is true",
+              "explanation": "If Statements is useful when you need to run a block when a condition is true.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "go_l5",
+          "name": "For Loops",
+          "nameAr": "حلقات التكرار",
+          "xpReward": 15,
+          "introduction": "Learn how to repeat a block while a loop condition holds. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على حلقات التكرار في Go. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "for i := 1; i <= 3; i++ { fmt.Print(i) }",
+          "keyTakeaway": "Use for correctly when you need to repeat a block while a loop condition holds.",
+          "keyTakeawayAr": "تذكّر أن حلقات التكرار تساعدك على كتابة برامج واضحة ويمكن تطويرها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "go_l5_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this lesson: repeat a block while a loop condition holds?",
+              "code": null,
+              "options": [
+                "for",
+                "fmt.Println",
+                ":=",
+                "Printf"
+              ],
+              "correctAnswer": "for",
+              "explanation": "The example uses for as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 2
+            },
+            {
+              "id": "go_l5_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to repeat a block while a loop condition holds:",
+              "code": "____ i := 1; i <= 3; i++ { fmt.Print(i) }",
+              "options": [],
+              "correctAnswer": "for",
+              "explanation": "for is the syntax needed to repeat a block while a loop condition holds.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 2
+            },
+            {
+              "id": "go_l5_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "for i := 1; i <= 3; i++ { fmt.Print(i) }",
+              "options": [
+                "123",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "123",
+              "explanation": "The example demonstrates how to repeat a block while a loop condition holds. Result: 123.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 2
+            },
+            {
+              "id": "go_l5_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example uses for to repeat a block while a loop condition holds.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. for is used here to repeat a block while a loop condition holds.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 2
+            },
+            {
+              "id": "go_l5_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of for loops?",
+              "code": null,
+              "options": [
+                "repeat a block while a loop condition holds",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "repeat a block while a loop condition holds",
+              "explanation": "For Loops is useful when you need to repeat a block while a loop condition holds.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 2
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "go_checkpoint2",
+        "name": "Control Flow Checkpoint",
+        "questions": [
+          {
+            "id": "go_cp2_q1",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “If Statements” designed to help with?",
+            "code": null,
+            "options": [
+              "run a block when a condition is true",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "run a block when a condition is true",
+            "explanation": "The lesson introduces how to run a block when a condition is true.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 2
+          },
+          {
+            "id": "go_cp2_q2",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “For Loops” designed to help with?",
+            "code": null,
+            "options": [
+              "repeat a block while a loop condition holds",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "repeat a block while a loop condition holds",
+            "explanation": "The lesson introduces how to repeat a block while a loop condition holds.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 2
+          },
+          {
+            "id": "go_cp2_q3",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “If Statements” designed to help with?",
+            "code": null,
+            "options": [
+              "run a block when a condition is true",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "run a block when a condition is true",
+            "explanation": "The lesson introduces how to run a block when a condition is true.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 2
+          }
+        ],
+        "xpReward": 25,
+        "isCompleted": false
+      }
+    },
+    {
+      "id": "go_unit3",
+      "name": "Functions and Slices",
+      "nameAr": "الدوال والشرائح",
+      "description": "Write reusable functions and work with slices.",
+      "descriptionAr": "تعرّف على الدوال والشرائح من خلال أمثلة قصيرة وتدريبات متدرجة.",
+      "requiredCrowns": 5,
+      "lessons": [
+        {
+          "id": "go_l6",
+          "name": "Functions and Return Values",
+          "nameAr": "الدوال والقيم المعادة",
+          "xpReward": 20,
+          "introduction": "Learn how to define a function that returns a value. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على الدوال والقيم المعادة في Go. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "func doubleScore(value int) int { return value * 2 }\nfmt.Println(doubleScore(4))",
+          "keyTakeaway": "Use func correctly when you need to define a function that returns a value.",
+          "keyTakeawayAr": "تذكّر أن الدوال والقيم المعادة تساعدك على كتابة برامج واضحة ويمكن تطويرها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "go_l6_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this lesson: define a function that returns a value?",
+              "code": null,
+              "options": [
+                "func",
+                "fmt.Println",
+                ":=",
+                "Printf"
+              ],
+              "correctAnswer": "func",
+              "explanation": "The example uses func as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 3
+            },
+            {
+              "id": "go_l6_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to define a function that returns a value:",
+              "code": "____ doubleScore(value int) int { return value * 2 }\nfmt.Println(doubleScore(4))",
+              "options": [],
+              "correctAnswer": "func",
+              "explanation": "func is the syntax needed to define a function that returns a value.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 3
+            },
+            {
+              "id": "go_l6_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "func doubleScore(value int) int { return value * 2 }\nfmt.Println(doubleScore(4))",
+              "options": [
+                "8",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "8",
+              "explanation": "The example demonstrates how to define a function that returns a value. Result: 8.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 3
+            },
+            {
+              "id": "go_l6_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example does not use func to define a function that returns a value.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "False. func is used here to define a function that returns a value.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 3
+            },
+            {
+              "id": "go_l6_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of functions and return values?",
+              "code": null,
+              "options": [
+                "define a function that returns a value",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "define a function that returns a value",
+              "explanation": "Functions and Return Values is useful when you need to define a function that returns a value.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 3
+            }
+          ]
+        },
+        {
+          "id": "go_l7",
+          "name": "Slices and Indexes",
+          "nameAr": "الشرائح والفهارس",
+          "xpReward": 20,
+          "introduction": "Learn how to store ordered values in a slice and access one by index. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على الشرائح والفهارس في Go. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "scores := []int{4, 7}\nfmt.Println(scores[1])",
+          "keyTakeaway": "Use []int correctly when you need to store ordered values in a slice and access one by index.",
+          "keyTakeawayAr": "تذكّر أن الشرائح والفهارس تساعدك على كتابة برامج واضحة ويمكن تطويرها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "go_l7_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this lesson: store ordered values in a slice and access one by index?",
+              "code": null,
+              "options": [
+                "[]int",
+                "fmt.Println",
+                ":=",
+                "Printf"
+              ],
+              "correctAnswer": "[]int",
+              "explanation": "The example uses []int as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 3
+            },
+            {
+              "id": "go_l7_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to store ordered values in a slice and access one by index:",
+              "code": "scores := ____{4, 7}\nfmt.Println(scores[1])",
+              "options": [],
+              "correctAnswer": "[]int",
+              "explanation": "[]int is the syntax needed to store ordered values in a slice and access one by index.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 3
+            },
+            {
+              "id": "go_l7_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "scores := []int{4, 7}\nfmt.Println(scores[1])",
+              "options": [
+                "7",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "7",
+              "explanation": "The example demonstrates how to store ordered values in a slice and access one by index. Result: 7.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 3
+            },
+            {
+              "id": "go_l7_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example uses []int to store ordered values in a slice and access one by index.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. []int is used here to store ordered values in a slice and access one by index.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 3
+            },
+            {
+              "id": "go_l7_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of slices and indexes?",
+              "code": null,
+              "options": [
+                "store ordered values in a slice and access one by index",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "store ordered values in a slice and access one by index",
+              "explanation": "Slices and Indexes is useful when you need to store ordered values in a slice and access one by index.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 3
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "go_checkpoint3",
+        "name": "Functions and Slices Checkpoint",
+        "questions": [
+          {
+            "id": "go_cp3_q1",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Functions and Return Values” designed to help with?",
+            "code": null,
+            "options": [
+              "define a function that returns a value",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "define a function that returns a value",
+            "explanation": "The lesson introduces how to define a function that returns a value.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 3
+          },
+          {
+            "id": "go_cp3_q2",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Slices and Indexes” designed to help with?",
+            "code": null,
+            "options": [
+              "store ordered values in a slice and access one by index",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "store ordered values in a slice and access one by index",
+            "explanation": "The lesson introduces how to store ordered values in a slice and access one by index.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 3
+          },
+          {
+            "id": "go_cp3_q3",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Functions and Return Values” designed to help with?",
+            "code": null,
+            "options": [
+              "define a function that returns a value",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "define a function that returns a value",
+            "explanation": "The lesson introduces how to define a function that returns a value.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 3
+          }
+        ],
+        "xpReward": 30,
+        "isCompleted": false
+      }
+    }
+  ]
+}

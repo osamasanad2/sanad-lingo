@@ -74,6 +74,22 @@ flutter:
     - assets/fonts/
     - assets/animations/
     - assets/courses/
+    - assets/courses/cpp/
+    - assets/courses/csharp/
+    - assets/courses/css/
+    - assets/courses/dart/
+    - assets/courses/go/
+    - assets/courses/html/
+    - assets/courses/java/
+    - assets/courses/javascript/
+    - assets/courses/kotlin/
+    - assets/courses/php/
+    - assets/courses/python/
+    - assets/courses/ruby/
+    - assets/courses/rust/
+    - assets/courses/sql/
+    - assets/courses/swift/
+    - assets/courses/typescript/
     - assets/l10n/
 
   fonts:

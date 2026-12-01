@@ -1,0 +1,836 @@
+{
+  "id": "css",
+  "name": "CSS",
+  "description": "Style web interfaces with practical CSS selectors, layouts, and responsive rules.",
+  "icon": "css",
+  "color": "#1572B6",
+  "category": "web",
+  "difficulty": "beginner",
+  "totalLessons": 7,
+  "totalXP": 175,
+  "skills": [
+    "selectors",
+    "colors",
+    "box model",
+    "typography",
+    "flexbox",
+    "grid",
+    "media queries"
+  ],
+  "units": [
+    {
+      "id": "css_unit1",
+      "name": "Selectors and the Box Model",
+      "nameAr": "المحددات ونموذج الصندوق",
+      "description": "Select elements, set colors, and control spacing.",
+      "descriptionAr": "تعرّف على المحددات ونموذج الصندوق من خلال أمثلة قصيرة وتدريبات متدرجة.",
+      "requiredCrowns": 0,
+      "lessons": [
+        {
+          "id": "css_l1",
+          "name": "Selectors and Color",
+          "nameAr": "المحددات والألوان",
+          "xpReward": 10,
+          "introduction": "Learn how to select paragraph elements and set their text color. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على المحددات والألوان في CSS. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "p { color: blue; }",
+          "keyTakeaway": "Use color correctly when you need to select paragraph elements and set their text color.",
+          "keyTakeawayAr": "تذكّر أن المحددات والألوان تساعدك على بناء صفحات ويب واضحة وسهلة الاستخدام.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "css_l1_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this task: select paragraph elements and set their text color?",
+              "code": null,
+              "options": [
+                "color",
+                "background-color",
+                "padding",
+                "font-size"
+              ],
+              "correctAnswer": "color",
+              "explanation": "The example uses color as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 1
+            },
+            {
+              "id": "css_l1_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to select paragraph elements and set their text color:",
+              "code": "p { ____: blue; }",
+              "options": [],
+              "correctAnswer": "color",
+              "explanation": "color is the syntax needed to select paragraph elements and set their text color.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 1
+            },
+            {
+              "id": "css_l1_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "p { color: blue; }",
+              "options": [
+                "Paragraph text is blue",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "Paragraph text is blue",
+              "explanation": "The example demonstrates how to select paragraph elements and set their text color. Result: Paragraph text is blue.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 1
+            },
+            {
+              "id": "css_l1_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example uses color to select paragraph elements and set their text color.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. color is used here to select paragraph elements and set their text color.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 1
+            },
+            {
+              "id": "css_l1_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of selectors and color?",
+              "code": null,
+              "options": [
+                "select paragraph elements and set their text color",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "select paragraph elements and set their text color",
+              "explanation": "Selectors and Color is useful when you need to select paragraph elements and set their text color.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 1
+            }
+          ]
+        },
+        {
+          "id": "css_l2",
+          "name": "Background Colors",
+          "nameAr": "ألوان الخلفية",
+          "xpReward": 10,
+          "introduction": "Learn how to set an element background with background-color. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على ألوان الخلفية في CSS. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "body { background-color: #f0f0f0; }",
+          "keyTakeaway": "Use background-color correctly when you need to set an element background with background-color.",
+          "keyTakeawayAr": "تذكّر أن ألوان الخلفية تساعدك على بناء صفحات ويب واضحة وسهلة الاستخدام.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "css_l2_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this task: set an element background with background-color?",
+              "code": null,
+              "options": [
+                "background-color",
+                "color",
+                "padding",
+                "font-size"
+              ],
+              "correctAnswer": "background-color",
+              "explanation": "The example uses background-color as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 1
+            },
+            {
+              "id": "css_l2_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to set an element background with background-color:",
+              "code": "body { ____: #f0f0f0; }",
+              "options": [],
+              "correctAnswer": "background-color",
+              "explanation": "background-color is the syntax needed to set an element background with background-color.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 1
+            },
+            {
+              "id": "css_l2_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "body { background-color: #f0f0f0; }",
+              "options": [
+                "The page background is light gray",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "The page background is light gray",
+              "explanation": "The example demonstrates how to set an element background with background-color. Result: The page background is light gray.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 1
+            },
+            {
+              "id": "css_l2_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example does not use background-color to set an element background with background-color.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "False. background-color is used here to set an element background with background-color.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 1
+            },
+            {
+              "id": "css_l2_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of background colors?",
+              "code": null,
+              "options": [
+                "set an element background with background-color",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "set an element background with background-color",
+              "explanation": "Background Colors is useful when you need to set an element background with background-color.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 1
+            }
+          ]
+        },
+        {
+          "id": "css_l3",
+          "name": "Padding and the Box Model",
+          "nameAr": "الحشو ونموذج الصندوق",
+          "xpReward": 10,
+          "introduction": "Learn how to add inner space between content and its border. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على الحشو ونموذج الصندوق في CSS. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": ".card { padding: 16px; border: 1px solid #ccc; }",
+          "keyTakeaway": "Use padding correctly when you need to add inner space between content and its border.",
+          "keyTakeawayAr": "تذكّر أن الحشو ونموذج الصندوق تساعدك على بناء صفحات ويب واضحة وسهلة الاستخدام.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "css_l3_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this task: add inner space between content and its border?",
+              "code": null,
+              "options": [
+                "padding",
+                "color",
+                "background-color",
+                "font-size"
+              ],
+              "correctAnswer": "padding",
+              "explanation": "The example uses padding as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 1
+            },
+            {
+              "id": "css_l3_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to add inner space between content and its border:",
+              "code": ".card { ____: 16px; border: 1px solid #ccc; }",
+              "options": [],
+              "correctAnswer": "padding",
+              "explanation": "padding is the syntax needed to add inner space between content and its border.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 1
+            },
+            {
+              "id": "css_l3_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": ".card { padding: 16px; border: 1px solid #ccc; }",
+              "options": [
+                "The card has 16 pixels of inner spacing",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "The card has 16 pixels of inner spacing",
+              "explanation": "The example demonstrates how to add inner space between content and its border. Result: The card has 16 pixels of inner spacing.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 1
+            },
+            {
+              "id": "css_l3_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example uses padding to add inner space between content and its border.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. padding is used here to add inner space between content and its border.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 1
+            },
+            {
+              "id": "css_l3_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of padding and the box model?",
+              "code": null,
+              "options": [
+                "add inner space between content and its border",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "add inner space between content and its border",
+              "explanation": "Padding and the Box Model is useful when you need to add inner space between content and its border.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 1
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "css_checkpoint1",
+        "name": "Selectors and the Box Model Checkpoint",
+        "questions": [
+          {
+            "id": "css_cp1_q1",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Selectors and Color” designed to help with?",
+            "code": null,
+            "options": [
+              "select paragraph elements and set their text color",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "select paragraph elements and set their text color",
+            "explanation": "The lesson introduces how to select paragraph elements and set their text color.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 1
+          },
+          {
+            "id": "css_cp1_q2",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Background Colors” designed to help with?",
+            "code": null,
+            "options": [
+              "set an element background with background-color",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "set an element background with background-color",
+            "explanation": "The lesson introduces how to set an element background with background-color.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 1
+          },
+          {
+            "id": "css_cp1_q3",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Padding and the Box Model” designed to help with?",
+            "code": null,
+            "options": [
+              "add inner space between content and its border",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "add inner space between content and its border",
+            "explanation": "The lesson introduces how to add inner space between content and its border.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 1
+          }
+        ],
+        "xpReward": 20,
+        "isCompleted": false
+      }
+    },
+    {
+      "id": "css_unit2",
+      "name": "Text and Flexible Layouts",
+      "nameAr": "النصوص والتخطيطات المرنة",
+      "description": "Style typography and arrange items with Flexbox.",
+      "descriptionAr": "تعرّف على النصوص والتخطيطات المرنة من خلال أمثلة قصيرة وتدريبات متدرجة.",
+      "requiredCrowns": 3,
+      "lessons": [
+        {
+          "id": "css_l4",
+          "name": "Typography",
+          "nameAr": "تنسيق النصوص",
+          "xpReward": 15,
+          "introduction": "Learn how to set the size of heading text with font-size. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على تنسيق النصوص في CSS. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "h1 { font-size: 2rem; }",
+          "keyTakeaway": "Use font-size correctly when you need to set the size of heading text with font-size.",
+          "keyTakeawayAr": "تذكّر أن تنسيق النصوص تساعدك على بناء صفحات ويب واضحة وسهلة الاستخدام.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "css_l4_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this task: set the size of heading text with font-size?",
+              "code": null,
+              "options": [
+                "font-size",
+                "color",
+                "background-color",
+                "padding"
+              ],
+              "correctAnswer": "font-size",
+              "explanation": "The example uses font-size as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 2
+            },
+            {
+              "id": "css_l4_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to set the size of heading text with font-size:",
+              "code": "h1 { ____: 2rem; }",
+              "options": [],
+              "correctAnswer": "font-size",
+              "explanation": "font-size is the syntax needed to set the size of heading text with font-size.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 2
+            },
+            {
+              "id": "css_l4_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "h1 { font-size: 2rem; }",
+              "options": [
+                "The h1 text is sized to 2rem",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "The h1 text is sized to 2rem",
+              "explanation": "The example demonstrates how to set the size of heading text with font-size. Result: The h1 text is sized to 2rem.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 2
+            },
+            {
+              "id": "css_l4_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example does not use font-size to set the size of heading text with font-size.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "False. font-size is used here to set the size of heading text with font-size.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 2
+            },
+            {
+              "id": "css_l4_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of typography?",
+              "code": null,
+              "options": [
+                "set the size of heading text with font-size",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "set the size of heading text with font-size",
+              "explanation": "Typography is useful when you need to set the size of heading text with font-size.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "css_l5",
+          "name": "Flexbox",
+          "nameAr": "تخطيط Flexbox",
+          "xpReward": 15,
+          "introduction": "Learn how to arrange items in a flexible row with display flex. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على تخطيط Flexbox في CSS. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": ".row { display: flex; gap: 12px; }",
+          "keyTakeaway": "Use display: flex correctly when you need to arrange items in a flexible row with display flex.",
+          "keyTakeawayAr": "تذكّر أن تخطيط Flexbox تساعدك على بناء صفحات ويب واضحة وسهلة الاستخدام.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "css_l5_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this task: arrange items in a flexible row with display flex?",
+              "code": null,
+              "options": [
+                "display: flex",
+                "color",
+                "background-color",
+                "padding"
+              ],
+              "correctAnswer": "display: flex",
+              "explanation": "The example uses display: flex as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 2
+            },
+            {
+              "id": "css_l5_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to arrange items in a flexible row with display flex:",
+              "code": ".row { ____; gap: 12px; }",
+              "options": [],
+              "correctAnswer": "display: flex",
+              "explanation": "display: flex is the syntax needed to arrange items in a flexible row with display flex.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 2
+            },
+            {
+              "id": "css_l5_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": ".row { display: flex; gap: 12px; }",
+              "options": [
+                "The row items use a flexible layout with a 12-pixel gap",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "The row items use a flexible layout with a 12-pixel gap",
+              "explanation": "The example demonstrates how to arrange items in a flexible row with display flex. Result: The row items use a flexible layout with a 12-pixel gap.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 2
+            },
+            {
+              "id": "css_l5_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example uses display: flex to arrange items in a flexible row with display flex.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. display: flex is used here to arrange items in a flexible row with display flex.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 2
+            },
+            {
+              "id": "css_l5_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of flexbox?",
+              "code": null,
+              "options": [
+                "arrange items in a flexible row with display flex",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "arrange items in a flexible row with display flex",
+              "explanation": "Flexbox is useful when you need to arrange items in a flexible row with display flex.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 2
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "css_checkpoint2",
+        "name": "Text and Flexible Layouts Checkpoint",
+        "questions": [
+          {
+            "id": "css_cp2_q1",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Typography” designed to help with?",
+            "code": null,
+            "options": [
+              "set the size of heading text with font-size",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "set the size of heading text with font-size",
+            "explanation": "The lesson introduces how to set the size of heading text with font-size.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 2
+          },
+          {
+            "id": "css_cp2_q2",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Flexbox” designed to help with?",
+            "code": null,
+            "options": [
+              "arrange items in a flexible row with display flex",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "arrange items in a flexible row with display flex",
+            "explanation": "The lesson introduces how to arrange items in a flexible row with display flex.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 2
+          },
+          {
+            "id": "css_cp2_q3",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Typography” designed to help with?",
+            "code": null,
+            "options": [
+              "set the size of heading text with font-size",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "set the size of heading text with font-size",
+            "explanation": "The lesson introduces how to set the size of heading text with font-size.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 2
+          }
+        ],
+        "xpReward": 25,
+        "isCompleted": false
+      }
+    },
+    {
+      "id": "css_unit3",
+      "name": "Grid and Responsive Design",
+      "nameAr": "الشبكة والتصميم المتجاوب",
+      "description": "Build grid layouts and adapt styles to screen sizes.",
+      "descriptionAr": "تعرّف على الشبكة والتصميم المتجاوب من خلال أمثلة قصيرة وتدريبات متدرجة.",
+      "requiredCrowns": 5,
+      "lessons": [
+        {
+          "id": "css_l6",
+          "name": "CSS Grid",
+          "nameAr": "شبكة CSS",
+          "xpReward": 20,
+          "introduction": "Learn how to define two equal grid columns. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على شبكة CSS في CSS. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": ".grid { display: grid; grid-template-columns: 1fr 1fr; }",
+          "keyTakeaway": "Use grid-template-columns correctly when you need to define two equal grid columns.",
+          "keyTakeawayAr": "تذكّر أن شبكة CSS تساعدك على بناء صفحات ويب واضحة وسهلة الاستخدام.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "css_l6_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this task: define two equal grid columns?",
+              "code": null,
+              "options": [
+                "grid-template-columns",
+                "color",
+                "background-color",
+                "padding"
+              ],
+              "correctAnswer": "grid-template-columns",
+              "explanation": "The example uses grid-template-columns as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 3
+            },
+            {
+              "id": "css_l6_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to define two equal grid columns:",
+              "code": ".grid { display: grid; ____: 1fr 1fr; }",
+              "options": [],
+              "correctAnswer": "grid-template-columns",
+              "explanation": "grid-template-columns is the syntax needed to define two equal grid columns.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 3
+            },
+            {
+              "id": "css_l6_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": ".grid { display: grid; grid-template-columns: 1fr 1fr; }",
+              "options": [
+                "The grid has two equal-width columns",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "The grid has two equal-width columns",
+              "explanation": "The example demonstrates how to define two equal grid columns. Result: The grid has two equal-width columns.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 3
+            },
+            {
+              "id": "css_l6_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example does not use grid-template-columns to define two equal grid columns.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "False. grid-template-columns is used here to define two equal grid columns.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 3
+            },
+            {
+              "id": "css_l6_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of css grid?",
+              "code": null,
+              "options": [
+                "define two equal grid columns",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "define two equal grid columns",
+              "explanation": "CSS Grid is useful when you need to define two equal grid columns.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 3
+            }
+          ]
+        },
+        {
+          "id": "css_l7",
+          "name": "Media Queries",
+          "nameAr": "استعلامات الوسائط",
+          "xpReward": 20,
+          "introduction": "Learn how to apply styles only when a screen condition matches. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على استعلامات الوسائط في CSS. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "@media (max-width: 600px) { .nav { display: block; } }",
+          "keyTakeaway": "Use @media correctly when you need to apply styles only when a screen condition matches.",
+          "keyTakeawayAr": "تذكّر أن استعلامات الوسائط تساعدك على بناء صفحات ويب واضحة وسهلة الاستخدام.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "css_l7_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this task: apply styles only when a screen condition matches?",
+              "code": null,
+              "options": [
+                "@media",
+                "color",
+                "background-color",
+                "padding"
+              ],
+              "correctAnswer": "@media",
+              "explanation": "The example uses @media as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 3
+            },
+            {
+              "id": "css_l7_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to apply styles only when a screen condition matches:",
+              "code": "____ (max-width: 600px) { .nav { display: block; } }",
+              "options": [],
+              "correctAnswer": "@media",
+              "explanation": "@media is the syntax needed to apply styles only when a screen condition matches.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 3
+            },
+            {
+              "id": "css_l7_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "@media (max-width: 600px) { .nav { display: block; } }",
+              "options": [
+                "The navigation uses block layout at widths up to 600px",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "The navigation uses block layout at widths up to 600px",
+              "explanation": "The example demonstrates how to apply styles only when a screen condition matches. Result: The navigation uses block layout at widths up to 600px.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 3
+            },
+            {
+              "id": "css_l7_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example uses @media to apply styles only when a screen condition matches.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. @media is used here to apply styles only when a screen condition matches.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 3
+            },
+            {
+              "id": "css_l7_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of media queries?",
+              "code": null,
+              "options": [
+                "apply styles only when a screen condition matches",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "apply styles only when a screen condition matches",
+              "explanation": "Media Queries is useful when you need to apply styles only when a screen condition matches.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 3
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "css_checkpoint3",
+        "name": "Grid and Responsive Design Checkpoint",
+        "questions": [
+          {
+            "id": "css_cp3_q1",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “CSS Grid” designed to help with?",
+            "code": null,
+            "options": [
+              "define two equal grid columns",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "define two equal grid columns",
+            "explanation": "The lesson introduces how to define two equal grid columns.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 3
+          },
+          {
+            "id": "css_cp3_q2",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Media Queries” designed to help with?",
+            "code": null,
+            "options": [
+              "apply styles only when a screen condition matches",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "apply styles only when a screen condition matches",
+            "explanation": "The lesson introduces how to apply styles only when a screen condition matches.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 3
+          },
+          {
+            "id": "css_cp3_q3",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “CSS Grid” designed to help with?",
+            "code": null,
+            "options": [
+              "define two equal grid columns",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "define two equal grid columns",
+            "explanation": "The lesson introduces how to define two equal grid columns.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 3
+          }
+        ],
+        "xpReward": 30,
+        "isCompleted": false
+      }
+    }
+  ]
+}

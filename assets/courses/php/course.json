@@ -1,0 +1,836 @@
+{
+  "id": "php",
+  "name": "PHP",
+  "description": "Learn practical PHP essentials for building dynamic web pages.",
+  "icon": "php",
+  "color": "#777BB4",
+  "category": "web",
+  "difficulty": "beginner",
+  "totalLessons": 7,
+  "totalXP": 175,
+  "skills": [
+    "echo",
+    "variables",
+    "strings",
+    "conditions",
+    "loops",
+    "functions",
+    "arrays"
+  ],
+  "units": [
+    {
+      "id": "php_unit1",
+      "name": "PHP Foundations",
+      "nameAr": "أساسيات PHP",
+      "description": "Display text, use variables, and build strings.",
+      "descriptionAr": "تعرّف على أساسيات PHP من خلال أمثلة قصيرة وتدريبات متدرجة.",
+      "requiredCrowns": 0,
+      "lessons": [
+        {
+          "id": "php_l1",
+          "name": "Output with echo",
+          "nameAr": "عرض النصوص",
+          "xpReward": 10,
+          "introduction": "Learn how to display text with the echo language construct. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على عرض النصوص في PHP. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "<?php echo \"Hello, learner!\";",
+          "keyTakeaway": "Use echo correctly when you need to display text with the echo language construct.",
+          "keyTakeawayAr": "تذكّر أن عرض النصوص تساعدك على كتابة برامج واضحة ويمكن تطويرها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "php_l1_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this lesson: display text with the echo language construct?",
+              "code": null,
+              "options": [
+                "echo",
+                "$score =",
+                "\"Hi, $name\"",
+                "if"
+              ],
+              "correctAnswer": "echo",
+              "explanation": "The example uses echo as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 1
+            },
+            {
+              "id": "php_l1_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to display text with the echo language construct:",
+              "code": "<?php ____ \"Hello, learner!\";",
+              "options": [],
+              "correctAnswer": "echo",
+              "explanation": "echo is the syntax needed to display text with the echo language construct.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 1
+            },
+            {
+              "id": "php_l1_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "<?php echo \"Hello, learner!\";",
+              "options": [
+                "Hello, learner!",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "Hello, learner!",
+              "explanation": "The example demonstrates how to display text with the echo language construct. Result: Hello, learner!.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 1
+            },
+            {
+              "id": "php_l1_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example uses echo to display text with the echo language construct.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. echo is used here to display text with the echo language construct.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 1
+            },
+            {
+              "id": "php_l1_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of output with echo?",
+              "code": null,
+              "options": [
+                "display text with the echo language construct",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "display text with the echo language construct",
+              "explanation": "Output with echo is useful when you need to display text with the echo language construct.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 1
+            }
+          ]
+        },
+        {
+          "id": "php_l2",
+          "name": "Variables",
+          "nameAr": "المتغيرات",
+          "xpReward": 10,
+          "introduction": "Learn how to assign a value to a variable beginning with a dollar sign. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على المتغيرات في PHP. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "<?php $score = 8; echo $score;",
+          "keyTakeaway": "Use $score = correctly when you need to assign a value to a variable beginning with a dollar sign.",
+          "keyTakeawayAr": "تذكّر أن المتغيرات تساعدك على كتابة برامج واضحة ويمكن تطويرها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "php_l2_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this lesson: assign a value to a variable beginning with a dollar sign?",
+              "code": null,
+              "options": [
+                "$score =",
+                "echo",
+                "\"Hi, $name\"",
+                "if"
+              ],
+              "correctAnswer": "$score =",
+              "explanation": "The example uses $score = as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 1
+            },
+            {
+              "id": "php_l2_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to assign a value to a variable beginning with a dollar sign:",
+              "code": "<?php ____ 8; echo $score;",
+              "options": [],
+              "correctAnswer": "$score =",
+              "explanation": "$score = is the syntax needed to assign a value to a variable beginning with a dollar sign.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 1
+            },
+            {
+              "id": "php_l2_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "<?php $score = 8; echo $score;",
+              "options": [
+                "8",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "8",
+              "explanation": "The example demonstrates how to assign a value to a variable beginning with a dollar sign. Result: 8.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 1
+            },
+            {
+              "id": "php_l2_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example does not use $score = to assign a value to a variable beginning with a dollar sign.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "False. $score = is used here to assign a value to a variable beginning with a dollar sign.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 1
+            },
+            {
+              "id": "php_l2_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of variables?",
+              "code": null,
+              "options": [
+                "assign a value to a variable beginning with a dollar sign",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "assign a value to a variable beginning with a dollar sign",
+              "explanation": "Variables is useful when you need to assign a value to a variable beginning with a dollar sign.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 1
+            }
+          ]
+        },
+        {
+          "id": "php_l3",
+          "name": "Interpolated Strings",
+          "nameAr": "إدراج القيم في النصوص",
+          "xpReward": 10,
+          "introduction": "Learn how to insert a variable into a double-quoted string. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على إدراج القيم في النصوص في PHP. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "<?php $name = \"Mina\"; echo \"Hi, $name\";",
+          "keyTakeaway": "Use \"Hi, $name\" correctly when you need to insert a variable into a double-quoted string.",
+          "keyTakeawayAr": "تذكّر أن إدراج القيم في النصوص تساعدك على كتابة برامج واضحة ويمكن تطويرها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "php_l3_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this lesson: insert a variable into a double-quoted string?",
+              "code": null,
+              "options": [
+                "\"Hi, $name\"",
+                "echo",
+                "$score =",
+                "if"
+              ],
+              "correctAnswer": "\"Hi, $name\"",
+              "explanation": "The example uses \"Hi, $name\" as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 1
+            },
+            {
+              "id": "php_l3_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to insert a variable into a double-quoted string:",
+              "code": "<?php $name = \"Mina\"; echo ____;",
+              "options": [],
+              "correctAnswer": "\"Hi, $name\"",
+              "explanation": "\"Hi, $name\" is the syntax needed to insert a variable into a double-quoted string.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 1
+            },
+            {
+              "id": "php_l3_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "<?php $name = \"Mina\"; echo \"Hi, $name\";",
+              "options": [
+                "Hi, Mina",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "Hi, Mina",
+              "explanation": "The example demonstrates how to insert a variable into a double-quoted string. Result: Hi, Mina.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 1
+            },
+            {
+              "id": "php_l3_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example uses \"Hi, $name\" to insert a variable into a double-quoted string.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. \"Hi, $name\" is used here to insert a variable into a double-quoted string.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 1
+            },
+            {
+              "id": "php_l3_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of interpolated strings?",
+              "code": null,
+              "options": [
+                "insert a variable into a double-quoted string",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "insert a variable into a double-quoted string",
+              "explanation": "Interpolated Strings is useful when you need to insert a variable into a double-quoted string.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 1
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "php_checkpoint1",
+        "name": "PHP Foundations Checkpoint",
+        "questions": [
+          {
+            "id": "php_cp1_q1",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Output with echo” designed to help with?",
+            "code": null,
+            "options": [
+              "display text with the echo language construct",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "display text with the echo language construct",
+            "explanation": "The lesson introduces how to display text with the echo language construct.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 1
+          },
+          {
+            "id": "php_cp1_q2",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Variables” designed to help with?",
+            "code": null,
+            "options": [
+              "assign a value to a variable beginning with a dollar sign",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "assign a value to a variable beginning with a dollar sign",
+            "explanation": "The lesson introduces how to assign a value to a variable beginning with a dollar sign.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 1
+          },
+          {
+            "id": "php_cp1_q3",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Interpolated Strings” designed to help with?",
+            "code": null,
+            "options": [
+              "insert a variable into a double-quoted string",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "insert a variable into a double-quoted string",
+            "explanation": "The lesson introduces how to insert a variable into a double-quoted string.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 1
+          }
+        ],
+        "xpReward": 20,
+        "isCompleted": false
+      }
+    },
+    {
+      "id": "php_unit2",
+      "name": "Control Flow",
+      "nameAr": "تدفق التحكم",
+      "description": "Use conditions and loops to make scripts respond.",
+      "descriptionAr": "تعرّف على تدفق التحكم من خلال أمثلة قصيرة وتدريبات متدرجة.",
+      "requiredCrowns": 3,
+      "lessons": [
+        {
+          "id": "php_l4",
+          "name": "If and Else",
+          "nameAr": "الشروط",
+          "xpReward": 15,
+          "introduction": "Learn how to run a block based on a condition. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على الشروط في PHP. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "<?php $score = 8; if ($score >= 10) { echo \"Pass\"; } else { echo \"Keep going\"; }",
+          "keyTakeaway": "Use if correctly when you need to run a block based on a condition.",
+          "keyTakeawayAr": "تذكّر أن الشروط تساعدك على كتابة برامج واضحة ويمكن تطويرها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "php_l4_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this lesson: run a block based on a condition?",
+              "code": null,
+              "options": [
+                "if",
+                "echo",
+                "$score =",
+                "\"Hi, $name\""
+              ],
+              "correctAnswer": "if",
+              "explanation": "The example uses if as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 2
+            },
+            {
+              "id": "php_l4_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to run a block based on a condition:",
+              "code": "<?php $score = 8; ____ ($score >= 10) { echo \"Pass\"; } else { echo \"Keep going\"; }",
+              "options": [],
+              "correctAnswer": "if",
+              "explanation": "if is the syntax needed to run a block based on a condition.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 2
+            },
+            {
+              "id": "php_l4_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "<?php $score = 8; if ($score >= 10) { echo \"Pass\"; } else { echo \"Keep going\"; }",
+              "options": [
+                "Keep going",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "Keep going",
+              "explanation": "The example demonstrates how to run a block based on a condition. Result: Keep going.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 2
+            },
+            {
+              "id": "php_l4_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example does not use if to run a block based on a condition.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "False. if is used here to run a block based on a condition.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 2
+            },
+            {
+              "id": "php_l4_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of if and else?",
+              "code": null,
+              "options": [
+                "run a block based on a condition",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "run a block based on a condition",
+              "explanation": "If and Else is useful when you need to run a block based on a condition.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "php_l5",
+          "name": "For Loops",
+          "nameAr": "حلقات التكرار",
+          "xpReward": 15,
+          "introduction": "Learn how to repeat a block while a counter advances. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على حلقات التكرار في PHP. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "<?php for ($i = 1; $i <= 3; $i++) { echo $i; }",
+          "keyTakeaway": "Use for correctly when you need to repeat a block while a counter advances.",
+          "keyTakeawayAr": "تذكّر أن حلقات التكرار تساعدك على كتابة برامج واضحة ويمكن تطويرها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "php_l5_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this lesson: repeat a block while a counter advances?",
+              "code": null,
+              "options": [
+                "for",
+                "echo",
+                "$score =",
+                "\"Hi, $name\""
+              ],
+              "correctAnswer": "for",
+              "explanation": "The example uses for as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 2
+            },
+            {
+              "id": "php_l5_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to repeat a block while a counter advances:",
+              "code": "<?php ____ ($i = 1; $i <= 3; $i++) { echo $i; }",
+              "options": [],
+              "correctAnswer": "for",
+              "explanation": "for is the syntax needed to repeat a block while a counter advances.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 2
+            },
+            {
+              "id": "php_l5_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "<?php for ($i = 1; $i <= 3; $i++) { echo $i; }",
+              "options": [
+                "123",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "123",
+              "explanation": "The example demonstrates how to repeat a block while a counter advances. Result: 123.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 2
+            },
+            {
+              "id": "php_l5_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example uses for to repeat a block while a counter advances.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. for is used here to repeat a block while a counter advances.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 2
+            },
+            {
+              "id": "php_l5_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of for loops?",
+              "code": null,
+              "options": [
+                "repeat a block while a counter advances",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "repeat a block while a counter advances",
+              "explanation": "For Loops is useful when you need to repeat a block while a counter advances.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 2
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "php_checkpoint2",
+        "name": "Control Flow Checkpoint",
+        "questions": [
+          {
+            "id": "php_cp2_q1",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “If and Else” designed to help with?",
+            "code": null,
+            "options": [
+              "run a block based on a condition",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "run a block based on a condition",
+            "explanation": "The lesson introduces how to run a block based on a condition.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 2
+          },
+          {
+            "id": "php_cp2_q2",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “For Loops” designed to help with?",
+            "code": null,
+            "options": [
+              "repeat a block while a counter advances",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "repeat a block while a counter advances",
+            "explanation": "The lesson introduces how to repeat a block while a counter advances.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 2
+          },
+          {
+            "id": "php_cp2_q3",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “If and Else” designed to help with?",
+            "code": null,
+            "options": [
+              "run a block based on a condition",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "run a block based on a condition",
+            "explanation": "The lesson introduces how to run a block based on a condition.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 2
+          }
+        ],
+        "xpReward": 25,
+        "isCompleted": false
+      }
+    },
+    {
+      "id": "php_unit3",
+      "name": "Functions and Arrays",
+      "nameAr": "الدوال والمصفوفات",
+      "description": "Create reusable functions and access array values.",
+      "descriptionAr": "تعرّف على الدوال والمصفوفات من خلال أمثلة قصيرة وتدريبات متدرجة.",
+      "requiredCrowns": 5,
+      "lessons": [
+        {
+          "id": "php_l6",
+          "name": "Functions",
+          "nameAr": "الدوال",
+          "xpReward": 20,
+          "introduction": "Learn how to define reusable behavior with a function. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على الدوال في PHP. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "<?php function doubleScore($value) { return $value * 2; } echo doubleScore(4);",
+          "keyTakeaway": "Use function correctly when you need to define reusable behavior with a function.",
+          "keyTakeawayAr": "تذكّر أن الدوال تساعدك على كتابة برامج واضحة ويمكن تطويرها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "php_l6_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this lesson: define reusable behavior with a function?",
+              "code": null,
+              "options": [
+                "function",
+                "echo",
+                "$score =",
+                "\"Hi, $name\""
+              ],
+              "correctAnswer": "function",
+              "explanation": "The example uses function as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 3
+            },
+            {
+              "id": "php_l6_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to define reusable behavior with a function:",
+              "code": "<?php ____ doubleScore($value) { return $value * 2; } echo doubleScore(4);",
+              "options": [],
+              "correctAnswer": "function",
+              "explanation": "function is the syntax needed to define reusable behavior with a function.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 3
+            },
+            {
+              "id": "php_l6_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "<?php function doubleScore($value) { return $value * 2; } echo doubleScore(4);",
+              "options": [
+                "8",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "8",
+              "explanation": "The example demonstrates how to define reusable behavior with a function. Result: 8.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 3
+            },
+            {
+              "id": "php_l6_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example does not use function to define reusable behavior with a function.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "False. function is used here to define reusable behavior with a function.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 3
+            },
+            {
+              "id": "php_l6_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of functions?",
+              "code": null,
+              "options": [
+                "define reusable behavior with a function",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "define reusable behavior with a function",
+              "explanation": "Functions is useful when you need to define reusable behavior with a function.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 3
+            }
+          ]
+        },
+        {
+          "id": "php_l7",
+          "name": "Arrays and Indexes",
+          "nameAr": "المصفوفات والفهارس",
+          "xpReward": 20,
+          "introduction": "Learn how to store ordered values and access one by index. Study the example, then trace how its syntax produces the result.",
+          "introductionAr": "في هذا الدرس ستتعرف على المصفوفات والفهارس في PHP. اقرأ المثال وتتبع أثر الصياغة على النتيجة.",
+          "exampleCode": "<?php $scores = array(4, 7); echo $scores[1];",
+          "keyTakeaway": "Use array correctly when you need to store ordered values and access one by index.",
+          "keyTakeawayAr": "تذكّر أن المصفوفات والفهارس تساعدك على كتابة برامج واضحة ويمكن تطويرها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "php_l7_q1",
+              "type": "multipleChoice",
+              "questionText": "Which syntax token is central to this lesson: store ordered values and access one by index?",
+              "code": null,
+              "options": [
+                "array",
+                "echo",
+                "$score =",
+                "\"Hi, $name\""
+              ],
+              "correctAnswer": "array",
+              "explanation": "The example uses array as the key syntax for this task.",
+              "hint": "Look at the syntax highlighted in the lesson example.",
+              "difficulty": 3
+            },
+            {
+              "id": "php_l7_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the example to store ordered values and access one by index:",
+              "code": "<?php $scores = ____(4, 7); echo $scores[1];",
+              "options": [],
+              "correctAnswer": "array",
+              "explanation": "array is the syntax needed to store ordered values and access one by index.",
+              "hint": "Use the syntax token introduced in this lesson.",
+              "difficulty": 3
+            },
+            {
+              "id": "php_l7_q3",
+              "type": "outputPrediction",
+              "questionText": "What result or effect does this example produce?",
+              "code": "<?php $scores = array(4, 7); echo $scores[1];",
+              "options": [
+                "7",
+                "No visible result",
+                "A syntax error occurs",
+                "The opposite result is produced"
+              ],
+              "correctAnswer": "7",
+              "explanation": "The example demonstrates how to store ordered values and access one by index. Result: 7.",
+              "hint": "Trace the example from top to bottom.",
+              "difficulty": 3
+            },
+            {
+              "id": "php_l7_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: this example uses array to store ordered values and access one by index.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. array is used here to store ordered values and access one by index.",
+              "hint": "Recall the purpose of the syntax in the example.",
+              "difficulty": 3
+            },
+            {
+              "id": "php_l7_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the main purpose of arrays and indexes?",
+              "code": null,
+              "options": [
+                "store ordered values and access one by index",
+                "print a message to the console",
+                "store one value for later use",
+                "repeat a group of instructions"
+              ],
+              "correctAnswer": "store ordered values and access one by index",
+              "explanation": "Arrays and Indexes is useful when you need to store ordered values and access one by index.",
+              "hint": "Choose the answer that best matches the lesson objective.",
+              "difficulty": 3
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "php_checkpoint3",
+        "name": "Functions and Arrays Checkpoint",
+        "questions": [
+          {
+            "id": "php_cp3_q1",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Functions” designed to help with?",
+            "code": null,
+            "options": [
+              "define reusable behavior with a function",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "define reusable behavior with a function",
+            "explanation": "The lesson introduces how to define reusable behavior with a function.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 3
+          },
+          {
+            "id": "php_cp3_q2",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Arrays and Indexes” designed to help with?",
+            "code": null,
+            "options": [
+              "store ordered values and access one by index",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "store ordered values and access one by index",
+            "explanation": "The lesson introduces how to store ordered values and access one by index.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 3
+          },
+          {
+            "id": "php_cp3_q3",
+            "type": "multipleChoice",
+            "questionText": "Which task is the lesson “Functions” designed to help with?",
+            "code": null,
+            "options": [
+              "define reusable behavior with a function",
+              "print a message to the console",
+              "store one value for later use",
+              "repeat a group of instructions"
+            ],
+            "correctAnswer": "define reusable behavior with a function",
+            "explanation": "The lesson introduces how to define reusable behavior with a function.",
+            "hint": "Think about the main objective of that lesson.",
+            "difficulty": 3
+          }
+        ],
+        "xpReward": 30,
+        "isCompleted": false
+      }
+    }
+  ]
+}
