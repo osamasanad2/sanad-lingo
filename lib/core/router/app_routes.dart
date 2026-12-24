@@ -6,9 +6,12 @@ class AppRoutes {
   static const String login = '/login';
   static const String register = '/register';
   static const String home = '/home';
+  static const String playground = '/playground';
   static const String leaderboard = '/leaderboard';
   static const String shop = '/shop';
   static const String profile = '/profile';
+  static const String paywall = '/paywall';
+  static const String certificate = '/certificate';
   static const String lesson = '/lesson/:courseId/:lessonId';
   static const String quiz = '/quiz/:courseId/:lessonId';
 

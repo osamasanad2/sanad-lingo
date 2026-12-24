@@ -7,10 +7,13 @@ import '../../features/auth/screens/register_screen.dart';
 import '../../features/home/screens/home_screen.dart';
 import '../../features/leaderboard/screens/leaderboard_screen.dart';
 import '../../features/onboarding/screens/onboarding_screen.dart';
+import '../../features/playground/screens/code_playground_screen.dart';
+import '../../features/profile/screens/certificate_screen.dart';
 import '../../features/profile/screens/profile_screen.dart';
 import '../../features/quiz/bloc/quiz_bloc.dart';
 import '../../features/quiz/screens/lesson_screen.dart';
 import '../../features/quiz/screens/quiz_screen.dart';
+import '../../features/shop/screens/paywall_screen.dart';
 import '../../features/shop/screens/shop_screen.dart';
 import '../../features/splash/screens/splash_screen.dart';
 import '../theme/app_localizations.dart';
@@ -53,6 +56,12 @@ final appRouter = GoRouter(
           ),
         ),
         GoRoute(
+          path: AppRoutes.playground,
+          pageBuilder: (context, state) => const NoTransitionPage(
+            child: CodePlaygroundScreen(),
+          ),
+        ),
+        GoRoute(
           path: AppRoutes.leaderboard,
           pageBuilder: (context, state) => const NoTransitionPage(
             child: LeaderboardScreen(),
@@ -73,6 +82,21 @@ final appRouter = GoRouter(
       ],
     ),
     GoRoute(
+      path: AppRoutes.paywall,
+      builder: (context, state) => const PaywallScreen(),
+    ),
+    GoRoute(
+      path: AppRoutes.certificate,
+      builder: (context, state) {
+        final extra = state.extra as Map<String, String>?;
+        return CertificateScreen(
+          learnerName: extra?['learnerName'] ?? 'SanadLingo Learner',
+          courseName: extra?['courseName'] ?? 'Python Fundamentals',
+          completionDate: extra?['completionDate'] ?? 'December 24, 2026',
+        );
+      },
+    ),
+    GoRoute(
       path: AppRoutes.lesson,
       builder: (context, state) {
         final lessonId = state.pathParameters['lessonId'] ?? '';
@@ -87,9 +111,10 @@ final appRouter = GoRouter(
         final courseId = state.pathParameters['courseId'] ?? '';
         final authService = context.read<AuthService>();
         final firestoreService = context.read<FirestoreService>();
+        final courseDataService = context.read<CourseDataService>();
         return BlocProvider(
           create: (_) => QuizBloc(
-            courseDataService: CourseDataService(),
+            courseDataService: courseDataService,
             firestoreService: firestoreService,
             authService: authService,
           ),
@@ -111,12 +136,17 @@ class ScaffoldWithNavBar extends StatelessWidget {
     return Scaffold(
       body: child,
       bottomNavigationBar: BottomNavigationBar(
+        type: BottomNavigationBarType.fixed,
         currentIndex: _calculateSelectedIndex(context),
         onTap: (index) => _onItemTapped(index, context),
         items: [
           BottomNavigationBarItem(
             icon: const Icon(Icons.school_rounded),
             label: localizations.translate('learn'),
+          ),
+          BottomNavigationBarItem(
+            icon: const Icon(Icons.code_rounded),
+            label: localizations.translate('code_playground'),
           ),
           BottomNavigationBarItem(
             icon: const Icon(Icons.leaderboard_rounded),
@@ -138,9 +168,10 @@ class ScaffoldWithNavBar extends StatelessWidget {
   int _calculateSelectedIndex(BuildContext context) {
     final location = GoRouterState.of(context).uri.path;
     if (location.startsWith(AppRoutes.home)) return 0;
-    if (location.startsWith(AppRoutes.leaderboard)) return 1;
-    if (location.startsWith(AppRoutes.shop)) return 2;
-    if (location.startsWith(AppRoutes.profile)) return 3;
+    if (location.startsWith(AppRoutes.playground)) return 1;
+    if (location.startsWith(AppRoutes.leaderboard)) return 2;
+    if (location.startsWith(AppRoutes.shop)) return 3;
+    if (location.startsWith(AppRoutes.profile)) return 4;
     return 0;
   }
 
@@ -150,12 +181,15 @@ class ScaffoldWithNavBar extends StatelessWidget {
         context.go(AppRoutes.home);
         break;
       case 1:
-        context.go(AppRoutes.leaderboard);
+        context.go(AppRoutes.playground);
         break;
       case 2:
-        context.go(AppRoutes.shop);
+        context.go(AppRoutes.leaderboard);
         break;
       case 3:
+        context.go(AppRoutes.shop);
+        break;
+      case 4:
         context.go(AppRoutes.profile);
         break;
       default:

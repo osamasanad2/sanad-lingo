@@ -19,12 +19,17 @@ class AppLocalizations {
     return localizations;
   }
 
+  static const List<String> supportedLanguageCodes = ['en', 'ar', 'es', 'fr'];
+
   static Future<AppLocalizations> load(Locale locale) async {
-    final localizations = AppLocalizations(locale);
+    final languageCode = supportedLanguageCodes.contains(locale.languageCode)
+        ? locale.languageCode
+        : 'en';
+    final localizations = AppLocalizations(Locale(languageCode));
     final jsonString = await rootBundle.loadString(
-      'assets/l10n/app_${locale.languageCode}.json',
+      'assets/l10n/app_$languageCode.json',
     );
-    final Map<String, dynamic> jsonMap = json.decode(jsonString);
+    final Map<String, dynamic> jsonMap = json.decode(jsonString) as Map<String, dynamic>;
     localizations._translations =
         jsonMap.map((key, value) => MapEntry(key, value.toString()));
     return localizations;
@@ -47,7 +52,7 @@ class _AppLocalizationsDelegate
 
   @override
   bool isSupported(Locale locale) {
-    return ['en', 'ar'].contains(locale.languageCode);
+    return AppLocalizations.supportedLanguageCodes.contains(locale.languageCode);
   }
 
   @override

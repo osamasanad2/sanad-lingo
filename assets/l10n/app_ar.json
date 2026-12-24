@@ -121,5 +121,28 @@
   "onboarding_title_2": "ابقَ متحمساً",
   "onboarding_desc_2": "اكسب نقاط الخبرة، حافظ على سلسلتك، وتنافس على لوحة المتصدرين.",
   "onboarding_title_3": "ابنِ عادة يومية",
-  "onboarding_desc_3": "اتبع مساراً واضحاً، واجمع نقاط الخبرة، واحتفل بكل تقدم صغير."
+  "onboarding_desc_3": "اتبع مساراً واضحاً، واجمع نقاط الخبرة، واحتفل بكل تقدم صغير.",
+
+  "pro_title": "سانادلينجو برو",
+  "pro_subtitle": "سرّع رحلتك في تعلم البرمجة مع تعلم غير محدود وشهادات موثقة.",
+  "upgrade_to_pro": "الترقية إلى برو",
+  "unlimited_hearts": "قلوب غير محدودة",
+  "ad_free": "تجربة خالية من الإعلانات",
+  "verified_certificates": "شهادات موثقة",
+  "monthly_plan": "الخطة الشهرية",
+  "yearly_plan": "الخطة السنوية",
+  "save_percent": "وفّر {percent}%",
+  "restore_purchases": "استعادة المشتريات",
+  "start_free_trial": "ابدأ تجربة مجانية لمدة 7 أيام",
+
+  "code_playground": "ساحة البرمجة",
+  "run_code": "تشغيل الشيفرة",
+  "show_hint": "إظهار تلميح",
+  "reset_code": "إعادة تعيين الشيفرة",
+  "all_tests_passed": "اجتزت جميع الاختبارات!",
+
+  "certificates": "الشهادات",
+  "course_certificate": "شهادة إتمام الدورة",
+  "share_certificate": "مشاركة الشهادة",
+  "certificate_earned": "تم الحصول على الشهادة!"
 }

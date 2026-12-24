@@ -121,5 +121,28 @@
   "onboarding_title_2": "Stay Motivated",
   "onboarding_desc_2": "Earn XP, maintain your streak, and compete on the leaderboard.",
   "onboarding_title_3": "Build a Daily Habit",
-  "onboarding_desc_3": "Follow a clear learning path, collect XP, and celebrate every small win."
+  "onboarding_desc_3": "Follow a clear learning path, collect XP, and celebrate every small win.",
+
+  "pro_title": "SanadLingo Pro",
+  "pro_subtitle": "Accelerate your coding journey with unlimited learning and verified credentials.",
+  "upgrade_to_pro": "Upgrade to Pro",
+  "unlimited_hearts": "Unlimited Hearts",
+  "ad_free": "Ad-Free Experience",
+  "verified_certificates": "Verified Certificates",
+  "monthly_plan": "Monthly Plan",
+  "yearly_plan": "Yearly Plan",
+  "save_percent": "Save {percent}%",
+  "restore_purchases": "Restore Purchases",
+  "start_free_trial": "Start 7-Day Free Trial",
+
+  "code_playground": "Code Playground",
+  "run_code": "Run Code",
+  "show_hint": "Show Hint",
+  "reset_code": "Reset Code",
+  "all_tests_passed": "All tests passed!",
+
+  "certificates": "Certificates",
+  "course_certificate": "Course Completion Certificate",
+  "share_certificate": "Share Certificate",
+  "certificate_earned": "Certificate Earned!"
 }

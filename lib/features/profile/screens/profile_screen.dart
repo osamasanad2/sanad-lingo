@@ -9,10 +9,12 @@ import '../../../core/router/app_routes.dart';
 import '../../../models/enums.dart' hide ThemeMode;
 import '../../../models/user_model.dart';
 import '../../../models/achievement_data.dart';
+import '../../../services/analytics_service.dart';
 import '../../../services/auth_service.dart';
 import '../../../services/audio_service.dart';
 import '../../../services/firestore_service.dart';
 import '../../../services/settings_service.dart';
+import '../../../services/subscription_service.dart';
 import '../widgets/stats_card_widget.dart';
 import '../widgets/achievement_badge_widget.dart';
 import '../widgets/friends_section.dart';
@@ -156,6 +158,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 _buildAvatarSection(user),
                 const SizedBox(height: 24),
                 _buildStatsRow(user),
+                const SizedBox(height: 16),
+                _buildProAndCertificatesRow(user),
                 const SizedBox(height: 24),
                 _buildAchievementsSection(),
                 const SizedBox(height: 24),
@@ -358,8 +362,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
           Row(
             children: [
               _buildLanguageToggle('EN', 'en'),
-              const SizedBox(width: 8),
+              const SizedBox(width: 6),
               _buildLanguageToggle('AR', 'ar'),
+              const SizedBox(width: 6),
+              _buildLanguageToggle('ES', 'es'),
+              const SizedBox(width: 6),
+              _buildLanguageToggle('FR', 'fr'),
             ],
           ),
         ),
@@ -409,17 +417,131 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
+  Widget _buildProAndCertificatesRow(UserModel user) {
+    final isPro = SubscriptionService().isPro;
+    return Row(
+      children: [
+        Expanded(
+          child: InkWell(
+            onTap: () => context.push(AppRoutes.paywall),
+            borderRadius: BorderRadius.circular(14),
+            child: Container(
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: isPro
+                      ? [AppColors.primaryColor, AppColors.primaryDark]
+                      : [const Color(0xFF6366F1), const Color(0xFF8B5CF6)],
+                ),
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: Row(
+                children: [
+                  Icon(
+                    isPro ? Icons.verified_rounded : Icons.workspace_premium,
+                    color: Colors.white,
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          isPro ? 'SanadLingo Pro' : 'Upgrade to Pro',
+                          style: GoogleFonts.poppins(
+                            fontSize: 13,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.white,
+                          ),
+                        ),
+                        Text(
+                          isPro ? 'Active' : 'Unlimited Hearts',
+                          style: GoogleFonts.poppins(
+                            fontSize: 11,
+                            color: Colors.white.withValues(alpha: 0.9),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: InkWell(
+            onTap: () => context.push(
+              AppRoutes.certificate,
+              extra: {
+                'learnerName': user.displayName,
+                'courseName': 'Programming Fundamentals',
+                'completionDate': 'December 24, 2026',
+              },
+            ),
+            borderRadius: BorderRadius.circular(14),
+            child: Container(
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: AppColors.cardColor,
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: AppColors.borderColor),
+              ),
+              child: Row(
+                children: [
+                  const Icon(
+                    Icons.card_membership_rounded,
+                    color: AppColors.primaryColor,
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Certificates',
+                          style: GoogleFonts.poppins(
+                            fontSize: 13,
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.textColor,
+                          ),
+                        ),
+                        Text(
+                          'View & Share',
+                          style: GoogleFonts.poppins(
+                            fontSize: 11,
+                            color: AppColors.textSecondary,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
   Widget _buildLanguageToggle(String label, String code) {
     final isSelected = _selectedLanguage == code;
     return GestureDetector(
       onTap: () {
+        final previous = _selectedLanguage;
         setState(() {
           _selectedLanguage = code;
         });
         _settingsService.setLocale(code);
+        AnalyticsService().logLanguageChanged(
+          fromLanguage: previous,
+          toLanguage: code,
+        );
       },
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
         decoration: BoxDecoration(
           color: isSelected ? AppColors.primaryColor : AppColors.cardColor,
           borderRadius: BorderRadius.circular(8),
@@ -430,7 +552,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         child: Text(
           label,
           style: GoogleFonts.poppins(
-            fontSize: 14,
+            fontSize: 13,
             fontWeight: FontWeight.w600,
             color: isSelected ? Colors.white : AppColors.textColor,
           ),
