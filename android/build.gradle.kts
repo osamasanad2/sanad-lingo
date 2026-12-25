@@ -19,7 +19,9 @@ subprojects {
     afterEvaluate {
         plugins.withId("com.android.library") {
             extensions.configure<com.android.build.gradle.LibraryExtension> {
-                compileSdk = 35
+                if ((compileSdk ?: 0) < 35) {
+                    compileSdk = 35
+                }
             }
         }
     }
