@@ -536,8 +536,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
         });
         _settingsService.setLocale(code);
         AnalyticsService().logLanguageChanged(
-          fromLanguage: previous,
-          toLanguage: code,
+          previousLanguage: previous,
+          newLanguage: code,
         );
       },
       child: Container(
