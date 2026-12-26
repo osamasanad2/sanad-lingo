@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../features/auth/screens/login_screen.dart';
 import '../../features/capstone/screens/capstone_project_screen.dart';
+import '../../features/glossary/screens/glossary_screen.dart';
 import '../../features/auth/screens/register_screen.dart';
 import '../../features/home/screens/home_screen.dart';
 import '../../features/leaderboard/screens/leaderboard_screen.dart';
@@ -188,6 +189,13 @@ final appRouter = GoRouter(
       builder: (context, state) => CapstoneProjectScreen(
         courseId: state.pathParameters['courseId'] ?? '',
       ),
+    ),
+    GoRoute(
+      path: AppRoutes.glossary,
+      // Free reference in v1, never locked: key terms for the
+      // track, open to every learner at any time.
+      builder: (context, state) =>
+          GlossaryScreen(courseId: state.pathParameters['courseId'] ?? ''),
     ),
   ],
 );

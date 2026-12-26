@@ -322,6 +322,21 @@ class HomeView extends StatelessWidget {
               ),
             ),
           ),
+          const SizedBox(height: 8),
+          // Key-terms glossary: a free reference, like the
+          // capstone above, open at any time so learners can look
+          // up the English terms used in this track's questions.
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton.icon(
+              onPressed: () => context.push(AppRoutes.glossaryPath(course.id)),
+              icon: const Icon(Icons.menu_book_rounded),
+              label: Text(
+                localizations.translate('glossary'),
+                style: GoogleFonts.nunito(fontWeight: FontWeight.w800),
+              ),
+            ),
+          ),
         ],
       ),
     );

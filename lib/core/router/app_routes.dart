@@ -18,6 +18,7 @@ class AppRoutes {
   static const String checkpoint = '/checkpoint/:courseId/:unitId';
   static const String finalExam = '/final-exam/:courseId';
   static const String capstone = '/capstone/:courseId';
+  static const String glossary = '/glossary/:courseId';
 
   static String lessonPath(String courseId, String lessonId) =>
       '/lesson/$courseId/$lessonId';
@@ -28,4 +29,5 @@ class AppRoutes {
       '/checkpoint/$courseId/$unitId';
   static String finalExamPath(String courseId) => '/final-exam/$courseId';
   static String capstonePath(String courseId) => '/capstone/$courseId';
+  static String glossaryPath(String courseId) => '/glossary/$courseId';
 }
