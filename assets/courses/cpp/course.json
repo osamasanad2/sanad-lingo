@@ -6,8 +6,8 @@
   "color": "#00599C",
   "category": "systems",
   "difficulty": "beginner",
-  "totalLessons": 7,
-  "totalXP": 175,
+  "totalLessons": 16,
+  "totalXP": 475,
   "skills": [
     "cout",
     "variables",
@@ -15,7 +15,16 @@
     "conditions",
     "loops",
     "functions",
-    "vectors"
+    "vectors",
+    "pointers",
+    "smart_pointers",
+    "structs",
+    "stl_containers",
+    "threads",
+    "exceptions",
+    "namespaces",
+    "unit_testing",
+    "move_semantics"
   ],
   "units": [
     {
@@ -830,6 +839,993 @@
         ],
         "xpReward": 30,
         "isCompleted": false
+      }
+    },
+    {
+      "id": "cpp_unit4",
+      "name": "Memory, Structs & STL",
+      "nameAr": "الذاكرة والبنى ومكتبة STL",
+      "description": "Master pointers, references, structs, and associative STL containers.",
+      "descriptionAr": "أتقن المؤشرات والمراجع والبنى وحاويات مكتبة STL القياسية.",
+      "requiredCrowns": 7,
+      "lessons": [
+        {
+          "id": "cpp_l8",
+          "name": "Pointers & References",
+          "nameAr": "المؤشرات والمراجع",
+          "xpReward": 15,
+          "introduction": "Pointers store memory addresses while references create safe aliases to existing variables.",
+          "introductionAr": "تخزّن المؤشرات عناوين الذاكرة بينما تنشئ المراجع أسماء بديلة آمنة للمتغيرات الموجودة.",
+          "exampleCode": "int score = 42;\nint* ptr = &score;\nint& ref = score;\nref = 50;\ncout << *ptr;",
+          "keyTakeaway": "Use references by default for aliasing and pointers when nullability or rebinding is needed.",
+          "keyTakeawayAr": "استخدم المراجع افتراضياً للوصول غير المباشر، والمؤشرات عند الحاجة للقيم الفارغة أو إعادة الربط.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "cpp_l8_q1",
+              "type": "multipleChoice",
+              "questionText": "Which operator retrieves the memory address of a variable in C++?",
+              "code": null,
+              "options": [
+                "&",
+                "*",
+                "->",
+                "::"
+              ],
+              "correctAnswer": "&",
+              "explanation": "The address-of operator & returns the memory address of its operand.",
+              "hint": "Look at how ptr is initialized from score.",
+              "difficulty": 2
+            },
+            {
+              "id": "cpp_l8_q2",
+              "type": "outputPrediction",
+              "questionText": "What does the following C++ snippet print?",
+              "code": "int score = 42;\nint* ptr = &score;\nint& ref = score;\nref = 50;\ncout << *ptr;",
+              "options": [
+                "50",
+                "42",
+                "Address of score",
+                "Compile error"
+              ],
+              "correctAnswer": "50",
+              "explanation": "ref aliases score, so assigning 50 updates score and *ptr reads 50.",
+              "hint": "Both ptr and ref refer to the same variable.",
+              "difficulty": 2
+            },
+            {
+              "id": "cpp_l8_q3",
+              "type": "fillInBlank",
+              "questionText": "Fill in the dereference operator to read the value pointed to by ptr:",
+              "code": "int x = 10;\nint* ptr = &x;\ncout << ____ptr;",
+              "options": [],
+              "correctAnswer": "*",
+              "explanation": "The unary * operator dereferences a pointer to access the stored value.",
+              "hint": "Use the asterisk operator before the pointer name.",
+              "difficulty": 2
+            },
+            {
+              "id": "cpp_l8_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: A C++ reference can be reseated to refer to a different variable after initialization.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "False. Once bound, a C++ reference always refers to the same object.",
+              "hint": "Unlike pointers, references are permanently bound.",
+              "difficulty": 2
+            },
+            {
+              "id": "cpp_l8_q5",
+              "type": "multipleChoice",
+              "questionText": "Which literal represents a null pointer in modern C++?",
+              "code": null,
+              "options": [
+                "nullptr",
+                "void",
+                "nil",
+                "none"
+              ],
+              "correctAnswer": "nullptr",
+              "explanation": "nullptr is the type-safe null pointer literal introduced in C++11.",
+              "hint": "Modern C++ replaced NULL with a dedicated keyword.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "cpp_l9",
+          "name": "Structs & RAII",
+          "nameAr": "البنى ومبدأ RAII",
+          "xpReward": 15,
+          "introduction": "Group related fields in structs and manage heap memory safely with smart pointers like std::unique_ptr.",
+          "introductionAr": "اجمع الحقول المترابطة في بنى وأدر الذاكرة الديناميكية بأمان باستخدام المؤشرات الذكية مثل std::unique_ptr.",
+          "exampleCode": "struct User {\n  string name;\n  int level;\n};\nauto u = make_unique<User>(User{\"Sara\", 5});\ncout << u->name;",
+          "keyTakeaway": "Prefer std::unique_ptr and RAII over manual new/delete to prevent memory leaks.",
+          "keyTakeawayAr": "فضّل std::unique_ptr ومبدأ RAII على new و delete اليدويين لمنع تسرب الذاكرة.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "cpp_l9_q1",
+              "type": "multipleChoice",
+              "questionText": "Which operator accesses a member through a pointer or smart pointer?",
+              "code": null,
+              "options": [
+                "->",
+                ".",
+                "::",
+                "=>"
+              ],
+              "correctAnswer": "->",
+              "explanation": "The arrow operator -> dereferences a pointer and accesses a member.",
+              "hint": "Check how u->name is written in the example.",
+              "difficulty": 2
+            },
+            {
+              "id": "cpp_l9_q2",
+              "type": "outputPrediction",
+              "questionText": "What is printed by this code?",
+              "code": "struct Point { int x; int y; };\nPoint p{3, 7};\ncout << p.x + p.y;",
+              "options": [
+                "10",
+                "37",
+                "3",
+                "Compile error"
+              ],
+              "correctAnswer": "10",
+              "explanation": "p.x is 3 and p.y is 7, so p.x + p.y outputs 10.",
+              "hint": "Add the two integer fields.",
+              "difficulty": 2
+            },
+            {
+              "id": "cpp_l9_q3",
+              "type": "fillInBlank",
+              "questionText": "Complete the helper function that constructs a std::unique_ptr safely:",
+              "code": "auto ptr = std::____<int>(99);",
+              "options": [],
+              "correctAnswer": "make_unique",
+              "explanation": "std::make_unique allocates and constructs the object in a single exception-safe call.",
+              "hint": "It starts with make_ and matches unique_ptr.",
+              "difficulty": 2
+            },
+            {
+              "id": "cpp_l9_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: std::unique_ptr automatically frees its owned object when it goes out of scope.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. That automatic cleanup is the core of RAII.",
+              "hint": "Think about what RAII stands for.",
+              "difficulty": 2
+            },
+            {
+              "id": "cpp_l9_q5",
+              "type": "multipleChoice",
+              "questionText": "In C++, what is the default member access level in a struct?",
+              "code": null,
+              "options": [
+                "public",
+                "private",
+                "protected",
+                "static"
+              ],
+              "correctAnswer": "public",
+              "explanation": "Struct members default to public, whereas class members default to private.",
+              "hint": "Structs are commonly used for plain data aggregates.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "cpp_l10",
+          "name": "STL Maps & Sets",
+          "nameAr": "خرائط ومجموعات STL",
+          "xpReward": 15,
+          "introduction": "Store key-value pairs in std::unordered_map and unique sorted elements in std::set.",
+          "introductionAr": "خزّن أزواج المفتاح والقيمة في std::unordered_map والعناصر الفريدة المرتبة في std::set.",
+          "exampleCode": "unordered_map<string, int> scores;\nscores[\"Ali\"] = 95;\nif (scores.count(\"Ali\")) {\n  cout << scores[\"Ali\"];\n}",
+          "keyTakeaway": "Choose unordered_map for O(1) average lookup and map/set when sorted order matters.",
+          "keyTakeawayAr": "اختر unordered_map للبحث السريع بمتوسط O(1) و map أو set عند الحاجة للترتيب.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "cpp_l10_q1",
+              "type": "multipleChoice",
+              "questionText": "Which STL container stores unique keys in sorted order?",
+              "code": null,
+              "options": [
+                "std::set",
+                "std::vector",
+                "std::unordered_map",
+                "std::queue"
+              ],
+              "correctAnswer": "std::set",
+              "explanation": "std::set maintains unique elements in ascending sorted order.",
+              "hint": "It is an ordered associative container of unique values.",
+              "difficulty": 2
+            },
+            {
+              "id": "cpp_l10_q2",
+              "type": "outputPrediction",
+              "questionText": "What does this snippet print?",
+              "code": "set<int> nums = {3, 1, 3, 2};\ncout << nums.size();",
+              "options": [
+                "3",
+                "4",
+                "2",
+                "1"
+              ],
+              "correctAnswer": "3",
+              "explanation": "Duplicates are ignored in std::set, leaving {1, 2, 3} with size 3.",
+              "hint": "Count only distinct integers.",
+              "difficulty": 2
+            },
+            {
+              "id": "cpp_l10_q3",
+              "type": "fillInBlank",
+              "questionText": "Fill in the STL container for hash-based key-value lookup:",
+              "code": "std::____<string, int> ages;",
+              "options": [],
+              "correctAnswer": "unordered_map",
+              "explanation": "std::unordered_map provides average O(1) hash table lookups.",
+              "hint": "It is the unordered version of map.",
+              "difficulty": 2
+            },
+            {
+              "id": "cpp_l10_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: Accessing a missing key with map[key] inserts a default-constructed value.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. Use find() or contains() (C++20) when you do not want to insert.",
+              "hint": "operator[] creates an entry if the key is absent.",
+              "difficulty": 2
+            },
+            {
+              "id": "cpp_l10_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the average time complexity of lookup in std::unordered_map?",
+              "code": null,
+              "options": [
+                "O(1)",
+                "O(n)",
+                "O(n log n)",
+                "O(n^2)"
+              ],
+              "correctAnswer": "O(1)",
+              "explanation": "Hash tables offer constant average-time lookup.",
+              "hint": "Hash buckets avoid scanning every element.",
+              "difficulty": 2
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "cpp_cp4",
+        "name": "Unit 4 Checkpoint",
+        "nameAr": "اختبار الوحدة الرابعة",
+        "xpReward": 30,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "cpp_cp4_q1",
+            "type": "multipleChoice",
+            "questionText": "Which smart pointer enforces exclusive ownership of a heap object?",
+            "code": null,
+            "options": [
+              "std::unique_ptr",
+              "std::shared_ptr",
+              "std::weak_ptr",
+              "raw pointer"
+            ],
+            "correctAnswer": "std::unique_ptr",
+            "explanation": "std::unique_ptr cannot be copied, ensuring single ownership.",
+            "hint": "Its name reflects sole ownership.",
+            "difficulty": 2
+          },
+          {
+            "id": "cpp_cp4_q2",
+            "type": "outputPrediction",
+            "questionText": "What is printed?",
+            "code": "int a = 5;\nint& b = a;\nb += 3;\ncout << a;",
+            "options": [
+              "8",
+              "5",
+              "3",
+              "Compile error"
+            ],
+            "correctAnswer": "8",
+            "explanation": "Modifying reference b modifies a directly.",
+            "hint": "b is an alias for a.",
+            "difficulty": 2
+          },
+          {
+            "id": "cpp_cp4_q3",
+            "type": "trueFalse",
+            "questionText": "True or False: std::set allows duplicate elements.",
+            "code": null,
+            "options": [
+              "True",
+              "False"
+            ],
+            "correctAnswer": "False",
+            "explanation": "False. std::set stores only unique elements; std::multiset allows duplicates.",
+            "hint": "Mathematical sets contain unique items.",
+            "difficulty": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "cpp_unit5",
+      "name": "Concurrency, Exceptions & Namespaces",
+      "nameAr": "التزامن والاستثناءات ومساحات الأسماء",
+      "description": "Write thread-safe code, handle runtime errors cleanly, and organize libraries with namespaces.",
+      "descriptionAr": "اكتب شيفرة آمنة للخيوط وتعامل مع الأخطاء ونظّم المكتبات باستخدام مساحات الأسماء.",
+      "requiredCrowns": 10,
+      "lessons": [
+        {
+          "id": "cpp_l11",
+          "name": "Threads & Mutexes",
+          "nameAr": "الخيوط والأقفال",
+          "xpReward": 20,
+          "introduction": "Run work concurrently with std::thread and protect shared state with std::mutex and std::lock_guard.",
+          "introductionAr": "نفّذ المهام بالتوازي عبر std::thread واحمِ البيانات المشتركة باستخدام std::mutex و std::lock_guard.",
+          "exampleCode": "mutex mtx;\nint total = 0;\nthread t([&]() {\n  lock_guard<mutex> lock(mtx);\n  total += 10;\n});\nt.join();",
+          "keyTakeaway": "Always join or detach threads and use RAII locks like std::lock_guard to avoid deadlocks.",
+          "keyTakeawayAr": "احرص دائماً على استدعاء join أو detach واستخدم lock_guard لتجنب الجمود.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "cpp_l11_q1",
+              "type": "multipleChoice",
+              "questionText": "Which method waits for a std::thread to finish execution?",
+              "code": null,
+              "options": [
+                "join()",
+                "wait()",
+                "stop()",
+                "yield()"
+              ],
+              "correctAnswer": "join()",
+              "explanation": "join() blocks the calling thread until the target thread completes.",
+              "hint": "Check the last line of the example.",
+              "difficulty": 2
+            },
+            {
+              "id": "cpp_l11_q2",
+              "type": "fillInBlank",
+              "questionText": "Fill in the RAII wrapper that locks a mutex on construction and unlocks on destruction:",
+              "code": "std::____<std::mutex> lock(mtx);",
+              "options": [],
+              "correctAnswer": "lock_guard",
+              "explanation": "std::lock_guard guarantees the mutex is released even if an exception is thrown.",
+              "hint": "It guards a lock for the current scope.",
+              "difficulty": 2
+            },
+            {
+              "id": "cpp_l11_q3",
+              "type": "trueFalse",
+              "questionText": "True or False: Destroying a joinable std::thread without calling join() or detach() calls std::terminate().",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. C++ terminates the program if a joinable thread is destroyed.",
+              "hint": "Always join or detach before scope exit.",
+              "difficulty": 3
+            },
+            {
+              "id": "cpp_l11_q4",
+              "type": "multipleChoice",
+              "questionText": "What problem does std::mutex prevent when two threads increment the same integer?",
+              "code": null,
+              "options": [
+                "Data race",
+                "Memory leak",
+                "Stack overflow",
+                "Syntax error"
+              ],
+              "correctAnswer": "Data race",
+              "explanation": "Unsynchronized concurrent writes cause undefined behavior (a data race).",
+              "hint": "Both threads race to read and write the same memory.",
+              "difficulty": 2
+            },
+            {
+              "id": "cpp_l11_q5",
+              "type": "outputPrediction",
+              "questionText": "What is the value of total after t.join() completes?",
+              "code": "int total = 5;\nthread t([&]() { total *= 2; });\nt.join();\ncout << total;",
+              "options": [
+                "10",
+                "5",
+                "2",
+                "0"
+              ],
+              "correctAnswer": "10",
+              "explanation": "The lambda captures total by reference and doubles it before join() returns.",
+              "hint": "5 multiplied by 2.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "cpp_l12",
+          "name": "Exception Handling",
+          "nameAr": "معالجة الاستثناءات",
+          "xpReward": 20,
+          "introduction": "Signal exceptional errors with throw and recover cleanly using try/catch blocks.",
+          "introductionAr": "أطلق الاستثناءات عند الأخطاء غير المتوقعة باستخدام throw وتعامل معها بكتل try و catch.",
+          "exampleCode": "try {\n  throw runtime_error(\"Disk full\");\n} catch (const exception& e) {\n  cout << e.what();\n}",
+          "keyTakeaway": "Catch exceptions by const reference to avoid object slicing and unnecessary copies.",
+          "keyTakeawayAr": "التقط الاستثناءات بمرجع ثابت const reference لتجنب النسخ وفقدان النوع.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "cpp_l12_q1",
+              "type": "multipleChoice",
+              "questionText": "How should standard exceptions be caught in C++?",
+              "code": null,
+              "options": [
+                "By const reference",
+                "By value",
+                "By raw pointer",
+                "By rvalue reference"
+              ],
+              "correctAnswer": "By const reference",
+              "explanation": "Catching by const exception& preserves polymorphism and avoids copies.",
+              "hint": "Look at the catch parameter in the example.",
+              "difficulty": 2
+            },
+            {
+              "id": "cpp_l12_q2",
+              "type": "fillInBlank",
+              "questionText": "Fill in the keyword used to raise an exception in C++:",
+              "code": "if (n < 0) ____ invalid_argument(\"negative\");",
+              "options": [],
+              "correctAnswer": "throw",
+              "explanation": "throw raises an exception object to the nearest matching catch block.",
+              "hint": "It is a 5-letter keyword.",
+              "difficulty": 2
+            },
+            {
+              "id": "cpp_l12_q3",
+              "type": "outputPrediction",
+              "questionText": "What does this snippet print?",
+              "code": "try {\n  throw runtime_error(\"Boom\");\n} catch (const exception& e) {\n  cout << e.what();\n}",
+              "options": [
+                "Boom",
+                "runtime_error",
+                "Nothing",
+                "Compile error"
+              ],
+              "correctAnswer": "Boom",
+              "explanation": "e.what() returns the C-string message passed to runtime_error.",
+              "hint": "what() returns the error description.",
+              "difficulty": 2
+            },
+            {
+              "id": "cpp_l12_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: Marking a function noexcept promises it will not emit exceptions.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. noexcept also enables compiler and STL move optimizations.",
+              "hint": "noexcept literally means no exceptions.",
+              "difficulty": 3
+            },
+            {
+              "id": "cpp_l12_q5",
+              "type": "multipleChoice",
+              "questionText": "Which catch clause catches any exception type as a last resort?",
+              "code": null,
+              "options": [
+                "catch (...)",
+                "catch (any)",
+                "catch (*)",
+                "catch (default)"
+              ],
+              "correctAnswer": "catch (...)",
+              "explanation": "The ellipsis catch (...) matches any thrown exception.",
+              "hint": "It uses three dots.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "cpp_l13",
+          "name": "Namespaces & Headers",
+          "nameAr": "مساحات الأسماء وملفات الترويسة",
+          "xpReward": 20,
+          "introduction": "Prevent symbol collisions across large codebases using namespaces and header include guards.",
+          "introductionAr": "امنع تعارض الأسماء في المشاريع الكبيرة عبر مساحات الأسماء وحراس التضمين.",
+          "exampleCode": "namespace math {\n  int square(int x) { return x * x; }\n}\ncout << math::square(4);",
+          "keyTakeaway": "Avoid 'using namespace std;' in header files to keep the global namespace clean.",
+          "keyTakeawayAr": "تجنّب استخدام 'using namespace std;' داخل ملفات الترويسة للحفاظ على نظافة الأسماء.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "cpp_l13_q1",
+              "type": "multipleChoice",
+              "questionText": "Which operator resolves a symbol inside a namespace?",
+              "code": null,
+              "options": [
+                "::",
+                "->",
+                ".",
+                ":"
+              ],
+              "correctAnswer": "::",
+              "explanation": "The scope resolution operator :: accesses names inside a namespace or class.",
+              "hint": "Look at math::square(4).",
+              "difficulty": 2
+            },
+            {
+              "id": "cpp_l13_q2",
+              "type": "outputPrediction",
+              "questionText": "What does this code print?",
+              "code": "namespace math {\n  int square(int x) { return x * x; }\n}\ncout << math::square(4);",
+              "options": [
+                "16",
+                "8",
+                "4",
+                "Compile error"
+              ],
+              "correctAnswer": "16",
+              "explanation": "4 * 4 equals 16.",
+              "hint": "Multiply 4 by itself.",
+              "difficulty": 2
+            },
+            {
+              "id": "cpp_l13_q3",
+              "type": "fillInBlank",
+              "questionText": "Fill in the directive that prevents a header from being included multiple times:",
+              "code": "#pragma ____",
+              "options": [],
+              "correctAnswer": "once",
+              "explanation": "#pragma once ensures the compiler includes the header file only once per translation unit.",
+              "hint": "It means one time.",
+              "difficulty": 2
+            },
+            {
+              "id": "cpp_l13_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: Putting 'using namespace std;' in a public header is considered good practice.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "False. It pollutes the namespace of every file that includes the header.",
+              "hint": "Headers are included by many other files.",
+              "difficulty": 2
+            },
+            {
+              "id": "cpp_l13_q5",
+              "type": "multipleChoice",
+              "questionText": "What is an anonymous namespace (namespace { ... }) used for in a .cpp file?",
+              "code": null,
+              "options": [
+                "Giving symbols internal linkage to that file",
+                "Exporting symbols globally",
+                "Disabling compiler warnings",
+                "Allocating heap memory"
+              ],
+              "correctAnswer": "Giving symbols internal linkage to that file",
+              "explanation": "Anonymous namespaces restrict helper functions/variables to the current translation unit.",
+              "hint": "It replaces file-scoped static in modern C++.",
+              "difficulty": 3
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "cpp_cp5",
+        "name": "Unit 5 Checkpoint",
+        "nameAr": "اختبار الوحدة الخامسة",
+        "xpReward": 40,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "cpp_cp5_q1",
+            "type": "multipleChoice",
+            "questionText": "Which class automatically unlocks a mutex when leaving a scope?",
+            "code": null,
+            "options": [
+              "std::lock_guard",
+              "std::thread",
+              "std::exception",
+              "std::namespace"
+            ],
+            "correctAnswer": "std::lock_guard",
+            "explanation": "std::lock_guard uses RAII to unlock the mutex on scope exit.",
+            "hint": "It wraps a std::mutex.",
+            "difficulty": 2
+          },
+          {
+            "id": "cpp_cp5_q2",
+            "type": "trueFalse",
+            "questionText": "True or False: Catching exceptions by value can cause object slicing.",
+            "code": null,
+            "options": [
+              "True",
+              "False"
+            ],
+            "correctAnswer": "True",
+            "explanation": "True. Catching a derived exception by base value slices off derived data.",
+            "hint": "Always catch by const reference.",
+            "difficulty": 3
+          },
+          {
+            "id": "cpp_cp5_q3",
+            "type": "multipleChoice",
+            "questionText": "How do you call function init() inside namespace app::net?",
+            "code": null,
+            "options": [
+              "app::net::init()",
+              "app.net.init()",
+              "app->net->init()",
+              "app/net/init()"
+            ],
+            "correctAnswer": "app::net::init()",
+            "explanation": "Nested namespaces are separated with ::.",
+            "hint": "Use the scope resolution operator.",
+            "difficulty": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "cpp_unit6",
+      "name": "Hero: Architecture, Testing & Optimization",
+      "nameAr": "الاحتراف: المعمارية والاختبار وتحسين الأداء",
+      "description": "Design clean interfaces, write unit tests, and optimize with move semantics and cache-friendly code.",
+      "descriptionAr": "صمّم واجهات نظيفة واكتب اختبارات وحدة وحسّن الأداء بدلالات النقل.",
+      "requiredCrowns": 13,
+      "lessons": [
+        {
+          "id": "cpp_l14",
+          "name": "Interfaces & Polymorphism",
+          "nameAr": "الواجهات وتعدد الأشكال",
+          "xpReward": 25,
+          "introduction": "Decouple systems using abstract base classes with pure virtual functions and virtual destructors.",
+          "introductionAr": "افصل مكونات النظام عبر الأصناف المجردة والدوال الافتراضية الخالصة والمدمّرات الافتراضية.",
+          "exampleCode": "class Logger {\npublic:\n  virtual void log(const string& msg) = 0;\n  virtual ~Logger() = default;\n};",
+          "keyTakeaway": "Always declare a virtual destructor in any polymorphic base class.",
+          "keyTakeawayAr": "أعلن دائماً عن مدمّر افتراضي في أي صنف أساسي متعدد الأشكال.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "cpp_l14_q1",
+              "type": "multipleChoice",
+              "questionText": "What does '= 0' mean on a virtual member function in C++?",
+              "code": null,
+              "options": [
+                "It is a pure virtual function",
+                "It returns zero",
+                "It is deprecated",
+                "It cannot be overridden"
+              ],
+              "correctAnswer": "It is a pure virtual function",
+              "explanation": "Pure virtual functions make the class abstract and must be overridden by concrete subclasses.",
+              "hint": "Look at virtual void log(...) = 0;.",
+              "difficulty": 3
+            },
+            {
+              "id": "cpp_l14_q2",
+              "type": "fillInBlank",
+              "questionText": "Fill in the specifier that verifies a subclass method actually overrides a base virtual method:",
+              "code": "void log(const string& msg) ____;",
+              "options": [],
+              "correctAnswer": "override",
+              "explanation": "override causes a compile error if the signature does not match a base virtual function.",
+              "hint": "It is a C++11 contextual keyword.",
+              "difficulty": 2
+            },
+            {
+              "id": "cpp_l14_q3",
+              "type": "trueFalse",
+              "questionText": "True or False: Deleting a derived object through a base pointer without a virtual destructor is undefined behavior.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. A virtual destructor ensures the derived destructor runs properly.",
+              "hint": "Polymorphic bases need virtual ~Base().",
+              "difficulty": 3
+            },
+            {
+              "id": "cpp_l14_q4",
+              "type": "multipleChoice",
+              "questionText": "Can you instantiate a class that has at least one pure virtual function?",
+              "code": null,
+              "options": [
+                "No, it is an abstract class",
+                "Yes, with new",
+                "Yes, on the stack only",
+                "Only inside main()"
+              ],
+              "correctAnswer": "No, it is an abstract class",
+              "explanation": "Abstract classes can only be used via pointers or references to concrete subclasses.",
+              "hint": "Abstract classes are incomplete by design.",
+              "difficulty": 2
+            },
+            {
+              "id": "cpp_l14_q5",
+              "type": "outputPrediction",
+              "questionText": "If Derived overrides speak() to print 'Hi' and Base* b = new Derived(); b->speak(); runs, what is printed?",
+              "code": "Base* b = new Derived();\nb->speak();",
+              "options": [
+                "Hi",
+                "Base",
+                "Nothing",
+                "Compile error"
+              ],
+              "correctAnswer": "Hi",
+              "explanation": "Dynamic dispatch invokes Derived::speak() through the virtual table.",
+              "hint": "Virtual dispatch uses the runtime type.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "cpp_l15",
+          "name": "Unit Testing & Assertions",
+          "nameAr": "اختبار الوحدات والتحقق",
+          "xpReward": 25,
+          "introduction": "Verify invariants with assert/static_assert and structure unit tests with frameworks like GoogleTest.",
+          "introductionAr": "تحقّق من الشروط باستخدام assert و static_assert ونظّم اختبارات الوحدة بإطارات مثل GoogleTest.",
+          "exampleCode": "static_assert(sizeof(int) >= 4, \"32-bit int required\");\nTEST(MathTest, AddsNumbers) {\n  EXPECT_EQ(add(2, 3), 5);\n}",
+          "keyTakeaway": "Use static_assert for compile-time guarantees and automated unit tests for runtime behavior.",
+          "keyTakeawayAr": "استخدم static_assert للتحقق وقت الترجمة واختبارات الوحدة للتحقق وقت التشغيل.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "cpp_l15_q1",
+              "type": "multipleChoice",
+              "questionText": "When is static_assert evaluated in C++?",
+              "code": null,
+              "options": [
+                "At compile time",
+                "At runtime",
+                "During linking only",
+                "Never in release builds"
+              ],
+              "correctAnswer": "At compile time",
+              "explanation": "static_assert fails compilation immediately if its constant expression is false.",
+              "hint": "Notice the word static.",
+              "difficulty": 2
+            },
+            {
+              "id": "cpp_l15_q2",
+              "type": "fillInBlank",
+              "questionText": "Fill in the GoogleTest macro that checks equality without aborting the test function:",
+              "code": "____(add(2, 3), 5);",
+              "options": [],
+              "correctAnswer": "EXPECT_EQ",
+              "explanation": "EXPECT_EQ records a non-fatal failure, whereas ASSERT_EQ aborts the current test.",
+              "hint": "Check the lesson example.",
+              "difficulty": 2
+            },
+            {
+              "id": "cpp_l15_q3",
+              "type": "trueFalse",
+              "questionText": "True or False: Defining NDEBUG disables standard C assert() checks.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. Release builds typically define NDEBUG so assert() compiles to nothing.",
+              "hint": "assert() is for debug checks, not production error handling.",
+              "difficulty": 3
+            },
+            {
+              "id": "cpp_l15_q4",
+              "type": "multipleChoice",
+              "questionText": "Which pattern structures clear unit tests into three steps?",
+              "code": null,
+              "options": [
+                "Arrange, Act, Assert",
+                "Build, Link, Run",
+                "Try, Catch, Throw",
+                "Lock, Read, Unlock"
+              ],
+              "correctAnswer": "Arrange, Act, Assert",
+              "explanation": "AAA keeps tests readable by separating setup, execution, and verification.",
+              "hint": "It is abbreviated as AAA.",
+              "difficulty": 2
+            },
+            {
+              "id": "cpp_l15_q5",
+              "type": "outputPrediction",
+              "questionText": "What happens if static_assert(1 == 2, \"math\") is compiled?",
+              "code": "static_assert(1 == 2, \"math\");",
+              "options": [
+                "Compilation fails with message 'math'",
+                "Prints 'math' at runtime",
+                "Throws std::logic_error",
+                "Succeeds silently"
+              ],
+              "correctAnswer": "Compilation fails with message 'math'",
+              "explanation": "A failing static_assert halts compilation and displays the diagnostic message.",
+              "hint": "static_assert is checked by the compiler.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "cpp_l16",
+          "name": "Move Semantics & Optimization",
+          "nameAr": "دلالات النقل وتحسين الأداء",
+          "xpReward": 25,
+          "introduction": "Eliminate expensive deep copies using std::move, emplace_back, and vector::reserve.",
+          "introductionAr": "تخلّص من النسخ المكلف باستخدام std::move و emplace_back و vector::reserve.",
+          "exampleCode": "vector<string> names;\nnames.reserve(100);\nstring s = \"Antigravity\";\nnames.push_back(std::move(s));",
+          "keyTakeaway": "Pre-allocate vectors with reserve() and move temporary resources instead of copying them.",
+          "keyTakeawayAr": "احجز السعة مسبقاً عبر reserve() وانقل الموارد بدلاً من نسخها.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "cpp_l16_q1",
+              "type": "multipleChoice",
+              "questionText": "What does std::move(s) actually do?",
+              "code": null,
+              "options": [
+                "Casts s to an rvalue reference",
+                "Copies s into new memory",
+                "Deletes s immediately",
+                "Sorts the characters of s"
+              ],
+              "correctAnswer": "Casts s to an rvalue reference",
+              "explanation": "std::move performs a static_cast to T&& so a move constructor/assignment can be selected.",
+              "hint": "std::move itself moves nothing; it enables moving.",
+              "difficulty": 3
+            },
+            {
+              "id": "cpp_l16_q2",
+              "type": "fillInBlank",
+              "questionText": "Fill in the vector method that pre-allocates capacity to avoid repeated reallocations:",
+              "code": "names.____(1000);",
+              "options": [],
+              "correctAnswer": "reserve",
+              "explanation": "reserve() allocates enough memory for at least N elements without changing size().",
+              "hint": "Look at the second line of the example.",
+              "difficulty": 2
+            },
+            {
+              "id": "cpp_l16_q3",
+              "type": "trueFalse",
+              "questionText": "True or False: Passing large read-only objects by const reference avoids unnecessary copies.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. const T& passes an address without copying the object.",
+              "hint": "References do not duplicate the underlying data.",
+              "difficulty": 2
+            },
+            {
+              "id": "cpp_l16_q4",
+              "type": "multipleChoice",
+              "questionText": "Why is emplace_back often faster than push_back for complex objects?",
+              "code": null,
+              "options": [
+                "It constructs the element directly in-place",
+                "It skips bounds checking",
+                "It uses multiple threads",
+                "It compresses the object"
+              ],
+              "correctAnswer": "It constructs the element directly in-place",
+              "explanation": "emplace_back forwards constructor arguments directly into the vector's storage.",
+              "hint": "It avoids creating a temporary object first.",
+              "difficulty": 3
+            },
+            {
+              "id": "cpp_l16_q5",
+              "type": "outputPrediction",
+              "questionText": "After vector<int> v; v.reserve(50); what does v.size() return?",
+              "code": "vector<int> v;\nv.reserve(50);\ncout << v.size();",
+              "options": [
+                "0",
+                "50",
+                "1",
+                "Undefined"
+              ],
+              "correctAnswer": "0",
+              "explanation": "reserve() increases capacity(), not size(). The vector still has 0 elements.",
+              "hint": "Distinguish capacity from size.",
+              "difficulty": 3
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "cpp_cp6",
+        "name": "Hero Checkpoint",
+        "nameAr": "اختبار الاحتراف النهائي",
+        "xpReward": 50,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "cpp_cp6_q1",
+            "type": "multipleChoice",
+            "questionText": "Which feature enables zero-copy transfer of ownership from a temporary string?",
+            "code": null,
+            "options": [
+              "Move semantics",
+              "Macros",
+              "Goto labels",
+              "Global variables"
+            ],
+            "correctAnswer": "Move semantics",
+            "explanation": "Move constructors steal internal buffers instead of copying them.",
+            "hint": "Associated with std::move and T&&.",
+            "difficulty": 3
+          },
+          {
+            "id": "cpp_cp6_q2",
+            "type": "trueFalse",
+            "questionText": "True or False: static_assert has zero runtime overhead.",
+            "code": null,
+            "options": [
+              "True",
+              "False"
+            ],
+            "correctAnswer": "True",
+            "explanation": "True. It is evaluated entirely during compilation.",
+            "hint": "It runs at compile time.",
+            "difficulty": 2
+          },
+          {
+            "id": "cpp_cp6_q3",
+            "type": "multipleChoice",
+            "questionText": "What must a polymorphic base class include to avoid undefined behavior on delete?",
+            "code": null,
+            "options": [
+              "A virtual destructor",
+              "A static constructor",
+              "A friend function",
+              "A macro"
+            ],
+            "correctAnswer": "A virtual destructor",
+            "explanation": "virtual ~Base() ensures derived destructors are called.",
+            "hint": "Destructors clean up derived resources.",
+            "difficulty": 3
+          }
+        ]
       }
     }
   ]

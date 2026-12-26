@@ -6,8 +6,8 @@
   "color": "#00ADD8",
   "category": "systems",
   "difficulty": "beginner",
-  "totalLessons": 7,
-  "totalXP": 175,
+  "totalLessons": 16,
+  "totalXP": 475,
   "skills": [
     "fmt.Println",
     "variables",
@@ -15,7 +15,16 @@
     "conditions",
     "loops",
     "functions",
-    "slices"
+    "slices",
+    "pointers",
+    "structs",
+    "slices_maps",
+    "goroutines",
+    "channels",
+    "error_handling",
+    "packages",
+    "interfaces",
+    "testing"
   ],
   "units": [
     {
@@ -830,6 +839,993 @@
         ],
         "xpReward": 30,
         "isCompleted": false
+      }
+    },
+    {
+      "id": "go_unit4",
+      "name": "Pointers, Structs & Maps",
+      "nameAr": "المؤشرات والبنى والخرائط",
+      "description": "Work with Go pointers, struct methods, slices, and maps idiomatically.",
+      "descriptionAr": "تعلّم استخدام المؤشرات ودوال البنى والشرائح والخرائط بأسلوب Go القياسي.",
+      "requiredCrowns": 7,
+      "lessons": [
+        {
+          "id": "go_l8",
+          "name": "Pointers & Struct Methods",
+          "nameAr": "المؤشرات ودوال البنى",
+          "xpReward": 15,
+          "introduction": "Attach methods to structs and use pointer receivers when a method needs to mutate the struct.",
+          "introductionAr": "اربط الدوال بالبنى واستخدم مستقبلات المؤشرات عندما تحتاج الدالة لتعديل البنية.",
+          "exampleCode": "type Counter struct { Value int }\nfunc (c *Counter) Inc() {\n    c.Value++\n}\nc := Counter{Value: 1}\nc.Inc()\nfmt.Println(c.Value)",
+          "keyTakeaway": "Use pointer receivers (*T) to mutate state or avoid copying large structs.",
+          "keyTakeawayAr": "استخدم مستقبل المؤشر (*T) لتعديل الحالة أو تجنب نسخ البنى الكبيرة.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "go_l8_q1",
+              "type": "outputPrediction",
+              "questionText": "What does the example print?",
+              "code": "type Counter struct { Value int }\nfunc (c *Counter) Inc() { c.Value++ }\nc := Counter{Value: 1}\nc.Inc()\nfmt.Println(c.Value)",
+              "options": [
+                "2",
+                "1",
+                "0",
+                "Compile error"
+              ],
+              "correctAnswer": "2",
+              "explanation": "Inc() uses a pointer receiver, so c.Value is incremented from 1 to 2.",
+              "hint": "1 + 1 = 2.",
+              "difficulty": 2
+            },
+            {
+              "id": "go_l8_q2",
+              "type": "multipleChoice",
+              "questionText": "What happens if Inc() uses a value receiver (c Counter) instead of (c *Counter)?",
+              "code": null,
+              "options": [
+                "It modifies a copy, leaving the original Counter unchanged",
+                "It modifies the original Counter",
+                "It panics at runtime",
+                "Go forbids value receivers"
+              ],
+              "correctAnswer": "It modifies a copy, leaving the original Counter unchanged",
+              "explanation": "Value receivers operate on a shallow copy of the struct.",
+              "hint": "Go passes arguments and receivers by value.",
+              "difficulty": 2
+            },
+            {
+              "id": "go_l8_q3",
+              "type": "fillInBlank",
+              "questionText": "Fill in the symbol to declare a pointer receiver for Counter:",
+              "code": "func (c ____Counter) Inc() { c.Value++ }",
+              "options": [],
+              "correctAnswer": "*",
+              "explanation": "*Counter is a pointer to Counter.",
+              "hint": "Use the pointer asterisk.",
+              "difficulty": 2
+            },
+            {
+              "id": "go_l8_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: Go supports pointer arithmetic like p++.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "False. Go intentionally omits pointer arithmetic for memory safety.",
+              "hint": "Go pointers are safer than C pointers.",
+              "difficulty": 2
+            },
+            {
+              "id": "go_l8_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the zero value of a pointer in Go?",
+              "code": null,
+              "options": [
+                "nil",
+                "0",
+                "null",
+                "undefined"
+              ],
+              "correctAnswer": "nil",
+              "explanation": "Uninitialized pointers in Go default to nil.",
+              "hint": "Go uses a 3-letter keyword.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "go_l9",
+          "name": "Slices & Capacity",
+          "nameAr": "الشرائح والسعة",
+          "xpReward": 15,
+          "introduction": "Slices are dynamic views over arrays; grow them with append and pre-allocate with make.",
+          "introductionAr": "الشرائح نوافذ ديناميكية فوق المصفوفات؛ وسّعها بـ append واحجز سعتها بـ make.",
+          "exampleCode": "nums := make([]int, 0, 5)\nnums = append(nums, 10, 20)\nfmt.Println(len(nums), cap(nums))",
+          "keyTakeaway": "Always assign the return value of append() back to the slice variable.",
+          "keyTakeawayAr": "أسند دائماً القيمة المرجعة من append() إلى متغير الشريحة.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "go_l9_q1",
+              "type": "outputPrediction",
+              "questionText": "What does the example print?",
+              "code": "nums := make([]int, 0, 5)\nnums = append(nums, 10, 20)\nfmt.Println(len(nums), cap(nums))",
+              "options": [
+                "2 5",
+                "5 5",
+                "2 2",
+                "0 5"
+              ],
+              "correctAnswer": "2 5",
+              "explanation": "len is 2 after appending two items, and capacity remains 5.",
+              "hint": "Length is 2, pre-allocated capacity is 5.",
+              "difficulty": 2
+            },
+            {
+              "id": "go_l9_q2",
+              "type": "fillInBlank",
+              "questionText": "Fill in the built-in function that adds elements to a slice:",
+              "code": "nums = ____(nums, 30)",
+              "options": [],
+              "correctAnswer": "append",
+              "explanation": "append() returns a new slice header containing the added elements.",
+              "hint": "Check line 2 of the example.",
+              "difficulty": 2
+            },
+            {
+              "id": "go_l9_q3",
+              "type": "trueFalse",
+              "questionText": "True or False: Two slices can share the same underlying array.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. Sub-slicing creates a new header pointing to the same backing array.",
+              "hint": "Modifying a sub-slice can affect the original slice.",
+              "difficulty": 2
+            },
+            {
+              "id": "go_l9_q4",
+              "type": "multipleChoice",
+              "questionText": "Which built-in function allocates a slice, map, or channel?",
+              "code": null,
+              "options": [
+                "make",
+                "alloc",
+                "malloc",
+                "create"
+              ],
+              "correctAnswer": "make",
+              "explanation": "make initializes slices, maps, and channels ready for use.",
+              "hint": "Look at line 1 of the example.",
+              "difficulty": 2
+            },
+            {
+              "id": "go_l9_q5",
+              "type": "multipleChoice",
+              "questionText": "What does copy(dst, src) return in Go?",
+              "code": null,
+              "options": [
+                "The number of elements copied",
+                "A new slice",
+                "A boolean",
+                "An error"
+              ],
+              "correctAnswer": "The number of elements copied",
+              "explanation": "copy returns min(len(dst), len(src)).",
+              "hint": "It returns an int count.",
+              "difficulty": 3
+            }
+          ]
+        },
+        {
+          "id": "go_l10",
+          "name": "Maps & Comma-Ok Idiom",
+          "nameAr": "الخرائط والتحقق من المفاتيح",
+          "xpReward": 15,
+          "introduction": "Store key-value pairs in maps and check key existence safely with the comma-ok idiom.",
+          "introductionAr": "خزّن أزواج المفتاح والقيمة في الخرائط وتحقق من وجود المفتاح بأسلوب comma-ok.",
+          "exampleCode": "ages := map[string]int{\"Sara\": 28}\nage, ok := ages[\"Sara\"]\nif ok {\n    fmt.Println(age)\n}",
+          "keyTakeaway": "Initialize maps with make() or a literal before writing, and use v, ok := m[k] to test presence.",
+          "keyTakeawayAr": "هيّئ الخريطة بـ make() أو قيمة حرفية قبل الكتابة، واستخدم v, ok := m[k] للتحقق من الوجود.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "go_l10_q1",
+              "type": "outputPrediction",
+              "questionText": "What does the example print?",
+              "code": "ages := map[string]int{\"Sara\": 28}\nage, ok := ages[\"Sara\"]\nif ok { fmt.Println(age) }",
+              "options": [
+                "28",
+                "true",
+                "0",
+                "Nothing"
+              ],
+              "correctAnswer": "28",
+              "explanation": "\"Sara\" exists, so ok is true and age is 28.",
+              "hint": "The key exists in ages.",
+              "difficulty": 2
+            },
+            {
+              "id": "go_l10_q2",
+              "type": "multipleChoice",
+              "questionText": "What happens if you write to a nil map in Go?",
+              "code": "var m map[string]int\nm[\"a\"] = 1",
+              "options": [
+                "Runtime panic",
+                "It auto-initializes",
+                "Compile error",
+                "No-op"
+              ],
+              "correctAnswer": "Runtime panic",
+              "explanation": "Writing to a nil map panics; always initialize with make() or a map literal.",
+              "hint": "Reading a nil map is safe, writing is not.",
+              "difficulty": 2
+            },
+            {
+              "id": "go_l10_q3",
+              "type": "fillInBlank",
+              "questionText": "Fill in the built-in function that removes a key from a map:",
+              "code": "____(ages, \"Sara\")",
+              "options": [],
+              "correctAnswer": "delete",
+              "explanation": "delete(m, key) removes the entry if present and is a no-op if absent.",
+              "hint": "6-letter verb meaning remove.",
+              "difficulty": 2
+            },
+            {
+              "id": "go_l10_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: Iterating over a Go map with range guarantees insertion order.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "False. Go intentionally randomizes map iteration order.",
+              "hint": "Never rely on map iteration order in Go.",
+              "difficulty": 2
+            },
+            {
+              "id": "go_l10_q5",
+              "type": "multipleChoice",
+              "questionText": "What does reading a missing key from map[string]int return as the first value?",
+              "code": null,
+              "options": [
+                "0",
+                "nil",
+                "-1",
+                "Panic"
+              ],
+              "correctAnswer": "0",
+              "explanation": "Missing keys return the zero value of the map's value type (0 for int).",
+              "hint": "Zero value of int.",
+              "difficulty": 2
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "go_cp4",
+        "name": "Unit 4 Checkpoint",
+        "nameAr": "اختبار الوحدة الرابعة",
+        "xpReward": 30,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "go_cp4_q1",
+            "type": "multipleChoice",
+            "questionText": "Which receiver type allows a method to mutate the struct?",
+            "code": null,
+            "options": [
+              "Pointer receiver (*T)",
+              "Value receiver (T)",
+              "Static receiver",
+              "Const receiver"
+            ],
+            "correctAnswer": "Pointer receiver (*T)",
+            "explanation": "Pointer receivers modify the original struct instead of a copy.",
+            "hint": "Uses * before the type.",
+            "difficulty": 2
+          },
+          {
+            "id": "go_cp4_q2",
+            "type": "trueFalse",
+            "questionText": "True or False: Writing to an uninitialized nil map causes a runtime panic.",
+            "code": null,
+            "options": [
+              "True",
+              "False"
+            ],
+            "correctAnswer": "True",
+            "explanation": "True. Always initialize maps before inserting.",
+            "hint": "Use make(map[K]V).",
+            "difficulty": 2
+          },
+          {
+            "id": "go_cp4_q3",
+            "type": "outputPrediction",
+            "questionText": "What is len(s) after s := make([]int, 3, 10)?",
+            "code": "s := make([]int, 3, 10)\nfmt.Println(len(s))",
+            "options": [
+              "3",
+              "10",
+              "0",
+              "7"
+            ],
+            "correctAnswer": "3",
+            "explanation": "The second argument to make is length (3) and the third is capacity (10).",
+            "hint": "make([]T, len, cap).",
+            "difficulty": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "go_unit5",
+      "name": "Goroutines, Errors & Packages",
+      "nameAr": "التزامن والأخطاء والحزم",
+      "description": "Run lightweight goroutines, communicate over channels, handle errors explicitly, and organize packages.",
+      "descriptionAr": "شغّل الـ goroutines وتواصل عبر القنوات وتعامل مع الأخطاء بوضوح ونظّم الحزم.",
+      "requiredCrowns": 10,
+      "lessons": [
+        {
+          "id": "go_l11",
+          "name": "Goroutines & Channels",
+          "nameAr": "المهام المتزامنة والقنوات",
+          "xpReward": 20,
+          "introduction": "Launch concurrent functions with the go keyword and pass messages safely through typed channels.",
+          "introductionAr": "أطلق دوال متزامنة بالكلمة go وتبادل الرسائل بأمان عبر القنوات المحددة النوع.",
+          "exampleCode": "ch := make(chan string)\ngo func() {\n    ch <- \"done\"\n}()\nmsg := <-ch\nfmt.Println(msg)",
+          "keyTakeaway": "Share memory by communicating through channels instead of communicating by sharing memory.",
+          "keyTakeawayAr": "شارك الذاكرة عبر التواصل بالقنوات بدلاً من التواصل عبر مشاركة الذاكرة.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "go_l11_q1",
+              "type": "fillInBlank",
+              "questionText": "Fill in the keyword that starts a new goroutine:",
+              "code": "____ processJob(job)",
+              "options": [],
+              "correctAnswer": "go",
+              "explanation": "Prefixing a function call with go runs it concurrently in a lightweight goroutine.",
+              "hint": "It is also the name of the language.",
+              "difficulty": 2
+            },
+            {
+              "id": "go_l11_q2",
+              "type": "outputPrediction",
+              "questionText": "What does the example print?",
+              "code": "ch := make(chan string)\ngo func() { ch <- \"done\" }()\nfmt.Println(<-ch)",
+              "options": [
+                "done",
+                "ch",
+                "Nothing",
+                "Deadlock"
+              ],
+              "correctAnswer": "done",
+              "explanation": "The goroutine sends \"done\" into ch and main receives and prints it.",
+              "hint": "<-ch receives the sent string.",
+              "difficulty": 2
+            },
+            {
+              "id": "go_l11_q3",
+              "type": "multipleChoice",
+              "questionText": "Which statement lets a goroutine wait on multiple channel operations?",
+              "code": null,
+              "options": [
+                "select",
+                "switch",
+                "match",
+                "poll"
+              ],
+              "correctAnswer": "select",
+              "explanation": "select blocks until one of its channel cases is ready.",
+              "hint": "Similar to switch, but for channels.",
+              "difficulty": 2
+            },
+            {
+              "id": "go_l11_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: Sending on an unbuffered channel blocks until another goroutine receives from it.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. Unbuffered channels synchronize sender and receiver.",
+              "hint": "No buffer means direct handoff.",
+              "difficulty": 2
+            },
+            {
+              "id": "go_l11_q5",
+              "type": "multipleChoice",
+              "questionText": "Which sync type waits for a collection of goroutines to finish?",
+              "code": null,
+              "options": [
+                "sync.WaitGroup",
+                "sync.Channel",
+                "sync.Pool",
+                "sync.Once"
+              ],
+              "correctAnswer": "sync.WaitGroup",
+              "explanation": "WaitGroup uses Add(), Done(), and Wait() to coordinate goroutines.",
+              "hint": "It waits for a group.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "go_l12",
+          "name": "Idiomatic Error Handling",
+          "nameAr": "معالجة الأخطاء بأسلوب Go",
+          "xpReward": 20,
+          "introduction": "Go returns errors as explicit values rather than throwing exceptions; wrap context with fmt.Errorf.",
+          "introductionAr": "تُرجع Go الأخطاء كقيم صريحة بدلاً من الاستثناءات؛ أضف السياق عبر fmt.Errorf.",
+          "exampleCode": "func divide(a, b float64) (float64, error) {\n    if b == 0 {\n        return 0, errors.New(\"division by zero\")\n    }\n    return a / b, nil\n}",
+          "keyTakeaway": "Always check err != nil immediately and wrap errors with %w so callers can inspect them with errors.Is.",
+          "keyTakeawayAr": "تحقق دائماً من err != nil فوراً وغلّف الأخطاء بـ %w لإمكانية فحصها بـ errors.Is.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "go_l12_q1",
+              "type": "multipleChoice",
+              "questionText": "What value indicates that no error occurred in Go?",
+              "code": null,
+              "options": [
+                "nil",
+                "false",
+                "0",
+                "ok"
+              ],
+              "correctAnswer": "nil",
+              "explanation": "error is an interface, and its zero value nil means success.",
+              "hint": "Check the success return in divide().",
+              "difficulty": 2
+            },
+            {
+              "id": "go_l12_q2",
+              "type": "fillInBlank",
+              "questionText": "Fill in the format verb in fmt.Errorf that wraps an underlying error:",
+              "code": "return fmt.Errorf(\"load config: ____\", err)",
+              "options": [],
+              "correctAnswer": "%w",
+              "explanation": "%w wraps the error so errors.Is and errors.As can unwrap it.",
+              "hint": "w stands for wrap.",
+              "difficulty": 2
+            },
+            {
+              "id": "go_l12_q3",
+              "type": "trueFalse",
+              "questionText": "True or False: Go uses try/catch blocks for normal error handling.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "False. Go uses explicit error return values.",
+              "hint": "Errors are values in Go.",
+              "difficulty": 2
+            },
+            {
+              "id": "go_l12_q4",
+              "type": "multipleChoice",
+              "questionText": "Which keyword schedules a cleanup call to run when the surrounding function returns?",
+              "code": null,
+              "options": [
+                "defer",
+                "finally",
+                "close",
+                "after"
+              ],
+              "correctAnswer": "defer",
+              "explanation": "defer executes its call in LIFO order when the function exits.",
+              "hint": "Commonly used as defer file.Close().",
+              "difficulty": 2
+            },
+            {
+              "id": "go_l12_q5",
+              "type": "outputPrediction",
+              "questionText": "What does divide(10, 0) return as its error?",
+              "code": "func divide(a, b float64) (float64, error) {\n    if b == 0 { return 0, errors.New(\"division by zero\") }\n    return a / b, nil\n}",
+              "options": [
+                "division by zero",
+                "nil",
+                "Infinity",
+                "Panic"
+              ],
+              "correctAnswer": "division by zero",
+              "explanation": "When b == 0, divide returns 0 and the error \"division by zero\".",
+              "hint": "Check the if b == 0 branch.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "go_l13",
+          "name": "Packages & Modules",
+          "nameAr": "الحزم والوحدات",
+          "xpReward": 20,
+          "introduction": "Export identifiers by capitalizing their first letter and manage dependencies with go.mod.",
+          "introductionAr": "صدّر المعرّفات بكتابة أول حرف كبير وأدر الاعتماديات عبر ملف go.mod.",
+          "exampleCode": "package pricing\n\nfunc CalculateTax(amount float64) float64 {\n    return round(amount * 0.15)\n}",
+          "keyTakeaway": "Exported names start with an uppercase letter; unexported helpers start with a lowercase letter.",
+          "keyTakeawayAr": "الأسماء المصدّرة تبدأ بحرف كبير، والدوال المساعدة الداخلية تبدأ بحرف صغير.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "go_l13_q1",
+              "type": "multipleChoice",
+              "questionText": "How do you export a function from a Go package?",
+              "code": null,
+              "options": [
+                "Start its name with an uppercase letter",
+                "Add the export keyword",
+                "Add the public keyword",
+                "Put it in exports.go"
+              ],
+              "correctAnswer": "Start its name with an uppercase letter",
+              "explanation": "Go uses capitalization rather than visibility keywords.",
+              "hint": "Compare CalculateTax with round in the example.",
+              "difficulty": 2
+            },
+            {
+              "id": "go_l13_q2",
+              "type": "fillInBlank",
+              "questionText": "Fill in the file name that defines a Go module and its dependencies:",
+              "code": "go mod init example.com/app  // creates ____",
+              "options": [],
+              "correctAnswer": "go.mod",
+              "explanation": "go.mod declares the module path, Go version, and required dependencies.",
+              "hint": "Two parts separated by a dot.",
+              "difficulty": 2
+            },
+            {
+              "id": "go_l13_q3",
+              "type": "trueFalse",
+              "questionText": "True or False: Unexported functions in a package can still be called by other files in the same package.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. Visibility in Go is at the package level, not the file level.",
+              "hint": "All files in the same directory share one package scope.",
+              "difficulty": 2
+            },
+            {
+              "id": "go_l13_q4",
+              "type": "multipleChoice",
+              "questionText": "What is special about a directory named internal/ in a Go module?",
+              "code": null,
+              "options": [
+                "Only packages within the parent tree can import it",
+                "It is ignored by the compiler",
+                "It is automatically exported globally",
+                "It only holds tests"
+              ],
+              "correctAnswer": "Only packages within the parent tree can import it",
+              "explanation": "The Go toolchain enforces import restrictions on internal/ packages.",
+              "hint": "It keeps private implementation packages internal.",
+              "difficulty": 3
+            },
+            {
+              "id": "go_l13_q5",
+              "type": "multipleChoice",
+              "questionText": "Which command cleans up unused dependencies in go.mod and go.sum?",
+              "code": null,
+              "options": [
+                "go mod tidy",
+                "go clean",
+                "go fmt",
+                "go vet"
+              ],
+              "correctAnswer": "go mod tidy",
+              "explanation": "go mod tidy adds missing and removes unused module requirements.",
+              "hint": "It tidies up the module file.",
+              "difficulty": 2
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "go_cp5",
+        "name": "Unit 5 Checkpoint",
+        "nameAr": "اختبار الوحدة الخامسة",
+        "xpReward": 40,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "go_cp5_q1",
+            "type": "multipleChoice",
+            "questionText": "Which keyword launches a concurrent goroutine?",
+            "code": null,
+            "options": [
+              "go",
+              "async",
+              "spawn",
+              "thread"
+            ],
+            "correctAnswer": "go",
+            "explanation": "go f() executes f concurrently.",
+            "hint": "Two letters.",
+            "difficulty": 2
+          },
+          {
+            "id": "go_cp5_q2",
+            "type": "trueFalse",
+            "questionText": "True or False: In Go, a function named helper() is exported outside its package.",
+            "code": null,
+            "options": [
+              "True",
+              "False"
+            ],
+            "correctAnswer": "False",
+            "explanation": "False. Only names starting with an uppercase letter are exported.",
+            "hint": "Check the first letter of helper.",
+            "difficulty": 2
+          },
+          {
+            "id": "go_cp5_q3",
+            "type": "multipleChoice",
+            "questionText": "Which keyword ensures a resource like a file is closed when a function exits?",
+            "code": null,
+            "options": [
+              "defer",
+              "finally",
+              "using",
+              "drop"
+            ],
+            "correctAnswer": "defer",
+            "explanation": "defer runs the call right before the enclosing function returns.",
+            "hint": "defer f.Close().",
+            "difficulty": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "go_unit6",
+      "name": "Hero: Interfaces, Testing & Performance",
+      "nameAr": "الاحتراف: الواجهات والاختبار والأداء",
+      "description": "Design decoupled services with implicit interfaces, table-driven tests, and pprof profiling.",
+      "descriptionAr": "صمّم خدمات مرنة بواجهات ضمنية واختبارات جدولية وتحليل الأداء.",
+      "requiredCrowns": 13,
+      "lessons": [
+        {
+          "id": "go_l14",
+          "name": "Implicit Interfaces & Context",
+          "nameAr": "الواجهات الضمنية والسياق",
+          "xpReward": 25,
+          "introduction": "Interfaces in Go are satisfied implicitly, and context.Context propagates cancellation and timeouts.",
+          "introductionAr": "تتحقق الواجهات في Go ضمنياً، بينما ينقل context.Context الإلغاء والمهل الزمنية.",
+          "exampleCode": "type Store interface {\n    Get(ctx context.Context, id string) (string, error)\n}",
+          "keyTakeaway": "Keep interfaces small (1-2 methods) and pass context.Context as the first parameter.",
+          "keyTakeawayAr": "أبقِ الواجهات صغيرة (دالة أو دالتين) ومرّر context.Context كأول معامل.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "go_l14_q1",
+              "type": "multipleChoice",
+              "questionText": "How does a struct implement an interface in Go?",
+              "code": null,
+              "options": [
+                "Implicitly, by implementing its methods",
+                "With the implements keyword",
+                "By extending the interface",
+                "By registering it in main()"
+              ],
+              "correctAnswer": "Implicitly, by implementing its methods",
+              "explanation": "Go uses structural typing—no explicit implements declaration is needed.",
+              "hint": "If it has the methods, it satisfies the interface.",
+              "difficulty": 2
+            },
+            {
+              "id": "go_l14_q2",
+              "type": "fillInBlank",
+              "questionText": "Fill in the standard package used for request cancellation and deadlines:",
+              "code": "func Fetch(ctx ____.Context) error",
+              "options": [],
+              "correctAnswer": "context",
+              "explanation": "The context package carries deadlines, cancellation signals, and request-scoped values.",
+              "hint": "Look at the Store interface in the example.",
+              "difficulty": 2
+            },
+            {
+              "id": "go_l14_q3",
+              "type": "trueFalse",
+              "questionText": "True or False: In Go, it is idiomatic to store context.Context inside a struct field.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "False. Pass context.Context explicitly as the first argument to functions.",
+              "hint": "Context is per-request, not long-lived struct state.",
+              "difficulty": 3
+            },
+            {
+              "id": "go_l14_q4",
+              "type": "multipleChoice",
+              "questionText": "Which built-in alias represents the empty interface interface{} since Go 1.18?",
+              "code": null,
+              "options": [
+                "any",
+                "object",
+                "var",
+                "unknown"
+              ],
+              "correctAnswer": "any",
+              "explanation": "any is a type alias for interface{}.",
+              "hint": "3-letter word meaning any type.",
+              "difficulty": 2
+            },
+            {
+              "id": "go_l14_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the standard Go proverb about interfaces?",
+              "code": null,
+              "options": [
+                "The bigger the interface, the weaker the abstraction",
+                "Always put 20 methods in every interface",
+                "Never use interfaces in packages",
+                "Interfaces must be defined with structs"
+              ],
+              "correctAnswer": "The bigger the interface, the weaker the abstraction",
+              "explanation": "Small interfaces like io.Reader are easy to implement and compose.",
+              "hint": "Smaller interfaces are more reusable.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "go_l15",
+          "name": "Table-Driven Tests",
+          "nameAr": "الاختبارات الجدولية",
+          "xpReward": 25,
+          "introduction": "Write clean Go tests in *_test.go files using the testing package and subtests with t.Run.",
+          "introductionAr": "اكتب اختبارات Go في ملفات *_test.go باستخدام حزمة testing والاختبارات الفرعية عبر t.Run.",
+          "exampleCode": "func TestAdd(t *testing.T) {\n    cases := []struct{ a, b, want int }{{1, 2, 3}, {0, 5, 5}}\n    for _, tc := range cases {\n        if got := Add(tc.a, tc.b); got != tc.want {\n            t.Errorf(\"got %d, want %d\", got, tc.want)\n        }\n    }\n}",
+          "keyTakeaway": "Use table-driven tests and go test -race ./... to catch logic bugs and data races early.",
+          "keyTakeawayAr": "استخدم الاختبارات الجدولية و go test -race ./... لاكتشاف الأخطاء وسباقات البيانات مبكراً.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "go_l15_q1",
+              "type": "multipleChoice",
+              "questionText": "What suffix must Go test files have?",
+              "code": null,
+              "options": [
+                "_test.go",
+                ".spec.go",
+                "_check.go",
+                ".test.go"
+              ],
+              "correctAnswer": "_test.go",
+              "explanation": "go test only compiles and runs files ending in _test.go.",
+              "hint": "Uses an underscore before test.",
+              "difficulty": 2
+            },
+            {
+              "id": "go_l15_q2",
+              "type": "fillInBlank",
+              "questionText": "Fill in the go test flag that enables the built-in data race detector:",
+              "code": "go test -____ ./...",
+              "options": [],
+              "correctAnswer": "race",
+              "explanation": "-race instruments memory accesses to detect concurrent data races.",
+              "hint": "Detects data races.",
+              "difficulty": 2
+            },
+            {
+              "id": "go_l15_q3",
+              "type": "trueFalse",
+              "questionText": "True or False: Test functions in Go must start with 'Test' followed by an uppercase letter.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. e.g. func TestAdd(t *testing.T).",
+              "hint": "Look at TestAdd in the example.",
+              "difficulty": 2
+            },
+            {
+              "id": "go_l15_q4",
+              "type": "multipleChoice",
+              "questionText": "Which method starts a named subtest inside a Test function?",
+              "code": null,
+              "options": [
+                "t.Run",
+                "t.Sub",
+                "t.Case",
+                "t.Exec"
+              ],
+              "correctAnswer": "t.Run",
+              "explanation": "t.Run(name, func(t *testing.T) { ... }) creates isolated subtests.",
+              "hint": "Short 3-letter verb.",
+              "difficulty": 2
+            },
+            {
+              "id": "go_l15_q5",
+              "type": "multipleChoice",
+              "questionText": "What is the difference between t.Errorf and t.Fatalf?",
+              "code": null,
+              "options": [
+                "t.Fatalf stops the current test immediately; t.Errorf continues",
+                "t.Errorf stops immediately; t.Fatalf continues",
+                "They are identical",
+                "t.Fatalf only logs a warning"
+              ],
+              "correctAnswer": "t.Fatalf stops the current test immediately; t.Errorf continues",
+              "explanation": "Fatalf calls FailNow(), halting execution of the current test goroutine.",
+              "hint": "Fatal means stop now.",
+              "difficulty": 3
+            }
+          ]
+        },
+        {
+          "id": "go_l16",
+          "name": "Benchmarks & Optimization",
+          "nameAr": "قياس الأداء والتحسين",
+          "xpReward": 25,
+          "introduction": "Measure allocations with Benchmark* functions, use strings.Builder, and profile with pprof.",
+          "introductionAr": "قِس التخصيصات بدوال Benchmark* واستخدم strings.Builder وحلّل الأداء بـ pprof.",
+          "exampleCode": "func BenchmarkJoin(b *testing.B) {\n    for i := 0; i < b.N; i++ {\n        var sb strings.Builder\n        sb.WriteString(\"go\")\n        _ = sb.String()\n    }\n}",
+          "keyTakeaway": "Benchmark before optimizing, minimize heap allocations, and use strings.Builder for string concatenation in loops.",
+          "keyTakeawayAr": "قِس الأداء قبل التحسين وقلّل تخصيصات الذاكرة واستخدم strings.Builder لدمج النصوص في الحلقات.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "go_l16_q1",
+              "type": "multipleChoice",
+              "questionText": "Which type is best for building strings incrementally inside a loop in Go?",
+              "code": null,
+              "options": [
+                "strings.Builder",
+                "string +=",
+                "fmt.Println",
+                "sync.Mutex"
+              ],
+              "correctAnswer": "strings.Builder",
+              "explanation": "strings.Builder minimizes memory copying compared to repeated + concatenation.",
+              "hint": "Check the example code.",
+              "difficulty": 2
+            },
+            {
+              "id": "go_l16_q2",
+              "type": "fillInBlank",
+              "questionText": "Fill in the parameter type for a Go benchmark function:",
+              "code": "func BenchmarkJoin(b *testing.____)",
+              "options": [],
+              "correctAnswer": "B",
+              "explanation": "Benchmarks take *testing.B and loop b.N times.",
+              "hint": "T is for Test, B is for Benchmark.",
+              "difficulty": 2
+            },
+            {
+              "id": "go_l16_q3",
+              "type": "trueFalse",
+              "questionText": "True or False: Running go test -bench=. -benchmem reports allocations per operation.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. -benchmem prints B/op and allocs/op.",
+              "hint": "benchmem = benchmark memory.",
+              "difficulty": 2
+            },
+            {
+              "id": "go_l16_q4",
+              "type": "multipleChoice",
+              "questionText": "Which standard tool profiles CPU and memory usage in Go?",
+              "code": null,
+              "options": [
+                "pprof",
+                "valgrind",
+                "gdb",
+                "npm"
+              ],
+              "correctAnswer": "pprof",
+              "explanation": "go tool pprof visualizes CPU, heap, and goroutine profiles.",
+              "hint": "Built right into the Go toolchain.",
+              "difficulty": 2
+            },
+            {
+              "id": "go_l16_q5",
+              "type": "multipleChoice",
+              "questionText": "What does sync.Pool help reduce in high-throughput Go services?",
+              "code": null,
+              "options": [
+                "Short-lived heap allocations and GC pressure",
+                "Network latency",
+                "Binary file size",
+                "Compile time"
+              ],
+              "correctAnswer": "Short-lived heap allocations and GC pressure",
+              "explanation": "sync.Pool reuses temporary buffers across requests.",
+              "hint": "Pooling objects avoids repeated allocations.",
+              "difficulty": 3
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "go_cp6",
+        "name": "Hero Checkpoint",
+        "nameAr": "اختبار الاحتراف النهائي",
+        "xpReward": 50,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "go_cp6_q1",
+            "type": "multipleChoice",
+            "questionText": "Where should context.Context be placed in a Go function signature?",
+            "code": null,
+            "options": [
+              "As the first parameter",
+              "As the last parameter",
+              "As a return value",
+              "In a global variable"
+            ],
+            "correctAnswer": "As the first parameter",
+            "explanation": "By convention, ctx context.Context is always the first parameter.",
+            "hint": "func DoWork(ctx context.Context, ...).",
+            "difficulty": 2
+          },
+          {
+            "id": "go_cp6_q2",
+            "type": "trueFalse",
+            "questionText": "True or False: Go interfaces require an explicit 'implements' keyword.",
+            "code": null,
+            "options": [
+              "True",
+              "False"
+            ],
+            "correctAnswer": "False",
+            "explanation": "False. Interfaces are satisfied implicitly.",
+            "hint": "Structural typing.",
+            "difficulty": 2
+          },
+          {
+            "id": "go_cp6_q3",
+            "type": "multipleChoice",
+            "questionText": "Which command runs Go tests with the data race detector enabled?",
+            "code": null,
+            "options": [
+              "go test -race ./...",
+              "go run -race",
+              "go build -fast",
+              "go vet -bench"
+            ],
+            "correctAnswer": "go test -race ./...",
+            "explanation": "go test -race detects concurrent data races during tests.",
+            "hint": "Uses the -race flag.",
+            "difficulty": 2
+          }
+        ]
       }
     }
   ]

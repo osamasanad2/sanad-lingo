@@ -6,8 +6,8 @@
   "color": "#68217A",
   "category": "desktop",
   "difficulty": "beginner",
-  "totalLessons": 7,
-  "totalXP": 175,
+  "totalLessons": 16,
+  "totalXP": 475,
   "skills": [
     "Console.WriteLine",
     "variables",
@@ -15,7 +15,16 @@
     "conditions",
     "loops",
     "methods",
-    "arrays"
+    "arrays",
+    "Dictionary",
+    "LINQ",
+    "Generics",
+    "Nullable Types",
+    "Records",
+    "Pattern Matching",
+    "Async/Await",
+    "xUnit",
+    "Dependency Injection"
   ],
   "units": [
     {
@@ -830,6 +839,988 @@
         ],
         "xpReward": 30,
         "isCompleted": false
+      }
+    },
+    {
+      "id": "csharp_unit4",
+      "name": "Intermediate — Collections, Generics & Null Safety",
+      "nameAr": "متوسط — المجموعات، الأنواع العامة وسلامة القيم الفارغة",
+      "description": "Master Dictionary, HashSet, Generics, and C# Nullable Reference Types with ?. and ??.",
+      "descriptionAr": "أتقن Dictionary و HashSet والأنواع العامة وأنواع المراجع القابلة للفراغ في سي شارب مع ?. و ??.",
+      "requiredCrowns": 7,
+      "lessons": [
+        {
+          "id": "csharp_l8",
+          "name": "Dictionary, HashSet & LINQ Basics",
+          "nameAr": "Dictionary و HashSet وأساسيات LINQ",
+          "introduction": "Dictionary<TKey, TValue> provides fast key lookups, HashSet<T> keeps unique items, and LINQ queries collections declaratively.",
+          "introductionAr": "يوفر Dictionary بحثاً سريعاً بالمفتاح، ويحفظ HashSet العناصر الفريدة، وتستعلم LINQ عن المجموعات بأسلوب تصريحي.",
+          "exampleCode": "var scores = new Dictionary<string, int> { [\"Ali\"] = 95, [\"Sara\"] = 98 };\nvar high = scores.Where(kv => kv.Value >= 95).Select(kv => kv.Key);\nConsole.WriteLine(string.Join(\", \", high));",
+          "keyTakeaway": "Combine Dictionary/HashSet with LINQ (Where, Select) for concise, readable data processing.",
+          "keyTakeawayAr": "ادمج Dictionary و HashSet مع LINQ لمعالجة بيانات موجزة ومقروءة.",
+          "xpReward": 15,
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "cs_q8_1",
+              "type": "multipleChoice",
+              "questionText": "Which method safely retrieves a value from a Dictionary without throwing KeyNotFoundException?",
+              "code": null,
+              "options": [
+                "TryGetValue",
+                "GetSafe",
+                "FindOrNull",
+                "Fetch"
+              ],
+              "correctAnswer": "TryGetValue",
+              "explanation": "TryGetValue(key, out var value) returns true if the key exists and false otherwise.",
+              "hint": "Try + GetValue.",
+              "difficulty": 2
+            },
+            {
+              "id": "cs_q8_2",
+              "type": "fillInBlank",
+              "questionText": "Filter elements in a LINQ query:",
+              "code": "var evens = nums.____(n => n % 2 == 0);",
+              "options": [],
+              "correctAnswer": "Where",
+              "explanation": "LINQ's Where() filters a sequence based on a predicate.",
+              "hint": "SQL-like keyword.",
+              "difficulty": 2
+            },
+            {
+              "id": "cs_q8_3",
+              "type": "outputPrediction",
+              "questionText": "What does this code print?",
+              "code": "var set = new HashSet<int> { 1, 2, 2, 3 };\nConsole.WriteLine(set.Count);",
+              "options": [
+                "3",
+                "4",
+                "2",
+                "Error"
+              ],
+              "correctAnswer": "3",
+              "explanation": "HashSet ignores duplicate entries, so Count is 3.",
+              "hint": "Unique elements only.",
+              "difficulty": 2
+            },
+            {
+              "id": "cs_q8_4",
+              "type": "trueFalse",
+              "questionText": "LINQ queries using Where() and Select() use deferred (lazy) execution.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "The query only executes when enumerated (e.g., ToList(), Count(), or foreach).",
+              "hint": "Lazy evaluation.",
+              "difficulty": 2
+            },
+            {
+              "id": "cs_q8_5",
+              "type": "multipleChoice",
+              "questionText": "Which LINQ method transforms each element into a new form?",
+              "code": null,
+              "options": [
+                "Select",
+                "Where",
+                "OrderBy",
+                "Any"
+              ],
+              "correctAnswer": "Select",
+              "explanation": "Select projects each element of a sequence into a new form.",
+              "hint": "Projection.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "csharp_l9",
+          "name": "Generics & Constraints",
+          "nameAr": "الأنواع العامة والقيود",
+          "introduction": "Generics let you build reusable, type-safe classes and methods with 'where T :' constraints.",
+          "introductionAr": "تتيح لك الأنواع العامة بناء أصناف ودوال قابلة لإعادة الاستخدام وآمنة مع قيود where T.",
+          "exampleCode": "public class Repository<T> where T : class\n{\n  private readonly List<T> _items = new();\n  public void Add(T item) => _items.Add(item);\n}",
+          "keyTakeaway": "Use generic constraints (where T : IEntity, class, new()) to express type requirements cleanly.",
+          "keyTakeawayAr": "استخدم قيود الأنواع العامة للتعبير عن متطلبات النوع بوضوح.",
+          "xpReward": 15,
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "cs_q9_1",
+              "type": "multipleChoice",
+              "questionText": "Which keyword introduces a generic type constraint in C#?",
+              "code": null,
+              "options": [
+                "where",
+                "extends",
+                "constrain",
+                "requires"
+              ],
+              "correctAnswer": "where",
+              "explanation": "C# uses 'where T : ...' to constrain generic type parameters.",
+              "hint": "5-letter keyword.",
+              "difficulty": 2
+            },
+            {
+              "id": "cs_q9_2",
+              "type": "fillInBlank",
+              "questionText": "Constrain T to implement IDisposable:",
+              "code": "void Clean<T>(T obj) ____ T : IDisposable { obj.Dispose(); }",
+              "options": [],
+              "correctAnswer": "where",
+              "explanation": "where T : IDisposable ensures T implements IDisposable.",
+              "hint": "Constraint keyword.",
+              "difficulty": 2
+            },
+            {
+              "id": "cs_q9_3",
+              "type": "trueFalse",
+              "questionText": "Unlike Java, C# preserves generic type arguments at runtime (reified generics).",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "The .NET CLR reifies generics at runtime, avoiding boxing for value types like List<int>.",
+              "hint": "CLR reification.",
+              "difficulty": 3
+            },
+            {
+              "id": "cs_q9_4",
+              "type": "multipleChoice",
+              "questionText": "What does 'where T : new()' require?",
+              "code": null,
+              "options": [
+                "T must have a public parameterless constructor",
+                "T must be a struct",
+                "T must be immutable",
+                "T must be static"
+              ],
+              "correctAnswer": "T must have a public parameterless constructor",
+              "explanation": "The new() constraint allows calling new T() inside the generic class or method.",
+              "hint": "Parameterless constructor.",
+              "difficulty": 2
+            },
+            {
+              "id": "cs_q9_5",
+              "type": "multipleChoice",
+              "questionText": "Which built-in generic delegate represents a method that takes a T and returns a bool?",
+              "code": null,
+              "options": [
+                "Func<T, bool>",
+                "Action<T, bool>",
+                "Task<T>",
+                "Span<T>"
+              ],
+              "correctAnswer": "Func<T, bool>",
+              "explanation": "Func's last type parameter is the return type; Action returns void.",
+              "hint": "Returns a value.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "csharp_l10",
+          "name": "Nullable Types & Null-Coalescing",
+          "nameAr": "الأنواع القابلة للفراغ ومعاملات الفراغ",
+          "introduction": "C# Nullable Reference Types (string?) warn you at compile time about potential nulls, paired with ?. and ??.",
+          "introductionAr": "تحذرك أنواع المراجع القابلة للفراغ (string?) وقت الترجمة من القيم الفارغة المحتملة مع ?. و ??.",
+          "exampleCode": "string? nickname = null;\nstring display = nickname?.Trim() ?? \"Guest\";\nConsole.WriteLine(display);",
+          "keyTakeaway": "Enable nullable reference types and use ?. and ?? to eliminate NullReferenceException.",
+          "keyTakeawayAr": "فعّل أنواع المراجع القابلة للفراغ واستخدم ?. و ?? للتخلص من NullReferenceException.",
+          "xpReward": 20,
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "cs_q10_1",
+              "type": "multipleChoice",
+              "questionText": "What does the '??' operator do in C#?",
+              "code": null,
+              "options": [
+                "Returns the right-hand value if the left-hand value is null",
+                "Throws an exception if null",
+                "Checks type equality",
+                "Divides two numbers"
+              ],
+              "correctAnswer": "Returns the right-hand value if the left-hand value is null",
+              "explanation": "?? is the null-coalescing operator.",
+              "hint": "Fallback on null.",
+              "difficulty": 2
+            },
+            {
+              "id": "cs_q10_2",
+              "type": "outputPrediction",
+              "questionText": "What does this code print?",
+              "code": "string? s = null;\nConsole.WriteLine(s?.Length ?? -1);",
+              "options": [
+                "-1",
+                "null",
+                "0",
+                "Error"
+              ],
+              "correctAnswer": "-1",
+              "explanation": "s?.Length evaluates to null, and ?? returns -1.",
+              "hint": "Fallback value.",
+              "difficulty": 2
+            },
+            {
+              "id": "cs_q10_3",
+              "type": "fillInBlank",
+              "questionText": "Assign a default value only if 'name' is currently null:",
+              "code": "name ____ \"Anonymous\";",
+              "options": [],
+              "correctAnswer": "??=",
+              "explanation": "The null-coalescing assignment operator ??= assigns only when the left operand is null.",
+              "hint": "?? followed by =.",
+              "difficulty": 2
+            },
+            {
+              "id": "cs_q10_4",
+              "type": "trueFalse",
+              "questionText": "Nullable Reference Types (string?) help the compiler warn about possible NullReferenceException.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "With <Nullable>enable</Nullable>, the compiler performs static flow analysis for nulls.",
+              "hint": "Compile-time warnings.",
+              "difficulty": 2
+            },
+            {
+              "id": "cs_q10_5",
+              "type": "multipleChoice",
+              "questionText": "What is the '?.' operator called in C#?",
+              "code": null,
+              "options": [
+                "Null-conditional operator",
+                "Ternary operator",
+                "Range operator",
+                "Lambda operator"
+              ],
+              "correctAnswer": "Null-conditional operator",
+              "explanation": "?. accesses members only if the receiver is non-null; otherwise it evaluates to null.",
+              "hint": "Null + conditional.",
+              "difficulty": 2
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "csharp_cp4",
+        "name": "Intermediate Checkpoint",
+        "nameAr": "نقطة تفتيش المستوى المتوسط",
+        "xpReward": 30,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "cs_cp4_1",
+            "type": "multipleChoice",
+            "questionText": "Which Dictionary method avoids throwing when a key is missing?",
+            "code": null,
+            "options": [
+              "TryGetValue",
+              "GetValue",
+              "Lookup",
+              "ReadKey"
+            ],
+            "correctAnswer": "TryGetValue",
+            "explanation": "TryGetValue returns a bool indicating whether the key was found.",
+            "hint": "Try pattern.",
+            "difficulty": 2
+          },
+          {
+            "id": "cs_cp4_2",
+            "type": "fillInBlank",
+            "questionText": "Provide a fallback when a nullable value is null:",
+            "code": "var title = input ____ \"Untitled\";",
+            "options": [],
+            "correctAnswer": "??",
+            "explanation": "The ?? operator returns the right operand if the left is null.",
+            "hint": "Two question marks.",
+            "difficulty": 2
+          },
+          {
+            "id": "cs_cp4_3",
+            "type": "trueFalse",
+            "questionText": "C# LINQ Where() and Select() execute lazily when the sequence is enumerated.",
+            "code": null,
+            "options": [
+              "True",
+              "False"
+            ],
+            "correctAnswer": "True",
+            "explanation": "Deferred execution delays running the query until iteration.",
+            "hint": "Deferred execution.",
+            "difficulty": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "csharp_unit5",
+      "name": "Advanced — OOP, Records & Async/Await",
+      "nameAr": "متقدم — البرمجة الكائنية، السجلات والتزامن",
+      "description": "Master interfaces, pattern matching, immutable records, and asynchronous programming with Task & async/await.",
+      "descriptionAr": "أتقن الواجهات ومطابقة الأنماط والسجلات الثابتة والبرمجة غير المتزامنة باستخدام Task و async/await.",
+      "requiredCrowns": 10,
+      "lessons": [
+        {
+          "id": "csharp_l11",
+          "name": "Interfaces, Records & Pattern Matching",
+          "nameAr": "الواجهات، السجلات ومطابقة الأنماط",
+          "introduction": "C# records provide concise value-based equality, while switch expressions enable expressive pattern matching.",
+          "introductionAr": "توفر سجلات سي شارب مساواة مبنية على القيمة باختصار، وتتيح تعبيرات switch مطابقة أنماط قوية.",
+          "exampleCode": "public record User(string Name, int Age);\nvar u1 = new User(\"Ali\", 25);\nvar u2 = u1 with { Age = 26 };\nstring tier = u2.Age switch { >= 18 => \"Adult\", _ => \"Minor\" };",
+          "keyTakeaway": "Use records for immutable DTOs and switch expressions for clean, exhaustive branching.",
+          "keyTakeawayAr": "استخدم records لنماذج البيانات الثابتة وتعبيرات switch للتفرع النظيف.",
+          "xpReward": 20,
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "cs_q11_1",
+              "type": "multipleChoice",
+              "questionText": "How do C# record types compare equality by default?",
+              "code": null,
+              "options": [
+                "Value-based equality (comparing properties)",
+                "Reference equality only",
+                "By hash code only",
+                "They cannot be compared"
+              ],
+              "correctAnswer": "Value-based equality (comparing properties)",
+              "explanation": "Records automatically implement value-based Equals and GetHashCode.",
+              "hint": "Compares values.",
+              "difficulty": 2
+            },
+            {
+              "id": "cs_q11_2",
+              "type": "fillInBlank",
+              "questionText": "Create a modified copy of an immutable record:",
+              "code": "var updated = user ____ { Age = 30 };",
+              "options": [],
+              "correctAnswer": "with",
+              "explanation": "The 'with' expression performs non-destructive mutation on records.",
+              "hint": "4-letter keyword.",
+              "difficulty": 2
+            },
+            {
+              "id": "cs_q11_3",
+              "type": "outputPrediction",
+              "questionText": "What does this code print?",
+              "code": "int x = 10;\nstring s = x switch { > 5 => \"Big\", _ => \"Small\" };\nConsole.WriteLine(s);",
+              "options": [
+                "Big",
+                "Small",
+                "10",
+                "Error"
+              ],
+              "correctAnswer": "Big",
+              "explanation": "10 matches the relational pattern > 5, returning 'Big'.",
+              "hint": "10 > 5.",
+              "difficulty": 2
+            },
+            {
+              "id": "cs_q11_4",
+              "type": "trueFalse",
+              "questionText": "In a C# switch expression, '_' acts as the discard (default) pattern.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "The discard pattern '_' matches any remaining value.",
+              "hint": "Catch-all pattern.",
+              "difficulty": 2
+            },
+            {
+              "id": "cs_q11_5",
+              "type": "multipleChoice",
+              "questionText": "By C# naming convention, what letter do interface names start with?",
+              "code": null,
+              "options": [
+                "I",
+                "A",
+                "T",
+                "P"
+              ],
+              "correctAnswer": "I",
+              "explanation": "C# interfaces conventionally start with 'I', such as ILogger or IRepository.",
+              "hint": "e.g., IEnumerable.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "csharp_l12",
+          "name": "Delegates, Events & Lambdas",
+          "nameAr": "المفوضات، الأحداث وتعبيرات Lambda",
+          "introduction": "Delegates (Func, Action) and events allow decoupled callbacks and reactive notifications.",
+          "introductionAr": "تتيح المفوضات (Func و Action) والأحداث استدعاءات منفصلة وإشعارات تفاعلية.",
+          "exampleCode": "Action<string> log = msg => Console.WriteLine($\"[INFO] {msg}\");\nFunc<int, int, int> add = (a, b) => a + b;\nlog($\"Sum: {add(3, 4)}\");",
+          "keyTakeaway": "Prefer built-in Func<> and Action<> delegates over custom delegate types when possible.",
+          "keyTakeawayAr": "فضّل المفوضات المدمجة Func و Action بدلاً من تعريف مفوضات مخصصة عند الإمكان.",
+          "xpReward": 20,
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "cs_q12_1",
+              "type": "multipleChoice",
+              "questionText": "What is the difference between Action<T> and Func<T, TResult>?",
+              "code": null,
+              "options": [
+                "Action returns void; Func returns a value",
+                "Func returns void; Action returns a value",
+                "Action is async only",
+                "There is no difference"
+              ],
+              "correctAnswer": "Action returns void; Func returns a value",
+              "explanation": "Action represents a void-returning delegate, while Func returns TResult.",
+              "hint": "void vs return value.",
+              "difficulty": 2
+            },
+            {
+              "id": "cs_q12_2",
+              "type": "outputPrediction",
+              "questionText": "What does this code print?",
+              "code": "Func<int, int> square = x => x * x;\nConsole.WriteLine(square(5));",
+              "options": [
+                "25",
+                "10",
+                "5",
+                "Error"
+              ],
+              "correctAnswer": "25",
+              "explanation": "square(5) computes 5 * 5 = 25.",
+              "hint": "5 squared.",
+              "difficulty": 2
+            },
+            {
+              "id": "cs_q12_3",
+              "type": "fillInBlank",
+              "questionText": "Safely invoke a nullable event only if it has subscribers:",
+              "code": "OnCompleted____Invoke();",
+              "options": [],
+              "correctAnswer": "?.",
+              "explanation": "The null-conditional operator ?. prevents NullReferenceException when no handlers are attached.",
+              "hint": "Null-conditional.",
+              "difficulty": 2
+            },
+            {
+              "id": "cs_q12_4",
+              "type": "trueFalse",
+              "questionText": "Multiple event handlers can subscribe to the same C# event using '+='.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "C# events are multicast delegates supporting += to subscribe and -= to unsubscribe.",
+              "hint": "Multicast.",
+              "difficulty": 2
+            },
+            {
+              "id": "cs_q12_5",
+              "type": "multipleChoice",
+              "questionText": "Why is it important to unsubscribe ('-=') from long-lived events?",
+              "code": null,
+              "options": [
+                "To prevent memory leaks",
+                "To speed up compilation",
+                "Because C# limits events to 1 subscriber",
+                "To enable LINQ"
+              ],
+              "correctAnswer": "To prevent memory leaks",
+              "explanation": "A publisher holding a reference to a subscriber prevents garbage collection of the subscriber.",
+              "hint": "GC retention.",
+              "difficulty": 3
+            }
+          ]
+        },
+        {
+          "id": "csharp_l13",
+          "name": "Async/Await & Task",
+          "nameAr": "التزامن باستخدام Async/Await و Task",
+          "introduction": "Use async/await with Task and CancellationToken to write scalable, non-blocking .NET code.",
+          "introductionAr": "استخدم async/await مع Task و CancellationToken لكتابة شيفرة .NET قابلة للتوسع وغير حاجبة.",
+          "exampleCode": "public async Task<string> FetchAsync(CancellationToken ct)\n{\n  await Task.Delay(100, ct);\n  return \"Done\";\n}",
+          "keyTakeaway": "Always propagate CancellationToken and avoid blocking on async code with .Result or .Wait().",
+          "keyTakeawayAr": "مرر CancellationToken دائماً وتجنب حجب الشيفرة غير المتزامنة بـ .Result أو .Wait().",
+          "xpReward": 20,
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "cs_q13_1",
+              "type": "multipleChoice",
+              "questionText": "What return type should an async method use when it returns no value (outside event handlers)?",
+              "code": null,
+              "options": [
+                "Task",
+                "void",
+                "object",
+                "Thread"
+              ],
+              "correctAnswer": "Task",
+              "explanation": "Returning Task lets callers await completion and catch exceptions; avoid async void.",
+              "hint": "Awaitable void.",
+              "difficulty": 2
+            },
+            {
+              "id": "cs_q13_2",
+              "type": "fillInBlank",
+              "questionText": "Run multiple tasks concurrently and wait for all to finish:",
+              "code": "await Task.____(task1, task2);",
+              "options": [],
+              "correctAnswer": "WhenAll",
+              "explanation": "Task.WhenAll asynchronously waits for all provided tasks to complete.",
+              "hint": "When + All.",
+              "difficulty": 2
+            },
+            {
+              "id": "cs_q13_3",
+              "type": "trueFalse",
+              "questionText": "Calling .Result or .Wait() on a Task can cause deadlocks in UI or ASP.NET apps.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "Blocking synchronously on async code can deadlock synchronization contexts and starve thread pools.",
+              "hint": "Async all the way.",
+              "difficulty": 3
+            },
+            {
+              "id": "cs_q13_4",
+              "type": "multipleChoice",
+              "questionText": "What type is passed to async methods to support cooperative cancellation?",
+              "code": null,
+              "options": [
+                "CancellationToken",
+                "StopSignal",
+                "AbortFlag",
+                "CancelEvent"
+              ],
+              "correctAnswer": "CancellationToken",
+              "explanation": "CancellationToken lets callers cancel in-flight I/O or long-running tasks cleanly.",
+              "hint": "Token for cancellation.",
+              "difficulty": 2
+            },
+            {
+              "id": "cs_q13_5",
+              "type": "multipleChoice",
+              "questionText": "Why should 'async void' be avoided except for event handlers?",
+              "code": null,
+              "options": [
+                "Exceptions cannot be caught by the caller and it cannot be awaited",
+                "It does not compile",
+                "It runs synchronously",
+                "It blocks the GC"
+              ],
+              "correctAnswer": "Exceptions cannot be caught by the caller and it cannot be awaited",
+              "explanation": "Unhandled exceptions in async void crash the process.",
+              "hint": "Awaitable Task instead.",
+              "difficulty": 3
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "csharp_cp5",
+        "name": "Advanced Checkpoint",
+        "nameAr": "نقطة تفتيش المستوى المتقدم",
+        "xpReward": 40,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "cs_cp5_1",
+            "type": "multipleChoice",
+            "questionText": "Which expression creates a modified copy of a C# record?",
+            "code": null,
+            "options": [
+              "with",
+              "copy",
+              "clone",
+              "mutate"
+            ],
+            "correctAnswer": "with",
+            "explanation": "The 'with' expression creates a new record with updated properties.",
+            "hint": "4-letter keyword.",
+            "difficulty": 2
+          },
+          {
+            "id": "cs_cp5_2",
+            "type": "multipleChoice",
+            "questionText": "Which method waits asynchronously for multiple Tasks to complete?",
+            "code": null,
+            "options": [
+              "Task.WhenAll",
+              "Task.WaitAll",
+              "Task.Join",
+              "Task.Sync"
+            ],
+            "correctAnswer": "Task.WhenAll",
+            "explanation": "Task.WhenAll is non-blocking and awaitable, unlike Task.WaitAll.",
+            "hint": "Non-blocking.",
+            "difficulty": 2
+          },
+          {
+            "id": "cs_cp5_3",
+            "type": "trueFalse",
+            "questionText": "Action<T> returns void, whereas Func<T, TResult> returns a value.",
+            "code": null,
+            "options": [
+              "True",
+              "False"
+            ],
+            "correctAnswer": "True",
+            "explanation": "Action is for void methods; Func is for value-returning methods.",
+            "hint": "void vs return.",
+            "difficulty": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "csharp_unit6",
+      "name": "Hero — Architecture, Testing & Production",
+      "nameAr": "بطل — المعمارية، الاختبارات وبيئة الإنتاج",
+      "description": "Write unit tests with xUnit, wire Dependency Injection, and apply .NET production best practices.",
+      "descriptionAr": "اكتب اختبارات وحدة باستخدام xUnit، وطبق حقن التبعيات وأفضل ممارسات إنتاج .NET.",
+      "requiredCrowns": 13,
+      "lessons": [
+        {
+          "id": "csharp_l14",
+          "name": "Unit Testing with xUnit",
+          "nameAr": "اختبارات الوحدة باستخدام xUnit",
+          "introduction": "xUnit uses [Fact] for single test cases and [Theory] with [InlineData] for parameterized tests.",
+          "introductionAr": "يستخدم xUnit السمة [Fact] لاختبار واحد و [Theory] مع [InlineData] للاختبارات ذات المعاملات.",
+          "exampleCode": "public class CalcTests\n{\n  [Theory]\n  [InlineData(2, 3, 5)]\n  [InlineData(10, 5, 15)]\n  public void AddsNumbers(int a, int b, int expected)\n    => Assert.Equal(expected, a + b);\n}",
+          "keyTakeaway": "Use [Fact] and [Theory] to keep tests concise, data-driven, and fast.",
+          "keyTakeawayAr": "استخدم [Fact] و [Theory] لإبقاء الاختبارات موجزة وسريعة ومبنية على البيانات.",
+          "xpReward": 20,
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "cs_q14_1",
+              "type": "multipleChoice",
+              "questionText": "Which xUnit attribute marks a parameterized test that runs with multiple inputs?",
+              "code": null,
+              "options": [
+                "[Theory]",
+                "[Fact]",
+                "[Batch]",
+                "[Cases]"
+              ],
+              "correctAnswer": "[Theory]",
+              "explanation": "[Theory] pairs with [InlineData] to run the same test with different arguments.",
+              "hint": "Paired with [InlineData].",
+              "difficulty": 2
+            },
+            {
+              "id": "cs_q14_2",
+              "type": "fillInBlank",
+              "questionText": "Mark a standard single-case test method in xUnit:",
+              "code": "[____]\npublic void ReturnsTrue() { Assert.True(true); }",
+              "options": [],
+              "correctAnswer": "Fact",
+              "explanation": "[Fact] marks a test method that takes no parameters.",
+              "hint": "4-letter attribute.",
+              "difficulty": 2
+            },
+            {
+              "id": "cs_q14_3",
+              "type": "trueFalse",
+              "questionText": "xUnit supports async Task test methods natively.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "You can declare 'public async Task MyTest()' and await inside it.",
+              "hint": "Async tests.",
+              "difficulty": 2
+            },
+            {
+              "id": "cs_q14_4",
+              "type": "multipleChoice",
+              "questionText": "Which xUnit assertion verifies that a delegate throws a specific exception?",
+              "code": null,
+              "options": [
+                "Assert.Throws<T>",
+                "Assert.Error<T>",
+                "Assert.Fail<T>",
+                "Assert.CatchAll<T>"
+              ],
+              "correctAnswer": "Assert.Throws<T>",
+              "explanation": "Assert.Throws<ArgumentException>(() => ...) checks for the exact exception type.",
+              "hint": "Assert + Throws.",
+              "difficulty": 2
+            },
+            {
+              "id": "cs_q14_5",
+              "type": "multipleChoice",
+              "questionText": "Why follow the Arrange-Act-Assert (AAA) pattern in tests?",
+              "code": null,
+              "options": [
+                "Makes test setup, execution, and verification clear",
+                "Required by the C# compiler",
+                "Makes tests run in parallel",
+                "Disables mocking"
+              ],
+              "correctAnswer": "Makes test setup, execution, and verification clear",
+              "explanation": "AAA gives every unit test a predictable, readable structure.",
+              "hint": "Clean test structure.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "csharp_l15",
+          "name": "Dependency Injection & Lifetimes",
+          "nameAr": "حقن التبعيات ودورات الحياة",
+          "introduction": ".NET has built-in Dependency Injection with Transient, Scoped, and Singleton service lifetimes.",
+          "introductionAr": "يمتلك .NET حقن تبعيات مدمج مع دورات حياة: Transient و Scoped و Singleton.",
+          "exampleCode": "builder.Services.AddScoped<IOrderRepository, SqlOrderRepository>();\nbuilder.Services.AddSingleton<IClock, SystemClock>();",
+          "keyTakeaway": "Choose the right DI lifetime and never inject a Scoped service into a Singleton.",
+          "keyTakeawayAr": "اختر دورة الحياة المناسبة ولا تحقن أبداً خدمة Scoped داخل خدمة Singleton.",
+          "xpReward": 25,
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "cs_q15_1",
+              "type": "multipleChoice",
+              "questionText": "Which .NET DI lifetime creates one instance per HTTP request?",
+              "code": null,
+              "options": [
+                "Scoped",
+                "Singleton",
+                "Transient",
+                "Static"
+              ],
+              "correctAnswer": "Scoped",
+              "explanation": "Scoped services live for the duration of a single scope (such as one web request).",
+              "hint": "Per-request lifetime.",
+              "difficulty": 2
+            },
+            {
+              "id": "cs_q15_2",
+              "type": "multipleChoice",
+              "questionText": "Which DI lifetime creates a brand-new instance every time it is requested?",
+              "code": null,
+              "options": [
+                "Transient",
+                "Scoped",
+                "Singleton",
+                "Pooled"
+              ],
+              "correctAnswer": "Transient",
+              "explanation": "Transient services are created fresh each time they are resolved.",
+              "hint": "Short-lived.",
+              "difficulty": 2
+            },
+            {
+              "id": "cs_q15_3",
+              "type": "trueFalse",
+              "questionText": "Injecting a Scoped service (like a DbContext) into a Singleton causes a captive dependency bug.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "The Scoped service would live forever inside the Singleton, causing concurrency and disposal issues.",
+              "hint": "Captive dependency.",
+              "difficulty": 3
+            },
+            {
+              "id": "cs_q15_4",
+              "type": "fillInBlank",
+              "questionText": "Register a single shared instance for the entire app lifetime:",
+              "code": "services.Add____<ICache, MemoryCache>();",
+              "options": [],
+              "correctAnswer": "Singleton",
+              "explanation": "AddSingleton registers one shared instance for the application.",
+              "hint": "Single instance.",
+              "difficulty": 2
+            },
+            {
+              "id": "cs_q15_5",
+              "type": "multipleChoice",
+              "questionText": "Why register services against interfaces (e.g., IEmailSender) instead of concrete classes?",
+              "code": null,
+              "options": [
+                "Decouples callers and simplifies mocking in tests",
+                "Concrete classes cannot be injected",
+                "Interfaces run faster",
+                "Required for JSON"
+              ],
+              "correctAnswer": "Decouples callers and simplifies mocking in tests",
+              "explanation": "Program to abstractions so implementations can be swapped easily.",
+              "hint": "Dependency Inversion.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "csharp_l16",
+          "name": "Production Best Practices",
+          "nameAr": "أفضل ممارسات بيئة الإنتاج",
+          "introduction": "Use 'using' declarations for IDisposable cleanup, ILogger structured logging, and IHttpClientFactory.",
+          "introductionAr": "استخدم using لتنظيف IDisposable، و ILogger للتسجيل المنظم، و IHttpClientFactory.",
+          "exampleCode": "using var stream = File.OpenRead(\"data.json\");\nlogger.LogInformation(\"Loaded {FileName} ({Bytes} bytes)\", \"data.json\", stream.Length);",
+          "keyTakeaway": "Dispose unmanaged resources with 'using' and use structured message templates with ILogger.",
+          "keyTakeawayAr": "أغلق الموارد غير المدارة بـ using واستخدم قوالب الرسائل المنظمة مع ILogger.",
+          "xpReward": 25,
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "cs_q16_1",
+              "type": "multipleChoice",
+              "questionText": "What does 'using var stream = ...' guarantee?",
+              "code": null,
+              "options": [
+                "stream.Dispose() is called at the end of the scope",
+                "stream is shared globally",
+                "Exceptions are ignored",
+                "stream runs asynchronously"
+              ],
+              "correctAnswer": "stream.Dispose() is called at the end of the scope",
+              "explanation": "C# 8+ using declarations automatically dispose IDisposable resources when leaving scope.",
+              "hint": "Automatic Dispose.",
+              "difficulty": 2
+            },
+            {
+              "id": "cs_q16_2",
+              "type": "trueFalse",
+              "questionText": "Structured logging with ILogger prefers message templates like 'User {Id}' over string interpolation.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "Message templates preserve structured properties for log search and avoid formatting cost when disabled.",
+              "hint": "Structured properties.",
+              "difficulty": 3
+            },
+            {
+              "id": "cs_q16_3",
+              "type": "fillInBlank",
+              "questionText": "Ensure an IDisposable object is disposed at scope exit:",
+              "code": "____ var conn = new SqlConnection(cs);",
+              "options": [],
+              "correctAnswer": "using",
+              "explanation": "using var calls Dispose() automatically when the scope ends.",
+              "hint": "5-letter keyword.",
+              "difficulty": 2
+            },
+            {
+              "id": "cs_q16_4",
+              "type": "multipleChoice",
+              "questionText": "Why use IHttpClientFactory instead of creating 'new HttpClient()' per request?",
+              "code": null,
+              "options": [
+                "Prevents socket exhaustion and handles DNS updates",
+                "HttpClient is deprecated",
+                "It disables TLS",
+                "It avoids async/await"
+              ],
+              "correctAnswer": "Prevents socket exhaustion and handles DNS updates",
+              "explanation": "Creating and disposing HttpClient repeatedly exhausts OS sockets.",
+              "hint": "Socket pooling.",
+              "difficulty": 3
+            },
+            {
+              "id": "cs_q16_5",
+              "type": "multipleChoice",
+              "questionText": "Where should database connection strings and API keys be stored in production?",
+              "code": null,
+              "options": [
+                "Environment variables or a secret manager",
+                "Hardcoded in Program.cs",
+                "Committed in appsettings.json in Git",
+                "In HTML comments"
+              ],
+              "correctAnswer": "Environment variables or a secret manager",
+              "explanation": "Never commit secrets to source control; load them from environment variables or a vault.",
+              "hint": "Keep secrets out of Git.",
+              "difficulty": 2
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "csharp_cp6",
+        "name": "Hero Checkpoint",
+        "nameAr": "نقطة تفتيش مستوى البطل",
+        "xpReward": 50,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "cs_cp6_1",
+            "type": "multipleChoice",
+            "questionText": "Which xUnit attribute marks a parameterized test?",
+            "code": null,
+            "options": [
+              "[Theory]",
+              "[Fact]",
+              "[Param]",
+              "[Loop]"
+            ],
+            "correctAnswer": "[Theory]",
+            "explanation": "[Theory] runs a test method with multiple data rows.",
+            "hint": "Data-driven test.",
+            "difficulty": 2
+          },
+          {
+            "id": "cs_cp6_2",
+            "type": "multipleChoice",
+            "questionText": "Which .NET DI lifetime creates one instance per web request?",
+            "code": null,
+            "options": [
+              "Scoped",
+              "Transient",
+              "Singleton",
+              "Global"
+            ],
+            "correctAnswer": "Scoped",
+            "explanation": "Scoped services are created once per request scope.",
+            "hint": "Per-request.",
+            "difficulty": 2
+          },
+          {
+            "id": "cs_cp6_3",
+            "type": "trueFalse",
+            "questionText": "A 'using var' declaration automatically calls Dispose() when leaving scope.",
+            "code": null,
+            "options": [
+              "True",
+              "False"
+            ],
+            "correctAnswer": "True",
+            "explanation": "using declarations guarantee deterministic cleanup of IDisposable objects.",
+            "hint": "Deterministic cleanup.",
+            "difficulty": 2
+          }
+        ]
       }
     }
   ]

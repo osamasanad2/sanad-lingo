@@ -6,8 +6,8 @@
   "color": "#DEA584",
   "category": "systems",
   "difficulty": "beginner",
-  "totalLessons": 7,
-  "totalXP": 175,
+  "totalLessons": 16,
+  "totalXP": 475,
   "skills": [
     "println!",
     "let",
@@ -15,7 +15,16 @@
     "conditions",
     "loops",
     "functions",
-    "vectors"
+    "vectors",
+    "ownership",
+    "borrowing",
+    "structs",
+    "enums",
+    "result_option",
+    "concurrency",
+    "modules",
+    "traits",
+    "testing"
   ],
   "units": [
     {
@@ -830,6 +839,993 @@
         ],
         "xpReward": 30,
         "isCompleted": false
+      }
+    },
+    {
+      "id": "rust_unit4",
+      "name": "Ownership, Structs & Collections",
+      "nameAr": "الملكية والبنى والمجموعات",
+      "description": "Master Rust's ownership rules, borrowing, structs, enums, and HashMap.",
+      "descriptionAr": "أتقن قواعد الملكية والاستعارة والبنى والتعدادات و HashMap في Rust.",
+      "requiredCrowns": 7,
+      "lessons": [
+        {
+          "id": "rust_l8",
+          "name": "Ownership & Borrowing",
+          "nameAr": "الملكية والاستعارة",
+          "xpReward": 15,
+          "introduction": "Rust guarantees memory safety at compile time through ownership moves and immutable/mutable borrows.",
+          "introductionAr": "تضمن Rust أمان الذاكرة وقت الترجمة عبر قواعد الملكية والاستعارة الثابتة والمتغيرة.",
+          "exampleCode": "fn len_of(s: &String) -> usize {\n    s.len()\n}\nlet text = String::from(\"rust\");\nprintln!(\"{}\", len_of(&text));",
+          "keyTakeaway": "Borrow with &T for read-only access and &mut T when exclusive mutation is needed.",
+          "keyTakeawayAr": "استعر عبر &T للقراءة فقط وعبر &mut T عند الحاجة للتعديل الحصري.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "rust_l8_q1",
+              "type": "multipleChoice",
+              "questionText": "What happens when you assign a String variable s1 to s2 without cloning?",
+              "code": "let s1 = String::from(\"hi\");\nlet s2 = s1;",
+              "options": [
+                "Ownership moves to s2 and s1 becomes invalid",
+                "Both s1 and s2 remain valid",
+                "A deep copy is made automatically",
+                "It panics at runtime"
+              ],
+              "correctAnswer": "Ownership moves to s2 and s1 becomes invalid",
+              "explanation": "String does not implement Copy, so assignment moves ownership.",
+              "hint": "Rust avoids implicit heap copies.",
+              "difficulty": 2
+            },
+            {
+              "id": "rust_l8_q2",
+              "type": "fillInBlank",
+              "questionText": "Fill in the symbol to borrow text immutably:",
+              "code": "let n = len_of(____text);",
+              "options": [],
+              "correctAnswer": "&",
+              "explanation": "The & operator creates an immutable reference (borrow).",
+              "hint": "Check the function call in the example.",
+              "difficulty": 2
+            },
+            {
+              "id": "rust_l8_q3",
+              "type": "outputPrediction",
+              "questionText": "What does this snippet print?",
+              "code": "let text = String::from(\"rust\");\nprintln!(\"{}\", text.len());",
+              "options": [
+                "4",
+                "5",
+                "rust",
+                "Compile error"
+              ],
+              "correctAnswer": "4",
+              "explanation": "The ASCII string \"rust\" has 4 bytes.",
+              "hint": "Count the characters in \"rust\".",
+              "difficulty": 2
+            },
+            {
+              "id": "rust_l8_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: You can have multiple immutable references (&T) to the same data at the same time.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. Rust allows either any number of &T OR one &mut T at a time.",
+              "hint": "Shared reads are safe.",
+              "difficulty": 2
+            },
+            {
+              "id": "rust_l8_q5",
+              "type": "multipleChoice",
+              "questionText": "How many mutable references (&mut T) to the same value can exist simultaneously?",
+              "code": null,
+              "options": [
+                "At most one",
+                "Two",
+                "Unlimited",
+                "Zero"
+              ],
+              "correctAnswer": "At most one",
+              "explanation": "Exclusive mutable access prevents data races at compile time.",
+              "hint": "Rust enforces aliasing XOR mutability.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "rust_l9",
+          "name": "Structs & Enums",
+          "nameAr": "البنى والتعدادات",
+          "xpReward": 15,
+          "introduction": "Model domain data with structs, impl blocks, and algebraic enums matched with match.",
+          "introductionAr": "نمذج بياناتك باستخدام البنى وكتل impl والتعدادات مع مطابقة الأنماط match.",
+          "exampleCode": "struct User { name: String, active: bool }\nenum Role { Admin, Member }\nlet r = Role::Admin;\nmatch r {\n    Role::Admin => println!(\"Full\"),\n    Role::Member => println!(\"Basic\"),\n}",
+          "keyTakeaway": "Rust's match expression is exhaustive, ensuring you handle every enum variant.",
+          "keyTakeawayAr": "تعبير match في Rust شامل ويضمن معالجة جميع حالات التعداد.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "rust_l9_q1",
+              "type": "multipleChoice",
+              "questionText": "Which keyword defines methods on a struct or enum in Rust?",
+              "code": null,
+              "options": [
+                "impl",
+                "class",
+                "method",
+                "def"
+              ],
+              "correctAnswer": "impl",
+              "explanation": "impl blocks associate functions and methods with a type.",
+              "hint": "Short for implementation.",
+              "difficulty": 2
+            },
+            {
+              "id": "rust_l9_q2",
+              "type": "outputPrediction",
+              "questionText": "What does the example print?",
+              "code": "enum Role { Admin, Member }\nlet r = Role::Admin;\nmatch r {\n    Role::Admin => println!(\"Full\"),\n    Role::Member => println!(\"Basic\"),\n}",
+              "options": [
+                "Full",
+                "Basic",
+                "Admin",
+                "Compile error"
+              ],
+              "correctAnswer": "Full",
+              "explanation": "r matches the Role::Admin arm and prints Full.",
+              "hint": "Follow the matching arm.",
+              "difficulty": 2
+            },
+            {
+              "id": "rust_l9_q3",
+              "type": "fillInBlank",
+              "questionText": "Fill in the keyword used to branch exhaustively on an enum:",
+              "code": "____ r {\n    Role::Admin => println!(\"Full\"),\n    Role::Member => println!(\"Basic\"),\n}",
+              "options": [],
+              "correctAnswer": "match",
+              "explanation": "match performs exhaustive pattern matching.",
+              "hint": "It is Rust's pattern matching keyword.",
+              "difficulty": 2
+            },
+            {
+              "id": "rust_l9_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: Rust enum variants can carry associated data.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. Variants like Message::Text(String) can hold typed payloads.",
+              "hint": "Think of Option<T> and Result<T, E>.",
+              "difficulty": 2
+            },
+            {
+              "id": "rust_l9_q5",
+              "type": "multipleChoice",
+              "questionText": "Which built-in enum represents an optional value instead of null?",
+              "code": null,
+              "options": [
+                "Option<T>",
+                "Nullable<T>",
+                "Maybe<T>",
+                "Null<T>"
+              ],
+              "correctAnswer": "Option<T>",
+              "explanation": "Option<T> has variants Some(T) and None.",
+              "hint": "Rust has no null pointer.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "rust_l10",
+          "name": "HashMap & Iterators",
+          "nameAr": "خرائط HashMap والمكررات",
+          "xpReward": 15,
+          "introduction": "Store key-value pairs in HashMap and transform collections cleanly with zero-cost iterators.",
+          "introductionAr": "خزّن أزواج المفتاح والقيمة في HashMap وحوّل المجموعات بكفاءة عبر المكررات.",
+          "exampleCode": "use std::collections::HashMap;\nlet mut scores = HashMap::new();\nscores.insert(\"Ali\", 90);\nlet doubled: Vec<i32> = vec![1, 2, 3].iter().map(|x| x * 2).collect();",
+          "keyTakeaway": "Combine iter(), map(), filter(), and collect() for expressive, zero-cost data pipelines.",
+          "keyTakeawayAr": "ادمج iter() و map() و filter() و collect() لبناء معالجة بيانات سريعة وواضحة.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "rust_l10_q1",
+              "type": "multipleChoice",
+              "questionText": "What type does HashMap::get(&key) return?",
+              "code": null,
+              "options": [
+                "Option<&V>",
+                "V",
+                "Result<V, Error>",
+                "bool"
+              ],
+              "correctAnswer": "Option<&V>",
+              "explanation": "get returns Some(&value) if the key exists, or None otherwise.",
+              "hint": "The key might not exist in the map.",
+              "difficulty": 2
+            },
+            {
+              "id": "rust_l10_q2",
+              "type": "outputPrediction",
+              "questionText": "What is the value of doubled?",
+              "code": "let doubled: Vec<i32> = vec![1, 2, 3].iter().map(|x| x * 2).collect();",
+              "options": [
+                "[2, 4, 6]",
+                "[1, 2, 3]",
+                "[3, 6, 9]",
+                "6"
+              ],
+              "correctAnswer": "[2, 4, 6]",
+              "explanation": "Each element is multiplied by 2 and collected into a Vec.",
+              "hint": "Double 1, 2, and 3.",
+              "difficulty": 2
+            },
+            {
+              "id": "rust_l10_q3",
+              "type": "fillInBlank",
+              "questionText": "Fill in the iterator method that turns an iterator into a collection like Vec:",
+              "code": "let v: Vec<i32> = (1..=3).____();",
+              "options": [],
+              "correctAnswer": "collect",
+              "explanation": "collect() consumes an iterator and builds the target collection.",
+              "hint": "Check the end of the pipeline in the example.",
+              "difficulty": 2
+            },
+            {
+              "id": "rust_l10_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: Rust iterators are lazy and do nothing until consumed.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. Adapters like map() only run when a consumer like collect() or for_each() is called.",
+              "hint": "Think about why collect() is needed.",
+              "difficulty": 2
+            },
+            {
+              "id": "rust_l10_q5",
+              "type": "multipleChoice",
+              "questionText": "Which HashMap method inserts a default value only if the key is missing?",
+              "code": null,
+              "options": [
+                "entry(k).or_insert(v)",
+                "push(k, v)",
+                "append(k, v)",
+                "set_if_null(k, v)"
+              ],
+              "correctAnswer": "entry(k).or_insert(v)",
+              "explanation": "The Entry API avoids double lookups when inserting defaults.",
+              "hint": "It starts with entry().",
+              "difficulty": 3
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "rust_cp4",
+        "name": "Unit 4 Checkpoint",
+        "nameAr": "اختبار الوحدة الرابعة",
+        "xpReward": 30,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "rust_cp4_q1",
+            "type": "multipleChoice",
+            "questionText": "Which syntax creates a mutable borrow of x?",
+            "code": null,
+            "options": [
+              "&mut x",
+              "*mut x",
+              "mut &x",
+              "ref x"
+            ],
+            "correctAnswer": "&mut x",
+            "explanation": "&mut x borrows x mutably.",
+            "hint": "Ampersand followed by mut.",
+            "difficulty": 2
+          },
+          {
+            "id": "rust_cp4_q2",
+            "type": "trueFalse",
+            "questionText": "True or False: Rust's match statement requires handling all possible enum variants.",
+            "code": null,
+            "options": [
+              "True",
+              "False"
+            ],
+            "correctAnswer": "True",
+            "explanation": "True. Missing a variant is a compile-time error unless a wildcard _ is used.",
+            "hint": "Exhaustiveness is a core Rust safety guarantee.",
+            "difficulty": 2
+          },
+          {
+            "id": "rust_cp4_q3",
+            "type": "outputPrediction",
+            "questionText": "What does vec![1, 2, 3, 4].iter().filter(|&&x| x % 2 == 0).count() return?",
+            "code": "vec![1, 2, 3, 4].iter().filter(|&&x| x % 2 == 0).count()",
+            "options": [
+              "2",
+              "4",
+              "1",
+              "3"
+            ],
+            "correctAnswer": "2",
+            "explanation": "Only 2 and 4 are even, so count() returns 2.",
+            "hint": "Count the even numbers.",
+            "difficulty": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "rust_unit5",
+      "name": "Concurrency, Result & Modules",
+      "nameAr": "التزامن و Result والوحدات",
+      "description": "Handle recoverable errors with Result and ?, spawn safe threads, and structure crates with modules.",
+      "descriptionAr": "تعامل مع الأخطاء القابلة للاسترداد عبر Result و ?، وأنشئ خيوطاً آمنة، ونظّم الحزم بالوحدات.",
+      "requiredCrowns": 10,
+      "lessons": [
+        {
+          "id": "rust_l11",
+          "name": "Result & The ? Operator",
+          "nameAr": "نوع Result ومعامل ?",
+          "xpReward": 20,
+          "introduction": "Represent fallible operations with Result<T, E> and propagate errors concisely using ?.",
+          "introductionAr": "مثّل العمليات القابلة للفشل عبر Result<T, E> ومرّر الأخطاء باختصار باستخدام ?.",
+          "exampleCode": "fn parse_port(s: &str) -> Result<u16, std::num::ParseIntError> {\n    let port = s.parse::<u16>()?;\n    Ok(port)\n}",
+          "keyTakeaway": "Use Result and ? for recoverable errors; reserve panic! for unrecoverable bugs.",
+          "keyTakeawayAr": "استخدم Result و ? للأخطاء القابلة للاسترداد، واحتفظ بـ panic! للأخطاء الحرجة فقط.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "rust_l11_q1",
+              "type": "multipleChoice",
+              "questionText": "What are the two variants of Result<T, E>?",
+              "code": null,
+              "options": [
+                "Ok(T) and Err(E)",
+                "Some(T) and None",
+                "True and False",
+                "Pass and Fail"
+              ],
+              "correctAnswer": "Ok(T) and Err(E)",
+              "explanation": "Result uses Ok for success values and Err for error values.",
+              "hint": "Check the return statement Ok(port).",
+              "difficulty": 2
+            },
+            {
+              "id": "rust_l11_q2",
+              "type": "fillInBlank",
+              "questionText": "Fill in the operator that unwraps Ok or returns Err early from the function:",
+              "code": "let port = s.parse::<u16>()____;",
+              "options": [],
+              "correctAnswer": "?",
+              "explanation": "The ? operator propagates errors cleanly without verbose match blocks.",
+              "hint": "It is a single punctuation character.",
+              "difficulty": 2
+            },
+            {
+              "id": "rust_l11_q3",
+              "type": "trueFalse",
+              "questionText": "True or False: Calling unwrap() on an Err value panics at runtime.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. unwrap() aborts the current thread on Err or None.",
+              "hint": "Avoid unwrap() in production error paths.",
+              "difficulty": 2
+            },
+            {
+              "id": "rust_l11_q4",
+              "type": "multipleChoice",
+              "questionText": "Which method provides a fallback value when an Option or Result fails?",
+              "code": null,
+              "options": [
+                "unwrap_or",
+                "panic",
+                "clone",
+                "drop"
+              ],
+              "correctAnswer": "unwrap_or",
+              "explanation": "unwrap_or(default) returns the inner value or the provided default.",
+              "hint": "It unwraps OR uses a fallback.",
+              "difficulty": 2
+            },
+            {
+              "id": "rust_l11_q5",
+              "type": "outputPrediction",
+              "questionText": "What does \"80\".parse::<u16>().unwrap_or(8080) evaluate to?",
+              "code": "\"80\".parse::<u16>().unwrap_or(8080)",
+              "options": [
+                "80",
+                "8080",
+                "0",
+                "Panic"
+              ],
+              "correctAnswer": "80",
+              "explanation": "Parsing \"80\" succeeds with Ok(80), so unwrap_or returns 80.",
+              "hint": "80 is a valid u16.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "rust_l12",
+          "name": "Fearless Concurrency",
+          "nameAr": "التزامن الآمن",
+          "xpReward": 20,
+          "introduction": "Spawn OS threads with std::thread::spawn and share data safely via channels or Arc<Mutex<T>>.",
+          "introductionAr": "أنشئ خيوطاً عبر std::thread::spawn وشارك البيانات بأمان عبر القنوات أو Arc<Mutex<T>>.",
+          "exampleCode": "use std::thread;\nlet handle = thread::spawn(|| {\n    42\n});\nlet result = handle.join().unwrap();",
+          "keyTakeaway": "Rust's Send and Sync traits prevent data races at compile time.",
+          "keyTakeawayAr": "تمنع سمات Send و Sync في Rust سباقات البيانات وقت الترجمة.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "rust_l12_q1",
+              "type": "multipleChoice",
+              "questionText": "Which smart pointer enables thread-safe shared ownership across threads?",
+              "code": null,
+              "options": [
+                "Arc<T>",
+                "Rc<T>",
+                "Box<T>",
+                "Cell<T>"
+              ],
+              "correctAnswer": "Arc<T>",
+              "explanation": "Arc stands for Atomically Reference Counted and is safe across threads.",
+              "hint": "Rc is single-threaded; its atomic sibling starts with A.",
+              "difficulty": 2
+            },
+            {
+              "id": "rust_l12_q2",
+              "type": "fillInBlank",
+              "questionText": "Fill in the keyword that transfers captured variables into a thread closure:",
+              "code": "let h = thread::spawn(____ || println!(\"{}\", msg));",
+              "options": [],
+              "correctAnswer": "move",
+              "explanation": "move forces the closure to take ownership of captured variables.",
+              "hint": "It moves ownership into the new thread.",
+              "difficulty": 2
+            },
+            {
+              "id": "rust_l12_q3",
+              "type": "outputPrediction",
+              "questionText": "What is the value of result?",
+              "code": "let handle = std::thread::spawn(|| 21 * 2);\nlet result = handle.join().unwrap();",
+              "options": [
+                "42",
+                "21",
+                "0",
+                "Compile error"
+              ],
+              "correctAnswer": "42",
+              "explanation": "join() returns Result<i32, _> containing the closure's return value 42.",
+              "hint": "21 multiplied by 2.",
+              "difficulty": 2
+            },
+            {
+              "id": "rust_l12_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: Rc<T> can be safely sent across threads.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "False. Rc<T> uses non-atomic reference counting; use Arc<T> for threads.",
+              "hint": "Rc does not implement Send.",
+              "difficulty": 3
+            },
+            {
+              "id": "rust_l12_q5",
+              "type": "multipleChoice",
+              "questionText": "Which standard module provides multi-producer, single-consumer channels?",
+              "code": null,
+              "options": [
+                "std::sync::mpsc",
+                "std::net::tcp",
+                "std::fs::pipe",
+                "std::io::chan"
+              ],
+              "correctAnswer": "std::sync::mpsc",
+              "explanation": "mpsc stands for multiple producer, single consumer.",
+              "hint": "Look for the mpsc acronym.",
+              "difficulty": 3
+            }
+          ]
+        },
+        {
+          "id": "rust_l13",
+          "name": "Modules & Visibility",
+          "nameAr": "الوحدات ونطاق الرؤية",
+          "xpReward": 20,
+          "introduction": "Organize Rust crates into modules with mod, export items with pub, and bring paths into scope with use.",
+          "introductionAr": "نظّم مشاريع Rust في وحدات عبر mod وصدّر العناصر بـ pub واستورد المسارات بـ use.",
+          "exampleCode": "mod auth {\n    pub fn verify(token: &str) -> bool {\n        !token.is_empty()\n    }\n}\nuse auth::verify;",
+          "keyTakeaway": "Items in Rust modules are private by default; expose only what callers need with pub.",
+          "keyTakeawayAr": "العناصر في وحدات Rust خاصة افتراضياً؛ اكشف فقط ما يحتاجه المستدعي بـ pub.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "rust_l13_q1",
+              "type": "multipleChoice",
+              "questionText": "What is the default visibility of functions inside a Rust module?",
+              "code": null,
+              "options": [
+                "Private",
+                "Public",
+                "Crate-public",
+                "Protected"
+              ],
+              "correctAnswer": "Private",
+              "explanation": "Everything in Rust is private by default unless marked with pub.",
+              "hint": "Notice pub fn verify in the example.",
+              "difficulty": 2
+            },
+            {
+              "id": "rust_l13_q2",
+              "type": "fillInBlank",
+              "questionText": "Fill in the keyword to make a module function accessible outside its module:",
+              "code": "mod math {\n    ____ fn add(a: i32, b: i32) -> i32 { a + b }\n}",
+              "options": [],
+              "correctAnswer": "pub",
+              "explanation": "pub marks an item as public to parent and external modules.",
+              "hint": "Three letters, short for public.",
+              "difficulty": 2
+            },
+            {
+              "id": "rust_l13_q3",
+              "type": "trueFalse",
+              "questionText": "True or False: pub(crate) makes an item visible anywhere inside the current crate but not to external crates.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. pub(crate) is ideal for internal shared helpers.",
+              "hint": "It scopes visibility to the crate.",
+              "difficulty": 3
+            },
+            {
+              "id": "rust_l13_q4",
+              "type": "multipleChoice",
+              "questionText": "Which file is the manifest that declares dependencies for a Cargo package?",
+              "code": null,
+              "options": [
+                "Cargo.toml",
+                "package.json",
+                "Makefile",
+                "rust.cfg"
+              ],
+              "correctAnswer": "Cargo.toml",
+              "explanation": "Cargo.toml defines package metadata, crates, and features.",
+              "hint": "Cargo uses TOML format.",
+              "difficulty": 2
+            },
+            {
+              "id": "rust_l13_q5",
+              "type": "outputPrediction",
+              "questionText": "What does auth::verify(\"abc\") return?",
+              "code": "mod auth {\n    pub fn verify(token: &str) -> bool {\n        !token.is_empty()\n    }\n}",
+              "options": [
+                "true",
+                "false",
+                "\"abc\"",
+                "Compile error"
+              ],
+              "correctAnswer": "true",
+              "explanation": "\"abc\" is not empty, so !token.is_empty() returns true.",
+              "hint": "Check whether \"abc\" is empty.",
+              "difficulty": 2
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "rust_cp5",
+        "name": "Unit 5 Checkpoint",
+        "nameAr": "اختبار الوحدة الخامسة",
+        "xpReward": 40,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "rust_cp5_q1",
+            "type": "multipleChoice",
+            "questionText": "Which operator propagates an Err from a function returning Result?",
+            "code": null,
+            "options": [
+              "?",
+              "!",
+              "&",
+              "*"
+            ],
+            "correctAnswer": "?",
+            "explanation": "The ? operator returns Err early or unwraps Ok.",
+            "hint": "Question mark operator.",
+            "difficulty": 2
+          },
+          {
+            "id": "rust_cp5_q2",
+            "type": "trueFalse",
+            "questionText": "True or False: Arc<Mutex<T>> allows multiple threads to safely mutate shared data.",
+            "code": null,
+            "options": [
+              "True",
+              "False"
+            ],
+            "correctAnswer": "True",
+            "explanation": "True. Arc shares ownership across threads and Mutex synchronizes mutation.",
+            "hint": "This is the standard shared-state concurrency pattern in Rust.",
+            "difficulty": 2
+          },
+          {
+            "id": "rust_cp5_q3",
+            "type": "multipleChoice",
+            "questionText": "Which keyword brings a path into the current scope?",
+            "code": null,
+            "options": [
+              "use",
+              "import",
+              "include",
+              "require"
+            ],
+            "correctAnswer": "use",
+            "explanation": "use creates a local shortcut to a module or item path.",
+            "hint": "e.g., use std::collections::HashMap;",
+            "difficulty": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "rust_unit6",
+      "name": "Hero: Traits, Testing & Optimization",
+      "nameAr": "الاحتراف: السمات والاختبار وتحسين الأداء",
+      "description": "Design generic APIs with traits, write built-in unit tests, and optimize allocations.",
+      "descriptionAr": "صمّم واجهات عامة باستخدام السمات واكتب اختبارات مدمجة وحسّن استهلاك الذاكرة.",
+      "requiredCrowns": 13,
+      "lessons": [
+        {
+          "id": "rust_l14",
+          "name": "Traits & Generics",
+          "nameAr": "السمات والأنواع العامة",
+          "xpReward": 25,
+          "introduction": "Define shared behavior with traits and write reusable zero-cost generic functions.",
+          "introductionAr": "عرّف السلوك المشترك عبر السمات واكتب دوال عامة قابلة لإعادة الاستخدام دون تكلفة أداء.",
+          "exampleCode": "trait Summary {\n    fn summarize(&self) -> String;\n}\nfn notify<T: Summary>(item: &T) {\n    println!(\"{}\", item.summarize());\n}",
+          "keyTakeaway": "Static dispatch with generics (<T: Trait>) is monomorphized for maximum performance.",
+          "keyTakeawayAr": "الإرسال الثابت عبر الأنواع العامة (<T: Trait>) يُولّد شيفرة مخصصة لأعلى أداء.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "rust_l14_q1",
+              "type": "multipleChoice",
+              "questionText": "What is a trait in Rust most similar to?",
+              "code": null,
+              "options": [
+                "An interface",
+                "A macro",
+                "A loop",
+                "A module"
+              ],
+              "correctAnswer": "An interface",
+              "explanation": "Traits define shared method signatures that types can implement.",
+              "hint": "Types implement traits to provide shared behavior.",
+              "difficulty": 2
+            },
+            {
+              "id": "rust_l14_q2",
+              "type": "fillInBlank",
+              "questionText": "Fill in the keyword used to define a trait:",
+              "code": "____ Summary {\n    fn summarize(&self) -> String;\n}",
+              "options": [],
+              "correctAnswer": "trait",
+              "explanation": "trait introduces a new behavior contract.",
+              "hint": "Look at the first line of the example.",
+              "difficulty": 2
+            },
+            {
+              "id": "rust_l14_q3",
+              "type": "trueFalse",
+              "questionText": "True or False: #[derive(Debug, Clone)] automatically generates trait implementations for a struct.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. Derive macros generate boilerplate implementations at compile time.",
+              "hint": "Derive is widely used for Debug, Clone, PartialEq, etc.",
+              "difficulty": 2
+            },
+            {
+              "id": "rust_l14_q4",
+              "type": "multipleChoice",
+              "questionText": "Which syntax requests dynamic dispatch via a trait object?",
+              "code": null,
+              "options": [
+                "&dyn Summary",
+                "&static Summary",
+                "&impl Summary",
+                "&mut T"
+              ],
+              "correctAnswer": "&dyn Summary",
+              "explanation": "dyn Trait uses a vtable for runtime polymorphism.",
+              "hint": "dyn stands for dynamic.",
+              "difficulty": 3
+            },
+            {
+              "id": "rust_l14_q5",
+              "type": "multipleChoice",
+              "questionText": "What is Rust's process of generating concrete machine code for each generic type called?",
+              "code": null,
+              "options": [
+                "Monomorphization",
+                "Garbage collection",
+                "Reflection",
+                "Boxing"
+              ],
+              "correctAnswer": "Monomorphization",
+              "explanation": "Monomorphization gives Rust generics zero runtime overhead.",
+              "hint": "Mono = single concrete form.",
+              "difficulty": 3
+            }
+          ]
+        },
+        {
+          "id": "rust_l15",
+          "name": "Testing with Cargo",
+          "nameAr": "الاختبار باستخدام Cargo",
+          "xpReward": 25,
+          "introduction": "Write unit tests right beside your code with #[cfg(test)] and run them using cargo test.",
+          "introductionAr": "اكتب اختبارات الوحدة بجانب شيفرتك عبر #[cfg(test)] وشغّلها باستخدام cargo test.",
+          "exampleCode": "#[cfg(test)]\nmod tests {\n    #[test]\n    fn adds_correctly() {\n        assert_eq!(2 + 2, 4);\n    }\n}",
+          "keyTakeaway": "Cargo's built-in test runner executes unit tests, integration tests, and doc tests in parallel.",
+          "keyTakeawayAr": "مشغّل الاختبارات المدمج في Cargo ينفّذ اختبارات الوحدة والتكامل والتوثيق بالتوازي.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "rust_l15_q1",
+              "type": "multipleChoice",
+              "questionText": "Which attribute marks a function as a unit test in Rust?",
+              "code": null,
+              "options": [
+                "#[test]",
+                "#[run]",
+                "#[check]",
+                "#[unit]"
+              ],
+              "correctAnswer": "#[test]",
+              "explanation": "#[test] tells cargo test to execute the function as a test case.",
+              "hint": "Check the attribute above adds_correctly.",
+              "difficulty": 2
+            },
+            {
+              "id": "rust_l15_q2",
+              "type": "fillInBlank",
+              "questionText": "Fill in the macro that asserts two values are equal:",
+              "code": "____!(2 + 2, 4);",
+              "options": [],
+              "correctAnswer": "assert_eq",
+              "explanation": "assert_eq! panics with both values if they are not equal.",
+              "hint": "Look inside adds_correctly in the example.",
+              "difficulty": 2
+            },
+            {
+              "id": "rust_l15_q3",
+              "type": "trueFalse",
+              "questionText": "True or False: #[cfg(test)] ensures test code is excluded from normal release binaries.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. Conditional compilation compiles the tests module only during cargo test.",
+              "hint": "cfg stands for configuration.",
+              "difficulty": 2
+            },
+            {
+              "id": "rust_l15_q4",
+              "type": "multipleChoice",
+              "questionText": "Which attribute verifies that a test function panics as expected?",
+              "code": null,
+              "options": [
+                "#[should_panic]",
+                "#[expect_err]",
+                "#[throws]",
+                "#[catch]"
+              ],
+              "correctAnswer": "#[should_panic]",
+              "explanation": "#[should_panic] passes the test only if the function panics.",
+              "hint": "Rust errors that abort are called panics.",
+              "difficulty": 3
+            },
+            {
+              "id": "rust_l15_q5",
+              "type": "multipleChoice",
+              "questionText": "Which command runs all tests in a Rust project?",
+              "code": null,
+              "options": [
+                "cargo test",
+                "cargo check",
+                "cargo fmt",
+                "cargo init"
+              ],
+              "correctAnswer": "cargo test",
+              "explanation": "cargo test compiles and runs unit, integration, and doc tests.",
+              "hint": "Standard Cargo subcommand for testing.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "rust_l16",
+          "name": "Performance & Release Builds",
+          "nameAr": "الأداء وبناء الإصدار النهائي",
+          "xpReward": 25,
+          "introduction": "Eliminate unnecessary clones, accept slices (&str, &[T]), and benchmark with cargo build --release.",
+          "introductionAr": "تجنّب النسخ غير الضروري واقبل الشرائح (&str و &[T]) وقِس الأداء مع cargo build --release.",
+          "exampleCode": "fn sum_slice(nums: &[i32]) -> i32 {\n    nums.iter().sum()\n}\nlet mut v = Vec::with_capacity(100);\nv.push(10);",
+          "keyTakeaway": "Accept &str and &[T] in APIs and always benchmark with --release enabled.",
+          "keyTakeawayAr": "اقبل &str و &[T] في واجهاتك وقِس الأداء دائماً مع خيار --release.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "rust_l16_q1",
+              "type": "multipleChoice",
+              "questionText": "Why is accepting &[i32] better than &Vec<i32> in a function parameter?",
+              "code": null,
+              "options": [
+                "It accepts Vec, arrays, and sub-slices without extra indirection",
+                "It allocates a new Vec",
+                "It allows mutation",
+                "It disables bounds checks"
+              ],
+              "correctAnswer": "It accepts Vec, arrays, and sub-slices without extra indirection",
+              "explanation": "Slices are more general and avoid double pointer indirection.",
+              "hint": "Vec derefs to a slice automatically.",
+              "difficulty": 3
+            },
+            {
+              "id": "rust_l16_q2",
+              "type": "fillInBlank",
+              "questionText": "Fill in the Cargo flag that enables full compiler optimizations:",
+              "code": "cargo build --____",
+              "options": [],
+              "correctAnswer": "release",
+              "explanation": "--release enables opt-level 3 optimizations.",
+              "hint": "Opposite of debug mode.",
+              "difficulty": 2
+            },
+            {
+              "id": "rust_l16_q3",
+              "type": "outputPrediction",
+              "questionText": "What does sum_slice(&[2, 3, 5]) return?",
+              "code": "fn sum_slice(nums: &[i32]) -> i32 {\n    nums.iter().sum()\n}",
+              "options": [
+                "10",
+                "3",
+                "30",
+                "0"
+              ],
+              "correctAnswer": "10",
+              "explanation": "2 + 3 + 5 equals 10.",
+              "hint": "Sum the three numbers.",
+              "difficulty": 2
+            },
+            {
+              "id": "rust_l16_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: Vec::with_capacity(100) pre-allocates memory to avoid reallocations while pushing.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. Pre-allocating capacity avoids repeated heap reallocations and copies.",
+              "hint": "Similar to C++ vector::reserve.",
+              "difficulty": 2
+            },
+            {
+              "id": "rust_l16_q5",
+              "type": "multipleChoice",
+              "questionText": "Which Rust tool warns about unidiomatic code and unnecessary .clone() calls?",
+              "code": null,
+              "options": [
+                "cargo clippy",
+                "cargo doc",
+                "cargo new",
+                "cargo clean"
+              ],
+              "correctAnswer": "cargo clippy",
+              "explanation": "Clippy is Rust's official linter for style, correctness, and performance.",
+              "hint": "Named after a famous paperclip assistant.",
+              "difficulty": 2
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "rust_cp6",
+        "name": "Hero Checkpoint",
+        "nameAr": "اختبار الاحتراف النهائي",
+        "xpReward": 50,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "rust_cp6_q1",
+            "type": "multipleChoice",
+            "questionText": "Which parameter type is most idiomatic for read-only string input in Rust?",
+            "code": null,
+            "options": [
+              "&str",
+              "String",
+              "&String",
+              "char*"
+            ],
+            "correctAnswer": "&str",
+            "explanation": "&str accepts string literals, &String, and string slices.",
+            "hint": "String slice.",
+            "difficulty": 2
+          },
+          {
+            "id": "rust_cp6_q2",
+            "type": "trueFalse",
+            "questionText": "True or False: Rust generics incur a runtime vtable lookup cost.",
+            "code": null,
+            "options": [
+              "True",
+              "False"
+            ],
+            "correctAnswer": "False",
+            "explanation": "False. Generics are monomorphized at compile time; only dyn Trait uses vtables.",
+            "hint": "Zero-cost abstractions.",
+            "difficulty": 3
+          },
+          {
+            "id": "rust_cp6_q3",
+            "type": "multipleChoice",
+            "questionText": "Which command runs all unit and integration tests in a Cargo project?",
+            "code": null,
+            "options": [
+              "cargo test",
+              "cargo run",
+              "cargo clippy",
+              "cargo bench"
+            ],
+            "correctAnswer": "cargo test",
+            "explanation": "cargo test executes the test suite.",
+            "hint": "Standard test command.",
+            "difficulty": 2
+          }
+        ]
       }
     }
   ]

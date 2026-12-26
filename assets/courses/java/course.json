@@ -6,16 +6,33 @@
   "color": "#ED8B00",
   "category": "desktop",
   "difficulty": "beginner",
-  "totalLessons": 7,
-  "totalXP": 175,
-  "skills": ["System.out.println", "variables", "conditions", "loops", "methods", "arrays", "ArrayList"],
+  "totalLessons": 16,
+  "totalXP": 475,
+  "skills": [
+    "System.out.println",
+    "variables",
+    "conditions",
+    "loops",
+    "methods",
+    "arrays",
+    "ArrayList",
+    "HashMap",
+    "HashSet",
+    "Generics",
+    "Optional",
+    "Interfaces",
+    "Streams",
+    "CompletableFuture",
+    "JUnit 5",
+    "SOLID",
+    "try-with-resources"
+  ],
   "units": [
     {
       "id": "java_unit1",
       "name": "Basics",
       "nameAr": "أساسيات جافا",
       "descriptionAr": "تعرف على الطباعة والمتغيرات وأنواع البيانات في جافا.",
-
       "description": "Java fundamentals - output, variables, and data types",
       "requiredCrowns": 0,
       "lessons": [
@@ -28,7 +45,6 @@
           "exampleCode": "System.out.println(\"Hello, learner!\");",
           "keyTakeaway": "System.out.println() writes text followed by a line break.",
           "keyTakeawayAr": "تكتب System.out.println() النص ثم تنتقل إلى سطر جديد.",
-
           "xpReward": 10,
           "isCompleted": false,
           "crownsEarned": 0,
@@ -38,7 +54,12 @@
               "type": "multipleChoice",
               "questionText": "How do you print text in Java?",
               "code": null,
-              "options": ["System.out.println(\"Hello\")", "print(\"Hello\")", "console.log(\"Hello\")", "echo \"Hello\""],
+              "options": [
+                "System.out.println(\"Hello\")",
+                "print(\"Hello\")",
+                "console.log(\"Hello\")",
+                "echo \"Hello\""
+              ],
               "correctAnswer": "System.out.println(\"Hello\")",
               "explanation": "Java uses System.out.println() to print text to the console.",
               "hint": "It's part of the System class.",
@@ -60,7 +81,10 @@
               "type": "trueFalse",
               "questionText": "Every Java program must have a main method.",
               "code": null,
-              "options": ["True", "False"],
+              "options": [
+                "True",
+                "False"
+              ],
               "correctAnswer": "True",
               "explanation": "The main method (public static void main(String[] args)) is the entry point of every Java application.",
               "hint": "It's where the program starts running.",
@@ -71,7 +95,12 @@
               "type": "multipleChoice",
               "questionText": "What is the correct file extension for Java source code?",
               "code": null,
-              "options": [".java", ".js", ".jav", ".class"],
+              "options": [
+                ".java",
+                ".js",
+                ".jav",
+                ".class"
+              ],
               "correctAnswer": ".java",
               "explanation": "Java source files use the .java extension. Compiled files use .class.",
               "hint": "It's the full language name.",
@@ -82,7 +111,10 @@
               "type": "trueFalse",
               "questionText": "Java is case-sensitive.",
               "code": null,
-              "options": ["True", "False"],
+              "options": [
+                "True",
+                "False"
+              ],
               "correctAnswer": "True",
               "explanation": "Java is case-sensitive. 'String' and 'string' are different identifiers.",
               "hint": "Most programming languages are.",
@@ -99,7 +131,6 @@
           "exampleCode": "int lessons = 7;\nString language = \"Java\";\nSystem.out.println(language + \": \" + lessons);",
           "keyTakeaway": "A variable declaration includes a type, a name, and a value.",
           "keyTakeawayAr": "يتضمن تعريف المتغير نوعًا واسمًا وقيمة.",
-
           "xpReward": 10,
           "isCompleted": false,
           "crownsEarned": 0,
@@ -109,7 +140,12 @@
               "type": "multipleChoice",
               "questionText": "Which keyword declares an integer variable in Java?",
               "code": null,
-              "options": ["int", "integer", "num", "var"],
+              "options": [
+                "int",
+                "integer",
+                "num",
+                "var"
+              ],
               "correctAnswer": "int",
               "explanation": "The 'int' keyword declares a 32-bit integer variable in Java.",
               "hint": "It's a 3-letter abbreviation.",
@@ -131,7 +167,12 @@
               "type": "outputPrediction",
               "questionText": "What is the output?",
               "code": "int a = 10;\nint b = 3;\nSystem.out.println(a / b);",
-              "options": ["3", "3.33", "3.0", "Error"],
+              "options": [
+                "3",
+                "3.33",
+                "3.0",
+                "Error"
+              ],
               "correctAnswer": "3",
               "explanation": "Integer division in Java truncates the decimal part. 10 / 3 = 3.",
               "hint": "Both operands are integers.",
@@ -142,7 +183,10 @@
               "type": "trueFalse",
               "questionText": "In Java, you must declare the type of every variable.",
               "code": null,
-              "options": ["True", "False"],
+              "options": [
+                "True",
+                "False"
+              ],
               "correctAnswer": "True",
               "explanation": "Java is statically typed. You must declare the type (int, String, etc.) of every variable.",
               "hint": "Java is a statically typed language.",
@@ -153,7 +197,12 @@
               "type": "multipleChoice",
               "questionText": "Which data type stores decimal numbers in Java?",
               "code": null,
-              "options": ["double", "int", "String", "char"],
+              "options": [
+                "double",
+                "int",
+                "String",
+                "char"
+              ],
               "correctAnswer": "double",
               "explanation": "The 'double' type stores 64-bit floating-point (decimal) numbers.",
               "hint": "It's for 'double precision' numbers.",
@@ -170,7 +219,6 @@
           "exampleCode": "int completed = 5;\nint total = 8;\nSystem.out.println(total - completed);",
           "keyTakeaway": "Arithmetic operators calculate values; comparison operators produce a boolean.",
           "keyTakeawayAr": "تحسب العمليات الحسابية القيم، بينما تنتج عمليات المقارنة قيمة منطقية.",
-
           "xpReward": 10,
           "isCompleted": false,
           "crownsEarned": 0,
@@ -180,7 +228,12 @@
               "type": "outputPrediction",
               "questionText": "What is the output?",
               "code": "int x = 10;\nSystem.out.println(x % 3);",
-              "options": ["1", "3", "0", "3.33"],
+              "options": [
+                "1",
+                "3",
+                "0",
+                "3.33"
+              ],
               "correctAnswer": "1",
               "explanation": "The % (modulo) operator returns the remainder. 10 % 3 = 1.",
               "hint": "% gives the remainder of division.",
@@ -191,7 +244,12 @@
               "type": "multipleChoice",
               "questionText": "What does the ++ operator do?",
               "code": null,
-              "options": ["Increments by 1", "Doubles the value", "Adds 2", "Squares the value"],
+              "options": [
+                "Increments by 1",
+                "Doubles the value",
+                "Adds 2",
+                "Squares the value"
+              ],
               "correctAnswer": "Increments by 1",
               "explanation": "x++ is equivalent to x = x + 1. It increments the variable by 1.",
               "hint": "It's the increment operator.",
@@ -213,7 +271,12 @@
               "type": "outputPrediction",
               "questionText": "What is the output?",
               "code": "String s = \"Hello\";\nSystem.out.println(s.length());",
-              "options": ["5", "4", "6", "Error"],
+              "options": [
+                "5",
+                "4",
+                "6",
+                "Error"
+              ],
               "correctAnswer": "5",
               "explanation": "The length() method returns the number of characters in the string. \"Hello\" has 5 characters.",
               "hint": "Count the letters.",
@@ -224,7 +287,10 @@
               "type": "trueFalse",
               "questionText": "In Java, == compares the content of two Strings correctly.",
               "code": null,
-              "options": ["True", "False"],
+              "options": [
+                "True",
+                "False"
+              ],
               "correctAnswer": "False",
               "explanation": "For Strings, == compares references (memory addresses). Use .equals() to compare content.",
               "hint": "There's a special method for comparing String content.",
@@ -244,7 +310,12 @@
             "type": "outputPrediction",
             "questionText": "What is the output?",
             "code": "int x = 5;\nx += 3;\nSystem.out.println(x);",
-            "options": ["8", "53", "15", "Error"],
+            "options": [
+              "8",
+              "53",
+              "15",
+              "Error"
+            ],
             "correctAnswer": "8",
             "explanation": "x += 3 is shorthand for x = x + 3. So 5 + 3 = 8.",
             "hint": "+= adds and assigns.",
@@ -255,7 +326,12 @@
             "type": "multipleChoice",
             "questionText": "What happens if you try to assign a double to an int variable?",
             "code": null,
-            "options": ["Compilation error", "Automatic conversion", "Runtime error", "Nothing"],
+            "options": [
+              "Compilation error",
+              "Automatic conversion",
+              "Runtime error",
+              "Nothing"
+            ],
             "correctAnswer": "Compilation error",
             "explanation": "Java doesn't allow implicit narrowing. You need to cast: int x = (int) 3.14;",
             "hint": "Java is strict about types.",
@@ -280,7 +356,6 @@
       "name": "Control Flow",
       "nameAr": "التحكم في سير البرنامج",
       "descriptionAr": "اتخذ القرارات وكرر التعليمات باستخدام الشروط والحلقات.",
-
       "description": "Conditionals, loops, and switch statements",
       "requiredCrowns": 3,
       "lessons": [
@@ -293,7 +368,6 @@
           "exampleCode": "int score = 82;\nif (score >= 80) {\n  System.out.println(\"Pass\");\n} else {\n  System.out.println(\"Retry\");\n}",
           "keyTakeaway": "Use if and else to choose between paths; braces group each block.",
           "keyTakeawayAr": "استخدم if وelse للاختيار بين المسارات، وتجمع الأقواس المعقوفة تعليمات كل كتلة.",
-
           "xpReward": 15,
           "isCompleted": false,
           "crownsEarned": 0,
@@ -303,7 +377,12 @@
               "type": "outputPrediction",
               "questionText": "What is the output?",
               "code": "int score = 85;\nif (score >= 90) {\n  System.out.println(\"A\");\n} else if (score >= 80) {\n  System.out.println(\"B\");\n} else {\n  System.out.println(\"C\");\n}",
-              "options": ["B", "A", "C", "Error"],
+              "options": [
+                "B",
+                "A",
+                "C",
+                "Error"
+              ],
               "correctAnswer": "B",
               "explanation": "85 is not >= 90 but it is >= 80, so 'B' is printed.",
               "hint": "Check each condition from top to bottom.",
@@ -325,7 +404,12 @@
               "type": "multipleChoice",
               "questionText": "What is a ternary operator in Java?",
               "code": null,
-              "options": ["condition ? valueIfTrue : valueIfFalse", "condition -> value", "if condition then value", "condition ?? value"],
+              "options": [
+                "condition ? valueIfTrue : valueIfFalse",
+                "condition -> value",
+                "if condition then value",
+                "condition ?? value"
+              ],
               "correctAnswer": "condition ? valueIfTrue : valueIfFalse",
               "explanation": "The ternary operator (?:) is a shorthand for simple if/else statements.",
               "hint": "It uses ? and : symbols.",
@@ -336,7 +420,12 @@
               "type": "outputPrediction",
               "questionText": "What is the output?",
               "code": "int x = 5;\nString result = (x > 3) ? \"Yes\" : \"No\";\nSystem.out.println(result);",
-              "options": ["Yes", "No", "Error", "null"],
+              "options": [
+                "Yes",
+                "No",
+                "Error",
+                "null"
+              ],
               "correctAnswer": "Yes",
               "explanation": "5 > 3 is true, so the ternary operator returns \"Yes\".",
               "hint": "Is 5 greater than 3?",
@@ -347,7 +436,12 @@
               "type": "multipleChoice",
               "questionText": "Which Java operator means greater than or equal to?",
               "code": null,
-              "options": [">=", "=>", ">==", "==>"],
+              "options": [
+                ">=",
+                "=>",
+                ">==",
+                "==>"
+              ],
               "correctAnswer": ">=",
               "explanation": "Java uses >= to compare whether the left value is greater than or equal to the right value.",
               "hint": "The equality symbol follows the greater-than symbol.",
@@ -364,7 +458,6 @@
           "exampleCode": "for (int step = 1; step <= 3; step++) {\n  System.out.println(step);\n}",
           "keyTakeaway": "A for loop has initialization, a condition, and an update expression.",
           "keyTakeawayAr": "تتكون حلقة for من التهيئة والشرط وتعبير التحديث.",
-
           "xpReward": 15,
           "isCompleted": false,
           "crownsEarned": 0,
@@ -374,7 +467,12 @@
               "type": "outputPrediction",
               "questionText": "What is the output?",
               "code": "for (int i = 0; i < 4; i++) {\n  System.out.print(i + \" \");\n}",
-              "options": ["0 1 2 3", "1 2 3 4", "0 1 2 3 4", "1 2 3"],
+              "options": [
+                "0 1 2 3",
+                "1 2 3 4",
+                "0 1 2 3 4",
+                "1 2 3"
+              ],
               "correctAnswer": "0 1 2 3",
               "explanation": "The loop starts at 0 and runs while i < 4, printing 0, 1, 2, 3.",
               "hint": "i starts at 0 and stops before 4.",
@@ -385,7 +483,12 @@
               "type": "multipleChoice",
               "questionText": "What is the enhanced for loop (for-each) used for?",
               "code": null,
-              "options": ["Iterating over arrays/collections", "Running a fixed number of times", "Running infinitely", "Conditional looping"],
+              "options": [
+                "Iterating over arrays/collections",
+                "Running a fixed number of times",
+                "Running infinitely",
+                "Conditional looping"
+              ],
               "correctAnswer": "Iterating over arrays/collections",
               "explanation": "The enhanced for loop (for-each) iterates over every element in an array or collection.",
               "hint": "It makes iterating over collections easier.",
@@ -407,7 +510,12 @@
               "type": "outputPrediction",
               "questionText": "How many times does 'Hi' print?",
               "code": "int i = 0;\nwhile (i < 3) {\n  System.out.println(\"Hi\");\n  i++;\n}",
-              "options": ["3", "4", "2", "Infinite"],
+              "options": [
+                "3",
+                "4",
+                "2",
+                "Infinite"
+              ],
               "correctAnswer": "3",
               "explanation": "The loop runs while i < 3. i goes: 0, 1, 2 (3 iterations).",
               "hint": "Count from 0 to 2.",
@@ -418,7 +526,12 @@
               "type": "outputPrediction",
               "questionText": "What value is printed?",
               "code": "int total = 0;\nfor (int n = 2; n < 5; n++) total += n;\nSystem.out.println(total);",
-              "options": ["9", "7", "12", "5"],
+              "options": [
+                "9",
+                "7",
+                "12",
+                "5"
+              ],
               "correctAnswer": "9",
               "explanation": "The loop adds 2, 3, and 4, producing 9.",
               "hint": "The loop stops before n becomes 5.",
@@ -438,7 +551,12 @@
             "type": "outputPrediction",
             "questionText": "What is the output?",
             "code": "int sum = 0;\nfor (int i = 1; i <= 4; i++) {\n  sum += i;\n}\nSystem.out.println(sum);",
-            "options": ["10", "4", "6", "15"],
+            "options": [
+              "10",
+              "4",
+              "6",
+              "15"
+            ],
             "correctAnswer": "10",
             "explanation": "sum = 1 + 2 + 3 + 4 = 10.",
             "hint": "Add up 1 through 4.",
@@ -449,7 +567,12 @@
             "type": "outputPrediction",
             "questionText": "What is printed?",
             "code": "int i = 0;\nwhile (i < 2) {\n  System.out.print(i);\n  i++;\n}",
-            "options": ["01", "12", "012", "10"],
+            "options": [
+              "01",
+              "12",
+              "012",
+              "10"
+            ],
             "correctAnswer": "01",
             "explanation": "The loop prints 0, then 1. print does not add spaces or a newline.",
             "hint": "The condition is true for i equal to 0 and 1.",
@@ -460,7 +583,10 @@
             "type": "trueFalse",
             "questionText": "A for-loop condition is checked before each iteration.",
             "code": null,
-            "options": ["True", "False"],
+            "options": [
+              "True",
+              "False"
+            ],
             "correctAnswer": "True",
             "explanation": "A standard Java for loop checks its condition before entering each iteration.",
             "hint": "The loop stops when its condition becomes false.",
@@ -469,7 +595,7 @@
         ]
       }
     },
-{
+    {
       "id": "java_unit3",
       "name": "Reusable Building Blocks",
       "nameAr": "بناء برامج قابلة لإعادة الاستخدام",
@@ -495,7 +621,12 @@
               "type": "multipleChoice",
               "questionText": "Which keyword sends a value back from a Java method?",
               "code": null,
-              "options": ["return", "yield", "send", "break"],
+              "options": [
+                "return",
+                "yield",
+                "send",
+                "break"
+              ],
               "correctAnswer": "return",
               "explanation": "return ends the method and provides its result to the caller.",
               "hint": "It also appears before a method's result expression.",
@@ -506,7 +637,12 @@
               "type": "outputPrediction",
               "questionText": "What does this program print?",
               "code": "static int triple(int n) { return n * 3; }\nSystem.out.println(triple(4));",
-              "options": ["12", "7", "4", "Error"],
+              "options": [
+                "12",
+                "7",
+                "4",
+                "Error"
+              ],
               "correctAnswer": "12",
               "explanation": "The method multiplies its argument, 4, by 3.",
               "hint": "Substitute 4 for n.",
@@ -528,7 +664,10 @@
               "type": "trueFalse",
               "questionText": "A Java method declared with return type void must return an int.",
               "code": null,
-              "options": ["True", "False"],
+              "options": [
+                "True",
+                "False"
+              ],
               "correctAnswer": "False",
               "explanation": "void means the method does not return a value.",
               "hint": "The return type describes whether a value is produced.",
@@ -539,7 +678,12 @@
               "type": "multipleChoice",
               "questionText": "In `greet(String name)`, what is `name`?",
               "code": null,
-              "options": ["A parameter", "A return type", "A class", "A loop"],
+              "options": [
+                "A parameter",
+                "A return type",
+                "A class",
+                "A loop"
+              ],
               "correctAnswer": "A parameter",
               "explanation": "A parameter is a named input declared in the method signature.",
               "hint": "The caller supplies its value when invoking the method.",
@@ -565,7 +709,12 @@
               "type": "outputPrediction",
               "questionText": "What does this code print?",
               "code": "int[] scores = {8, 10, 7};\nSystem.out.println(scores[1]);",
-              "options": ["10", "8", "7", "1"],
+              "options": [
+                "10",
+                "8",
+                "7",
+                "1"
+              ],
               "correctAnswer": "10",
               "explanation": "Index 1 refers to the second element, which is 10.",
               "hint": "The first element is at index 0.",
@@ -576,7 +725,12 @@
               "type": "multipleChoice",
               "questionText": "Which expression gives the number of elements in an array named `items`?",
               "code": null,
-              "options": ["items.length", "items.size()", "length(items)", "items.count"],
+              "options": [
+                "items.length",
+                "items.size()",
+                "length(items)",
+                "items.count"
+              ],
               "correctAnswer": "items.length",
               "explanation": "Java arrays expose their fixed size through the length field.",
               "hint": "For arrays, it is a field rather than a method call.",
@@ -598,7 +752,10 @@
               "type": "trueFalse",
               "questionText": "A Java array can change its length after it is created.",
               "code": null,
-              "options": ["True", "False"],
+              "options": [
+                "True",
+                "False"
+              ],
               "correctAnswer": "False",
               "explanation": "An array's length is fixed when the array is created; use ArrayList when you need a resizable list.",
               "hint": "Compare arrays with ArrayList.",
@@ -609,7 +766,12 @@
               "type": "multipleChoice",
               "questionText": "Which method adds an element to an ArrayList named `names`?",
               "code": null,
-              "options": ["names.add(\"Mina\")", "names.append(\"Mina\")", "names.push(\"Mina\")", "names.insertEnd(\"Mina\")"],
+              "options": [
+                "names.add(\"Mina\")",
+                "names.append(\"Mina\")",
+                "names.push(\"Mina\")",
+                "names.insertEnd(\"Mina\")"
+              ],
               "correctAnswer": "names.add(\"Mina\")",
               "explanation": "ArrayList uses add to append an element.",
               "hint": "It is the standard collection method for adding an item.",
@@ -630,7 +792,12 @@
             "type": "outputPrediction",
             "questionText": "What does `sum(3, 5)` return?",
             "code": "static int sum(int a, int b) { return a + b; }",
-            "options": ["8", "15", "35", "Error"],
+            "options": [
+              "8",
+              "15",
+              "35",
+              "Error"
+            ],
             "correctAnswer": "8",
             "explanation": "The method returns the sum of its two integer arguments.",
             "hint": "Add the two arguments.",
@@ -641,7 +808,12 @@
             "type": "outputPrediction",
             "questionText": "What does this code print?",
             "code": "int[] values = {2, 5, 9};\nSystem.out.println(values.length);",
-            "options": ["3", "2", "5", "9"],
+            "options": [
+              "3",
+              "2",
+              "5",
+              "9"
+            ],
             "correctAnswer": "3",
             "explanation": "The array contains three elements, so its length is 3.",
             "hint": "Count the values in the array.",
@@ -652,10 +824,997 @@
             "type": "multipleChoice",
             "questionText": "Which collection can grow when new elements are added?",
             "code": null,
-            "options": ["ArrayList", "A fixed-length array", "int", "String"],
+            "options": [
+              "ArrayList",
+              "A fixed-length array",
+              "int",
+              "String"
+            ],
             "correctAnswer": "ArrayList",
             "explanation": "ArrayList is resizable, unlike a Java array.",
             "hint": "It is part of Java's collections framework.",
+            "difficulty": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "java_unit4",
+      "name": "Intermediate — Collections, Generics & Null Safety",
+      "nameAr": "متوسط — المجموعات، الأنواع العامة وسلامة القيم الفارغة",
+      "description": "Master Java collections (Map, Set), Generics, and Optional for safe null handling.",
+      "descriptionAr": "أتقن مجموعات جافا (Map و Set) والأنواع العامة و Optional للتعامل الآمن مع القيم الفارغة.",
+      "requiredCrowns": 7,
+      "lessons": [
+        {
+          "id": "java_l8",
+          "name": "HashMap & HashSet",
+          "nameAr": "خرائط HashMap ومجموعات HashSet",
+          "introduction": "HashMap stores key-value pairs for fast lookup, while HashSet stores unique elements without duplicates.",
+          "introductionAr": "يخزن HashMap أزواج المفتاح والقيمة للبحث السريع، بينما يخزن HashSet عناصر فريدة دون تكرار.",
+          "exampleCode": "Map<String, Integer> scores = new HashMap<>();\nscores.put(\"Alice\", 95);\nSet<String> tags = new HashSet<>(List.of(\"java\", \"backend\"));\nSystem.out.println(scores.get(\"Alice\"));",
+          "keyTakeaway": "Use HashMap for key-value lookups and HashSet to enforce uniqueness.",
+          "keyTakeawayAr": "استخدم HashMap للبحث بالمفاتيح و HashSet لضمان عدم تكرار العناصر.",
+          "xpReward": 15,
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "jv_q8_1",
+              "type": "multipleChoice",
+              "questionText": "Which collection stores unique elements with no duplicates?",
+              "code": null,
+              "options": [
+                "HashSet",
+                "ArrayList",
+                "LinkedList",
+                "Vector"
+              ],
+              "correctAnswer": "HashSet",
+              "explanation": "HashSet implements Set and guarantees no duplicate elements.",
+              "hint": "It implements the Set interface.",
+              "difficulty": 2
+            },
+            {
+              "id": "jv_q8_2",
+              "type": "fillInBlank",
+              "questionText": "Add a key-value pair to a HashMap:",
+              "code": "scores.____(\"Bob\", 88);",
+              "options": [],
+              "correctAnswer": "put",
+              "explanation": "Map.put(key, value) inserts or updates an entry in a Map.",
+              "hint": "Three-letter method name.",
+              "difficulty": 2
+            },
+            {
+              "id": "jv_q8_3",
+              "type": "outputPrediction",
+              "questionText": "What does this code print?",
+              "code": "Set<Integer> s = new HashSet<>();\ns.add(10);\ns.add(10);\nSystem.out.println(s.size());",
+              "options": [
+                "1",
+                "2",
+                "0",
+                "Error"
+              ],
+              "correctAnswer": "1",
+              "explanation": "HashSet ignores duplicate values, so its size remains 1.",
+              "hint": "Sets only keep unique elements.",
+              "difficulty": 2
+            },
+            {
+              "id": "jv_q8_4",
+              "type": "trueFalse",
+              "questionText": "HashMap allows duplicate keys.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "Keys in a HashMap are unique; putting an existing key overwrites its value.",
+              "hint": "Each key maps to at most one value.",
+              "difficulty": 2
+            },
+            {
+              "id": "jv_q8_5",
+              "type": "multipleChoice",
+              "questionText": "Which method retrieves a value with a fallback if the key is absent?",
+              "code": null,
+              "options": [
+                "getOrDefault",
+                "fetchOrElse",
+                "findDefault",
+                "getSafe"
+              ],
+              "correctAnswer": "getOrDefault",
+              "explanation": "map.getOrDefault(key, defaultValue) returns the default if the key is missing.",
+              "hint": "Combines get + Or + Default.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "java_l9",
+          "name": "Generics & Type Parameters",
+          "nameAr": "الأنواع العامة ومعاملات النوع",
+          "introduction": "Generics let you write reusable, type-safe classes and methods that work with any reference type.",
+          "introductionAr": "تتيح لك الأنواع العامة كتابة أصناف ودوال قابلة لإعادة الاستخدام وآمنة من حيث النوع.",
+          "exampleCode": "class Box<T> {\n  private T value;\n  Box(T value) { this.value = value; }\n  T get() { return value; }\n}\nBox<String> b = new Box<>(\"Hi\");",
+          "keyTakeaway": "Generics catch type mismatches at compile time instead of runtime.",
+          "keyTakeawayAr": "تكتشف الأنواع العامة أخطاء النوع وقت الترجمة بدلاً من وقت التشغيل.",
+          "xpReward": 15,
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "jv_q9_1",
+              "type": "multipleChoice",
+              "questionText": "What is the main benefit of Java Generics?",
+              "code": null,
+              "options": [
+                "Compile-time type safety",
+                "Faster garbage collection",
+                "Automatic multithreading",
+                "Smaller bytecode"
+              ],
+              "correctAnswer": "Compile-time type safety",
+              "explanation": "Generics enforce type checks at compile time and eliminate unsafe casts.",
+              "hint": "Prevents ClassCastException at runtime.",
+              "difficulty": 2
+            },
+            {
+              "id": "jv_q9_2",
+              "type": "fillInBlank",
+              "questionText": "Declare a generic class Box with type parameter T:",
+              "code": "class Box<____> {\n  T item;\n}",
+              "options": [],
+              "correctAnswer": "T",
+              "explanation": "Type parameters are placed inside angle brackets <>.",
+              "hint": "Single uppercase letter.",
+              "difficulty": 2
+            },
+            {
+              "id": "jv_q9_3",
+              "type": "trueFalse",
+              "questionText": "You can directly use primitive types like int as a generic type argument (e.g., List<int>).",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "Java generics only work with reference types; use wrapper classes like List<Integer>.",
+              "hint": "Think about Integer vs int.",
+              "difficulty": 2
+            },
+            {
+              "id": "jv_q9_4",
+              "type": "multipleChoice",
+              "questionText": "What does <T extends Number> mean?",
+              "code": null,
+              "options": [
+                "T must be Number or a subclass of Number",
+                "Number extends T",
+                "T cannot be a Number",
+                "T is an interface only"
+              ],
+              "correctAnswer": "T must be Number or a subclass of Number",
+              "explanation": "It is an upper-bounded type parameter restricting T to Number and its subclasses.",
+              "hint": "Upper bound.",
+              "difficulty": 2
+            },
+            {
+              "id": "jv_q9_5",
+              "type": "multipleChoice",
+              "questionText": "What wildcard represents an unknown type in List<?>?",
+              "code": null,
+              "options": [
+                "?",
+                "*",
+                "_",
+                "any"
+              ],
+              "correctAnswer": "?",
+              "explanation": "The question mark ? is the wildcard symbol in Java generics.",
+              "hint": "Same symbol used for questions.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "java_l10",
+          "name": "Null Safety & Optional",
+          "nameAr": "سلامة القيم الفارغة و Optional",
+          "introduction": "Optional<T> is a container that may or may not hold a non-null value, helping you avoid NullPointerException.",
+          "introductionAr": "Optional<T> هو حاوية قد تحمل قيمة غير فارغة أو تكون فارغة، مما يساعدك على تجنب NullPointerException.",
+          "exampleCode": "Optional<String> name = Optional.ofNullable(findUser());\nString display = name.orElse(\"Guest\");\nSystem.out.println(display);",
+          "keyTakeaway": "Prefer Optional<T> for return types that might be absent instead of returning null.",
+          "keyTakeawayAr": "فضّل استخدام Optional<T> كنوع إرجاع للقيم التي قد تكون غائبة بدلاً من إرجاع null.",
+          "xpReward": 20,
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "jv_q10_1",
+              "type": "multipleChoice",
+              "questionText": "Which method creates an Optional that safely accepts a null argument?",
+              "code": null,
+              "options": [
+                "Optional.ofNullable(val)",
+                "Optional.of(val)",
+                "Optional.empty(val)",
+                "Optional.safe(val)"
+              ],
+              "correctAnswer": "Optional.ofNullable(val)",
+              "explanation": "Optional.ofNullable returns an empty Optional if val is null, whereas Optional.of throws NullPointerException.",
+              "hint": "Contains the word Nullable.",
+              "difficulty": 2
+            },
+            {
+              "id": "jv_q10_2",
+              "type": "fillInBlank",
+              "questionText": "Provide a fallback value when an Optional is empty:",
+              "code": "String s = opt.____(\"default\");",
+              "options": [],
+              "correctAnswer": "orElse",
+              "explanation": "orElse(value) returns the contained value if present, otherwise the fallback.",
+              "hint": "Two words: or + Else.",
+              "difficulty": 2
+            },
+            {
+              "id": "jv_q10_3",
+              "type": "outputPrediction",
+              "questionText": "What does this code print?",
+              "code": "Optional<String> o = Optional.empty();\nSystem.out.println(o.orElse(\"None\"));",
+              "options": [
+                "None",
+                "null",
+                "Optional.empty",
+                "Error"
+              ],
+              "correctAnswer": "None",
+              "explanation": "Since the Optional is empty, orElse returns 'None'.",
+              "hint": "Fallback is used.",
+              "difficulty": 2
+            },
+            {
+              "id": "jv_q10_4",
+              "type": "trueFalse",
+              "questionText": "Calling Optional.of(null) returns an empty Optional without throwing an exception.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "Optional.of(null) immediately throws a NullPointerException.",
+              "hint": "Use ofNullable for nullable values.",
+              "difficulty": 2
+            },
+            {
+              "id": "jv_q10_5",
+              "type": "multipleChoice",
+              "questionText": "Which Optional method transforms the value if present?",
+              "code": null,
+              "options": [
+                "map",
+                "change",
+                "convert",
+                "apply"
+              ],
+              "correctAnswer": "map",
+              "explanation": "Optional.map applies a function to the value if present and wraps the result in a new Optional.",
+              "hint": "Standard functional transformation name.",
+              "difficulty": 2
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "java_cp4",
+        "name": "Intermediate Checkpoint",
+        "nameAr": "نقطة تفتيش المستوى المتوسط",
+        "xpReward": 30,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "jv_cp4_1",
+            "type": "multipleChoice",
+            "questionText": "Which collection guarantees unique keys mapped to values?",
+            "code": null,
+            "options": [
+              "HashMap",
+              "ArrayList",
+              "HashSet",
+              "Queue"
+            ],
+            "correctAnswer": "HashMap",
+            "explanation": "HashMap maps unique keys to values.",
+            "hint": "Key-value store.",
+            "difficulty": 2
+          },
+          {
+            "id": "jv_cp4_2",
+            "type": "trueFalse",
+            "questionText": "List<Integer> is valid in Java, while List<int> is not.",
+            "code": null,
+            "options": [
+              "True",
+              "False"
+            ],
+            "correctAnswer": "True",
+            "explanation": "Generics require reference types like Integer, not primitives like int.",
+            "hint": "Wrapper class vs primitive.",
+            "difficulty": 2
+          },
+          {
+            "id": "jv_cp4_3",
+            "type": "fillInBlank",
+            "questionText": "Safely wrap a possibly null value in Optional:",
+            "code": "Optional<String> opt = Optional.____(raw);",
+            "options": [],
+            "correctAnswer": "ofNullable",
+            "explanation": "Optional.ofNullable handles both null and non-null inputs safely.",
+            "hint": "of + Nullable.",
+            "difficulty": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "java_unit5",
+      "name": "Advanced — OOP, Interfaces & Concurrency",
+      "nameAr": "متقدم — البرمجة الكائنية، الواجهات والتزامن",
+      "description": "Design with interfaces, polymorphism, Streams, and concurrent tasks using CompletableFuture.",
+      "descriptionAr": "صمّم باستخدام الواجهات وتعدد الأشكال و Streams والمهام المتزامنة عبر CompletableFuture.",
+      "requiredCrowns": 10,
+      "lessons": [
+        {
+          "id": "java_l11",
+          "name": "Interfaces & Polymorphism",
+          "nameAr": "الواجهات وتعدد الأشكال",
+          "introduction": "Interfaces define contracts that classes implement, enabling polymorphism and loose coupling.",
+          "introductionAr": "تحدد الواجهات عقوداً تنفذها الأصناف، مما يتيح تعدد الأشكال وتقليل الترابط.",
+          "exampleCode": "interface Notifier {\n  void send(String msg);\n}\nclass EmailNotifier implements Notifier {\n  public void send(String msg) { System.out.println(\"Email: \" + msg); }\n}",
+          "keyTakeaway": "Program to interfaces so you can swap implementations without changing callers.",
+          "keyTakeawayAr": "برمج بالاعتماد على الواجهات لتتمكن من تبديل التنفيذ دون تعديل المستدعين.",
+          "xpReward": 20,
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "jv_q11_1",
+              "type": "multipleChoice",
+              "questionText": "Which keyword does a class use to adopt an interface in Java?",
+              "code": null,
+              "options": [
+                "implements",
+                "extends",
+                "inherits",
+                "uses"
+              ],
+              "correctAnswer": "implements",
+              "explanation": "A class uses 'implements' for interfaces and 'extends' for a superclass.",
+              "hint": "Not extends.",
+              "difficulty": 2
+            },
+            {
+              "id": "jv_q11_2",
+              "type": "trueFalse",
+              "questionText": "A Java class can implement multiple interfaces.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "Java supports single class inheritance but multiple interface implementation.",
+              "hint": "Comma-separated list after implements.",
+              "difficulty": 2
+            },
+            {
+              "id": "jv_q11_3",
+              "type": "fillInBlank",
+              "questionText": "Define an interface method with a default body:",
+              "code": "interface Greeter {\n  ____ void hi() { System.out.println(\"Hi\"); }\n}",
+              "options": [],
+              "correctAnswer": "default",
+              "explanation": "Java 8 introduced default methods in interfaces.",
+              "hint": "Keyword meaning standard/fallback.",
+              "difficulty": 2
+            },
+            {
+              "id": "jv_q11_4",
+              "type": "multipleChoice",
+              "questionText": "What is a functional interface in Java?",
+              "code": null,
+              "options": [
+                "An interface with exactly one abstract method",
+                "An interface with no methods",
+                "A class with static methods only",
+                "An interface that extends Object"
+              ],
+              "correctAnswer": "An interface with exactly one abstract method",
+              "explanation": "Functional interfaces can be implemented using lambda expressions.",
+              "hint": "Annotated with @FunctionalInterface.",
+              "difficulty": 2
+            },
+            {
+              "id": "jv_q11_5",
+              "type": "outputPrediction",
+              "questionText": "What does this code print?",
+              "code": "Notifier n = m -> System.out.println(\"SMS:\" + m);\nn.send(\"OK\");",
+              "options": [
+                "SMS:OK",
+                "OK",
+                "SMS:",
+                "Error"
+              ],
+              "correctAnswer": "SMS:OK",
+              "explanation": "The lambda implements Notifier.send and prints 'SMS:OK'.",
+              "hint": "Concatenates SMS: and OK.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "java_l12",
+          "name": "Streams & Lambdas",
+          "nameAr": "التدفقات Streams وتعبيرات Lambda",
+          "introduction": "The Stream API processes collections declaratively with filter, map, and collect pipelines.",
+          "introductionAr": "تعالج واجهة Stream المجموعات بأسلوب تصريحي باستخدام filter و map و collect.",
+          "exampleCode": "List<Integer> nums = List.of(1, 2, 3, 4);\nint sum = nums.stream()\n  .filter(n -> n % 2 == 0)\n  .mapToInt(Integer::intValue)\n  .sum();\nSystem.out.println(sum);",
+          "keyTakeaway": "Streams are lazy: intermediate operations run only when a terminal operation is invoked.",
+          "keyTakeawayAr": "التدفقات كسولة: لا تُنفذ العمليات الوسيطة إلا عند استدعاء عملية نهائية.",
+          "xpReward": 20,
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "jv_q12_1",
+              "type": "multipleChoice",
+              "questionText": "Which Stream operation is a terminal operation?",
+              "code": null,
+              "options": [
+                "collect",
+                "filter",
+                "map",
+                "sorted"
+              ],
+              "correctAnswer": "collect",
+              "explanation": "collect() triggers stream execution and produces a result; filter, map, and sorted are intermediate.",
+              "hint": "Produces a final result.",
+              "difficulty": 2
+            },
+            {
+              "id": "jv_q12_2",
+              "type": "outputPrediction",
+              "questionText": "What does this code print?",
+              "code": "long c = List.of(2, 5, 8).stream().filter(x -> x > 3).count();\nSystem.out.println(c);",
+              "options": [
+                "2",
+                "3",
+                "1",
+                "0"
+              ],
+              "correctAnswer": "2",
+              "explanation": "Only 5 and 8 are greater than 3, so count() returns 2.",
+              "hint": "Count elements > 3.",
+              "difficulty": 2
+            },
+            {
+              "id": "jv_q12_3",
+              "type": "fillInBlank",
+              "questionText": "Convert a list into a Stream:",
+              "code": "list.____().filter(x -> x > 0);",
+              "options": [],
+              "correctAnswer": "stream",
+              "explanation": "Collection.stream() creates a sequential Stream.",
+              "hint": "Lowercase method name.",
+              "difficulty": 2
+            },
+            {
+              "id": "jv_q12_4",
+              "type": "trueFalse",
+              "questionText": "A Java Stream can be reused after a terminal operation has been called on it.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "Streams are single-use; reusing a consumed stream throws IllegalStateException.",
+              "hint": "Create a new stream instead.",
+              "difficulty": 3
+            },
+            {
+              "id": "jv_q12_5",
+              "type": "multipleChoice",
+              "questionText": "What does String::toUpperCase represent?",
+              "code": null,
+              "options": [
+                "A method reference",
+                "A constructor call",
+                "A static import",
+                "A generic bound"
+              ],
+              "correctAnswer": "A method reference",
+              "explanation": ":: is the method reference operator, a shorthand for a lambda calling an existing method.",
+              "hint": "Uses double colon ::.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "java_l13",
+          "name": "Concurrency & CompletableFuture",
+          "nameAr": "التزامن و CompletableFuture",
+          "introduction": "CompletableFuture lets you run asynchronous tasks and compose non-blocking pipelines.",
+          "introductionAr": "يتيح لك CompletableFuture تشغيل المهام غير المتزامنة وتركيب سلاسل غير حاجبة.",
+          "exampleCode": "CompletableFuture<String> task = CompletableFuture.supplyAsync(() -> \"Ready\");\nString res = task.thenApply(String::toUpperCase).join();\nSystem.out.println(res);",
+          "keyTakeaway": "Use ExecutorService and CompletableFuture instead of manually managing raw threads.",
+          "keyTakeawayAr": "استخدم ExecutorService و CompletableFuture بدلاً من إدارة الخيوط يدوياً.",
+          "xpReward": 20,
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "jv_q13_1",
+              "type": "multipleChoice",
+              "questionText": "Which method starts an async task that returns a value?",
+              "code": null,
+              "options": [
+                "CompletableFuture.supplyAsync",
+                "CompletableFuture.runAsync",
+                "Thread.yield",
+                "Future.start"
+              ],
+              "correctAnswer": "CompletableFuture.supplyAsync",
+              "explanation": "supplyAsync takes a Supplier<T> and returns CompletableFuture<T>.",
+              "hint": "runAsync returns Void; supplyAsync supplies a value.",
+              "difficulty": 2
+            },
+            {
+              "id": "jv_q13_2",
+              "type": "fillInBlank",
+              "questionText": "Transform the result of a CompletableFuture asynchronously:",
+              "code": "future.____(s -> s.length());",
+              "options": [],
+              "correctAnswer": "thenApply",
+              "explanation": "thenApply transforms the completed value into a new value.",
+              "hint": "then + Apply.",
+              "difficulty": 3
+            },
+            {
+              "id": "jv_q13_3",
+              "type": "trueFalse",
+              "questionText": "CompletableFuture.allOf() waits for multiple futures to complete.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "allOf returns a new CompletableFuture that completes when all given futures complete.",
+              "hint": "All of them.",
+              "difficulty": 2
+            },
+            {
+              "id": "jv_q13_4",
+              "type": "multipleChoice",
+              "questionText": "Which keyword ensures only one thread executes a critical section at a time?",
+              "code": null,
+              "options": [
+                "synchronized",
+                "volatile",
+                "transient",
+                "native"
+              ],
+              "correctAnswer": "synchronized",
+              "explanation": "synchronized acquires an intrinsic lock to provide mutual exclusion.",
+              "hint": "Synchronizes thread access.",
+              "difficulty": 2
+            },
+            {
+              "id": "jv_q13_5",
+              "type": "multipleChoice",
+              "questionText": "Why is ExecutorService preferred over creating new Thread() per task?",
+              "code": null,
+              "options": [
+                "It reuses a pool of threads",
+                "It disables exceptions",
+                "It avoids garbage collection",
+                "It runs only on the main thread"
+              ],
+              "correctAnswer": "It reuses a pool of threads",
+              "explanation": "Thread pools bound resource usage and avoid thread creation overhead.",
+              "hint": "Thread pooling.",
+              "difficulty": 2
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "java_cp5",
+        "name": "Advanced Checkpoint",
+        "nameAr": "نقطة تفتيش المستوى المتقدم",
+        "xpReward": 40,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "jv_cp5_1",
+            "type": "multipleChoice",
+            "questionText": "Which keyword is used by a class to implement an interface?",
+            "code": null,
+            "options": [
+              "implements",
+              "extends",
+              "with",
+              "derives"
+            ],
+            "correctAnswer": "implements",
+            "explanation": "Java classes implement interfaces with the 'implements' keyword.",
+            "hint": "Not extends.",
+            "difficulty": 2
+          },
+          {
+            "id": "jv_cp5_2",
+            "type": "trueFalse",
+            "questionText": "Intermediate Stream operations like filter() and map() are evaluated lazily.",
+            "code": null,
+            "options": [
+              "True",
+              "False"
+            ],
+            "correctAnswer": "True",
+            "explanation": "Nothing runs until a terminal operation like collect() or count() is called.",
+            "hint": "Lazy evaluation.",
+            "difficulty": 2
+          },
+          {
+            "id": "jv_cp5_3",
+            "type": "multipleChoice",
+            "questionText": "Which CompletableFuture method runs a task that returns a result?",
+            "code": null,
+            "options": [
+              "supplyAsync",
+              "runAsync",
+              "waitAsync",
+              "execAsync"
+            ],
+            "correctAnswer": "supplyAsync",
+            "explanation": "supplyAsync accepts a Supplier and returns a CompletableFuture with its result.",
+            "hint": "Supplies a value.",
+            "difficulty": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "java_unit6",
+      "name": "Hero — Architecture, Testing & Production",
+      "nameAr": "بطل — المعمارية، الاختبارات وبيئة الإنتاج",
+      "description": "Write clean unit tests with JUnit, apply Dependency Injection, and follow production best practices.",
+      "descriptionAr": "اكتب اختبارات وحدة نظيفة باستخدام JUnit، وطبّق حقن التبعيات وأفضل ممارسات الإنتاج.",
+      "requiredCrowns": 13,
+      "lessons": [
+        {
+          "id": "java_l14",
+          "name": "Unit Testing with JUnit 5",
+          "nameAr": "اختبارات الوحدة باستخدام JUnit 5",
+          "introduction": "JUnit 5 verifies your code automatically with @Test methods and clear assertions.",
+          "introductionAr": "يتحقق JUnit 5 من شيفرتك تلقائياً عبر دوال @Test وتأكيدات واضحة.",
+          "exampleCode": "import org.junit.jupiter.api.Test;\nimport static org.junit.jupiter.api.Assertions.*;\n\nclass MathTest {\n  @Test\n  void addsNumbers() {\n    assertEquals(5, 2 + 3);\n  }\n}",
+          "keyTakeaway": "Fast, isolated unit tests catch regressions before code reaches production.",
+          "keyTakeawayAr": "تكتشف اختبارات الوحدة السريعة والمعزولة التراجعات قبل وصول الشيفرة للإنتاج.",
+          "xpReward": 20,
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "jv_q14_1",
+              "type": "multipleChoice",
+              "questionText": "Which annotation marks a test method in JUnit 5?",
+              "code": null,
+              "options": [
+                "@Test",
+                "@Check",
+                "@Verify",
+                "@Spec"
+              ],
+              "correctAnswer": "@Test",
+              "explanation": "@Test tells JUnit 5 to execute the method as a test case.",
+              "hint": "Standard JUnit annotation.",
+              "difficulty": 2
+            },
+            {
+              "id": "jv_q14_2",
+              "type": "fillInBlank",
+              "questionText": "Assert that two values are equal in JUnit 5:",
+              "code": "____(10, calculator.add(4, 6));",
+              "options": [],
+              "correctAnswer": "assertEquals",
+              "explanation": "assertEquals(expected, actual) fails the test if the two values differ.",
+              "hint": "assert + Equals.",
+              "difficulty": 2
+            },
+            {
+              "id": "jv_q14_3",
+              "type": "multipleChoice",
+              "questionText": "Which JUnit 5 assertion checks that a lambda throws a specific exception?",
+              "code": null,
+              "options": [
+                "assertThrows",
+                "assertError",
+                "expectException",
+                "assertFails"
+              ],
+              "correctAnswer": "assertThrows",
+              "explanation": "assertThrows(ExceptionType.class, () -> ...) verifies that the expected exception is thrown.",
+              "hint": "assert + Throws.",
+              "difficulty": 3
+            },
+            {
+              "id": "jv_q14_4",
+              "type": "trueFalse",
+              "questionText": "@BeforeEach runs once before every test method in the class.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "@BeforeEach resets shared fixtures before each test to keep tests isolated.",
+              "hint": "Before each test.",
+              "difficulty": 2
+            },
+            {
+              "id": "jv_q14_5",
+              "type": "multipleChoice",
+              "questionText": "Why should unit tests avoid real network or database calls?",
+              "code": null,
+              "options": [
+                "To stay fast and deterministic",
+                "Because Java forbids I/O in tests",
+                "To increase memory usage",
+                "Because JUnit cannot run HTTP"
+              ],
+              "correctAnswer": "To stay fast and deterministic",
+              "explanation": "Mocking external dependencies keeps tests fast, reliable, and independent of external state.",
+              "hint": "Fast & repeatable.",
+              "difficulty": 3
+            }
+          ]
+        },
+        {
+          "id": "java_l15",
+          "name": "SOLID & Dependency Injection",
+          "nameAr": "مبادئ SOLID وحقن التبعيات",
+          "introduction": "Constructor-based Dependency Injection decouples classes from concrete implementations, making them testable.",
+          "introductionAr": "يفصل حقن التبعيات عبر الباني الأصناف عن التنفيذات المحددة، مما يسهل اختبارها.",
+          "exampleCode": "class OrderService {\n  private final PaymentGateway gateway;\n  OrderService(PaymentGateway gateway) {\n    this.gateway = gateway;\n  }\n}",
+          "keyTakeaway": "Inject dependencies via constructors rather than creating them with 'new' inside services.",
+          "keyTakeawayAr": "احقن التبعيات عبر الباني بدلاً من إنشائها بـ new داخل الخدمات.",
+          "xpReward": 25,
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "jv_q15_1",
+              "type": "multipleChoice",
+              "questionText": "What does the 'S' in SOLID stand for?",
+              "code": null,
+              "options": [
+                "Single Responsibility Principle",
+                "Static Reference Pattern",
+                "Simple Return Policy",
+                "Strict Runtime Protection"
+              ],
+              "correctAnswer": "Single Responsibility Principle",
+              "explanation": "A class should have one reason to change.",
+              "hint": "One responsibility.",
+              "difficulty": 2
+            },
+            {
+              "id": "jv_q15_2",
+              "type": "multipleChoice",
+              "questionText": "Why is constructor injection preferred over field injection?",
+              "code": null,
+              "options": [
+                "Dependencies can be final and explicit",
+                "It uses fewer classes",
+                "It avoids interfaces",
+                "It disables null checks"
+              ],
+              "correctAnswer": "Dependencies can be final and explicit",
+              "explanation": "Constructor injection makes required dependencies obvious and allows immutable final fields.",
+              "hint": "Supports final fields.",
+              "difficulty": 3
+            },
+            {
+              "id": "jv_q15_3",
+              "type": "trueFalse",
+              "questionText": "Dependency Inversion says high-level modules should depend on abstractions, not concrete classes.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "Depending on interfaces decouples high-level business logic from low-level details.",
+              "hint": "The 'D' in SOLID.",
+              "difficulty": 2
+            },
+            {
+              "id": "jv_q15_4",
+              "type": "fillInBlank",
+              "questionText": "Make an injected dependency field immutable after construction:",
+              "code": "private ____ UserRepository repo;",
+              "options": [],
+              "correctAnswer": "final",
+              "explanation": "Declaring fields final guarantees they are assigned once in the constructor.",
+              "hint": "Immutability keyword.",
+              "difficulty": 2
+            },
+            {
+              "id": "jv_q15_5",
+              "type": "multipleChoice",
+              "questionText": "What is a Java record best suited for?",
+              "code": null,
+              "options": [
+                "Immutable data carriers (DTOs)",
+                "Mutable entity managers",
+                "Thread pools",
+                "Abstract base classes"
+              ],
+              "correctAnswer": "Immutable data carriers (DTOs)",
+              "explanation": "Records concisely declare immutable data classes with equals, hashCode, and toString.",
+              "hint": "Introduced in Java 16.",
+              "difficulty": 3
+            }
+          ]
+        },
+        {
+          "id": "java_l16",
+          "name": "Production Best Practices",
+          "nameAr": "أفضل ممارسات بيئة الإنتاج",
+          "introduction": "Production Java services use structured logging, try-with-resources for cleanup, and defensive error handling.",
+          "introductionAr": "تستخدم خدمات جافا الإنتاجية التسجيل المنظم و try-with-resources لتنظيف الموارد ومعالجة الأخطاء بأمان.",
+          "exampleCode": "try (var reader = Files.newBufferedReader(path)) {\n  return reader.readLine();\n} catch (IOException e) {\n  logger.error(\"Failed reading config\", e);\n  throw new UncheckedIOException(e);\n}",
+          "keyTakeaway": "Always close resources with try-with-resources and log errors with context, never empty catch blocks.",
+          "keyTakeawayAr": "أغلق الموارد دائماً باستخدام try-with-resources وسجل الأخطاء مع السياق دون كتل catch فارغة.",
+          "xpReward": 25,
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "jv_q16_1",
+              "type": "multipleChoice",
+              "questionText": "What does try-with-resources guarantee?",
+              "code": null,
+              "options": [
+                "AutoCloseable resources are closed automatically",
+                "Exceptions are silently ignored",
+                "Code runs in parallel",
+                "Memory is never allocated"
+              ],
+              "correctAnswer": "AutoCloseable resources are closed automatically",
+              "explanation": "Even if an exception is thrown, resources declared in try(...) are closed.",
+              "hint": "Automatic cleanup.",
+              "difficulty": 2
+            },
+            {
+              "id": "jv_q16_2",
+              "type": "trueFalse",
+              "questionText": "Swallowing an exception with an empty catch block is a good production practice.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "Empty catch blocks hide failures and make production incidents very hard to debug.",
+              "hint": "Always log or handle.",
+              "difficulty": 2
+            },
+            {
+              "id": "jv_q16_3",
+              "type": "multipleChoice",
+              "questionText": "Why prefer SLF4J/structured logging over System.out.println in production?",
+              "code": null,
+              "options": [
+                "Log levels, formatting, and routing",
+                "System.out is deprecated",
+                "SLF4J compiles faster",
+                "println cannot print strings"
+              ],
+              "correctAnswer": "Log levels, formatting, and routing",
+              "explanation": "Logging frameworks support levels (INFO/WARN/ERROR), async appenders, and structured output.",
+              "hint": "Configurable levels.",
+              "difficulty": 3
+            },
+            {
+              "id": "jv_q16_4",
+              "type": "fillInBlank",
+              "questionText": "Interface required for a class to work in try-with-resources:",
+              "code": "class Conn implements ____ {\n  public void close() {}\n}",
+              "options": [],
+              "correctAnswer": "AutoCloseable",
+              "explanation": "Any class implementing AutoCloseable can be managed by try-with-resources.",
+              "hint": "Auto + Closeable.",
+              "difficulty": 3
+            },
+            {
+              "id": "jv_q16_5",
+              "type": "multipleChoice",
+              "questionText": "What should never be logged in production?",
+              "code": null,
+              "options": [
+                "Passwords and API tokens",
+                "Request latency",
+                "HTTP status codes",
+                "Error stack traces"
+              ],
+              "correctAnswer": "Passwords and API tokens",
+              "explanation": "Logging secrets exposes credentials in log aggregators and violates security standards.",
+              "hint": "Protect secrets.",
+              "difficulty": 2
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "java_cp6",
+        "name": "Hero Checkpoint",
+        "nameAr": "نقطة تفتيش مستوى البطل",
+        "xpReward": 50,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "jv_cp6_1",
+            "type": "multipleChoice",
+            "questionText": "Which annotation marks a JUnit 5 test method?",
+            "code": null,
+            "options": [
+              "@Test",
+              "@Run",
+              "@Case",
+              "@Assert"
+            ],
+            "correctAnswer": "@Test",
+            "explanation": "@Test identifies a test method in JUnit 5.",
+            "hint": "Standard JUnit annotation.",
+            "difficulty": 2
+          },
+          {
+            "id": "jv_cp6_2",
+            "type": "trueFalse",
+            "questionText": "Constructor injection allows dependencies to be declared final.",
+            "code": null,
+            "options": [
+              "True",
+              "False"
+            ],
+            "correctAnswer": "True",
+            "explanation": "Final fields initialized in the constructor guarantee immutability and non-null wiring.",
+            "hint": "Immutable wiring.",
+            "difficulty": 3
+          },
+          {
+            "id": "jv_cp6_3",
+            "type": "multipleChoice",
+            "questionText": "Which Java construct automatically closes AutoCloseable resources?",
+            "code": null,
+            "options": [
+              "try-with-resources",
+              "switch-expression",
+              "synchronized-block",
+              "static-init"
+            ],
+            "correctAnswer": "try-with-resources",
+            "explanation": "try-with-resources calls close() automatically when exiting the block.",
+            "hint": "try (...)",
             "difficulty": 2
           }
         ]

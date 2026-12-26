@@ -6,8 +6,8 @@
   "color": "#7F52FF",
   "category": "mobile",
   "difficulty": "beginner",
-  "totalLessons": 7,
-  "totalXP": 175,
+  "totalLessons": 16,
+  "totalXP": 475,
   "skills": [
     "println",
     "val",
@@ -15,7 +15,16 @@
     "conditions",
     "loops",
     "functions",
-    "lists"
+    "lists",
+    "Collections",
+    "Generics",
+    "Null Safety",
+    "Sealed Classes",
+    "Extensions",
+    "Coroutines",
+    "Flow",
+    "runTest",
+    "Clean Architecture"
   ],
   "units": [
     {
@@ -830,6 +839,988 @@
         ],
         "xpReward": 30,
         "isCompleted": false
+      }
+    },
+    {
+      "id": "kotlin_unit4",
+      "name": "Intermediate — Collections, Generics & Null Safety",
+      "nameAr": "متوسط — المجموعات، الأنواع العامة وسلامة القيم الفارغة",
+      "description": "Master Kotlin's immutable/mutable collections, generics, and built-in null safety operators.",
+      "descriptionAr": "أتقن مجموعات كوتلن الثابتة والمتغيرة والأنواع العامة ومعاملات سلامة القيم الفارغة.",
+      "requiredCrowns": 7,
+      "lessons": [
+        {
+          "id": "kotlin_l8",
+          "name": "Collections & Functional Ops",
+          "nameAr": "المجموعات والعمليات الوظيفية",
+          "introduction": "Kotlin separates read-only collections (List, Map, Set) from mutable ones and provides rich functional operators.",
+          "introductionAr": "تفصل كوتلن المجموعات للقراءة فقط عن المتغيرة وتوفر عمليات وظيفية غنية.",
+          "exampleCode": "val scores = mapOf(\"Ali\" to 95, \"Sara\" to 98)\nval top = scores.filterValues { it >= 95 }.keys\nprintln(top)",
+          "keyTakeaway": "Default to read-only collections (listOf, mapOf) and transform them with map and filter.",
+          "keyTakeawayAr": "اعتمد المجموعات للقراءة فقط افتراضياً وحوّلها باستخدام map و filter.",
+          "xpReward": 15,
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "kt_q8_1",
+              "type": "multipleChoice",
+              "questionText": "Which function creates a read-only map in Kotlin?",
+              "code": null,
+              "options": [
+                "mapOf",
+                "mutableMapOf",
+                "hashMap",
+                "newMap"
+              ],
+              "correctAnswer": "mapOf",
+              "explanation": "mapOf() returns a read-only Map, whereas mutableMapOf() returns a MutableMap.",
+              "hint": "Read-only version.",
+              "difficulty": 2
+            },
+            {
+              "id": "kt_q8_2",
+              "type": "fillInBlank",
+              "questionText": "Create a key-value Pair using Kotlin's infix function:",
+              "code": "val pair = \"name\" ____ \"Kotlin\"",
+              "options": [],
+              "correctAnswer": "to",
+              "explanation": "The infix 'to' function creates a Pair(first, second).",
+              "hint": "Two-letter word.",
+              "difficulty": 2
+            },
+            {
+              "id": "kt_q8_3",
+              "type": "outputPrediction",
+              "questionText": "What does this code print?",
+              "code": "val nums = listOf(1, 2, 3, 4)\nprintln(nums.filter { it % 2 == 0 })",
+              "options": [
+                "[2, 4]",
+                "[1, 3]",
+                "[2]",
+                "4"
+              ],
+              "correctAnswer": "[2, 4]",
+              "explanation": "filter keeps elements matching the predicate (even numbers).",
+              "hint": "Even numbers only.",
+              "difficulty": 2
+            },
+            {
+              "id": "kt_q8_4",
+              "type": "trueFalse",
+              "questionText": "In Kotlin, List<T> is read-only while MutableList<T> allows adding and removing elements.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "Kotlin distinguishes read-only List from MutableList in the type system.",
+              "hint": "Mutable vs read-only.",
+              "difficulty": 2
+            },
+            {
+              "id": "kt_q8_5",
+              "type": "multipleChoice",
+              "questionText": "What does 'it' refer to inside a single-parameter lambda?",
+              "code": null,
+              "options": [
+                "The implicit single parameter",
+                "The enclosing class",
+                "The return value",
+                "A global variable"
+              ],
+              "correctAnswer": "The implicit single parameter",
+              "explanation": "When a lambda has one parameter, Kotlin names it 'it' by default.",
+              "hint": "Implicit parameter name.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "kotlin_l9",
+          "name": "Generics & Reified Types",
+          "nameAr": "الأنواع العامة و Reified",
+          "introduction": "Kotlin generics support variance (in/out) and inline reified type parameters to inspect types at runtime.",
+          "introductionAr": "تدعم الأنواع العامة في كوتلن التباين (in/out) ومعاملات reified لفحص الأنواع وقت التشغيل.",
+          "exampleCode": "class ResultBox<out T>(val value: T)\ninline fun <reified T> isType(x: Any): Boolean = x is T\nprintln(isType<String>(\"hi\"))",
+          "keyTakeaway": "Use 'out' for producers, 'in' for consumers, and 'inline reified' when you need runtime type checks.",
+          "keyTakeawayAr": "استخدم out للمنتجين و in للمستهلكين و inline reified عند الحاجة لفحص النوع وقت التشغيل.",
+          "xpReward": 15,
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "kt_q9_1",
+              "type": "multipleChoice",
+              "questionText": "Which modifier makes a generic type parameter covariant (producer)?",
+              "code": null,
+              "options": [
+                "out",
+                "in",
+                "var",
+                "open"
+              ],
+              "correctAnswer": "out",
+              "explanation": "'out' means T is only produced (returned), never consumed as a parameter.",
+              "hint": "Output / producer.",
+              "difficulty": 2
+            },
+            {
+              "id": "kt_q9_2",
+              "type": "fillInBlank",
+              "questionText": "Allow runtime 'is T' check in an inline generic function:",
+              "code": "inline fun <____ T> check(v: Any) = v is T",
+              "options": [],
+              "correctAnswer": "reified",
+              "explanation": "reified preserves the type argument inside an inline function.",
+              "hint": "Starts with 'reifi...'",
+              "difficulty": 3
+            },
+            {
+              "id": "kt_q9_3",
+              "type": "trueFalse",
+              "questionText": "A function must be marked 'inline' to use a 'reified' type parameter.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "Because of JVM type erasure, reified only works when the compiler inlines the call site.",
+              "hint": "Inline + reified.",
+              "difficulty": 2
+            },
+            {
+              "id": "kt_q9_4",
+              "type": "multipleChoice",
+              "questionText": "How do you declare an upper bound so T must be a Number?",
+              "code": null,
+              "options": [
+                "<T : Number>",
+                "<T extends Number>",
+                "<T -> Number>",
+                "<T is Number>"
+              ],
+              "correctAnswer": "<T : Number>",
+              "explanation": "Kotlin uses a colon ':' for type bounds.",
+              "hint": "Same symbol as inheritance.",
+              "difficulty": 2
+            },
+            {
+              "id": "kt_q9_5",
+              "type": "outputPrediction",
+              "questionText": "What does this code print?",
+              "code": "inline fun <reified T> isStr(x: Any) = x is T\nprintln(isStr<Int>(42))",
+              "options": [
+                "true",
+                "false",
+                "42",
+                "Error"
+              ],
+              "correctAnswer": "true",
+              "explanation": "42 is an Int, so isStr<Int>(42) evaluates to true.",
+              "hint": "42 is an Int.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "kotlin_l10",
+          "name": "Null Safety Mastery",
+          "nameAr": "إتقان سلامة القيم الفارغة",
+          "introduction": "Kotlin's type system distinguishes nullable (String?) from non-null (String) types, using ?., ?:, and let.",
+          "introductionAr": "يميز نظام الأنواع في كوتلن بين القابل للفراغ (String?) وغير القابل للفراغ باستخدام ?. و ?: و let.",
+          "exampleCode": "val input: String? = null\nval len = input?.length ?: 0\ninput?.let { println(it.uppercase()) }\nprintln(len)",
+          "keyTakeaway": "Use ?. and ?: for concise, crash-free null handling and avoid !! in production.",
+          "keyTakeawayAr": "استخدم ?. و ?: للتعامل الآمن مع القيم الفارغة وتجنب !! في الإنتاج.",
+          "xpReward": 20,
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "kt_q10_1",
+              "type": "multipleChoice",
+              "questionText": "What is the '?:' operator called in Kotlin?",
+              "code": null,
+              "options": [
+                "Elvis operator",
+                "Safe cast",
+                "Spread operator",
+                "Range operator"
+              ],
+              "correctAnswer": "Elvis operator",
+              "explanation": "The Elvis operator ?: returns the right-hand fallback when the left-hand expression is null.",
+              "hint": "Named after a famous singer's hair.",
+              "difficulty": 2
+            },
+            {
+              "id": "kt_q10_2",
+              "type": "outputPrediction",
+              "questionText": "What does this code print?",
+              "code": "val name: String? = null\nprintln(name?.length ?: -1)",
+              "options": [
+                "-1",
+                "null",
+                "0",
+                "Error"
+              ],
+              "correctAnswer": "-1",
+              "explanation": "name?.length is null, so the Elvis operator returns -1.",
+              "hint": "Fallback value.",
+              "difficulty": 2
+            },
+            {
+              "id": "kt_q10_3",
+              "type": "fillInBlank",
+              "questionText": "Safely access length on a nullable String:",
+              "code": "val n: Int? = text____length",
+              "options": [],
+              "correctAnswer": "?.",
+              "explanation": "The safe-call operator ?. returns null if the receiver is null.",
+              "hint": "Question mark + dot.",
+              "difficulty": 2
+            },
+            {
+              "id": "kt_q10_4",
+              "type": "trueFalse",
+              "questionText": "Using the '!!' operator throws a NullPointerException if the value is null.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "!! is the not-null assertion operator and crashes with NPE if the value is null.",
+              "hint": "Avoid !! when possible.",
+              "difficulty": 2
+            },
+            {
+              "id": "kt_q10_5",
+              "type": "multipleChoice",
+              "questionText": "Which scope function is commonly paired with ?. to run a block only when non-null?",
+              "code": null,
+              "options": [
+                "let",
+                "repeat",
+                "lazy",
+                "suspend"
+              ],
+              "correctAnswer": "let",
+              "explanation": "obj?.let { ... } executes the lambda only if obj is not null.",
+              "hint": "3-letter scope function.",
+              "difficulty": 2
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "kotlin_cp4",
+        "name": "Intermediate Checkpoint",
+        "nameAr": "نقطة تفتيش المستوى المتوسط",
+        "xpReward": 30,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "kt_cp4_1",
+            "type": "multipleChoice",
+            "questionText": "Which operator provides a default value when an expression is null?",
+            "code": null,
+            "options": [
+              "?:",
+              "?.",
+              "!!",
+              "::"
+            ],
+            "correctAnswer": "?:",
+            "explanation": "The Elvis operator ?: evaluates to the fallback if the left side is null.",
+            "hint": "Elvis operator.",
+            "difficulty": 2
+          },
+          {
+            "id": "kt_cp4_2",
+            "type": "trueFalse",
+            "questionText": "listOf(1, 2, 3) returns a MutableList in Kotlin.",
+            "code": null,
+            "options": [
+              "True",
+              "False"
+            ],
+            "correctAnswer": "False",
+            "explanation": "listOf returns a read-only List; use mutableListOf for a mutable one.",
+            "hint": "Read-only by default.",
+            "difficulty": 2
+          },
+          {
+            "id": "kt_cp4_3",
+            "type": "fillInBlank",
+            "questionText": "Declare a covariant generic parameter T:",
+            "code": "interface Producer<____ T> { fun get(): T }",
+            "options": [],
+            "correctAnswer": "out",
+            "explanation": "out marks a type parameter as covariant (producer).",
+            "hint": "Producer = out.",
+            "difficulty": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "kotlin_unit5",
+      "name": "Advanced — OOP, Sealed Classes & Coroutines",
+      "nameAr": "متقدم — البرمجة الكائنية، الأصناف المغلقة والروتينات المتزامنة",
+      "description": "Model state with data & sealed classes, interfaces, and structured concurrency with Coroutines.",
+      "descriptionAr": "مثّل الحالة باستخدام data و sealed classes والواجهات والتزامن المنظم عبر Coroutines.",
+      "requiredCrowns": 10,
+      "lessons": [
+        {
+          "id": "kotlin_l11",
+          "name": "Data & Sealed Classes",
+          "nameAr": "أصناف البيانات والأصناف المغلقة",
+          "introduction": "Data classes auto-generate equals/hashCode/copy, while sealed classes represent restricted state hierarchies.",
+          "introductionAr": "تولّد أصناف data دوال equals/hashCode/copy تلقائياً، وتمثل أصناف sealed تسلسلات حالة مقيدة.",
+          "exampleCode": "sealed interface UiState\ndata object Loading : UiState\ndata class Success(val data: String) : UiState\ndata class Error(val msg: String) : UiState",
+          "keyTakeaway": "Combine sealed hierarchies with exhaustive 'when' expressions so the compiler catches missing states.",
+          "keyTakeawayAr": "ادمج الأصناف المغلقة مع تعبيرات when الشاملة ليكتشف المترجم الحالات المفقودة.",
+          "xpReward": 20,
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "kt_q11_1",
+              "type": "multipleChoice",
+              "questionText": "Which method is automatically generated for a Kotlin data class?",
+              "code": null,
+              "options": [
+                "copy()",
+                "serialize()",
+                "freeze()",
+                "cloneDeep()"
+              ],
+              "correctAnswer": "copy()",
+              "explanation": "Data classes auto-generate equals, hashCode, toString, componentN, and copy().",
+              "hint": "Used to clone with modified properties.",
+              "difficulty": 2
+            },
+            {
+              "id": "kt_q11_2",
+              "type": "trueFalse",
+              "questionText": "A 'when' expression over a sealed class can be exhaustive without an 'else' branch.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "The compiler knows all direct subclasses of a sealed hierarchy at compile time.",
+              "hint": "Closed hierarchy.",
+              "difficulty": 2
+            },
+            {
+              "id": "kt_q11_3",
+              "type": "fillInBlank",
+              "questionText": "Declare a restricted class hierarchy for UI states:",
+              "code": "____ class Result",
+              "options": [],
+              "correctAnswer": "sealed",
+              "explanation": "sealed restricts inheritance to the same package/module.",
+              "hint": "Closed/locked hierarchy.",
+              "difficulty": 2
+            },
+            {
+              "id": "kt_q11_4",
+              "type": "outputPrediction",
+              "questionText": "What does this code print?",
+              "code": "data class User(val name: String, val age: Int)\nval u = User(\"Ali\", 20).copy(age = 21)\nprintln(u.age)",
+              "options": [
+                "21",
+                "20",
+                "User",
+                "Error"
+              ],
+              "correctAnswer": "21",
+              "explanation": "copy(age = 21) creates a new User with age updated to 21.",
+              "hint": "copy updates specified fields.",
+              "difficulty": 2
+            },
+            {
+              "id": "kt_q11_5",
+              "type": "multipleChoice",
+              "questionText": "Can a Kotlin interface contain properties and default method implementations?",
+              "code": null,
+              "options": [
+                "Yes, both",
+                "No, neither",
+                "Only methods",
+                "Only properties"
+              ],
+              "correctAnswer": "Yes, both",
+              "explanation": "Kotlin interfaces can declare abstract properties and methods with default bodies.",
+              "hint": "Very flexible.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "kotlin_l12",
+          "name": "Extension Functions & Scope Functions",
+          "nameAr": "دوال التوسيع ودوال النطاق",
+          "introduction": "Extension functions add new behavior to existing classes without inheritance, and scope functions streamline object configuration.",
+          "introductionAr": "تضيف دوال التوسيع سلوكاً جديداً لأصناف موجودة دون وراثة، وتبسط دوال النطاق تهيئة الكائنات.",
+          "exampleCode": "fun String.isEmail(): Boolean = contains(\"@\")\nval sb = StringBuilder().apply {\n  append(\"Hello \")\n  append(\"Kotlin\")\n}",
+          "keyTakeaway": "Use extension functions for clean utilities and 'apply' for configuring objects.",
+          "keyTakeawayAr": "استخدم دوال التوسيع للأدوات النظيفة و apply لتهيئة الكائنات.",
+          "xpReward": 20,
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "kt_q12_1",
+              "type": "multipleChoice",
+              "questionText": "Which scope function configures an object using 'this' and returns the object itself?",
+              "code": null,
+              "options": [
+                "apply",
+                "let",
+                "run",
+                "with"
+              ],
+              "correctAnswer": "apply",
+              "explanation": "apply uses 'this' as the receiver and returns the receiver object.",
+              "hint": "Great for builders/initialization.",
+              "difficulty": 2
+            },
+            {
+              "id": "kt_q12_2",
+              "type": "fillInBlank",
+              "questionText": "Define an extension function on Int:",
+              "code": "fun ____.double(): Int = this * 2",
+              "options": [],
+              "correctAnswer": "Int",
+              "explanation": "The receiver type precedes the dot in an extension function.",
+              "hint": "The type being extended.",
+              "difficulty": 2
+            },
+            {
+              "id": "kt_q12_3",
+              "type": "outputPrediction",
+              "questionText": "What does this code print?",
+              "code": "fun Int.triple() = this * 3\nprintln(4.triple())",
+              "options": [
+                "12",
+                "7",
+                "4",
+                "Error"
+              ],
+              "correctAnswer": "12",
+              "explanation": "4.triple() multiplies 4 by 3, returning 12.",
+              "hint": "4 * 3.",
+              "difficulty": 2
+            },
+            {
+              "id": "kt_q12_4",
+              "type": "trueFalse",
+              "questionText": "Extension functions modify the bytecode of the original class.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "Extension functions are resolved statically and compiled as static utility methods.",
+              "hint": "Static dispatch.",
+              "difficulty": 3
+            },
+            {
+              "id": "kt_q12_5",
+              "type": "multipleChoice",
+              "questionText": "Which scope function is ideal for side effects like logging while returning the object?",
+              "code": null,
+              "options": [
+                "also",
+                "let",
+                "run",
+                "with"
+              ],
+              "correctAnswer": "also",
+              "explanation": "also passes the object as 'it' and returns the original object.",
+              "hint": "'and also do this'.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "kotlin_l13",
+          "name": "Coroutines & Structured Concurrency",
+          "nameAr": "الروتينات المتزامنة والتزامن المنظم",
+          "introduction": "Coroutines write asynchronous code sequentially using suspend functions, launch, async, and Dispatchers.",
+          "introductionAr": "تكتب الروتينات المتزامنة الشيفرة غير المتزامنة بتسلسل باستخدام suspend و launch و async و Dispatchers.",
+          "exampleCode": "suspend fun fetchUser(): String = withContext(Dispatchers.IO) {\n  \"User#1\"\n}\n// Inside coroutineScope:\nval deferred = async { fetchUser() }\nprintln(deferred.await())",
+          "keyTakeaway": "Always run coroutines inside a structured CoroutineScope instead of GlobalScope.",
+          "keyTakeawayAr": "شغّل الروتينات دائماً داخل CoroutineScope منظم بدلاً من GlobalScope.",
+          "xpReward": 20,
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "kt_q13_1",
+              "type": "multipleChoice",
+              "questionText": "Which keyword marks a function that can pause and resume without blocking a thread?",
+              "code": null,
+              "options": [
+                "suspend",
+                "async",
+                "yield",
+                "defer"
+              ],
+              "correctAnswer": "suspend",
+              "explanation": "suspend functions can be paused and resumed by the coroutine machinery.",
+              "hint": "Suspension.",
+              "difficulty": 2
+            },
+            {
+              "id": "kt_q13_2",
+              "type": "multipleChoice",
+              "questionText": "Which coroutine builder returns a Deferred<T> value you can await?",
+              "code": null,
+              "options": [
+                "async",
+                "launch",
+                "run",
+                "start"
+              ],
+              "correctAnswer": "async",
+              "explanation": "async returns Deferred<T>; launch returns a Job with no result.",
+              "hint": "Paired with await().",
+              "difficulty": 2
+            },
+            {
+              "id": "kt_q13_3",
+              "type": "fillInBlank",
+              "questionText": "Switch to the I/O dispatcher inside a suspend function:",
+              "code": "withContext(Dispatchers.____) { readFile() }",
+              "options": [],
+              "correctAnswer": "IO",
+              "explanation": "Dispatchers.IO is optimized for blocking disk and network I/O.",
+              "hint": "Two uppercase letters.",
+              "difficulty": 2
+            },
+            {
+              "id": "kt_q13_4",
+              "type": "trueFalse",
+              "questionText": "GlobalScope is recommended for most application coroutines.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "GlobalScope breaks structured concurrency and can leak work; use lifecycle/viewModel/coroutineScope.",
+              "hint": "Avoid GlobalScope.",
+              "difficulty": 2
+            },
+            {
+              "id": "kt_q13_5",
+              "type": "multipleChoice",
+              "questionText": "What does Flow<T> represent in Kotlin coroutines?",
+              "code": null,
+              "options": [
+                "A cold asynchronous stream of values",
+                "A single blocking thread",
+                "A mutable list",
+                "A UI layout"
+              ],
+              "correctAnswer": "A cold asynchronous stream of values",
+              "explanation": "Flow emits multiple values asynchronously over time and starts when collected.",
+              "hint": "Reactive stream.",
+              "difficulty": 3
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "kotlin_cp5",
+        "name": "Advanced Checkpoint",
+        "nameAr": "نقطة تفتيش المستوى المتقدم",
+        "xpReward": 40,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "kt_cp5_1",
+            "type": "multipleChoice",
+            "questionText": "Which class modifier enables exhaustive 'when' checks over a closed set of subtypes?",
+            "code": null,
+            "options": [
+              "sealed",
+              "open",
+              "inner",
+              "companion"
+            ],
+            "correctAnswer": "sealed",
+            "explanation": "sealed restricts subclasses so the compiler can verify all branches.",
+            "hint": "Closed hierarchy.",
+            "difficulty": 2
+          },
+          {
+            "id": "kt_cp5_2",
+            "type": "multipleChoice",
+            "questionText": "Which keyword marks a coroutine-capable function in Kotlin?",
+            "code": null,
+            "options": [
+              "suspend",
+              "await",
+              "coroutine",
+              "thread"
+            ],
+            "correctAnswer": "suspend",
+            "explanation": "suspend functions can call other suspend functions without blocking threads.",
+            "hint": "Pauses execution.",
+            "difficulty": 2
+          },
+          {
+            "id": "kt_cp5_3",
+            "type": "trueFalse",
+            "questionText": "The 'apply' scope function returns the receiver object itself.",
+            "code": null,
+            "options": [
+              "True",
+              "False"
+            ],
+            "correctAnswer": "True",
+            "explanation": "apply configures the receiver with 'this' and returns it.",
+            "hint": "Receiver returned.",
+            "difficulty": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "kotlin_unit6",
+      "name": "Hero — Architecture, Testing & Production",
+      "nameAr": "بطل — المعمارية، الاختبارات وبيئة الإنتاج",
+      "description": "Test coroutines and business logic, structure clean architectures, and ship reliable Kotlin apps.",
+      "descriptionAr": "اختبر الروتينات ومنطق الأعمال، وابنِ معماريات نظيفة، وأطلق تطبيقات كوتلن موثوقة.",
+      "requiredCrowns": 13,
+      "lessons": [
+        {
+          "id": "kotlin_l14",
+          "name": "Testing Kotlin & Coroutines",
+          "nameAr": "اختبار كوتلن والروتينات المتزامنة",
+          "introduction": "Use kotlin.test or JUnit with runTest to test suspend functions deterministically without real delays.",
+          "introductionAr": "استخدم kotlin.test أو JUnit مع runTest لاختبار دوال suspend بحتمية دون تأخير حقيقي.",
+          "exampleCode": "@Test\nfun loadsProfile() = runTest {\n  val repo = FakeUserRepo()\n  val user = repo.getUser(1)\n  assertEquals(\"Ali\", user.name)\n}",
+          "keyTakeaway": "Use runTest and fakes/mocks to keep coroutine tests instant and deterministic.",
+          "keyTakeawayAr": "استخدم runTest والكائنات الوهمية لتبقى اختبارات الروتينات فورية وحتمية.",
+          "xpReward": 20,
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "kt_q14_1",
+              "type": "multipleChoice",
+              "questionText": "Which builder from kotlinx-coroutines-test runs suspend tests with virtual time?",
+              "code": null,
+              "options": [
+                "runTest",
+                "runBlockingIO",
+                "launchTest",
+                "asyncTest"
+              ],
+              "correctAnswer": "runTest",
+              "explanation": "runTest skips delay() calls automatically using a virtual clock.",
+              "hint": "run + Test.",
+              "difficulty": 2
+            },
+            {
+              "id": "kt_q14_2",
+              "type": "fillInBlank",
+              "questionText": "Assert equality in a Kotlin unit test:",
+              "code": "____(\"Ali\", user.name)",
+              "options": [],
+              "correctAnswer": "assertEquals",
+              "explanation": "assertEquals(expected, actual) checks that both values match.",
+              "hint": "Standard assertion.",
+              "difficulty": 2
+            },
+            {
+              "id": "kt_q14_3",
+              "type": "trueFalse",
+              "questionText": "runTest automatically skips coroutine delay() calls so tests finish immediately.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "TestCoroutineScheduler advances virtual time past delays.",
+              "hint": "Virtual time.",
+              "difficulty": 3
+            },
+            {
+              "id": "kt_q14_4",
+              "type": "multipleChoice",
+              "questionText": "What is a Fake in unit testing?",
+              "code": null,
+              "options": [
+                "A lightweight working implementation for tests",
+                "A broken production database",
+                "A compiler warning",
+                "An unhandled exception"
+              ],
+              "correctAnswer": "A lightweight working implementation for tests",
+              "explanation": "Fakes (e.g., an in-memory repository) behave like real dependencies without I/O.",
+              "hint": "In-memory implementation.",
+              "difficulty": 2
+            },
+            {
+              "id": "kt_q14_5",
+              "type": "multipleChoice",
+              "questionText": "Why inject CoroutineDispatcher into classes instead of hardcoding Dispatchers.IO?",
+              "code": null,
+              "options": [
+                "So tests can supply a TestDispatcher",
+                "Because Dispatchers.IO is deprecated",
+                "To make code slower",
+                "To avoid interfaces"
+              ],
+              "correctAnswer": "So tests can supply a TestDispatcher",
+              "explanation": "Injecting dispatchers lets unit tests control coroutine execution deterministically.",
+              "hint": "Testability.",
+              "difficulty": 3
+            }
+          ]
+        },
+        {
+          "id": "kotlin_l15",
+          "name": "Clean Architecture & DI",
+          "nameAr": "المعمارية النظيفة وحقن التبعيات",
+          "introduction": "Separate domain logic from frameworks using interfaces, immutable models, and constructor injection.",
+          "introductionAr": "افصل منطق النطاق عن أطر العمل باستخدام الواجهات والنماذج الثابتة وحقن الباني.",
+          "exampleCode": "interface UserRepository {\n  suspend fun findById(id: Int): User?\n}\nclass GetUserUseCase(private val repo: UserRepository) {\n  suspend operator fun invoke(id: Int) = repo.findById(id)\n}",
+          "keyTakeaway": "Keep domain classes free of framework imports and inject dependencies through constructors.",
+          "keyTakeawayAr": "أبقِ أصناف النطاق خالية من استيرادات الأطر واحقن التبعيات عبر الباني.",
+          "xpReward": 25,
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "kt_q15_1",
+              "type": "multipleChoice",
+              "questionText": "What does 'operator fun invoke' allow on a UseCase class?",
+              "code": null,
+              "options": [
+                "Calling the instance like a function: useCase(1)",
+                "Overriding constructors",
+                "Running on a background thread",
+                "Serializing to JSON"
+              ],
+              "correctAnswer": "Calling the instance like a function: useCase(1)",
+              "explanation": "The invoke operator lets objects be called with function-call syntax.",
+              "hint": "Callable object.",
+              "difficulty": 3
+            },
+            {
+              "id": "kt_q15_2",
+              "type": "trueFalse",
+              "questionText": "In Clean Architecture, the domain layer should depend on the database framework.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "Dependencies point inward: data/UI layers depend on domain interfaces, not vice versa.",
+              "hint": "Dependency Rule.",
+              "difficulty": 2
+            },
+            {
+              "id": "kt_q15_3",
+              "type": "fillInBlank",
+              "questionText": "Declare an immutable constructor-injected property:",
+              "code": "class Service(private ____ repo: Repo)",
+              "options": [],
+              "correctAnswer": "val",
+              "explanation": "val creates a read-only property initialized by the constructor.",
+              "hint": "Read-only keyword.",
+              "difficulty": 2
+            },
+            {
+              "id": "kt_q15_4",
+              "type": "multipleChoice",
+              "questionText": "Why prefer immutable data classes for UI state?",
+              "code": null,
+              "options": [
+                "Prevents accidental shared-state mutations",
+                "Uses more CPU",
+                "Disables coroutines",
+                "Removes type checking"
+              ],
+              "correctAnswer": "Prevents accidental shared-state mutations",
+              "explanation": "Immutable state makes UI updates predictable and thread-safe.",
+              "hint": "Predictable state.",
+              "difficulty": 2
+            },
+            {
+              "id": "kt_q15_5",
+              "type": "multipleChoice",
+              "questionText": "Which Kotlin feature lets you model a repository result as Success or Failure cleanly?",
+              "code": null,
+              "options": [
+                "Result<T> or sealed class",
+                "vararg",
+                "lateinit",
+                "companion object"
+              ],
+              "correctAnswer": "Result<T> or sealed class",
+              "explanation": "Kotlin's Result<T> or a custom sealed hierarchy explicitly represents success and failure.",
+              "hint": "Explicit error modeling.",
+              "difficulty": 3
+            }
+          ]
+        },
+        {
+          "id": "kotlin_l16",
+          "name": "Production Best Practices",
+          "nameAr": "أفضل ممارسات بيئة الإنتاج",
+          "introduction": "Handle cancellation properly, use 'use' for Closeables, and avoid catching CancellationException blindly.",
+          "introductionAr": "تعامل مع الإلغاء بشكل صحيح، واستخدم use لإغلاق الموارد، وتجنب ابتلاع CancellationException.",
+          "exampleCode": "File(\"config.txt\").bufferedReader().use { reader ->\n  println(reader.readLine())\n}",
+          "keyTakeaway": "Use '.use { }' for automatic resource cleanup and always rethrow CancellationException in coroutines.",
+          "keyTakeawayAr": "استخدم use لإغلاق الموارد تلقائياً وأعد رمي CancellationException دائماً في الروتينات.",
+          "xpReward": 25,
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "kt_q16_1",
+              "type": "multipleChoice",
+              "questionText": "Which Kotlin stdlib function automatically closes a Closeable resource?",
+              "code": null,
+              "options": [
+                "use",
+                "closeWith",
+                "dispose",
+                "auto"
+              ],
+              "correctAnswer": "use",
+              "explanation": "The 'use' extension function is Kotlin's equivalent of Java's try-with-resources.",
+              "hint": "3-letter function.",
+              "difficulty": 2
+            },
+            {
+              "id": "kt_q16_2",
+              "type": "trueFalse",
+              "questionText": "Swallowing CancellationException inside a coroutine breaks structured cancellation.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "Coroutines rely on CancellationException to propagate cancellation; always rethrow it.",
+              "hint": "Structured cancellation.",
+              "difficulty": 3
+            },
+            {
+              "id": "kt_q16_3",
+              "type": "multipleChoice",
+              "questionText": "Why should you avoid 'lateinit var' when a nullable or constructor-injected val works?",
+              "code": null,
+              "options": [
+                "lateinit can throw UninitializedPropertyAccessException",
+                "lateinit is slower than reflection",
+                "lateinit only works on Int",
+                "lateinit is deprecated"
+              ],
+              "correctAnswer": "lateinit can throw UninitializedPropertyAccessException",
+              "explanation": "Constructor injection and non-null vals guarantee initialization at compile time.",
+              "hint": "Runtime crash risk.",
+              "difficulty": 3
+            },
+            {
+              "id": "kt_q16_4",
+              "type": "fillInBlank",
+              "questionText": "Automatically close a reader after reading:",
+              "code": "reader.____ { it.readText() }",
+              "options": [],
+              "correctAnswer": "use",
+              "explanation": "use closes the resource even if an exception occurs.",
+              "hint": "3-letter stdlib function.",
+              "difficulty": 2
+            },
+            {
+              "id": "kt_q16_5",
+              "type": "multipleChoice",
+              "questionText": "Which tool enforces consistent Kotlin formatting and static checks in CI?",
+              "code": null,
+              "options": [
+                "ktlint / detekt",
+                "gcc",
+                "npm audit",
+                "valgrind"
+              ],
+              "correctAnswer": "ktlint / detekt",
+              "explanation": "ktlint checks formatting and detekt performs static code analysis for Kotlin.",
+              "hint": "Kotlin linters.",
+              "difficulty": 2
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "kotlin_cp6",
+        "name": "Hero Checkpoint",
+        "nameAr": "نقطة تفتيش مستوى البطل",
+        "xpReward": 50,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "kt_cp6_1",
+            "type": "multipleChoice",
+            "questionText": "Which test builder runs suspend functions with virtual time?",
+            "code": null,
+            "options": [
+              "runTest",
+              "runMain",
+              "testAsync",
+              "launchNow"
+            ],
+            "correctAnswer": "runTest",
+            "explanation": "runTest from kotlinx-coroutines-test handles virtual time and structured testing.",
+            "hint": "run + Test.",
+            "difficulty": 2
+          },
+          {
+            "id": "kt_cp6_2",
+            "type": "multipleChoice",
+            "questionText": "Which function automatically closes a Closeable resource in Kotlin?",
+            "code": null,
+            "options": [
+              "use",
+              "apply",
+              "with",
+              "also"
+            ],
+            "correctAnswer": "use",
+            "explanation": "use closes the resource when the lambda finishes or throws.",
+            "hint": "Equivalent of try-with-resources.",
+            "difficulty": 2
+          },
+          {
+            "id": "kt_cp6_3",
+            "type": "trueFalse",
+            "questionText": "You should rethrow CancellationException if you catch Exception inside a coroutine.",
+            "code": null,
+            "options": [
+              "True",
+              "False"
+            ],
+            "correctAnswer": "True",
+            "explanation": "Rethrowing CancellationException preserves cooperative cancellation.",
+            "hint": "Cooperative cancellation.",
+            "difficulty": 3
+          }
+        ]
       }
     }
   ]

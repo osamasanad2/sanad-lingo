@@ -6,16 +6,36 @@
   "color": "#F7DF1E",
   "category": "web",
   "difficulty": "beginner",
-  "totalLessons": 7,
-  "totalXP": 160,
-  "skills": ["console.log", "variables", "functions", "DOM", "events", "arrays", "objects"],
+  "totalLessons": 16,
+  "totalXP": 460,
+  "skills": [
+    "console.log",
+    "variables",
+    "functions",
+    "DOM",
+    "events",
+    "arrays",
+    "objects",
+    "array methods",
+    "destructuring",
+    "spread/rest",
+    "Map & Set",
+    "optional chaining",
+    "closures",
+    "classes",
+    "ES modules",
+    "promises",
+    "async/await",
+    "event loop",
+    "testing",
+    "performance"
+  ],
   "units": [
     {
       "id": "js_unit1",
       "name": "Basics",
       "nameAr": "أساسيات JavaScript",
       "descriptionAr": "ابدأ بالمخرجات والمتغيرات وأنواع القيم في JavaScript.",
-
       "description": "JavaScript fundamentals - output, variables, and data types",
       "requiredCrowns": 0,
       "lessons": [
@@ -28,7 +48,6 @@
           "exampleCode": "console.log(\"Hello, learner!\");",
           "keyTakeaway": "console.log() displays a value in the developer console.",
           "keyTakeawayAr": "تعرض console.log() قيمة في وحدة تحكم المطور.",
-
           "xpReward": 10,
           "isCompleted": false,
           "crownsEarned": 0,
@@ -38,7 +57,12 @@
               "type": "multipleChoice",
               "questionText": "How do you print text to the console in JavaScript?",
               "code": null,
-              "options": ["console.log(\"Hello\")", "print(\"Hello\")", "echo \"Hello\"", "System.out.println(\"Hello\")"],
+              "options": [
+                "console.log(\"Hello\")",
+                "print(\"Hello\")",
+                "echo \"Hello\"",
+                "System.out.println(\"Hello\")"
+              ],
               "correctAnswer": "console.log(\"Hello\")",
               "explanation": "JavaScript uses console.log() to output text to the browser console.",
               "hint": "Think about the browser developer console.",
@@ -60,7 +84,10 @@
               "type": "trueFalse",
               "questionText": "JavaScript statements must end with a semicolon (;).",
               "code": null,
-              "options": ["True", "False"],
+              "options": [
+                "True",
+                "False"
+              ],
               "correctAnswer": "False",
               "explanation": "Semicolons are optional in JavaScript due to Automatic Semicolon Insertion (ASI), but they are recommended.",
               "hint": "JavaScript has a feature called ASI.",
@@ -71,7 +98,12 @@
               "type": "outputPrediction",
               "questionText": "What is the output of this code?",
               "code": "console.log(\"Hello\");\nconsole.log(\"World\");",
-              "options": ["Hello World", "Hello\\nWorld", "HelloWorld", "Error"],
+              "options": [
+                "Hello World",
+                "Hello\\nWorld",
+                "HelloWorld",
+                "Error"
+              ],
               "correctAnswer": "Hello\\nWorld",
               "explanation": "Each console.log() outputs on a new line.",
               "hint": "Each log call prints on its own line.",
@@ -82,7 +114,12 @@
               "type": "multipleChoice",
               "questionText": "Which symbol is used for single-line comments in JavaScript?",
               "code": null,
-              "options": ["//", "#", "/* */", "--"],
+              "options": [
+                "//",
+                "#",
+                "/* */",
+                "--"
+              ],
               "correctAnswer": "//",
               "explanation": "JavaScript uses // for single-line comments and /* */ for multi-line comments.",
               "hint": "It uses two forward slashes.",
@@ -99,7 +136,6 @@
           "exampleCode": "const learner = \"Mina\";\nlet lessons = 1;\nlessons += 1;",
           "keyTakeaway": "const prevents reassignment of the binding; it does not deeply freeze an object.",
           "keyTakeawayAr": "تمنع const إعادة إسناد المتغير، لكنها لا تجعل الكائنات غير قابلة للتغيير بعمق.",
-
           "xpReward": 10,
           "isCompleted": false,
           "crownsEarned": 0,
@@ -109,7 +145,12 @@
               "type": "multipleChoice",
               "questionText": "Which keyword is the recommended way to declare a variable in modern JavaScript?",
               "code": null,
-              "options": ["let", "var", "dim", "define"],
+              "options": [
+                "let",
+                "var",
+                "dim",
+                "define"
+              ],
               "correctAnswer": "let",
               "explanation": "In modern JavaScript (ES6+), 'let' is used for variables that can be reassigned, and 'const' for constants.",
               "hint": "It was introduced in ES6.",
@@ -120,7 +161,12 @@
               "type": "outputPrediction",
               "questionText": "What is the output?",
               "code": "let x = 10;\nlet y = 5;\nconsole.log(x + y);",
-              "options": ["15", "105", "50", "Error"],
+              "options": [
+                "15",
+                "105",
+                "50",
+                "Error"
+              ],
               "correctAnswer": "15",
               "explanation": "The + operator adds the two numbers: 10 + 5 = 15.",
               "hint": "Both are numbers, so + performs addition.",
@@ -142,7 +188,10 @@
               "type": "trueFalse",
               "questionText": "A variable declared with 'const' can be reassigned later.",
               "code": null,
-              "options": ["True", "False"],
+              "options": [
+                "True",
+                "False"
+              ],
               "correctAnswer": "False",
               "explanation": "Variables declared with 'const' cannot be reassigned after initialization.",
               "hint": "const means constant - it doesn't change.",
@@ -153,7 +202,12 @@
               "type": "outputPrediction",
               "questionText": "What is the output?",
               "code": "let name = \"Alice\";\nconsole.log(\"Hello, \" + name);",
-              "options": ["Hello, Alice", "Hello, name", "Hello, + name", "Error"],
+              "options": [
+                "Hello, Alice",
+                "Hello, name",
+                "Hello, + name",
+                "Error"
+              ],
               "correctAnswer": "Hello, Alice",
               "explanation": "The + operator concatenates strings. It joins 'Hello, ' with the value of name.",
               "hint": "+ joins strings together.",
@@ -170,7 +224,6 @@
           "exampleCode": "const name = \"Rana\";\nconst active = true;\nconsole.log(typeof name);",
           "keyTakeaway": "typeof reports a value category, though null is a historical special case.",
           "keyTakeawayAr": "تعرض typeof فئة القيمة، مع ملاحظة أن null حالة خاصة تاريخية.",
-
           "xpReward": 10,
           "isCompleted": false,
           "crownsEarned": 0,
@@ -180,7 +233,12 @@
               "type": "multipleChoice",
               "questionText": "What is the type of the value 42 in JavaScript?",
               "code": null,
-              "options": ["number", "int", "integer", "float"],
+              "options": [
+                "number",
+                "int",
+                "integer",
+                "float"
+              ],
               "correctAnswer": "number",
               "explanation": "JavaScript has a single 'number' type for all numeric values (no separate int/float).",
               "hint": "JavaScript doesn't distinguish between integers and floats.",
@@ -191,7 +249,12 @@
               "type": "outputPrediction",
               "questionText": "What is the output?",
               "code": "console.log(typeof \"Hello\");",
-              "options": ["string", "String", "text", "char"],
+              "options": [
+                "string",
+                "String",
+                "text",
+                "char"
+              ],
               "correctAnswer": "string",
               "explanation": "The typeof operator returns 'string' for text values (lowercase).",
               "hint": "typeof returns the type name in lowercase.",
@@ -202,7 +265,10 @@
               "type": "trueFalse",
               "questionText": "In JavaScript, null and undefined are the same thing.",
               "code": null,
-              "options": ["True", "False"],
+              "options": [
+                "True",
+                "False"
+              ],
               "correctAnswer": "False",
               "explanation": "null means 'intentionally empty', while undefined means 'not yet assigned'. They are different.",
               "hint": "They have different meanings.",
@@ -213,7 +279,12 @@
               "type": "outputPrediction",
               "questionText": "What is the output?",
               "code": "console.log(typeof true);",
-              "options": ["boolean", "bool", "true", "Boolean"],
+              "options": [
+                "boolean",
+                "bool",
+                "true",
+                "Boolean"
+              ],
               "correctAnswer": "boolean",
               "explanation": "The typeof operator returns 'boolean' for true/false values.",
               "hint": "It's the full word, not abbreviated.",
@@ -224,7 +295,12 @@
               "type": "multipleChoice",
               "questionText": "Which value is NOT a primitive type in JavaScript?",
               "code": null,
-              "options": ["array", "string", "number", "boolean"],
+              "options": [
+                "array",
+                "string",
+                "number",
+                "boolean"
+              ],
               "correctAnswer": "array",
               "explanation": "Arrays are objects in JavaScript. The primitive types are: string, number, boolean, null, undefined, symbol, bigint.",
               "hint": "It's a collection type.",
@@ -244,7 +320,12 @@
             "type": "outputPrediction",
             "questionText": "What is the output?",
             "code": "let a = \"5\";\nlet b = 3;\nconsole.log(a + b);",
-            "options": ["53", "8", "Error", "undefined"],
+            "options": [
+              "53",
+              "8",
+              "Error",
+              "undefined"
+            ],
             "correctAnswer": "53",
             "explanation": "When you use + with a string and a number, JavaScript converts the number to a string and concatenates them.",
             "hint": "One is a string and one is a number.",
@@ -266,7 +347,12 @@
             "type": "multipleChoice",
             "questionText": "What does NaN stand for?",
             "code": null,
-            "options": ["Not a Number", "Null and None", "No available Number", "New assigned Number"],
+            "options": [
+              "Not a Number",
+              "Null and None",
+              "No available Number",
+              "New assigned Number"
+            ],
             "correctAnswer": "Not a Number",
             "explanation": "NaN means 'Not a Number' and results from invalid math operations like 0/0.",
             "hint": "It appears when math goes wrong.",
@@ -280,7 +366,6 @@
       "name": "Control Flow",
       "nameAr": "التحكم في سير البرنامج",
       "descriptionAr": "استخدم الشروط والحلقات لتوجيه سلوك برنامجك.",
-
       "description": "If/else statements, loops, and switch/case",
       "requiredCrowns": 3,
       "lessons": [
@@ -293,7 +378,6 @@
           "exampleCode": "const score = 82;\nif (score >= 80) {\n  console.log(\"Pass\");\n} else {\n  console.log(\"Retry\");\n}",
           "keyTakeaway": "An if block runs only when its condition is truthy.",
           "keyTakeawayAr": "تُنفذ كتلة if عندما تكون نتيجتها صحيحة وفق قواعد truthy.",
-
           "xpReward": 15,
           "isCompleted": false,
           "crownsEarned": 0,
@@ -303,7 +387,12 @@
               "type": "outputPrediction",
               "questionText": "What is the output?",
               "code": "let age = 20;\nif (age >= 18) {\n  console.log(\"Adult\");\n} else {\n  console.log(\"Minor\");\n}",
-              "options": ["Adult", "Minor", "Error", "undefined"],
+              "options": [
+                "Adult",
+                "Minor",
+                "Error",
+                "undefined"
+              ],
               "correctAnswer": "Adult",
               "explanation": "20 >= 18 is true, so the if block executes and prints 'Adult'.",
               "hint": "Is 20 greater than or equal to 18?",
@@ -325,7 +414,12 @@
               "type": "multipleChoice",
               "questionText": "Which operator checks both value AND type equality?",
               "code": null,
-              "options": ["===", "==", "=", "!="],
+              "options": [
+                "===",
+                "==",
+                "=",
+                "!="
+              ],
               "correctAnswer": "===",
               "explanation": "=== is the strict equality operator. It checks both value and type without type conversion.",
               "hint": "It uses three equal signs.",
@@ -336,7 +430,12 @@
               "type": "outputPrediction",
               "questionText": "What is the output?",
               "code": "console.log(\"5\" == 5);\nconsole.log(\"5\" === 5);",
-              "options": ["true\\nfalse", "true\\ntrue", "false\\nfalse", "false\\ntrue"],
+              "options": [
+                "true\\nfalse",
+                "true\\ntrue",
+                "false\\nfalse",
+                "false\\ntrue"
+              ],
               "correctAnswer": "true\\nfalse",
               "explanation": "== converts types before comparing (so \"5\" == 5 is true). === does not convert (so \"5\" === 5 is false).",
               "hint": "== is loose, === is strict.",
@@ -347,7 +446,10 @@
               "type": "trueFalse",
               "questionText": "The strict equality operator === compares without converting operand types.",
               "code": null,
-              "options": ["True", "False"],
+              "options": [
+                "True",
+                "False"
+              ],
               "correctAnswer": "True",
               "explanation": "=== checks both value and type without the coercion performed by ==.",
               "hint": "The extra equals sign makes the comparison strict.",
@@ -364,7 +466,6 @@
           "exampleCode": "for (let step = 1; step <= 3; step++) {\n  console.log(step);\n}",
           "keyTakeaway": "Check the loop condition and update together to avoid an unintended infinite loop.",
           "keyTakeawayAr": "تحقق من شرط الحلقة وتحديثها معًا لتجنب التكرار غير المنتهي.",
-
           "xpReward": 15,
           "isCompleted": false,
           "crownsEarned": 0,
@@ -374,7 +475,12 @@
               "type": "outputPrediction",
               "questionText": "What is the output?",
               "code": "for (let i = 0; i < 3; i++) {\n  console.log(i);\n}",
-              "options": ["0 1 2", "1 2 3", "0 1 2 3", "1 2"],
+              "options": [
+                "0 1 2",
+                "1 2 3",
+                "0 1 2 3",
+                "1 2"
+              ],
               "correctAnswer": "0 1 2",
               "explanation": "The loop starts at 0 and runs while i < 3, so it prints 0, 1, 2.",
               "hint": "i starts at 0 and stops before 3.",
@@ -396,7 +502,12 @@
               "type": "multipleChoice",
               "questionText": "Which loop is guaranteed to execute at least once?",
               "code": null,
-              "options": ["do...while", "for", "while", "for...in"],
+              "options": [
+                "do...while",
+                "for",
+                "while",
+                "for...in"
+              ],
               "correctAnswer": "do...while",
               "explanation": "A do...while loop checks the condition after each iteration, so it always runs at least once.",
               "hint": "It checks the condition at the end.",
@@ -407,7 +518,12 @@
               "type": "outputPrediction",
               "questionText": "What is the output?",
               "code": "for (let i = 0; i < 5; i++) {\n  if (i === 3) break;\n  console.log(i);\n}",
-              "options": ["0 1 2", "0 1 2 3", "3", "0 1 2 3 4"],
+              "options": [
+                "0 1 2",
+                "0 1 2 3",
+                "3",
+                "0 1 2 3 4"
+              ],
               "correctAnswer": "0 1 2",
               "explanation": "When i equals 3, the break statement exits the loop. So 0, 1, 2 are printed.",
               "hint": "break stops the loop immediately.",
@@ -418,7 +534,12 @@
               "type": "outputPrediction",
               "questionText": "What value is printed?",
               "code": "let total = 0;\nfor (let n = 1; n <= 3; n++) total += n;\nconsole.log(total);",
-              "options": ["6", "3", "5", "0"],
+              "options": [
+                "6",
+                "3",
+                "5",
+                "0"
+              ],
               "correctAnswer": "6",
               "explanation": "The loop adds 1, 2, and 3 to total.",
               "hint": "Add the values from n = 1 through n = 3.",
@@ -438,7 +559,12 @@
             "type": "outputPrediction",
             "questionText": "What is the output?",
             "code": "let sum = 0;\nfor (let i = 1; i <= 3; i++) {\n  sum += i;\n}\nconsole.log(sum);",
-            "options": ["6", "3", "10", "0"],
+            "options": [
+              "6",
+              "3",
+              "10",
+              "0"
+            ],
             "correctAnswer": "6",
             "explanation": "The loop adds 1 + 2 + 3 = 6.",
             "hint": "Add up 1, 2, and 3.",
@@ -449,7 +575,12 @@
             "type": "multipleChoice",
             "questionText": "Which keyword skips to the next loop iteration?",
             "code": null,
-            "options": ["continue", "break", "return", "const"],
+            "options": [
+              "continue",
+              "break",
+              "return",
+              "const"
+            ],
             "correctAnswer": "continue",
             "explanation": "continue skips the remaining statements in the current iteration.",
             "hint": "It continues with the next iteration.",
@@ -460,7 +591,12 @@
             "type": "outputPrediction",
             "questionText": "What is printed?",
             "code": "let total = 0;\nfor (let n = 1; n <= 3; n++) total += n;\nconsole.log(total);",
-            "options": ["6", "3", "5", "0"],
+            "options": [
+              "6",
+              "3",
+              "5",
+              "0"
+            ],
             "correctAnswer": "6",
             "explanation": "The loop adds 1, 2, and 3 to total.",
             "hint": "Add the three values from n.",
@@ -474,7 +610,6 @@
       "name": "Functions",
       "nameAr": "الدوال والمصفوفات",
       "descriptionAr": "قسّم العمل إلى دوال ونظّم القيم باستخدام المصفوفات.",
-
       "description": "Defining functions, parameters, return values, and arrow functions",
       "requiredCrowns": 6,
       "lessons": [
@@ -487,7 +622,6 @@
           "exampleCode": "function double(value) {\n  return value * 2;\n}\nconsole.log(double(4));",
           "keyTakeaway": "A function call evaluates its body and may return a value.",
           "keyTakeawayAr": "يستدعي البرنامج الدالة لتنفيذ جسمها وقد يستقبل قيمة معادة.",
-
           "xpReward": 15,
           "isCompleted": false,
           "crownsEarned": 0,
@@ -497,7 +631,12 @@
               "type": "multipleChoice",
               "questionText": "Which keyword is used to define a function in JavaScript?",
               "code": null,
-              "options": ["function", "def", "func", "fn"],
+              "options": [
+                "function",
+                "def",
+                "func",
+                "fn"
+              ],
               "correctAnswer": "function",
               "explanation": "JavaScript uses the 'function' keyword to declare a function.",
               "hint": "It's the full English word.",
@@ -519,7 +658,12 @@
               "type": "outputPrediction",
               "questionText": "What is the output?",
               "code": "function add(a, b) {\n  return a + b;\n}\nconsole.log(add(3, 4));",
-              "options": ["7", "34", "undefined", "Error"],
+              "options": [
+                "7",
+                "34",
+                "undefined",
+                "Error"
+              ],
               "correctAnswer": "7",
               "explanation": "The function adds 3 + 4 and returns 7.",
               "hint": "The function adds two numbers.",
@@ -530,7 +674,10 @@
               "type": "trueFalse",
               "questionText": "Arrow functions (=>) are a shorter syntax for writing functions.",
               "code": null,
-              "options": ["True", "False"],
+              "options": [
+                "True",
+                "False"
+              ],
               "correctAnswer": "True",
               "explanation": "Arrow functions provide a concise way to write functions: const add = (a, b) => a + b;",
               "hint": "They were introduced in ES6.",
@@ -541,7 +688,12 @@
               "type": "outputPrediction",
               "questionText": "What is the output?",
               "code": "const double = (n) => n * 2;\nconsole.log(double(5));",
-              "options": ["10", "25", "55", "Error"],
+              "options": [
+                "10",
+                "25",
+                "55",
+                "Error"
+              ],
               "correctAnswer": "10",
               "explanation": "The arrow function multiplies n by 2. double(5) returns 5 * 2 = 10.",
               "hint": "It multiplies the input by 2.",
@@ -558,7 +710,6 @@
           "exampleCode": "const colors = [\"blue\", \"green\"];\nconsole.log(colors[0]);",
           "keyTakeaway": "JavaScript array indexes start at zero; length counts elements.",
           "keyTakeawayAr": "تبدأ فهارس مصفوفات JavaScript من صفر، ويحسب length عدد العناصر.",
-
           "xpReward": 15,
           "isCompleted": false,
           "crownsEarned": 0,
@@ -568,7 +719,12 @@
               "type": "multipleChoice",
               "questionText": "How do you create an array in JavaScript?",
               "code": null,
-              "options": ["let arr = [1, 2, 3]", "let arr = (1, 2, 3)", "let arr = {1, 2, 3}", "let arr = <1, 2, 3>"],
+              "options": [
+                "let arr = [1, 2, 3]",
+                "let arr = (1, 2, 3)",
+                "let arr = {1, 2, 3}",
+                "let arr = <1, 2, 3>"
+              ],
               "correctAnswer": "let arr = [1, 2, 3]",
               "explanation": "Arrays are created using square brackets [].",
               "hint": "Square brackets are the key.",
@@ -579,7 +735,12 @@
               "type": "outputPrediction",
               "questionText": "What is the output?",
               "code": "let fruits = [\"apple\", \"banana\", \"cherry\"];\nconsole.log(fruits[1]);",
-              "options": ["banana", "apple", "cherry", "Error"],
+              "options": [
+                "banana",
+                "apple",
+                "cherry",
+                "Error"
+              ],
               "correctAnswer": "banana",
               "explanation": "Array indices start at 0. fruits[1] is the second element: 'banana'.",
               "hint": "Arrays are zero-indexed.",
@@ -601,7 +762,12 @@
               "type": "outputPrediction",
               "questionText": "What is the output?",
               "code": "let arr = [1, 2, 3, 4, 5];\nconsole.log(arr.length);",
-              "options": ["5", "4", "6", "Error"],
+              "options": [
+                "5",
+                "4",
+                "6",
+                "Error"
+              ],
               "correctAnswer": "5",
               "explanation": "The length property returns the number of elements in the array.",
               "hint": "Count the elements.",
@@ -612,7 +778,10 @@
               "type": "trueFalse",
               "questionText": "In JavaScript, arrays can contain elements of different types.",
               "code": null,
-              "options": ["True", "False"],
+              "options": [
+                "True",
+                "False"
+              ],
               "correctAnswer": "True",
               "explanation": "JavaScript arrays are flexible - they can hold numbers, strings, objects, and other arrays.",
               "hint": "JavaScript is a dynamically typed language.",
@@ -632,7 +801,12 @@
             "type": "outputPrediction",
             "questionText": "What is the output?",
             "code": "const nums = [1, 2, 3];\nconst doubled = nums.map(n => n * 2);\nconsole.log(doubled);",
-            "options": ["[2, 4, 6]", "[1, 2, 3]", "[1, 4, 9]", "Error"],
+            "options": [
+              "[2, 4, 6]",
+              "[1, 2, 3]",
+              "[1, 4, 9]",
+              "Error"
+            ],
             "correctAnswer": "[2, 4, 6]",
             "explanation": "map() creates a new array by applying the function to each element. Each element is multiplied by 2.",
             "hint": "map transforms each element.",
@@ -643,7 +817,12 @@
             "type": "outputPrediction",
             "questionText": "What value is returned by getScore(9)?",
             "code": "const getScore = score => score + 1;\nconsole.log(getScore(9));",
-            "options": ["10", "9", "8", "Error"],
+            "options": [
+              "10",
+              "9",
+              "8",
+              "Error"
+            ],
             "correctAnswer": "10",
             "explanation": "The arrow function returns its parameter plus one.",
             "hint": "Substitute 9 for score.",
@@ -654,10 +833,1006 @@
             "type": "multipleChoice",
             "questionText": "Which array method creates a new array by transforming every element?",
             "code": null,
-            "options": ["map()", "push()", "pop()", "includes()"],
+            "options": [
+              "map()",
+              "push()",
+              "pop()",
+              "includes()"
+            ],
             "correctAnswer": "map()",
             "explanation": "map() calls a callback for each element and returns a new transformed array.",
             "hint": "It maps each input item to an output item.",
+            "difficulty": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "javascript_unit4",
+      "name": "Intermediate: Modern ES6+ & Collections",
+      "description": "Master array methods, destructuring, spread/rest, Maps, and Sets",
+      "nameAr": "المستوى المتوسط: ES6+ والمجموعات",
+      "descriptionAr": "أتقن دوال المصفوفات والتفكيك ومعاملات الانتشار وMap وSet",
+      "requiredCrowns": 7,
+      "lessons": [
+        {
+          "id": "javascript_l8",
+          "name": "Array Methods: map, filter & reduce",
+          "nameAr": "دوال المصفوفات: map و filter و reduce",
+          "xpReward": 15,
+          "introduction": "Functional array methods let you transform, filter, and aggregate data declaratively without mutating the original array.",
+          "introductionAr": "تتيح لك دوال المصفوفات الوظيفية تحويل البيانات وتصفيتها وتجميعها دون تعديل المصفوفة الأصلية.",
+          "exampleCode": "const prices = [10, 25, 40];\nconst total = prices\n  .filter(p => p >= 20)\n  .map(p => p * 1.1)\n  .reduce((sum, p) => sum + p, 0);\nconsole.log(total);",
+          "keyTakeaway": "map transforms each item, filter keeps matching items, and reduce folds an array into a single value.",
+          "keyTakeawayAr": "تحوّل map كل عنصر، وتبقي filter العناصر المطابقة، وتختزل reduce المصفوفة إلى قيمة واحدة.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "js_q8_1",
+              "type": "outputPrediction",
+              "questionText": "What is the output?",
+              "code": "const nums = [1, 2, 3, 4];\nconsole.log(nums.filter(n => n % 2 === 0));",
+              "options": [
+                "[2, 4]",
+                "[1, 3]",
+                "[2, 4, 6, 8]",
+                "2"
+              ],
+              "correctAnswer": "[2, 4]",
+              "explanation": "`filter` returns a new array containing only elements where the callback returns truthy.",
+              "hint": "Keep even numbers.",
+              "difficulty": 2
+            },
+            {
+              "id": "js_q8_2",
+              "type": "outputPrediction",
+              "questionText": "What is the output?",
+              "code": "const res = [1, 2, 3].reduce((acc, n) => acc + n, 10);\nconsole.log(res);",
+              "options": [
+                "16",
+                "6",
+                "10",
+                "Error"
+              ],
+              "correctAnswer": "16",
+              "explanation": "`reduce` starts with initial value 10 and adds 1 + 2 + 3 = 16.",
+              "hint": "Notice the initial value 10.",
+              "difficulty": 2
+            },
+            {
+              "id": "js_q8_3",
+              "type": "fillInBlank",
+              "questionText": "Complete the code to double every number in `nums`:",
+              "code": "const doubled = nums.____(n => n * 2);",
+              "options": [],
+              "correctAnswer": "map",
+              "explanation": "`map()` creates a new array by applying the callback to each element.",
+              "hint": "Method for 1-to-1 transformation.",
+              "difficulty": 2
+            },
+            {
+              "id": "js_q8_4",
+              "type": "trueFalse",
+              "questionText": "`Array.prototype.map()` mutates the original array in place.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "`map()` always returns a new array and leaves the original unchanged.",
+              "hint": "Is map pure or mutating?",
+              "difficulty": 2
+            },
+            {
+              "id": "js_q8_5",
+              "type": "multipleChoice",
+              "questionText": "Which array method returns the first element that satisfies a condition?",
+              "code": null,
+              "options": [
+                "find()",
+                "filter()",
+                "some()",
+                "map()"
+              ],
+              "correctAnswer": "find()",
+              "explanation": "`find()` returns the first matching element (or `undefined`), whereas `filter()` returns an array.",
+              "hint": "Returns a single element, not an array.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "javascript_l9",
+          "name": "Destructuring, Spread & Rest",
+          "nameAr": "التفكيك والانتشار والباقي",
+          "xpReward": 15,
+          "introduction": "ES6 destructuring extracts values from objects and arrays concisely, while `...` spreads elements or collects remaining arguments.",
+          "introductionAr": "يستخرج التفكيك القيم من الكائنات والمصفوفات بإيجاز، بينما ينشر ... العناصر أو يجمع المعاملات المتبقية.",
+          "exampleCode": "const user = { name: \"Ali\", role: \"admin\" };\nconst { name, role = \"guest\" } = user;\nconst updated = { ...user, active: true };\nconsole.log(name, updated.active);",
+          "keyTakeaway": "Use destructuring for clean extraction and spread (`...`) for shallow immutable copies.",
+          "keyTakeawayAr": "استخدم التفكيك للاستخراج النظيف والانتشار (...) لإنشاء نسخ سطحية غير قابلة للتعديل.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "js_q9_1",
+              "type": "outputPrediction",
+              "questionText": "What is the output?",
+              "code": "const [first, ...rest] = [10, 20, 30];\nconsole.log(rest);",
+              "options": [
+                "[20, 30]",
+                "[10, 20]",
+                "30",
+                "Error"
+              ],
+              "correctAnswer": "[20, 30]",
+              "explanation": "The rest pattern `...rest` collects all remaining elements into an array.",
+              "hint": "first is 10; what remains?",
+              "difficulty": 2
+            },
+            {
+              "id": "js_q9_2",
+              "type": "fillInBlank",
+              "questionText": "Extract `title` from `book` using object destructuring:",
+              "code": "const { ____ } = book;",
+              "options": [],
+              "correctAnswer": "title",
+              "explanation": "Object destructuring matches property names inside curly braces.",
+              "hint": "Same name as the property.",
+              "difficulty": 2
+            },
+            {
+              "id": "js_q9_3",
+              "type": "outputPrediction",
+              "questionText": "What is the output?",
+              "code": "const a = { x: 1, y: 2 };\nconst b = { ...a, y: 9 };\nconsole.log(b.y);",
+              "options": [
+                "9",
+                "2",
+                "undefined",
+                "Error"
+              ],
+              "correctAnswer": "9",
+              "explanation": "Later properties override earlier ones when spreading objects.",
+              "hint": "Which `y` comes last?",
+              "difficulty": 2
+            },
+            {
+              "id": "js_q9_4",
+              "type": "trueFalse",
+              "questionText": "Object spread `{ ...obj }` creates a deep clone of nested objects.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "Spread performs a shallow copy; nested objects still share references.",
+              "hint": "Shallow vs deep copy.",
+              "difficulty": 2
+            },
+            {
+              "id": "js_q9_5",
+              "type": "multipleChoice",
+              "questionText": "What does `function sum(...nums)` do with arguments?",
+              "code": null,
+              "options": [
+                "Collects all passed arguments into an array `nums`",
+                "Throws a syntax error",
+                "Requires an array as input",
+                "Spreads an object"
+              ],
+              "correctAnswer": "Collects all passed arguments into an array `nums`",
+              "explanation": "Rest parameters gather any number of arguments into a real Array.",
+              "hint": "Rest parameter in a function signature.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "javascript_l10",
+          "name": "Map, Set & Optional Chaining",
+          "nameAr": "Map و Set والتسلسل الاختياري",
+          "xpReward": 15,
+          "introduction": "`Map` allows any value as a key, `Set` stores unique values, and `?.` with `??` prevent runtime crashes on nullish data.",
+          "introductionAr": "تسمح Map بأي قيمة كمفتاح، وتخزن Set قيماً فريدة، وتمنع ?. و ?? أخطاء القيم الفارغة.",
+          "exampleCode": "const unique = new Set([1, 2, 2, 3]);\nconst cfg = { theme: null };\nconst theme = cfg.theme ?? \"light\";\nconsole.log(unique.size, theme);",
+          "keyTakeaway": "Use `?.` to safely access nested properties and `??` to fall back only on `null` or `undefined`.",
+          "keyTakeawayAr": "استخدم ?. للوصول الآمن للخصائص المتداخلة و ?? للبديل عند null أو undefined فقط.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "js_q10_1",
+              "type": "outputPrediction",
+              "questionText": "What is the output?",
+              "code": "const count = 0;\nconsole.log(count ?? 10);",
+              "options": [
+                "0",
+                "10",
+                "undefined",
+                "null"
+              ],
+              "correctAnswer": "0",
+              "explanation": "Nullish coalescing (`??`) only falls back for `null` or `undefined`, not `0` or `''`.",
+              "hint": "0 is not nullish.",
+              "difficulty": 2
+            },
+            {
+              "id": "js_q10_2",
+              "type": "outputPrediction",
+              "questionText": "What is the output?",
+              "code": "const user = {};\nconsole.log(user.profile?.email);",
+              "options": [
+                "undefined",
+                "null",
+                "TypeError",
+                "''"
+              ],
+              "correctAnswer": "undefined",
+              "explanation": "Optional chaining (`?.`) short-circuits and returns `undefined` instead of throwing.",
+              "hint": "Safe property access.",
+              "difficulty": 2
+            },
+            {
+              "id": "js_q10_3",
+              "type": "fillInBlank",
+              "questionText": "Check how many unique items are in a `Set` named `tags`:",
+              "code": "console.log(tags.____);",
+              "options": [],
+              "correctAnswer": "size",
+              "explanation": "Sets and Maps use `.size` (not `.length`) to report element count.",
+              "hint": "Property name on Set/Map.",
+              "difficulty": 2
+            },
+            {
+              "id": "js_q10_4",
+              "type": "trueFalse",
+              "questionText": "A JavaScript `Map` can use objects as keys, unlike plain objects which coerce keys to strings/symbols.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "`Map` supports keys of any type, including objects and functions.",
+              "hint": "Key flexibility in Map.",
+              "difficulty": 2
+            },
+            {
+              "id": "js_q10_5",
+              "type": "multipleChoice",
+              "questionText": "How do you remove duplicates from an array `arr` in one line?",
+              "code": null,
+              "options": [
+                "[...new Set(arr)]",
+                "arr.unique()",
+                "Object.keys(arr)",
+                "arr.dedupe()"
+              ],
+              "correctAnswer": "[...new Set(arr)]",
+              "explanation": "Passing `arr` to `new Set()` deduplicates it, and spreading converts it back to an array.",
+              "hint": "Combine Set and spread.",
+              "difficulty": 2
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "javascript_cp4",
+        "name": "Intermediate Checkpoint",
+        "nameAr": "نقطة تحقق المستوى المتوسط",
+        "xpReward": 30,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "js_cp4_1",
+            "type": "outputPrediction",
+            "questionText": "What is the output?",
+            "code": "const nums = [1, 2, 3];\nconsole.log(nums.map(x => x + 1).filter(x => x > 2));",
+            "options": [
+              "[3, 4]",
+              "[2, 3, 4]",
+              "[3]",
+              "[1, 2, 3]"
+            ],
+            "correctAnswer": "[3, 4]",
+            "explanation": "map produces [2, 3, 4], then filter keeps values > 2: [3, 4].",
+            "hint": "Apply map first, then filter.",
+            "difficulty": 2
+          },
+          {
+            "id": "js_cp4_2",
+            "type": "outputPrediction",
+            "questionText": "What is the output?",
+            "code": "const a = 0;\nconsole.log(a ?? \"fallback\");",
+            "options": [
+              "0",
+              "fallback",
+              "undefined",
+              "null"
+            ],
+            "correctAnswer": "0",
+            "explanation": "`??` only triggers on `null` or `undefined`; falsy `0` is kept.",
+            "hint": "Contrast `??` with `||`.",
+            "difficulty": 2
+          },
+          {
+            "id": "js_cp4_3",
+            "type": "multipleChoice",
+            "questionText": "Which expression shallow-copies an array `items` and appends `4`?",
+            "code": null,
+            "options": [
+              "[...items, 4]",
+              "items.push(4)",
+              "{...items, 4}",
+              "items + [4]"
+            ],
+            "correctAnswer": "[...items, 4]",
+            "explanation": "Array spread creates a new array with all elements of `items` followed by `4`.",
+            "hint": "Avoid mutating `items`.",
+            "difficulty": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "javascript_unit5",
+      "name": "Advanced: Closures, OOP, Modules & Async",
+      "description": "Master closures, ES classes, ES modules, Promises, and async/await",
+      "nameAr": "المستوى المتقدم: الإغلاقات والكائنات والوحدات واللاتزامن",
+      "descriptionAr": "أتقن الإغلاقات والفئات والوحدات والوعود وasync/await",
+      "requiredCrowns": 10,
+      "lessons": [
+        {
+          "id": "javascript_l11",
+          "name": "Closures & Scope",
+          "nameAr": "الإغلاقات ونطاق المتغيرات",
+          "xpReward": 20,
+          "introduction": "A closure is a function that remembers variables from its outer lexical scope even after the outer function has returned.",
+          "introductionAr": "الإغلاق هو دالة تتذكر المتغيرات من نطاقها الخارجي حتى بعد انتهاء الدالة الخارجية.",
+          "exampleCode": "function makeCounter() {\n  let count = 0;\n  return () => ++count;\n}\nconst next = makeCounter();\nconsole.log(next(), next());",
+          "keyTakeaway": "Closures enable private state, factory functions, and callbacks that retain context.",
+          "keyTakeawayAr": "تمكّن الإغلاقات الحالة الخاصة والدوال المصنّعة والاستدعاءات التي تحتفظ بالسياق.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "js_q11_1",
+              "type": "outputPrediction",
+              "questionText": "What is the output?",
+              "code": "function outer() {\n  let x = 5;\n  return () => x * 2;\n}\nconst fn = outer();\nconsole.log(fn());",
+              "options": [
+                "10",
+                "5",
+                "undefined",
+                "ReferenceError"
+              ],
+              "correctAnswer": "10",
+              "explanation": "The inner arrow function closes over `x = 5` and returns `10`.",
+              "hint": "Closures capture outer variables.",
+              "difficulty": 2
+            },
+            {
+              "id": "js_q11_2",
+              "type": "multipleChoice",
+              "questionText": "Why does `let` inside a `for` loop work better with closures than `var`?",
+              "code": null,
+              "options": [
+                "`let` creates a new block-scoped binding per iteration",
+                "`var` cannot be used in loops",
+                "`let` is hoisted to global scope",
+                "`var` is slower"
+              ],
+              "correctAnswer": "`let` creates a new block-scoped binding per iteration",
+              "explanation": "With `var`, all callbacks share one function-scoped variable; `let` gives each iteration its own binding.",
+              "hint": "Block scope vs function scope.",
+              "difficulty": 3
+            },
+            {
+              "id": "js_q11_3",
+              "type": "trueFalse",
+              "questionText": "In JavaScript, lexical scope is determined by where a function is written, not where it is called.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "JavaScript uses lexical (static) scoping for variable resolution.",
+              "hint": "Look at the source code nesting.",
+              "difficulty": 2
+            },
+            {
+              "id": "js_q11_4",
+              "type": "fillInBlank",
+              "questionText": "Declare a block-scoped variable that cannot be reassigned:",
+              "code": "____ API_URL = \"https://api.example.com\";",
+              "options": [],
+              "correctAnswer": "const",
+              "explanation": "`const` creates a block-scoped binding that cannot be reassigned.",
+              "hint": "Keyword for constants.",
+              "difficulty": 2
+            },
+            {
+              "id": "js_q11_5",
+              "type": "multipleChoice",
+              "questionText": "Which pattern uses closures to hide internal state?",
+              "code": null,
+              "options": [
+                "Module / factory function pattern",
+                "Global variables",
+                "Eval statements",
+                "With statements"
+              ],
+              "correctAnswer": "Module / factory function pattern",
+              "explanation": "Returning methods that close over local variables keeps those variables private.",
+              "hint": "Think of `makeCounter()`.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "javascript_l12",
+          "name": "Classes, Prototypes & ES Modules",
+          "nameAr": "الفئات والنماذج الأولية ووحدات ES",
+          "xpReward": 20,
+          "introduction": "ES6 classes provide clean syntax over JavaScript's prototype chain, and ES modules (`import`/`export`) organize code cleanly.",
+          "introductionAr": "توفر فئات ES6 صياغة واضحة فوق سلسلة النماذج الأولية، وتنظّم وحدات ES الكود عبر import و export.",
+          "exampleCode": "export class Logger {\n  #prefix;\n  constructor(prefix) { this.#prefix = prefix; }\n  log(msg) { console.log(`${this.#prefix}: ${msg}`); }\n}",
+          "keyTakeaway": "Use `#field` for true private class fields and named `export`/`import` for tree-shakeable modules.",
+          "keyTakeawayAr": "استخدم #field للحقول الخاصة الحقيقية و export/import المسماة لوحدات قابلة للتحسين.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "js_q12_1",
+              "type": "multipleChoice",
+              "questionText": "How do you declare a truly private field inside a modern JavaScript class?",
+              "code": null,
+              "options": [
+                "#secret",
+                "_secret",
+                "private secret",
+                "@secret"
+              ],
+              "correctAnswer": "#secret",
+              "explanation": "Fields prefixed with `#` are enforced as private by the JavaScript runtime.",
+              "hint": "Uses the hash symbol.",
+              "difficulty": 2
+            },
+            {
+              "id": "js_q12_2",
+              "type": "fillInBlank",
+              "questionText": "Import a named export `formatDate` from `./utils.js`:",
+              "code": "import { ____ } from \"./utils.js\";",
+              "options": [],
+              "correctAnswer": "formatDate",
+              "explanation": "Named exports are imported inside curly braces matching their exported name.",
+              "hint": "Match the exported identifier.",
+              "difficulty": 2
+            },
+            {
+              "id": "js_q12_3",
+              "type": "trueFalse",
+              "questionText": "JavaScript `class` syntax is syntactic sugar built on top of prototypes.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "Under the hood, class methods live on `ClassName.prototype`.",
+              "hint": "Prototype-based inheritance.",
+              "difficulty": 2
+            },
+            {
+              "id": "js_q12_4",
+              "type": "multipleChoice",
+              "questionText": "How many `export default` statements can a single ES module have?",
+              "code": null,
+              "options": [
+                "At most one",
+                "Unlimited",
+                "Exactly two",
+                "None"
+              ],
+              "correctAnswer": "At most one",
+              "explanation": "A module can have many named exports, but at most one default export.",
+              "hint": "It's the single default.",
+              "difficulty": 2
+            },
+            {
+              "id": "js_q12_5",
+              "type": "multipleChoice",
+              "questionText": "Inside a subclass `constructor`, what must you call before accessing `this`?",
+              "code": null,
+              "options": [
+                "super()",
+                "parent()",
+                "init()",
+                "Object.create()"
+              ],
+              "correctAnswer": "super()",
+              "explanation": "Calling `super()` initializes the parent class and binds `this`.",
+              "hint": "Required before `this` in derived constructors.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "javascript_l13",
+          "name": "Promises, Async/Await & Error Handling",
+          "nameAr": "الوعود و Async/Await ومعالجة الأخطاء",
+          "xpReward": 20,
+          "introduction": "Handle asynchronous operations cleanly with `async`/`await`, `try`/`catch`, and `Promise.all()` for parallel requests.",
+          "introductionAr": "عالج العمليات غير المتزامنة بوضوح عبر async/await و try/catch و Promise.all() للطلبات المتوازية.",
+          "exampleCode": "async function loadDashboard() {\n  try {\n    const [user, posts] = await Promise.all([fetchUser(), fetchPosts()]);\n    return { user, posts };\n  } catch (err) {\n    console.error(\"Load failed:\", err);\n  }\n}",
+          "keyTakeaway": "Use `Promise.all()` when independent async tasks can run in parallel instead of awaiting them one by one.",
+          "keyTakeawayAr": "استخدم Promise.all() لتشغيل المهام غير المتزامنة المستقلة بالتوازي بدلاً من انتظارها واحدة تلو الأخرى.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "js_q13_1",
+              "type": "multipleChoice",
+              "questionText": "What does an `async` function always return?",
+              "code": null,
+              "options": [
+                "A Promise",
+                "undefined",
+                "A synchronous value",
+                "A callback"
+              ],
+              "correctAnswer": "A Promise",
+              "explanation": "Even if you return a plain value, an `async` function wraps it in a resolved Promise.",
+              "hint": "Async functions always wrap return values.",
+              "difficulty": 2
+            },
+            {
+              "id": "js_q13_2",
+              "type": "fillInBlank",
+              "questionText": "Wait for all promises in an array to resolve in parallel:",
+              "code": "const results = await Promise.____([p1, p2]);",
+              "options": [],
+              "correctAnswer": "all",
+              "explanation": "`Promise.all()` runs promises concurrently and resolves when all succeed (or rejects on the first failure).",
+              "hint": "Runs all in parallel.",
+              "difficulty": 2
+            },
+            {
+              "id": "js_q13_3",
+              "type": "multipleChoice",
+              "questionText": "Which method waits for all promises to finish regardless of whether they fulfill or reject?",
+              "code": null,
+              "options": [
+                "Promise.allSettled()",
+                "Promise.all()",
+                "Promise.race()",
+                "Promise.any()"
+              ],
+              "correctAnswer": "Promise.allSettled()",
+              "explanation": "`Promise.allSettled()` returns an array of `{ status, value | reason }` objects for every promise.",
+              "hint": "Never short-circuits on rejection.",
+              "difficulty": 3
+            },
+            {
+              "id": "js_q13_4",
+              "type": "trueFalse",
+              "questionText": "A rejected Promise inside an `async` function can be caught with a `try { await ... } catch (e) {}` block.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "`await` turns a rejected Promise into a thrown exception that `try/catch` handles.",
+              "hint": "Standard error handling with async/await.",
+              "difficulty": 2
+            },
+            {
+              "id": "js_q13_5",
+              "type": "outputPrediction",
+              "questionText": "What is the output order?",
+              "code": "console.log(\"A\");\nPromise.resolve().then(() => console.log(\"B\"));\nconsole.log(\"C\");",
+              "options": [
+                "A, C, B",
+                "A, B, C",
+                "B, A, C",
+                "C, A, B"
+              ],
+              "correctAnswer": "A, C, B",
+              "explanation": "Promise `.then()` callbacks run in the microtask queue after the current synchronous call stack finishes.",
+              "hint": "Microtasks run after sync code.",
+              "difficulty": 3
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "javascript_cp5",
+        "name": "Advanced Checkpoint",
+        "nameAr": "نقطة تحقق المستوى المتقدم",
+        "xpReward": 40,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "js_cp5_1",
+            "type": "multipleChoice",
+            "questionText": "What is a closure in JavaScript?",
+            "code": null,
+            "options": [
+              "A function bundled with references to its lexical environment",
+              "A way to close browser tabs",
+              "A syntax error in loops",
+              "A built-in array method"
+            ],
+            "correctAnswer": "A function bundled with references to its lexical environment",
+            "explanation": "Closures let inner functions access outer scope variables even after the outer function returns.",
+            "hint": "Function + outer scope.",
+            "difficulty": 2
+          },
+          {
+            "id": "js_cp5_2",
+            "type": "multipleChoice",
+            "questionText": "Why is `await Promise.all([a(), b()])` faster than `await a(); await b();` when `a` and `b` are independent?",
+            "code": null,
+            "options": [
+              "Both requests run concurrently instead of sequentially",
+              "It skips error checking",
+              "It caches the network response",
+              "It uses fewer variables"
+            ],
+            "correctAnswer": "Both requests run concurrently instead of sequentially",
+            "explanation": "Sequential awaits wait for `a()` to finish before starting `b()`.",
+            "hint": "Parallel vs sequential.",
+            "difficulty": 2
+          },
+          {
+            "id": "js_cp5_3",
+            "type": "trueFalse",
+            "questionText": "A class field declared as `#token` can be accessed from outside the class using `instance.#token`.",
+            "code": null,
+            "options": [
+              "True",
+              "False"
+            ],
+            "correctAnswer": "False",
+            "explanation": "Private `#` fields throw a SyntaxError if accessed outside the declaring class body.",
+            "hint": "Private means class-only.",
+            "difficulty": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "javascript_unit6",
+      "name": "Hero: Architecture, Testing & Performance",
+      "description": "Master the Event Loop, automated testing, and performance optimization",
+      "nameAr": "مستوى البطل: المعمارية والاختبارات والأداء",
+      "descriptionAr": "أتقن حلقة الأحداث والاختبارات الآلية وتحسين الأداء",
+      "requiredCrowns": 13,
+      "lessons": [
+        {
+          "id": "javascript_l14",
+          "name": "The Event Loop & Microtasks",
+          "nameAr": "حلقة الأحداث والمهام الدقيقة",
+          "xpReward": 25,
+          "introduction": "Understanding the call stack, microtask queue (Promises), and macrotask queue (`setTimeout`) lets you debug tricky async behavior.",
+          "introductionAr": "فهم مكدس الاستدعاء وقائمة المهام الدقيقة (Promises) وقائمة المهام الكبرى (setTimeout) يساعدك على تتبع السلوك غير المتزامن.",
+          "exampleCode": "setTimeout(() => console.log(\"timeout\"), 0);\nPromise.resolve().then(() => console.log(\"microtask\"));\nconsole.log(\"sync\");\n// Output: sync -> microtask -> timeout",
+          "keyTakeaway": "Microtasks (Promise callbacks) always drain completely before the next macrotask (`setTimeout`) runs.",
+          "keyTakeawayAr": "تُنفَّذ المهام الدقيقة (Promises) بالكامل دائماً قبل تشغيل المهمة الكبرى التالية (setTimeout).",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "js_q14_1",
+              "type": "outputPrediction",
+              "questionText": "What is the exact output order?",
+              "code": "setTimeout(() => console.log(1), 0);\nPromise.resolve().then(() => console.log(2));\nconsole.log(3);",
+              "options": [
+                "3, 2, 1",
+                "1, 2, 3",
+                "3, 1, 2",
+                "2, 3, 1"
+              ],
+              "correctAnswer": "3, 2, 1",
+              "explanation": "Synchronous `3` runs first, then microtask `2`, then macrotask `1`.",
+              "hint": "Sync -> Microtask -> Macrotask.",
+              "difficulty": 3
+            },
+            {
+              "id": "js_q14_2",
+              "type": "multipleChoice",
+              "questionText": "Which queue do `Promise.then()` callbacks enter?",
+              "code": null,
+              "options": [
+                "Microtask queue",
+                "Macrotask queue",
+                "Render queue",
+                "Idle queue"
+              ],
+              "correctAnswer": "Microtask queue",
+              "explanation": "Promises and `queueMicrotask()` schedule work on the microtask queue.",
+              "hint": "Higher priority than `setTimeout`.",
+              "difficulty": 3
+            },
+            {
+              "id": "js_q14_3",
+              "type": "trueFalse",
+              "questionText": "A long synchronous `while` loop on the main thread blocks `setTimeout` and UI rendering.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "JavaScript's main thread is single-threaded; the event loop cannot process queued tasks until the call stack is empty.",
+              "hint": "Single-threaded execution.",
+              "difficulty": 2
+            },
+            {
+              "id": "js_q14_4",
+              "type": "multipleChoice",
+              "questionText": "How can you offload heavy CPU computation in the browser without freezing the UI?",
+              "code": null,
+              "options": [
+                "Web Workers",
+                "setTimeout(..., 0)",
+                "localStorage",
+                "console.time()"
+              ],
+              "correctAnswer": "Web Workers",
+              "explanation": "Web Workers run JavaScript on a background thread separate from the UI thread.",
+              "hint": "Background thread in browsers.",
+              "difficulty": 3
+            },
+            {
+              "id": "js_q14_5",
+              "type": "fillInBlank",
+              "questionText": "Schedule a function directly on the microtask queue:",
+              "code": "____(() => console.log(\"next microtask\"));",
+              "options": [],
+              "correctAnswer": "queueMicrotask",
+              "explanation": "`queueMicrotask(fn)` enqueues a microtask without creating a Promise.",
+              "hint": "Standard global function for microtasks.",
+              "difficulty": 3
+            }
+          ]
+        },
+        {
+          "id": "javascript_l15",
+          "name": "Testing & Mocking",
+          "nameAr": "الاختبار والمحاكاة (Mocking)",
+          "xpReward": 25,
+          "introduction": "Write fast, deterministic unit tests with Vitest/Jest using assertions, spies, and mocks to isolate external dependencies.",
+          "introductionAr": "اكتب اختبارات وحدة سريعة وموثوقة باستخدام Vitest/Jest والتأكيدات والمحاكاة لعزل الاعتماديات الخارجية.",
+          "exampleCode": "import { describe, it, expect } from \"vitest\";\n\ndescribe(\"formatPrice\", () => {\n  it(\"formats USD\", () => {\n    expect(formatPrice(10)).toBe(\"$10.00\");\n  });\n});",
+          "keyTakeaway": "Mock network and clock dependencies so unit tests stay fast, isolated, and deterministic.",
+          "keyTakeawayAr": "حاكِ الشبكة والوقت لتبقى اختبارات الوحدة سريعة ومعزولة وموثوقة.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "js_q15_1",
+              "type": "multipleChoice",
+              "questionText": "In Jest/Vitest, which matcher checks deep equality for objects and arrays?",
+              "code": null,
+              "options": [
+                "toEqual()",
+                "toBe()",
+                "toExist()",
+                "toMatch()"
+              ],
+              "correctAnswer": "toEqual()",
+              "explanation": "`toBe()` checks reference identity (`Object.is`), while `toEqual()` compares values recursively.",
+              "hint": "Value equality vs reference equality.",
+              "difficulty": 2
+            },
+            {
+              "id": "js_q15_2",
+              "type": "fillInBlank",
+              "questionText": "Complete the assertion checking that `result` strictly equals `42`:",
+              "code": "expect(result).____(42);",
+              "options": [],
+              "correctAnswer": "toBe",
+              "explanation": "`toBe()` checks strict equality for primitives.",
+              "hint": "Most common Jest/Vitest matcher.",
+              "difficulty": 2
+            },
+            {
+              "id": "js_q15_3",
+              "type": "trueFalse",
+              "questionText": "Unit tests should make real HTTP calls to production APIs whenever possible.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "Real network calls make unit tests slow, flaky, and dependent on external services; mock them instead.",
+              "hint": "Unit tests should be fast and isolated.",
+              "difficulty": 2
+            },
+            {
+              "id": "js_q15_4",
+              "type": "multipleChoice",
+              "questionText": "What is a test spy used for?",
+              "code": null,
+              "options": [
+                "Observing calls, arguments, and return values of a function",
+                "Encrypting test files",
+                "Measuring CSS layout",
+                "Minifying bundles"
+              ],
+              "correctAnswer": "Observing calls, arguments, and return values of a function",
+              "explanation": "Spies let you assert `expect(fn).toHaveBeenCalledWith(...)`.",
+              "hint": "Tracks how a function was called.",
+              "difficulty": 2
+            },
+            {
+              "id": "js_q15_5",
+              "type": "multipleChoice",
+              "questionText": "Which hook runs before each test inside a `describe` block to reset shared state?",
+              "code": null,
+              "options": [
+                "beforeEach()",
+                "onStart()",
+                "setupAll()",
+                "initTest()"
+              ],
+              "correctAnswer": "beforeEach()",
+              "explanation": "`beforeEach()` ensures every test starts with a clean slate.",
+              "hint": "Runs before each `it()` block.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "javascript_l16",
+          "name": "Performance: Debounce, Memory & Bundling",
+          "nameAr": "الأداء: Debounce والذاكرة والحزم",
+          "xpReward": 25,
+          "introduction": "Keep web apps snappy by debouncing rapid events, avoiding memory leaks from forgotten listeners, and enabling tree-shaking.",
+          "introductionAr": "حافظ على سرعة تطبيقات الويب باستخدام debounce للأحداث المتكررة وتجنب تسرب الذاكرة وتفعيل tree-shaking.",
+          "exampleCode": "function debounce(fn, delay) {\n  let timer;\n  return (...args) => {\n    clearTimeout(timer);\n    timer = setTimeout(() => fn(...args), delay);\n  };\n}",
+          "keyTakeaway": "Debounce high-frequency inputs (like search), clean up event listeners, and use ES modules for tree-shaking.",
+          "keyTakeawayAr": "استخدم debounce للمدخلات السريعة ونظّف مستمعي الأحداث واستخدم وحدات ES لتقليل حجم الحزمة.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "js_q16_1",
+              "type": "multipleChoice",
+              "questionText": "What does `debounce` do for a search input handler?",
+              "code": null,
+              "options": [
+                "Waits until the user stops typing for N ms before invoking the handler",
+                "Runs the handler twice",
+                "Blocks keyboard input",
+                "Caches all keystrokes in cookies"
+              ],
+              "correctAnswer": "Waits until the user stops typing for N ms before invoking the handler",
+              "explanation": "Debouncing collapses rapid bursts of events into a single call after a quiet period.",
+              "hint": "Ideal for search-as-you-type.",
+              "difficulty": 3
+            },
+            {
+              "id": "js_q16_2",
+              "type": "multipleChoice",
+              "questionText": "What is a common cause of memory leaks in single-page JavaScript apps?",
+              "code": null,
+              "options": [
+                "Forgetting to remove event listeners or intervals when components unmount",
+                "Using `const` instead of `let`",
+                "Using arrow functions",
+                "Using JSON.stringify"
+              ],
+              "correctAnswer": "Forgetting to remove event listeners or intervals when components unmount",
+              "explanation": "Dangling listeners and `setInterval` callbacks retain references so garbage collection cannot reclaim them.",
+              "hint": "Always clean up listeners and timers.",
+              "difficulty": 3
+            },
+            {
+              "id": "js_q16_3",
+              "type": "trueFalse",
+              "questionText": "Tree-shaking removes unused exports from the final production bundle.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "Bundlers analyze static ES module `import`/`export` graphs to drop dead code.",
+              "hint": "Dead-code elimination in bundlers.",
+              "difficulty": 2
+            },
+            {
+              "id": "js_q16_4",
+              "type": "multipleChoice",
+              "questionText": "Which data structure holds weak references to object keys so they can be garbage collected?",
+              "code": null,
+              "options": [
+                "WeakMap",
+                "Map",
+                "Array",
+                "Set"
+              ],
+              "correctAnswer": "WeakMap",
+              "explanation": "`WeakMap` does not prevent its object keys from being garbage collected.",
+              "hint": "Notice the word 'Weak'.",
+              "difficulty": 3
+            },
+            {
+              "id": "js_q16_5",
+              "type": "fillInBlank",
+              "questionText": "Cancel a pending timer before scheduling a new one in a debounce helper:",
+              "code": "____(timer);",
+              "options": [],
+              "correctAnswer": "clearTimeout",
+              "explanation": "`clearTimeout(timer)` cancels a timeout previously created by `setTimeout`.",
+              "hint": "Counterpart to `setTimeout`.",
+              "difficulty": 2
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "javascript_cp6",
+        "name": "Hero Checkpoint",
+        "nameAr": "نقطة تحقق مستوى البطل",
+        "xpReward": 50,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "js_cp6_1",
+            "type": "multipleChoice",
+            "questionText": "Which runs first after synchronous code finishes: a `Promise.then()` callback or a `setTimeout(..., 0)` callback?",
+            "code": null,
+            "options": [
+              "Promise.then() (microtask)",
+              "setTimeout (macrotask)",
+              "Random order",
+              "They run simultaneously"
+            ],
+            "correctAnswer": "Promise.then() (microtask)",
+            "explanation": "The event loop drains the microtask queue before picking the next macrotask.",
+            "hint": "Microtasks have higher priority.",
+            "difficulty": 3
+          },
+          {
+            "id": "js_cp6_2",
+            "type": "multipleChoice",
+            "questionText": "Which Jest/Vitest matcher should you use to compare `{ a: 1 }` with `{ a: 1 }`?",
+            "code": null,
+            "options": [
+              "toEqual()",
+              "toBe()",
+              "toBeStrict()",
+              "toSame()"
+            ],
+            "correctAnswer": "toEqual()",
+            "explanation": "Two separate object literals have different references, so `toEqual()` is required for deep equality.",
+            "hint": "Deep equality for objects.",
+            "difficulty": 2
+          },
+          {
+            "id": "js_cp6_3",
+            "type": "multipleChoice",
+            "questionText": "Why do we debounce a search-box API call?",
+            "code": null,
+            "options": [
+              "To avoid firing an HTTP request on every single keystroke",
+              "To make the API synchronous",
+              "To encrypt the query string",
+              "To disable browser caching"
+            ],
+            "correctAnswer": "To avoid firing an HTTP request on every single keystroke",
+            "explanation": "Debouncing waits for a pause in typing, reducing wasted network requests.",
+            "hint": "Reduce redundant calls.",
             "difficulty": 2
           }
         ]

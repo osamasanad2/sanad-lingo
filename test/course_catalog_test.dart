@@ -42,8 +42,8 @@ void main() {
       final lessonIds = <String>{};
 
       expect(course.id, courseId);
-      expect(course.units, hasLength(3));
-      expect(course.totalLessons, 7);
+      expect(course.units, hasLength(6));
+      expect(course.totalLessons, 16);
       expect(
         course.totalLessons,
         course.units.fold<int>(

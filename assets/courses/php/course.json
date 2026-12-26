@@ -6,8 +6,8 @@
   "color": "#777BB4",
   "category": "web",
   "difficulty": "beginner",
-  "totalLessons": 7,
-  "totalXP": 175,
+  "totalLessons": 16,
+  "totalXP": 475,
   "skills": [
     "echo",
     "variables",
@@ -15,7 +15,16 @@
     "conditions",
     "loops",
     "functions",
-    "arrays"
+    "arrays",
+    "classes_oop",
+    "typed_properties",
+    "arrays_collections",
+    "exceptions",
+    "namespaces",
+    "composer",
+    "pdo_security",
+    "phpunit",
+    "performance"
   ],
   "units": [
     {
@@ -830,6 +839,993 @@
         ],
         "xpReward": 30,
         "isCompleted": false
+      }
+    },
+    {
+      "id": "php_unit4",
+      "name": "OOP, Typed Properties & Arrays",
+      "nameAr": "البرمجة الكائنية والخصائص والمصفوفات",
+      "description": "Build modern PHP 8 classes with constructor promotion, readonly properties, and array pipelines.",
+      "descriptionAr": "ابنِ أصناف PHP 8 الحديثة مع الخصائص المقيدة النوع ومعالجة المصفوفات.",
+      "requiredCrowns": 7,
+      "lessons": [
+        {
+          "id": "php_l8",
+          "name": "Classes & Constructor Promotion",
+          "nameAr": "الأصناف واختصار الباني",
+          "xpReward": 15,
+          "introduction": "PHP 8 constructor property promotion declares and initializes typed properties directly in __construct.",
+          "introductionAr": "يتيح PHP 8 تعريف وتهيئة الخصائص المقيدة النوع مباشرة داخل الدالة البانية __construct.",
+          "exampleCode": "class User {\n    public function __construct(\n        public readonly string $name,\n        public int $level = 1,\n    ) {}\n}\n$u = new User('Sara', 5);\necho $u->name;",
+          "keyTakeaway": "Use constructor promotion and readonly properties for concise, immutable value objects.",
+          "keyTakeawayAr": "استخدم اختصار الباني وخصائص readonly لبناء كائنات قيم واضحة وغير قابلة للتغيير.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "php_l8_q1",
+              "type": "outputPrediction",
+              "questionText": "What does the example output?",
+              "code": "$u = new User('Sara', 5);\necho $u->name;",
+              "options": [
+                "Sara",
+                "5",
+                "User",
+                "Error"
+              ],
+              "correctAnswer": "Sara",
+              "explanation": "$u->name accesses the promoted public property initialized to 'Sara'.",
+              "hint": "Look at the first argument passed to new User().",
+              "difficulty": 2
+            },
+            {
+              "id": "php_l8_q2",
+              "type": "fillInBlank",
+              "questionText": "Fill in the magic method name for a PHP class constructor:",
+              "code": "public function ____(public string $name) {}",
+              "options": [],
+              "correctAnswer": "__construct",
+              "explanation": "__construct is called automatically when instantiating a class with new.",
+              "hint": "Starts with two underscores.",
+              "difficulty": 2
+            },
+            {
+              "id": "php_l8_q3",
+              "type": "trueFalse",
+              "questionText": "True or False: A readonly property in PHP 8.1+ can be reassigned after initialization.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "False. Attempting to modify a readonly property after initialization throws an Error.",
+              "hint": "readonly means write-once.",
+              "difficulty": 2
+            },
+            {
+              "id": "php_l8_q4",
+              "type": "multipleChoice",
+              "questionText": "Which operator accesses a property or method on a PHP object?",
+              "code": null,
+              "options": [
+                "->",
+                ".",
+                "::",
+                "=>"
+              ],
+              "correctAnswer": "->",
+              "explanation": "PHP uses -> for instance members and :: for static members.",
+              "hint": "Check $u->name in the example.",
+              "difficulty": 2
+            },
+            {
+              "id": "php_l8_q5",
+              "type": "multipleChoice",
+              "questionText": "What does declare(strict_types=1); enforce in a PHP file?",
+              "code": null,
+              "options": [
+                "Strict type matching without implicit scalar coercion",
+                "Disables all variables",
+                "Turns off error reporting",
+                "Enables multithreading"
+              ],
+              "correctAnswer": "Strict type matching without implicit scalar coercion",
+              "explanation": "strict_types=1 throws a TypeError instead of silently coercing strings to ints.",
+              "hint": "It makes scalar type hints strict.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "php_l9",
+          "name": "Associative Arrays & Pipelines",
+          "nameAr": "المصفوفات الترابطية ومعالجتها",
+          "xpReward": 15,
+          "introduction": "Transform and filter arrays cleanly using array_map, array_filter, and arrow functions.",
+          "introductionAr": "حوّل وصفِّ المصفوفات بوضوح باستخدام array_map و array_filter والدوال السهمية.",
+          "exampleCode": "$nums = [1, 2, 3, 4];\n$evens = array_filter($nums, fn($n) => $n % 2 === 0);\n$doubled = array_map(fn($n) => $n * 2, $evens);\necho count($doubled);",
+          "keyTakeaway": "Use arrow functions (fn($x) => ...) with array_map and array_filter for concise data transformations.",
+          "keyTakeawayAr": "استخدم الدوال السهمية (fn($x) => ...) مع array_map و array_filter لتحويل البيانات بوضوح.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "php_l9_q1",
+              "type": "outputPrediction",
+              "questionText": "What does the example print?",
+              "code": "$nums = [1, 2, 3, 4];\n$evens = array_filter($nums, fn($n) => $n % 2 === 0);\n$doubled = array_map(fn($n) => $n * 2, $evens);\necho count($doubled);",
+              "options": [
+                "2",
+                "4",
+                "8",
+                "0"
+              ],
+              "correctAnswer": "2",
+              "explanation": "2 and 4 are even, so $doubled has 2 elements.",
+              "hint": "Count the even numbers in [1, 2, 3, 4].",
+              "difficulty": 2
+            },
+            {
+              "id": "php_l9_q2",
+              "type": "fillInBlank",
+              "questionText": "Fill in the PHP 7.4+ keyword for short arrow functions:",
+              "code": "$square = ____($x) => $x * $x;",
+              "options": [],
+              "correctAnswer": "fn",
+              "explanation": "fn($x) => expr defines a concise arrow function that captures outer variables by value.",
+              "hint": "Two letters.",
+              "difficulty": 2
+            },
+            {
+              "id": "php_l9_q3",
+              "type": "multipleChoice",
+              "questionText": "Which operator provides a fallback when an array key is null or missing?",
+              "code": "$role = $user['role'] ?? 'guest';",
+              "options": [
+                "??",
+                "?:",
+                "||",
+                "&&"
+              ],
+              "correctAnswer": "??",
+              "explanation": "The null coalescing operator ?? safely returns the right-hand side if the left is null or unset.",
+              "hint": "Two question marks.",
+              "difficulty": 2
+            },
+            {
+              "id": "php_l9_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: array_filter preserves the original array keys.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. Wrap with array_values() if you need sequential 0-based keys.",
+              "hint": "Keys stay attached to their values.",
+              "difficulty": 3
+            },
+            {
+              "id": "php_l9_q5",
+              "type": "multipleChoice",
+              "questionText": "Which function reduces an array to a single accumulated value?",
+              "code": null,
+              "options": [
+                "array_reduce",
+                "array_merge",
+                "array_slice",
+                "array_keys"
+              ],
+              "correctAnswer": "array_reduce",
+              "explanation": "array_reduce iteratively combines elements using a callback.",
+              "hint": "Its name ends with reduce.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "php_l10",
+          "name": "Interfaces, Traits & Enums",
+          "nameAr": "الواجهات والسمات والتعدادات",
+          "xpReward": 15,
+          "introduction": "Define contracts with interfaces, reuse methods via traits, and model fixed states with PHP 8.1 backed enums.",
+          "introductionAr": "عرّف العقود بالواجهات وأعد استخدام الدوال بالسمات ومثّل الحالات الثابتة بتعدادات PHP 8.1.",
+          "exampleCode": "enum Status: string {\n    case Pending = 'pending';\n    case Paid = 'paid';\n}\necho Status::Paid->value;",
+          "keyTakeaway": "Backed enums replace error-prone magic strings with type-safe values.",
+          "keyTakeawayAr": "تستبدل التعدادات النصوص العشوائية بقيم آمنة ومقيدة النوع.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "php_l10_q1",
+              "type": "outputPrediction",
+              "questionText": "What does Status::Paid->value output?",
+              "code": "enum Status: string {\n    case Pending = 'pending';\n    case Paid = 'paid';\n}\necho Status::Paid->value;",
+              "options": [
+                "paid",
+                "Paid",
+                "Status",
+                "Error"
+              ],
+              "correctAnswer": "paid",
+              "explanation": "The ->value property returns the backing string 'paid'.",
+              "hint": "Check the string assigned to case Paid.",
+              "difficulty": 2
+            },
+            {
+              "id": "php_l10_q2",
+              "type": "fillInBlank",
+              "questionText": "Fill in the keyword used to include a trait inside a PHP class:",
+              "code": "class Order {\n    ____ Timestamps;\n}",
+              "options": [],
+              "correctAnswer": "use",
+              "explanation": "use TraitName; mixes a trait's methods into a class.",
+              "hint": "Same keyword as importing namespaces.",
+              "difficulty": 2
+            },
+            {
+              "id": "php_l10_q3",
+              "type": "trueFalse",
+              "questionText": "True or False: A PHP class can implement multiple interfaces.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. PHP supports single class inheritance but multiple interface implementation.",
+              "hint": "class Foo implements A, B.",
+              "difficulty": 2
+            },
+            {
+              "id": "php_l10_q4",
+              "type": "multipleChoice",
+              "questionText": "Which backed enum method returns null instead of throwing if a value is invalid?",
+              "code": null,
+              "options": [
+                "tryFrom()",
+                "from()",
+                "parse()",
+                "get()"
+              ],
+              "correctAnswer": "tryFrom()",
+              "explanation": "tryFrom() returns the matching enum case or null, while from() throws a ValueError.",
+              "hint": "It starts with try.",
+              "difficulty": 3
+            },
+            {
+              "id": "php_l10_q5",
+              "type": "multipleChoice",
+              "questionText": "Which PHP 8 expression replaces switch with strict comparison and returns a value?",
+              "code": null,
+              "options": [
+                "match",
+                "select",
+                "when",
+                "case"
+              ],
+              "correctAnswer": "match",
+              "explanation": "match uses === strict comparison, has no fallthrough, and returns a value.",
+              "hint": "Introduced in PHP 8.0.",
+              "difficulty": 2
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "php_cp4",
+        "name": "Unit 4 Checkpoint",
+        "nameAr": "اختبار الوحدة الرابعة",
+        "xpReward": 30,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "php_cp4_q1",
+            "type": "multipleChoice",
+            "questionText": "Which PHP 8 feature lets you declare properties directly in __construct()?",
+            "code": null,
+            "options": [
+              "Constructor property promotion",
+              "Traits",
+              "Generators",
+              "Superglobals"
+            ],
+            "correctAnswer": "Constructor property promotion",
+            "explanation": "It eliminates repetitive property declarations and assignments.",
+            "hint": "Promotes constructor parameters to properties.",
+            "difficulty": 2
+          },
+          {
+            "id": "php_cp4_q2",
+            "type": "trueFalse",
+            "questionText": "True or False: The ?? operator checks if the left operand is null or unset.",
+            "code": null,
+            "options": [
+              "True",
+              "False"
+            ],
+            "correctAnswer": "True",
+            "explanation": "True. It avoids undefined array key warnings.",
+            "hint": "Null coalescing operator.",
+            "difficulty": 2
+          },
+          {
+            "id": "php_cp4_q3",
+            "type": "outputPrediction",
+            "questionText": "What does (fn($x) => $x + 5)(10) return?",
+            "code": "echo (fn($x) => $x + 5)(10);",
+            "options": [
+              "15",
+              "10",
+              "5",
+              "50"
+            ],
+            "correctAnswer": "15",
+            "explanation": "10 + 5 equals 15.",
+            "hint": "Add 5 to 10.",
+            "difficulty": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "php_unit5",
+      "name": "Exceptions, Namespaces & Async/Generators",
+      "nameAr": "الاستثناءات ومساحات الأسماء والمولّدات",
+      "description": "Handle errors cleanly, organize apps with PSR-4 namespaces and Composer, and stream data with generators.",
+      "descriptionAr": "تعامل مع الأخطاء بوضوح ونظّم التطبيقات بمساحات الأسماء و Composer وتدفّق البيانات بالمولّدات.",
+      "requiredCrowns": 10,
+      "lessons": [
+        {
+          "id": "php_l11",
+          "name": "Exceptions & Throwable",
+          "nameAr": "الاستثناءات وواجهة Throwable",
+          "xpReward": 20,
+          "introduction": "Catch specific exception classes with try/catch/finally and create custom domain exceptions.",
+          "introductionAr": "التقط الاستثناءات المحددة عبر try/catch/finally وأنشئ استثناءات مخصصة لمجال عملك.",
+          "exampleCode": "try {\n    throw new InvalidArgumentException('Bad ID');\n} catch (InvalidArgumentException $e) {\n    echo $e->getMessage();\n} finally {\n    // cleanup\n}",
+          "keyTakeaway": "Catch specific exceptions first and use finally for guaranteed cleanup.",
+          "keyTakeawayAr": "التقط الاستثناءات المحددة أولاً واستخدم finally للتنظيف المضمون.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "php_l11_q1",
+              "type": "outputPrediction",
+              "questionText": "What does the example print?",
+              "code": "try {\n    throw new InvalidArgumentException('Bad ID');\n} catch (InvalidArgumentException $e) {\n    echo $e->getMessage();\n}",
+              "options": [
+                "Bad ID",
+                "InvalidArgumentException",
+                "Nothing",
+                "Fatal error"
+              ],
+              "correctAnswer": "Bad ID",
+              "explanation": "$e->getMessage() returns the message passed to the exception.",
+              "hint": "Check the string passed to the constructor.",
+              "difficulty": 2
+            },
+            {
+              "id": "php_l11_q2",
+              "type": "fillInBlank",
+              "questionText": "Fill in the block that always executes whether an exception was thrown or not:",
+              "code": "try { work(); } catch (Exception $e) { log($e); } ____ { cleanup(); }",
+              "options": [],
+              "correctAnswer": "finally",
+              "explanation": "The finally block runs after try and catch complete.",
+              "hint": "Runs at the very end.",
+              "difficulty": 2
+            },
+            {
+              "id": "php_l11_q3",
+              "type": "multipleChoice",
+              "questionText": "Which root interface is implemented by both Exception and Error in PHP?",
+              "code": null,
+              "options": [
+                "Throwable",
+                "Catchable",
+                "Runnable",
+                "Errorable"
+              ],
+              "correctAnswer": "Throwable",
+              "explanation": "Throwable is the base interface for all objects that can be thrown.",
+              "hint": "Anything that can be thrown is Throwable.",
+              "difficulty": 3
+            },
+            {
+              "id": "php_l11_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: PHP 8 allows catching an exception without naming a variable, like catch (RuntimeException).",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. Non-capturing catches were added in PHP 8.0.",
+              "hint": "Useful when you don't need $e.",
+              "difficulty": 2
+            },
+            {
+              "id": "php_l11_q5",
+              "type": "multipleChoice",
+              "questionText": "Can a single catch block handle multiple exception types in PHP?",
+              "code": "catch (DomainException | InvalidArgumentException $e)",
+              "options": [
+                "Yes, separated by |",
+                "No, only one type per catch",
+                "Yes, separated by &&",
+                "Only with Throwable"
+              ],
+              "correctAnswer": "Yes, separated by |",
+              "explanation": "Multi-catch uses the pipe | operator between exception types.",
+              "hint": "Look at the code snippet.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "php_l12",
+          "name": "Namespaces & Composer PSR-4",
+          "nameAr": "مساحات الأسماء و Composer",
+          "xpReward": 20,
+          "introduction": "Structure PHP applications using PSR-4 namespaces and Composer autoloading instead of manual require calls.",
+          "introductionAr": "نظّم تطبيقات PHP عبر مساحات الأسماء PSR-4 والتحميل التلقائي في Composer بدلاً من require اليدوي.",
+          "exampleCode": "namespace App\\Services;\n\nuse App\\Models\\User;\n\nclass AuthService {\n    public function greet(User $u): string {\n        return 'Hi ' . $u->name;\n    }\n}",
+          "keyTakeaway": "Follow PSR-4 so every namespace maps cleanly to a directory and Composer autoloads classes automatically.",
+          "keyTakeawayAr": "اتبع معيار PSR-4 لربط كل مساحة اسم بمجلد وتمكين التحميل التلقائي عبر Composer.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "php_l12_q1",
+              "type": "multipleChoice",
+              "questionText": "Which character separates namespace segments in PHP?",
+              "code": null,
+              "options": [
+                "\\",
+                "/",
+                ".",
+                "::"
+              ],
+              "correctAnswer": "\\",
+              "explanation": "PHP uses the backslash \\ as its namespace separator.",
+              "hint": "Look at App\\Services.",
+              "difficulty": 2
+            },
+            {
+              "id": "php_l12_q2",
+              "type": "fillInBlank",
+              "questionText": "Fill in the file that declares PHP dependencies and PSR-4 autoloading:",
+              "code": "// Managed by Composer: ____",
+              "options": [],
+              "correctAnswer": "composer.json",
+              "explanation": "composer.json configures packages, scripts, and PSR-4 autoload maps.",
+              "hint": "JSON file named after Composer.",
+              "difficulty": 2
+            },
+            {
+              "id": "php_l12_q3",
+              "type": "trueFalse",
+              "questionText": "True or False: PSR-4 autoloading eliminates the need to write manual require_once for every class file.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. Requiring vendor/autoload.php once loads all PSR-4 classes on demand.",
+              "hint": "Autoloading loads classes automatically.",
+              "difficulty": 2
+            },
+            {
+              "id": "php_l12_q4",
+              "type": "multipleChoice",
+              "questionText": "How do you alias an imported class to avoid a naming collision?",
+              "code": null,
+              "options": [
+                "use App\\Models\\User as DomainUser;",
+                "import User -> DomainUser;",
+                "alias User = DomainUser;",
+                "use User : DomainUser;"
+              ],
+              "correctAnswer": "use App\\Models\\User as DomainUser;",
+              "explanation": "The as keyword creates a local alias for an imported class or namespace.",
+              "hint": "Uses the 'as' keyword.",
+              "difficulty": 2
+            },
+            {
+              "id": "php_l12_q5",
+              "type": "multipleChoice",
+              "questionText": "Which command installs dependencies from composer.lock?",
+              "code": null,
+              "options": [
+                "composer install",
+                "composer init",
+                "composer dump",
+                "composer check"
+              ],
+              "correctAnswer": "composer install",
+              "explanation": "composer install installs the exact locked versions in composer.lock.",
+              "hint": "Standard install command.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "php_l13",
+          "name": "Generators & Fibers",
+          "nameAr": "المولّدات والألياف (Fibers)",
+          "xpReward": 20,
+          "introduction": "Stream large datasets with constant memory using yield generators, and enable cooperative concurrency with PHP 8.1 Fibers.",
+          "introductionAr": "عالج البيانات الضخمة بذاكرة ثابتة باستخدام yield ومولّدات PHP، ومكّن التزامن التعاوني عبر Fibers.",
+          "exampleCode": "function rangeLazy(int $max): Generator {\n    for ($i = 1; $i <= $max; $i++) {\n        yield $i;\n    }\n}\nforeach (rangeLazy(3) as $n) { echo $n; }",
+          "keyTakeaway": "Use yield generators to iterate over millions of rows without exhausting PHP memory.",
+          "keyTakeawayAr": "استخدم المولّدات مع yield للتكرار على ملايين السجلات دون استهلاك الذاكرة.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "php_l13_q1",
+              "type": "fillInBlank",
+              "questionText": "Fill in the keyword that produces the next value from a PHP generator:",
+              "code": "for ($i = 0; $i < 3; $i++) { ____ $i; }",
+              "options": [],
+              "correctAnswer": "yield",
+              "explanation": "yield pauses the generator and returns the current value to the caller.",
+              "hint": "Check line 3 of the example.",
+              "difficulty": 2
+            },
+            {
+              "id": "php_l13_q2",
+              "type": "outputPrediction",
+              "questionText": "What does the example print?",
+              "code": "function rangeLazy(int $max): Generator {\n    for ($i = 1; $i <= $max; $i++) { yield $i; }\n}\nforeach (rangeLazy(3) as $n) { echo $n; }",
+              "options": [
+                "123",
+                "3",
+                "1 2 3",
+                "Array"
+              ],
+              "correctAnswer": "123",
+              "explanation": "echo prints 1, 2, and 3 consecutively without spaces.",
+              "hint": "No spaces are echoed between numbers.",
+              "difficulty": 2
+            },
+            {
+              "id": "php_l13_q3",
+              "type": "trueFalse",
+              "questionText": "True or False: A generator builds the entire array in memory before returning.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "False. Generators produce one item at a time lazily.",
+              "hint": "That is why generators save memory.",
+              "difficulty": 2
+            },
+            {
+              "id": "php_l13_q4",
+              "type": "multipleChoice",
+              "questionText": "What are PHP 8.1 Fibers designed for?",
+              "code": null,
+              "options": [
+                "Interruptible cooperative concurrency for async libraries",
+                "Replacing SQL databases",
+                "Compiling PHP to JavaScript",
+                "Styling HTML"
+              ],
+              "correctAnswer": "Interruptible cooperative concurrency for async libraries",
+              "explanation": "Fibers let async frameworks (like Amp/ReactPHP) suspend and resume execution cleanly.",
+              "hint": "Lightweight suspendable execution contexts.",
+              "difficulty": 3
+            },
+            {
+              "id": "php_l13_q5",
+              "type": "multipleChoice",
+              "questionText": "What return type does a function containing yield have?",
+              "code": null,
+              "options": [
+                "Generator",
+                "array",
+                "void",
+                "string"
+              ],
+              "correctAnswer": "Generator",
+              "explanation": "Generator implements Iterator and Traversable.",
+              "hint": "Check the return type of rangeLazy().",
+              "difficulty": 2
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "php_cp5",
+        "name": "Unit 5 Checkpoint",
+        "nameAr": "اختبار الوحدة الخامسة",
+        "xpReward": 40,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "php_cp5_q1",
+            "type": "multipleChoice",
+            "questionText": "Which standard maps PHP namespaces to directory paths for Composer?",
+            "code": null,
+            "options": [
+              "PSR-4",
+              "HTTP/2",
+              "SQL-99",
+              "UTF-8"
+            ],
+            "correctAnswer": "PSR-4",
+            "explanation": "PSR-4 is the modern PHP autoloading standard.",
+            "hint": "PHP Standards Recommendation #4.",
+            "difficulty": 2
+          },
+          {
+            "id": "php_cp5_q2",
+            "type": "trueFalse",
+            "questionText": "True or False: yield lets a function stream values lazily with low memory usage.",
+            "code": null,
+            "options": [
+              "True",
+              "False"
+            ],
+            "correctAnswer": "True",
+            "explanation": "True. Generators compute each item on demand.",
+            "hint": "Lazy evaluation.",
+            "difficulty": 2
+          },
+          {
+            "id": "php_cp5_q3",
+            "type": "multipleChoice",
+            "questionText": "Which root interface catches both Exception and Error?",
+            "code": null,
+            "options": [
+              "Throwable",
+              "Exception",
+              "Object",
+              "Error"
+            ],
+            "correctAnswer": "Throwable",
+            "explanation": "Both Exception and Error implement Throwable.",
+            "hint": "Introduced in PHP 7.",
+            "difficulty": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "php_unit6",
+      "name": "Hero: Security, Testing & Optimization",
+      "nameAr": "الاحتراف: الأمان والاختبار وتحسين الأداء",
+      "description": "Prevent SQL injection with PDO prepared statements, test with PHPUnit, and optimize with OPcache.",
+      "descriptionAr": "امنع حقن SQL بعبارات PDO المحضّرة، واختبر بـ PHPUnit، وحسّن الأداء بـ OPcache.",
+      "requiredCrowns": 13,
+      "lessons": [
+        {
+          "id": "php_l14",
+          "name": "Secure PDO & Backend Architecture",
+          "nameAr": "أمان PDO ومعمارية الخادم",
+          "xpReward": 25,
+          "introduction": "Always use PDO prepared statements with bound parameters to prevent SQL injection, and inject dependencies via constructors.",
+          "introductionAr": "استخدم دائماً عبارات PDO المحضّرة لمنع حقن SQL، واحقن الاعتماديات عبر الباني.",
+          "exampleCode": "$stmt = $pdo->prepare('SELECT * FROM users WHERE email = :email');\n$stmt->execute(['email' => $email]);\n$user = $stmt->fetch(PDO::FETCH_ASSOC);",
+          "keyTakeaway": "Never concatenate user input into SQL strings; always use prepared statements.",
+          "keyTakeawayAr": "لا تدمج مدخلات المستخدم أبداً داخل نصوص SQL؛ استخدم العبارات المحضّرة دائماً.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "php_l14_q1",
+              "type": "multipleChoice",
+              "questionText": "What vulnerability do PDO prepared statements prevent?",
+              "code": null,
+              "options": [
+                "SQL injection",
+                "CSS overflow",
+                "DNS spoofing",
+                "Buffer underrun"
+              ],
+              "correctAnswer": "SQL injection",
+              "explanation": "Prepared statements separate SQL structure from user-supplied data.",
+              "hint": "Separates query code from user data.",
+              "difficulty": 2
+            },
+            {
+              "id": "php_l14_q2",
+              "type": "fillInBlank",
+              "questionText": "Fill in the PDO method that creates a prepared statement:",
+              "code": "$stmt = $pdo->____('SELECT * FROM users WHERE id = ?');",
+              "options": [],
+              "correctAnswer": "prepare",
+              "explanation": "prepare() compiles the SQL template with placeholders.",
+              "hint": "Look at line 1 of the example.",
+              "difficulty": 2
+            },
+            {
+              "id": "php_l14_q3",
+              "type": "trueFalse",
+              "questionText": "True or False: password_hash($pw, PASSWORD_DEFAULT) automatically generates a secure random salt.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. Always use password_hash() and password_verify() instead of md5() or sha1().",
+              "hint": "PHP's password API handles salting automatically.",
+              "difficulty": 2
+            },
+            {
+              "id": "php_l14_q4",
+              "type": "multipleChoice",
+              "questionText": "Which function escapes HTML output to help prevent XSS?",
+              "code": null,
+              "options": [
+                "htmlspecialchars()",
+                "json_encode()",
+                "trim()",
+                "explode()"
+              ],
+              "correctAnswer": "htmlspecialchars()",
+              "explanation": "htmlspecialchars() converts <, >, &, and quotes into safe HTML entities.",
+              "hint": "Escapes special HTML characters.",
+              "difficulty": 2
+            },
+            {
+              "id": "php_l14_q5",
+              "type": "multipleChoice",
+              "questionText": "Why is constructor dependency injection preferred over global variables?",
+              "code": null,
+              "options": [
+                "It makes dependencies explicit and easy to mock in tests",
+                "It uses more memory",
+                "It disables type checking",
+                "It requires fewer files"
+              ],
+              "correctAnswer": "It makes dependencies explicit and easy to mock in tests",
+              "explanation": "Explicit dependencies decouple classes and simplify unit testing.",
+              "hint": "Think about testability.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "php_l15",
+          "name": "Unit Testing with PHPUnit",
+          "nameAr": "اختبار الوحدات بـ PHPUnit",
+          "xpReward": 25,
+          "introduction": "Write automated unit tests extending PHPUnit\\Framework\\TestCase and assert expected behavior.",
+          "introductionAr": "اكتب اختبارات وحدة آلية ترث من PHPUnit\\Framework\\TestCase وتحقق من السلوك المتوقع.",
+          "exampleCode": "final class CalculatorTest extends TestCase {\n    public function testAddsNumbers(): void {\n        $this->assertSame(5, Calculator::add(2, 3));\n    }\n}",
+          "keyTakeaway": "Prefer assertSame() over assertEquals() to verify both value and type.",
+          "keyTakeawayAr": "فضّل assertSame() على assertEquals() للتحقق من القيمة والنوع معاً.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "php_l15_q1",
+              "type": "multipleChoice",
+              "questionText": "What is the difference between assertSame() and assertEquals() in PHPUnit?",
+              "code": null,
+              "options": [
+                "assertSame checks strict type and value (===)",
+                "assertEquals is stricter",
+                "They are identical",
+                "assertSame only works on strings"
+              ],
+              "correctAnswer": "assertSame checks strict type and value (===)",
+              "explanation": "assertSame(5, '5') fails, whereas assertEquals(5, '5') passes.",
+              "hint": "Same means identical (===).",
+              "difficulty": 2
+            },
+            {
+              "id": "php_l15_q2",
+              "type": "fillInBlank",
+              "questionText": "Fill in the PHPUnit assertion method that checks strict equality:",
+              "code": "$this->____(5, Calculator::add(2, 3));",
+              "options": [],
+              "correctAnswer": "assertSame",
+              "explanation": "assertSame verifies both type and value.",
+              "hint": "Check the example code.",
+              "difficulty": 2
+            },
+            {
+              "id": "php_l15_q3",
+              "type": "trueFalse",
+              "questionText": "True or False: PHPUnit test methods can be marked with the #[Test] attribute or prefixed with 'test'.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. PHPUnit 10+ supports PHP 8 #[Test] attributes in addition to test* names.",
+              "hint": "Look at testAddsNumbers in the example.",
+              "difficulty": 2
+            },
+            {
+              "id": "php_l15_q4",
+              "type": "multipleChoice",
+              "questionText": "Which PHPUnit method verifies that a specific exception is thrown?",
+              "code": null,
+              "options": [
+                "$this->expectException()",
+                "$this->catchError()",
+                "$this->assertThrow()",
+                "$this->shouldFail()"
+              ],
+              "correctAnswer": "$this->expectException()",
+              "explanation": "Call $this->expectException(InvalidArgumentException::class) before the throwing call.",
+              "hint": "Starts with expect.",
+              "difficulty": 2
+            },
+            {
+              "id": "php_l15_q5",
+              "type": "multipleChoice",
+              "questionText": "Which command typically runs PHPUnit installed via Composer?",
+              "code": null,
+              "options": [
+                "vendor/bin/phpunit",
+                "php --test",
+                "composer run-all",
+                "phpunit.json"
+              ],
+              "correctAnswer": "vendor/bin/phpunit",
+              "explanation": "Composer links CLI binaries into vendor/bin/.",
+              "hint": "Located in vendor/bin.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "php_l16",
+          "name": "OPcache & Performance",
+          "nameAr": "OPcache وتحسين الأداء",
+          "xpReward": 25,
+          "introduction": "Accelerate production PHP apps with OPcache, Composer classmap optimization, and avoiding N+1 queries.",
+          "introductionAr": "سرّع تطبيقات PHP في الإنتاج عبر OPcache وتحسين خرائط Composer وتجنب استعلامات N+1.",
+          "exampleCode": "// Production optimization:\n// 1. Enable opcache.enable=1 in php.ini\n// 2. composer install --no-dev --optimize-autoloader\n// 3. Eager-load relations to avoid N+1 queries",
+          "keyTakeaway": "Enable OPcache in production and optimize the Composer autoloader for fast request handling.",
+          "keyTakeawayAr": "فعّل OPcache في الإنتاج وحسّن محمّل Composer التلقائي لاستجابة سريعة.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "php_l16_q1",
+              "type": "multipleChoice",
+              "questionText": "What does PHP's OPcache do?",
+              "code": null,
+              "options": [
+                "Caches precompiled script bytecode in shared memory",
+                "Caches SQL query results in Redis",
+                "Minifies CSS files",
+                "Compresses PNG images"
+              ],
+              "correctAnswer": "Caches precompiled script bytecode in shared memory",
+              "explanation": "OPcache eliminates parsing and compiling PHP scripts on every request.",
+              "hint": "OP stands for opcode (bytecode).",
+              "difficulty": 2
+            },
+            {
+              "id": "php_l16_q2",
+              "type": "fillInBlank",
+              "questionText": "Fill in the Composer flag that converts PSR-4 rules into a fast static classmap:",
+              "code": "composer dump-autoload --____",
+              "options": [],
+              "correctAnswer": "optimize",
+              "explanation": "--optimize (or -o) avoids filesystem stat calls during class autoloading.",
+              "hint": "Check step 2 in the example.",
+              "difficulty": 2
+            },
+            {
+              "id": "php_l16_q3",
+              "type": "trueFalse",
+              "questionText": "True or False: Running a SQL query inside a foreach loop over 1000 users causes an N+1 query problem.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "True. Fetching related rows in a single JOIN or WHERE IN query is vastly faster.",
+              "hint": "1 query for users + N queries inside the loop.",
+              "difficulty": 2
+            },
+            {
+              "id": "php_l16_q4",
+              "type": "multipleChoice",
+              "questionText": "Which static analysis tool catches type bugs in PHP without running the code?",
+              "code": null,
+              "options": [
+                "PHPStan",
+                "MySQL",
+                "Apache",
+                "Nginx"
+              ],
+              "correctAnswer": "PHPStan",
+              "explanation": "PHPStan (and Psalm) analyze PHP code statically to find type and logic errors.",
+              "hint": "Stan = Static Analysis.",
+              "difficulty": 2
+            },
+            {
+              "id": "php_l16_q5",
+              "type": "multipleChoice",
+              "questionText": "Which Composer flag excludes testing/dev packages when deploying to production?",
+              "code": null,
+              "options": [
+                "--no-dev",
+                "--prod-only",
+                "--skip-tests",
+                "--minimal"
+              ],
+              "correctAnswer": "--no-dev",
+              "explanation": "composer install --no-dev skips require-dev packages.",
+              "hint": "Check step 2 in the example.",
+              "difficulty": 2
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "php_cp6",
+        "name": "Hero Checkpoint",
+        "nameAr": "اختبار الاحتراف النهائي",
+        "xpReward": 50,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "php_cp6_q1",
+            "type": "multipleChoice",
+            "questionText": "How should user input be passed to a SQL query in PDO?",
+            "code": null,
+            "options": [
+              "Prepared statements with bound parameters",
+              "String concatenation",
+              "eval()",
+              "echo"
+            ],
+            "correctAnswer": "Prepared statements with bound parameters",
+            "explanation": "Prepared statements prevent SQL injection.",
+            "hint": "$pdo->prepare(...).",
+            "difficulty": 2
+          },
+          {
+            "id": "php_cp6_q2",
+            "type": "trueFalse",
+            "questionText": "True or False: OPcache speeds up PHP by caching compiled bytecode in memory.",
+            "code": null,
+            "options": [
+              "True",
+              "False"
+            ],
+            "correctAnswer": "True",
+            "explanation": "True. Scripts do not need to be re-parsed on every HTTP request.",
+            "hint": "Opcode cache.",
+            "difficulty": 2
+          },
+          {
+            "id": "php_cp6_q3",
+            "type": "multipleChoice",
+            "questionText": "Which PHPUnit assertion checks both value and type strictly?",
+            "code": null,
+            "options": [
+              "assertSame",
+              "assertEquals",
+              "assertLike",
+              "assertLoose"
+            ],
+            "correctAnswer": "assertSame",
+            "explanation": "assertSame uses === strict comparison.",
+            "hint": "Same = identical.",
+            "difficulty": 2
+          }
+        ]
       }
     }
   ]

@@ -6,8 +6,8 @@
   "color": "#4479A1",
   "category": "data",
   "difficulty": "beginner",
-  "totalLessons": 7,
-  "totalXP": 175,
+  "totalLessons": 16,
+  "totalXP": 475,
   "skills": [
     "SELECT",
     "WHERE",
@@ -15,7 +15,15 @@
     "COUNT",
     "GROUP BY",
     "JOIN",
-    "UPDATE"
+    "UPDATE",
+    "LEFT JOIN",
+    "HAVING",
+    "CTEs",
+    "window functions",
+    "indexes",
+    "transactions",
+    "normalization",
+    "security"
   ],
   "units": [
     {
@@ -830,6 +838,993 @@
         ],
         "xpReward": 30,
         "isCompleted": false
+      }
+    },
+    {
+      "id": "sql_unit4",
+      "name": "Intermediate — Core Mastery",
+      "nameAr": "المستوى المتوسط — إتقان الاستعلامات",
+      "description": "Combine tables with outer joins, filter grouped results with HAVING, and nest subqueries.",
+      "descriptionAr": "ادمج الجداول باستخدام الروابط الخارجية وصفّ المجموعات عبر HAVING واستخدم الاستعلامات الفرعية.",
+      "requiredCrowns": 7,
+      "lessons": [
+        {
+          "id": "sql_l8",
+          "name": "LEFT JOIN and Multi-Table Joins",
+          "nameAr": "الربط الخارجي LEFT JOIN والربط المتعدد",
+          "xpReward": 15,
+          "introduction": "LEFT JOIN keeps every row from the left table even when no matching row exists on the right, filling unmatched columns with NULL.",
+          "introductionAr": "يحافظ LEFT JOIN على جميع صفوف الجدول الأيسر حتى عند عدم وجود تطابق في الجدول الأيمن، مع ملء القيم بـ NULL.",
+          "exampleCode": "SELECT u.name, o.total\nFROM users u\nLEFT JOIN orders o ON u.id = o.user_id;",
+          "keyTakeaway": "Use LEFT JOIN when you need unmatched records (like users with zero orders) to remain in the result.",
+          "keyTakeawayAr": "استخدم LEFT JOIN عندما تحتاج لإبقاء السجلات غير المتطابقة ضمن النتيجة.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "sql_l8_q1",
+              "type": "multipleChoice",
+              "questionText": "What does a LEFT JOIN return for rows in the left table that have no match in the right table?",
+              "code": null,
+              "options": [
+                "The left row with NULL for right-table columns",
+                "The row is excluded",
+                "An error is raised",
+                "Empty strings for all columns"
+              ],
+              "correctAnswer": "The left row with NULL for right-table columns",
+              "explanation": "LEFT JOIN preserves all rows from the left table and fills unmatched right columns with NULL.",
+              "hint": "Think about how unmatched rows are represented in SQL.",
+              "difficulty": 2
+            },
+            {
+              "id": "sql_l8_q2",
+              "type": "fillInBlank",
+              "questionText": "Find users who have never placed an order:",
+              "code": "SELECT u.name FROM users u\nLEFT JOIN orders o ON u.id = o.user_id\nWHERE o.id ____ NULL;",
+              "options": [],
+              "correctAnswer": "IS",
+              "explanation": "In SQL, NULL comparisons must use IS NULL (or IS NOT NULL), never = NULL.",
+              "hint": "Two-letter SQL keyword for NULL checks.",
+              "difficulty": 2
+            },
+            {
+              "id": "sql_l8_q3",
+              "type": "outputPrediction",
+              "questionText": "If `users` has 5 rows and 2 of them have no orders, how many rows does `SELECT u.id FROM users u LEFT JOIN orders o ON u.id = o.user_id` return (assuming 1 order each for the other 3)?",
+              "code": null,
+              "options": [
+                "5",
+                "3",
+                "2",
+                "0"
+              ],
+              "correctAnswer": "5",
+              "explanation": "All 3 matched users plus the 2 unmatched users are returned, totaling 5 rows.",
+              "hint": "LEFT JOIN keeps every row from users.",
+              "difficulty": 2
+            },
+            {
+              "id": "sql_l8_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: Filtering on a right-table column in the WHERE clause (e.g., `WHERE o.status = 'paid'`) effectively turns a LEFT JOIN into an INNER JOIN.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "Rows where o.status is NULL fail the WHERE predicate and are dropped; put right-table filters in the ON clause to preserve unmatched rows.",
+              "hint": "Consider what happens to NULL values in WHERE.",
+              "difficulty": 2
+            },
+            {
+              "id": "sql_l8_q5",
+              "type": "multipleChoice",
+              "questionText": "Which clause specifies the matching condition between two joined tables?",
+              "code": null,
+              "options": [
+                "ON",
+                "GROUP BY",
+                "HAVING",
+                "ORDER BY"
+              ],
+              "correctAnswer": "ON",
+              "explanation": "The ON clause defines the join predicate between tables.",
+              "hint": "Look at `LEFT JOIN orders o ___ u.id = o.user_id`.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "sql_l9",
+          "name": "HAVING and Conditional Aggregation",
+          "nameAr": "تصفية المجموعات بـ HAVING والتجميع الشرطي",
+          "xpReward": 15,
+          "introduction": "WHERE filters individual rows before grouping, while HAVING filters aggregated groups after GROUP BY.",
+          "introductionAr": "تُصفّي WHERE الصفوف قبل التجميع، بينما تُصفّي HAVING المجموعات بعد GROUP BY.",
+          "exampleCode": "SELECT department, COUNT(*) AS staff\nFROM employees\nGROUP BY department\nHAVING COUNT(*) >= 5;",
+          "keyTakeaway": "Use WHERE for row-level filters and HAVING for aggregate-level filters.",
+          "keyTakeawayAr": "استخدم WHERE لتصفية الصفوف و HAVING لتصفية نتائج التجميع.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "sql_l9_q1",
+              "type": "multipleChoice",
+              "questionText": "Why can't you write `WHERE COUNT(*) > 5` in SQL?",
+              "code": null,
+              "options": [
+                "WHERE runs before GROUP BY and cannot evaluate aggregate functions",
+                "COUNT(*) is not valid SQL",
+                "WHERE only works on strings",
+                "SQL requires ORDER BY before WHERE"
+              ],
+              "correctAnswer": "WHERE runs before GROUP BY and cannot evaluate aggregate functions",
+              "explanation": "Aggregate functions are computed during grouping, so they must be filtered in HAVING.",
+              "hint": "Think about SQL's logical execution order.",
+              "difficulty": 2
+            },
+            {
+              "id": "sql_l9_q2",
+              "type": "fillInBlank",
+              "questionText": "Filter grouped departments whose average salary exceeds 5000:",
+              "code": "SELECT dept, AVG(salary)\nFROM staff\nGROUP BY dept\n____ AVG(salary) > 5000;",
+              "options": [],
+              "correctAnswer": "HAVING",
+              "explanation": "HAVING filters groups produced by GROUP BY.",
+              "hint": "6-letter SQL clause.",
+              "difficulty": 2
+            },
+            {
+              "id": "sql_l9_q3",
+              "type": "outputPrediction",
+              "questionText": "What does `SUM(CASE WHEN status = 'paid' THEN 1 ELSE 0 END)` compute?",
+              "code": null,
+              "options": [
+                "The count of rows where status is 'paid'",
+                "The total number of all rows",
+                "A syntax error",
+                "The average status"
+              ],
+              "correctAnswer": "The count of rows where status is 'paid'",
+              "explanation": "Conditional aggregation adds 1 for matching rows and 0 otherwise.",
+              "hint": "Trace what SUM adds for each row.",
+              "difficulty": 2
+            },
+            {
+              "id": "sql_l9_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: You can use both WHERE and HAVING in the same SELECT query.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "WHERE filters rows first, then GROUP BY aggregates them, then HAVING filters the groups.",
+              "hint": "Think about the order: WHERE -> GROUP BY -> HAVING.",
+              "difficulty": 2
+            },
+            {
+              "id": "sql_l9_q5",
+              "type": "multipleChoice",
+              "questionText": "Which aggregate function ignores NULL values when counting a specific column?",
+              "code": null,
+              "options": [
+                "COUNT(column_name)",
+                "COUNT(*)",
+                "GROUP BY",
+                "DISTINCT"
+              ],
+              "correctAnswer": "COUNT(column_name)",
+              "explanation": "COUNT(col) counts only non-NULL values in col, while COUNT(*) counts all rows.",
+              "hint": "Compare COUNT(*) vs COUNT(col).",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "sql_l10",
+          "name": "Subqueries and CTEs (WITH)",
+          "nameAr": "الاستعلامات الفرعية و CTEs",
+          "xpReward": 15,
+          "introduction": "Common Table Expressions (CTEs) using WITH break complex queries into readable, named building blocks.",
+          "introductionAr": "تُقسّم تعابير الجداول الشائعة (CTEs) باستخدام WITH الاستعلامات المعقدة إلى خطوات واضحة ومقروءة.",
+          "exampleCode": "WITH high_earners AS (\n  SELECT name, salary FROM employees WHERE salary > 8000\n)\nSELECT * FROM high_earners ORDER BY salary DESC;",
+          "keyTakeaway": "Prefer CTEs over deeply nested subqueries for readability and maintainability.",
+          "keyTakeawayAr": "فضّل CTEs على الاستعلامات الفرعية المتداخلة بعمق لسهولة القراءة والصيانة.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "sql_l10_q1",
+              "type": "multipleChoice",
+              "questionText": "Which keyword introduces a Common Table Expression (CTE)?",
+              "code": null,
+              "options": [
+                "WITH",
+                "TEMP",
+                "DEFINE",
+                "SUBQUERY"
+              ],
+              "correctAnswer": "WITH",
+              "explanation": "A CTE starts with the WITH keyword followed by the CTE name and AS (...).",
+              "hint": "Look at the first word in the lesson example.",
+              "difficulty": 2
+            },
+            {
+              "id": "sql_l10_q2",
+              "type": "fillInBlank",
+              "questionText": "Check whether a customer has at least one order using a correlated subquery:",
+              "code": "SELECT name FROM customers c\nWHERE ____ (SELECT 1 FROM orders o WHERE o.customer_id = c.id);",
+              "options": [],
+              "correctAnswer": "EXISTS",
+              "explanation": "EXISTS returns true as soon as the subquery finds at least one matching row.",
+              "hint": "6-letter SQL operator.",
+              "difficulty": 2
+            },
+            {
+              "id": "sql_l10_q3",
+              "type": "outputPrediction",
+              "questionText": "What does `SELECT name FROM products WHERE price > (SELECT AVG(price) FROM products)` return?",
+              "code": null,
+              "options": [
+                "Products priced above the overall average",
+                "Only the most expensive product",
+                "The average price itself",
+                "All products"
+              ],
+              "correctAnswer": "Products priced above the overall average",
+              "explanation": "The scalar subquery computes the average price, and the outer query filters rows above it.",
+              "hint": "Evaluate the inner query first.",
+              "difficulty": 2
+            },
+            {
+              "id": "sql_l10_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: A single WITH clause can define multiple comma-separated CTEs.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "You can chain CTEs like `WITH a AS (...), b AS (SELECT * FROM a) SELECT * FROM b;`.",
+              "hint": "Think about multi-step data pipelines in SQL.",
+              "difficulty": 2
+            },
+            {
+              "id": "sql_l10_q5",
+              "type": "multipleChoice",
+              "questionText": "Why is `EXISTS` often preferred over `IN` when a subquery might return NULLs or many rows?",
+              "code": null,
+              "options": [
+                "EXISTS short-circuits on the first match and handles NULLs predictably",
+                "IN cannot be used with SELECT",
+                "EXISTS sorts the result automatically",
+                "IN only works on integers"
+              ],
+              "correctAnswer": "EXISTS short-circuits on the first match and handles NULLs predictably",
+              "explanation": "NOT IN with NULLs can unexpectedly return zero rows, whereas NOT EXISTS is NULL-safe.",
+              "hint": "Think about short-circuiting and NULL safety.",
+              "difficulty": 2
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "sql_cp4",
+        "name": "Intermediate SQL Checkpoint",
+        "nameAr": "نقطة تحقق SQL المتوسطة",
+        "xpReward": 30,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "sql_cp4_q1",
+            "type": "multipleChoice",
+            "questionText": "Which clause filters aggregated groups after GROUP BY?",
+            "code": null,
+            "options": [
+              "HAVING",
+              "WHERE",
+              "ON",
+              "LIMIT"
+            ],
+            "correctAnswer": "HAVING",
+            "explanation": "HAVING evaluates conditions on grouped aggregates.",
+            "hint": "WHERE is for rows; this is for groups.",
+            "difficulty": 2
+          },
+          {
+            "id": "sql_cp4_q2",
+            "type": "trueFalse",
+            "questionText": "True or False: A LEFT JOIN drops rows from the left table if there is no match in the right table.",
+            "code": null,
+            "options": [
+              "True",
+              "False"
+            ],
+            "correctAnswer": "False",
+            "explanation": "LEFT JOIN always retains all rows from the left table.",
+            "hint": "That's what INNER JOIN does, not LEFT JOIN.",
+            "difficulty": 2
+          },
+          {
+            "id": "sql_cp4_q3",
+            "type": "multipleChoice",
+            "questionText": "Which SQL feature uses `WITH cte_name AS (...)`?",
+            "code": null,
+            "options": [
+              "Common Table Expression (CTE)",
+              "Stored Procedure",
+              "Trigger",
+              "Foreign Key"
+            ],
+            "correctAnswer": "Common Table Expression (CTE)",
+            "explanation": "WITH defines a named temporary result set scoped to the query.",
+            "hint": "Named temporary query block.",
+            "difficulty": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "sql_unit5",
+      "name": "Advanced — Deep Techniques",
+      "nameAr": "المستوى المتقدم — تقنيات عميقة",
+      "description": "Master window functions, B-tree indexing, and ACID transactions.",
+      "descriptionAr": "أتقن دوال النوافذ والفهارس والمعاملات الآمنة ACID.",
+      "requiredCrowns": 10,
+      "lessons": [
+        {
+          "id": "sql_l11",
+          "name": "Window Functions (OVER, PARTITION BY)",
+          "nameAr": "دوال النوافذ (Window Functions)",
+          "xpReward": 20,
+          "introduction": "Window functions compute rankings, running totals, and moving averages across related rows without collapsing them like GROUP BY.",
+          "introductionAr": "تحسب دوال النوافذ الترتيب والمجاميع التراكمية دون دمج الصفوف كما يفعل GROUP BY.",
+          "exampleCode": "SELECT name, dept, salary,\n  RANK() OVER (PARTITION BY dept ORDER BY salary DESC) AS dept_rank\nFROM employees;",
+          "keyTakeaway": "Use OVER (PARTITION BY ... ORDER BY ...) when you need row-level detail alongside group calculations.",
+          "keyTakeawayAr": "استخدم OVER مع PARTITION BY عندما تحتاج لتفاصيل كل صف مع حسابات المجموعة.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "sql_l11_q1",
+              "type": "multipleChoice",
+              "questionText": "How do window functions differ from GROUP BY aggregations?",
+              "code": null,
+              "options": [
+                "Window functions preserve individual rows instead of collapsing them",
+                "Window functions cannot use SUM or AVG",
+                "Window functions only work on primary keys",
+                "GROUP BY is deprecated"
+              ],
+              "correctAnswer": "Window functions preserve individual rows instead of collapsing them",
+              "explanation": "Every input row remains in the output with the window calculation attached.",
+              "hint": "Think about row count before and after.",
+              "difficulty": 2
+            },
+            {
+              "id": "sql_l11_q2",
+              "type": "fillInBlank",
+              "questionText": "Assign a unique sequential number to each row ordered by created_at:",
+              "code": "SELECT id, ____() OVER (ORDER BY created_at) AS rn FROM events;",
+              "options": [],
+              "correctAnswer": "ROW_NUMBER",
+              "explanation": "ROW_NUMBER() assigns 1, 2, 3... with no ties.",
+              "hint": "Two words joined by an underscore.",
+              "difficulty": 2
+            },
+            {
+              "id": "sql_l11_q3",
+              "type": "outputPrediction",
+              "questionText": "For salaries [100, 100, 90], what ranks does `DENSE_RANK() OVER (ORDER BY salary DESC)` produce?",
+              "code": null,
+              "options": [
+                "1, 1, 2",
+                "1, 1, 3",
+                "1, 2, 3",
+                "1, 2, 2"
+              ],
+              "correctAnswer": "1, 1, 2",
+              "explanation": "DENSE_RANK() leaves no gaps after ties, unlike RANK() which would give 1, 1, 3.",
+              "hint": "Dense means no gaps in numbering.",
+              "difficulty": 3
+            },
+            {
+              "id": "sql_l11_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: `LAG(amount) OVER (ORDER BY day)` lets you read the previous row's amount.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "LAG accesses a prior row in the window; LEAD accesses a subsequent row.",
+              "hint": "Compare LAG and LEAD.",
+              "difficulty": 2
+            },
+            {
+              "id": "sql_l11_q5",
+              "type": "multipleChoice",
+              "questionText": "Which clause inside OVER() splits rows into independent groups for the window calculation?",
+              "code": null,
+              "options": [
+                "PARTITION BY",
+                "GROUP BY",
+                "SPLIT BY",
+                "CLUSTER BY"
+              ],
+              "correctAnswer": "PARTITION BY",
+              "explanation": "PARTITION BY divides the result set into partitions to which the window function is applied separately.",
+              "hint": "It acts like GROUP BY inside OVER().",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "sql_l12",
+          "name": "Indexes and Query Plans (EXPLAIN)",
+          "nameAr": "الفهارس وخطط التنفيذ (EXPLAIN)",
+          "xpReward": 20,
+          "introduction": "Indexes accelerate lookups and joins, while EXPLAIN reveals whether the database uses an Index Scan or a slow Sequential Scan.",
+          "introductionAr": "تُسرّع الفهارس عمليات البحث والربط، بينما يكشف EXPLAIN ما إذا كانت قاعدة البيانات تستخدم فهرساً أو مسحاً كاملاً.",
+          "exampleCode": "CREATE INDEX idx_orders_user_created\nON orders (user_id, created_at DESC);\nEXPLAIN SELECT * FROM orders WHERE user_id = 42;",
+          "keyTakeaway": "Index high-selectivity filter/join columns and verify with EXPLAIN—avoid over-indexing write-heavy tables.",
+          "keyTakeawayAr": "أنشئ فهارس على أعمدة البحث والربط وتحقق بـ EXPLAIN دون إفراط يؤثر على الكتابة.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "sql_l12_q1",
+              "type": "multipleChoice",
+              "questionText": "What is the main trade-off of adding many indexes to a table?",
+              "code": null,
+              "options": [
+                "Faster reads, but slower INSERT/UPDATE/DELETE and extra disk space",
+                "Slower reads and faster writes",
+                "Loss of ACID guarantees",
+                "Rows can no longer be deleted"
+              ],
+              "correctAnswer": "Faster reads, but slower INSERT/UPDATE/DELETE and extra disk space",
+              "explanation": "Every write must update all relevant indexes in addition to the table.",
+              "hint": "Think about write overhead.",
+              "difficulty": 2
+            },
+            {
+              "id": "sql_l12_q2",
+              "type": "fillInBlank",
+              "questionText": "Inspect the execution plan of a query:",
+              "code": "____ SELECT * FROM users WHERE email = 'a@b.com';",
+              "options": [],
+              "correctAnswer": "EXPLAIN",
+              "explanation": "EXPLAIN displays how the query planner intends to execute the statement.",
+              "hint": "7-letter SQL diagnostic keyword.",
+              "difficulty": 2
+            },
+            {
+              "id": "sql_l12_q3",
+              "type": "trueFalse",
+              "questionText": "True or False: A composite index on `(user_id, created_at)` can efficiently serve a query filtering only on `user_id`.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "Due to the leftmost prefix rule, a B-tree index on (a, b) also accelerates lookups on (a).",
+              "hint": "Recall the leftmost prefix rule.",
+              "difficulty": 3
+            },
+            {
+              "id": "sql_l12_q4",
+              "type": "multipleChoice",
+              "questionText": "Why can wrapping an indexed column in a function like `WHERE LOWER(email) = 'a@b.com'` prevent normal index usage?",
+              "code": null,
+              "options": [
+                "The B-tree stores raw values, not the transformed function output",
+                "LOWER() is not allowed in WHERE",
+                "Indexes only work on numbers",
+                "It causes a deadlock"
+              ],
+              "correctAnswer": "The B-tree stores raw values, not the transformed function output",
+              "explanation": "Unless you create a functional/expression index on LOWER(email), the planner may fall back to a full scan.",
+              "hint": "Think about what values are stored in the index.",
+              "difficulty": 3
+            },
+            {
+              "id": "sql_l12_q5",
+              "type": "multipleChoice",
+              "questionText": "Which scan type reads every row in a table from start to finish?",
+              "code": null,
+              "options": [
+                "Sequential Scan (Full Table Scan)",
+                "Index-Only Scan",
+                "Hash Join",
+                "Bitmap Index Scan"
+              ],
+              "correctAnswer": "Sequential Scan (Full Table Scan)",
+              "explanation": "A sequential scan reads the entire table when no usable index exists or most rows are needed.",
+              "hint": "Opposite of an Index Scan.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "sql_l13",
+          "name": "Transactions, ACID, and Constraints",
+          "nameAr": "المعاملات و ACID والقيود",
+          "xpReward": 20,
+          "introduction": "Transactions group multiple statements into an atomic unit so partial failures can be rolled back cleanly.",
+          "introductionAr": "تجمع المعاملات عدة أوامر في وحدة ذرية واحدة بحيث يمكن التراجع عن التغييرات عند أي خطأ.",
+          "exampleCode": "BEGIN;\nUPDATE accounts SET balance = balance - 100 WHERE id = 1;\nUPDATE accounts SET balance = balance + 100 WHERE id = 2;\nCOMMIT;",
+          "keyTakeaway": "Wrap multi-step state changes in transactions and enforce data integrity with NOT NULL, UNIQUE, CHECK, and FOREIGN KEY.",
+          "keyTakeawayAr": "غلّف التعديلات المتعددة بمعاملة، وافرض سلامة البيانات بالقيود.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "sql_l13_q1",
+              "type": "multipleChoice",
+              "questionText": "What does the 'A' in ACID stand for?",
+              "code": null,
+              "options": [
+                "Atomicity",
+                "Availability",
+                "Authentication",
+                "Aggregation"
+              ],
+              "correctAnswer": "Atomicity",
+              "explanation": "Atomicity means all operations in a transaction succeed together or all fail together.",
+              "hint": "All-or-nothing execution.",
+              "difficulty": 2
+            },
+            {
+              "id": "sql_l13_q2",
+              "type": "fillInBlank",
+              "questionText": "Undo all uncommitted changes in the current transaction:",
+              "code": "BEGIN;\nDELETE FROM temp_data;\n____;",
+              "options": [],
+              "correctAnswer": "ROLLBACK",
+              "explanation": "ROLLBACK aborts the transaction and restores the previous state.",
+              "hint": "Opposite of COMMIT.",
+              "difficulty": 2
+            },
+            {
+              "id": "sql_l13_q3",
+              "type": "trueFalse",
+              "questionText": "True or False: A FOREIGN KEY constraint ensures that a child row references an existing parent row.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "Foreign keys enforce referential integrity between related tables.",
+              "hint": "Think about orphan records.",
+              "difficulty": 2
+            },
+            {
+              "id": "sql_l13_q4",
+              "type": "multipleChoice",
+              "questionText": "Which constraint ensures a numeric column like `price` is never negative?",
+              "code": null,
+              "options": [
+                "CHECK (price >= 0)",
+                "UNIQUE (price)",
+                "INDEX (price)",
+                "DEFAULT 0"
+              ],
+              "correctAnswer": "CHECK (price >= 0)",
+              "explanation": "A CHECK constraint validates a boolean expression on every inserted or updated row.",
+              "hint": "It checks a condition on column values.",
+              "difficulty": 2
+            },
+            {
+              "id": "sql_l13_q5",
+              "type": "multipleChoice",
+              "questionText": "What happens if a database crashes after COMMIT succeeds?",
+              "code": null,
+              "options": [
+                "Committed data survives thanks to Durability",
+                "Committed data is always lost",
+                "The table is dropped",
+                "It automatically rolls back"
+              ],
+              "correctAnswer": "Committed data survives thanks to Durability",
+              "explanation": "The 'D' in ACID (Durability) guarantees committed transactions persist via write-ahead logging.",
+              "hint": "Think of the 'D' in ACID.",
+              "difficulty": 3
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "sql_cp5",
+        "name": "Advanced SQL Checkpoint",
+        "nameAr": "نقطة تحقق SQL المتقدمة",
+        "xpReward": 40,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "sql_cp5_q1",
+            "type": "multipleChoice",
+            "questionText": "Which window function returns the next row's value within a partition?",
+            "code": null,
+            "options": [
+              "LEAD",
+              "LAG",
+              "RANK",
+              "FIRST_VALUE"
+            ],
+            "correctAnswer": "LEAD",
+            "explanation": "LEAD looks forward to a subsequent row; LAG looks backward.",
+            "hint": "Opposite of LAG.",
+            "difficulty": 3
+          },
+          {
+            "id": "sql_cp5_q2",
+            "type": "trueFalse",
+            "questionText": "True or False: ROLLBACK undoes changes made after a COMMIT has already completed.",
+            "code": null,
+            "options": [
+              "True",
+              "False"
+            ],
+            "correctAnswer": "False",
+            "explanation": "Once committed, a transaction is durable and cannot be undone by ROLLBACK.",
+            "hint": "Think about Durability.",
+            "difficulty": 3
+          },
+          {
+            "id": "sql_cp5_q3",
+            "type": "multipleChoice",
+            "questionText": "Which command shows whether a query uses an index or a full table scan?",
+            "code": null,
+            "options": [
+              "EXPLAIN",
+              "DESCRIBE",
+              "SHOW TABLES",
+              "VACUUM"
+            ],
+            "correctAnswer": "EXPLAIN",
+            "explanation": "EXPLAIN outputs the query execution plan.",
+            "hint": "Used for query optimization.",
+            "difficulty": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "sql_unit6",
+      "name": "Hero — Production Architecture & Patterns",
+      "nameAr": "المستوى الاحترافي — العمارة والإنتاج",
+      "description": "Design normalized schemas, prevent SQL injection, and scale production queries safely.",
+      "descriptionAr": "صمّم مخططات قواعد البيانات ومنع حقن SQL وتوسيع الاستعلامات في بيئة الإنتاج.",
+      "requiredCrowns": 13,
+      "lessons": [
+        {
+          "id": "sql_l14",
+          "name": "Schema Design & Normalization",
+          "nameAr": "تصميم المخطط والتطبيع (Normalization)",
+          "xpReward": 25,
+          "introduction": "Normalization eliminates redundant data and update anomalies, while strategic denormalization can optimize read-heavy analytics.",
+          "introductionAr": "يزيل التطبيع التكرار وأخطاء التحديث، بينما يُستخدم إلغاء التطبيع المدروس لتسريع التحليلات.",
+          "exampleCode": "CREATE TABLE order_items (\n  id BIGINT PRIMARY KEY,\n  order_id BIGINT NOT NULL REFERENCES orders(id),\n  product_id BIGINT NOT NULL REFERENCES products(id),\n  quantity INT NOT NULL CHECK (quantity > 0)\n);",
+          "keyTakeaway": "Model many-to-many relationships with a join table and normalize to 3NF before denormalizing for measured bottlenecks.",
+          "keyTakeawayAr": "مثّل علاقات متعدد لمتعدد بجدول وسيط، وطبّق التطبيع قبل أي إلغاء تطبيع.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "sql_l14_q1",
+              "type": "multipleChoice",
+              "questionText": "How should a many-to-many relationship (e.g., students and courses) be modeled in relational SQL?",
+              "code": null,
+              "options": [
+                "With a junction/join table holding foreign keys to both tables",
+                "By storing comma-separated IDs in one text column",
+                "By duplicating the entire student row per course",
+                "With a single boolean column"
+              ],
+              "correctAnswer": "With a junction/join table holding foreign keys to both tables",
+              "explanation": "A junction table (e.g., enrollments) preserves 1NF/3NF and enables indexed joins and constraints.",
+              "hint": "Avoid comma-separated lists in columns.",
+              "difficulty": 3
+            },
+            {
+              "id": "sql_l14_q2",
+              "type": "fillInBlank",
+              "questionText": "Add a foreign key reference to `users(id)`:",
+              "code": "user_id BIGINT NOT NULL ____ users(id)",
+              "options": [],
+              "correctAnswer": "REFERENCES",
+              "explanation": "REFERENCES declares a foreign key pointing to the parent table's key.",
+              "hint": "10-letter SQL keyword.",
+              "difficulty": 3
+            },
+            {
+              "id": "sql_l14_q3",
+              "type": "trueFalse",
+              "questionText": "True or False: Storing a comma-separated list of tags in a single column violates First Normal Form (1NF).",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "1NF requires atomic (indivisible) column values.",
+              "hint": "Recall the definition of 1NF.",
+              "difficulty": 3
+            },
+            {
+              "id": "sql_l14_q4",
+              "type": "multipleChoice",
+              "questionText": "When is controlled denormalization justified in production?",
+              "code": null,
+              "options": [
+                "When read-heavy queries have a measured join bottleneck and staleness trade-offs are managed",
+                "Always on every table",
+                "Never under any circumstances",
+                "Only when primary keys are missing"
+              ],
+              "correctAnswer": "When read-heavy queries have a measured join bottleneck and staleness trade-offs are managed",
+              "explanation": "Denormalization trades write complexity/storage for read speed and should be backed by profiling.",
+              "hint": "Measure first, trade off consciously.",
+              "difficulty": 3
+            },
+            {
+              "id": "sql_l14_q5",
+              "type": "multipleChoice",
+              "questionText": "What problem does Third Normal Form (3NF) eliminate?",
+              "code": null,
+              "options": [
+                "Transitive dependencies where non-key columns depend on other non-key columns",
+                "Primary keys",
+                "Indexes",
+                "Foreign keys"
+              ],
+              "correctAnswer": "Transitive dependencies where non-key columns depend on other non-key columns",
+              "explanation": "In 3NF, every non-key attribute depends on the key, the whole key, and nothing but the key.",
+              "hint": "Think of non-key -> non-key dependencies.",
+              "difficulty": 3
+            }
+          ]
+        },
+        {
+          "id": "sql_l15",
+          "name": "Security: Parameterized Queries & Least Privilege",
+          "nameAr": "الأمان: الاستعلامات المعلمة وأقل صلاحية",
+          "xpReward": 25,
+          "introduction": "Never concatenate user input into SQL strings; always use parameterized queries (prepared statements) and least-privilege DB roles.",
+          "introductionAr": "لا تدمج مدخلات المستخدم نصياً داخل SQL أبداً؛ استخدم الاستعلامات المعلمة ومبدأ أقل صلاحية.",
+          "exampleCode": "-- Safe parameterized query (PostgreSQL style)\nSELECT id, email FROM users WHERE email = $1;",
+          "keyTakeaway": "Parameterized queries separate SQL code from data, completely neutralizing SQL injection.",
+          "keyTakeawayAr": "تفصل الاستعلامات المعلمة الشيفرة عن البيانات وتمنع هجمات حقن SQL.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "sql_l15_q1",
+              "type": "multipleChoice",
+              "questionText": "What is the primary defense against SQL injection?",
+              "code": null,
+              "options": [
+                "Parameterized queries / prepared statements",
+                "Hiding table names",
+                "Using uppercase SQL keywords",
+                "Disabling indexes"
+              ],
+              "correctAnswer": "Parameterized queries / prepared statements",
+              "explanation": "Bound parameters are sent separately from the SQL command and are never parsed as SQL syntax.",
+              "hint": "Separate code from data.",
+              "difficulty": 3
+            },
+            {
+              "id": "sql_l15_q2",
+              "type": "fillInBlank",
+              "questionText": "Grant read-only access on the `reports` table to `analyst_role`:",
+              "code": "GRANT ____ ON reports TO analyst_role;",
+              "options": [],
+              "correctAnswer": "SELECT",
+              "explanation": "GRANT SELECT allows reading rows without allowing INSERT, UPDATE, or DELETE.",
+              "hint": "Which SQL command reads rows?",
+              "difficulty": 3
+            },
+            {
+              "id": "sql_l15_q3",
+              "type": "trueFalse",
+              "questionText": "True or False: Application services should connect to the database using a superuser/admin account in production.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "Follow the principle of least privilege: grant only the permissions the app actually needs.",
+              "hint": "Think about blast radius if compromised.",
+              "difficulty": 3
+            },
+            {
+              "id": "sql_l15_q4",
+              "type": "multipleChoice",
+              "questionText": "Why is string concatenation like `\"WHERE name = '\" + input + \"'\"` dangerous?",
+              "code": null,
+              "options": [
+                "An attacker can inject SQL syntax like `' OR '1'='1`",
+                "It is slower to type",
+                "It breaks ORDER BY",
+                "It requires a CTE"
+              ],
+              "correctAnswer": "An attacker can inject SQL syntax like `' OR '1'='1`",
+              "explanation": "Unescaped input can alter the query's AST and leak or destroy data.",
+              "hint": "Think about SQL injection.",
+              "difficulty": 3
+            },
+            {
+              "id": "sql_l15_q5",
+              "type": "multipleChoice",
+              "questionText": "Which SQL statement removes a previously granted permission from a role?",
+              "code": null,
+              "options": [
+                "REVOKE",
+                "DELETE",
+                "DROP",
+                "ROLLBACK"
+              ],
+              "correctAnswer": "REVOKE",
+              "explanation": "REVOKE removes privileges that were granted with GRANT.",
+              "hint": "Opposite of GRANT.",
+              "difficulty": 3
+            }
+          ]
+        },
+        {
+          "id": "sql_l16",
+          "name": "Production Scaling: Pagination, Upserts & Locks",
+          "nameAr": "التوسع الإنتاجي: التصفح و Upserts والأقفال",
+          "xpReward": 25,
+          "introduction": "Use keyset pagination for deep pages, idempotent UPSERTs for safe retries, and understand row locking to avoid deadlocks.",
+          "introductionAr": "استخدم التصفح بالمفتاح للصفحات العميقة و UPSERT لإعادة المحاولة بأمان وافهم أقفال الصفوف لتجنب الجمود.",
+          "exampleCode": "INSERT INTO user_stats (user_id, logins)\nVALUES (7, 1)\nON CONFLICT (user_id)\nDO UPDATE SET logins = user_stats.logins + 1;",
+          "keyTakeaway": "Prefer keyset pagination over large OFFSETs and use ON CONFLICT / UPSERT for atomic idempotent writes.",
+          "keyTakeawayAr": "فضّل التصفح بالمفتاح على OFFSET الكبير واستخدم ON CONFLICT للكتابة الذرية الآمنة.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "sql_l16_q1",
+              "type": "multipleChoice",
+              "questionText": "Why does `OFFSET 100000 LIMIT 20` become slow on large tables?",
+              "code": null,
+              "options": [
+                "The database still has to scan and discard the first 100,000 rows",
+                "LIMIT 20 is invalid with OFFSET",
+                "OFFSET disables primary keys",
+                "It locks the entire database"
+              ],
+              "correctAnswer": "The database still has to scan and discard the first 100,000 rows",
+              "explanation": "Keyset pagination (`WHERE id > last_seen_id LIMIT 20`) jumps directly via an index.",
+              "hint": "Think about how OFFSET skips rows.",
+              "difficulty": 3
+            },
+            {
+              "id": "sql_l16_q2",
+              "type": "fillInBlank",
+              "questionText": "Lock selected rows for an upcoming update inside a transaction:",
+              "code": "SELECT * FROM inventory WHERE id = 5 FOR ____;",
+              "options": [],
+              "correctAnswer": "UPDATE",
+              "explanation": "SELECT ... FOR UPDATE acquires a row-level lock to prevent concurrent lost updates.",
+              "hint": "6-letter SQL DML keyword.",
+              "difficulty": 3
+            },
+            {
+              "id": "sql_l16_q3",
+              "type": "trueFalse",
+              "questionText": "True or False: Acquiring locks on rows in a consistent order across transactions helps prevent deadlocks.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "Deadlocks happen when two transactions wait on each other's locks in opposite orders.",
+              "hint": "Think about circular wait conditions.",
+              "difficulty": 3
+            },
+            {
+              "id": "sql_l16_q4",
+              "type": "multipleChoice",
+              "questionText": "What does an UPSERT (`INSERT ... ON CONFLICT DO UPDATE`) achieve?",
+              "code": null,
+              "options": [
+                "Atomically inserts a new row or updates it if the unique key already exists",
+                "Deletes duplicate tables",
+                "Creates a backup",
+                "Drops conflicting constraints"
+              ],
+              "correctAnswer": "Atomically inserts a new row or updates it if the unique key already exists",
+              "explanation": "UPSERT avoids race conditions between a separate SELECT and INSERT/UPDATE.",
+              "hint": "Combine UPDATE + INSERT.",
+              "difficulty": 3
+            },
+            {
+              "id": "sql_l16_q5",
+              "type": "multipleChoice",
+              "questionText": "Which pagination technique stays fast even on page 10,000?",
+              "code": null,
+              "options": [
+                "Keyset (cursor) pagination",
+                "OFFSET pagination",
+                "SELECT * in memory",
+                "CROSS JOIN"
+              ],
+              "correctAnswer": "Keyset (cursor) pagination",
+              "explanation": "Keyset pagination uses an indexed WHERE condition on the last seen cursor value.",
+              "hint": "Also called cursor-based pagination.",
+              "difficulty": 3
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "sql_cp6",
+        "name": "SQL Hero Checkpoint",
+        "nameAr": "نقطة تحقق SQL الاحترافية",
+        "xpReward": 50,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "sql_cp6_q1",
+            "type": "multipleChoice",
+            "questionText": "What is the most reliable way to prevent SQL injection?",
+            "code": null,
+            "options": [
+              "Parameterized queries",
+              "Client-side validation only",
+              "Escaping spaces",
+              "Using VIEWS"
+            ],
+            "correctAnswer": "Parameterized queries",
+            "explanation": "Parameterized queries keep user input strictly as data, never executable SQL.",
+            "hint": "Separate code from data.",
+            "difficulty": 3
+          },
+          {
+            "id": "sql_cp6_q2",
+            "type": "trueFalse",
+            "questionText": "True or False: Keyset pagination avoids scanning and discarding thousands of skipped rows like large OFFSETs do.",
+            "code": null,
+            "options": [
+              "True",
+              "False"
+            ],
+            "correctAnswer": "True",
+            "explanation": "Keyset pagination seeks directly to the cursor via an index.",
+            "hint": "Compare WHERE id > cursor vs OFFSET.",
+            "difficulty": 3
+          },
+          {
+            "id": "sql_cp6_q3",
+            "type": "multipleChoice",
+            "questionText": "How do you model a many-to-many relationship in a normalized relational schema?",
+            "code": null,
+            "options": [
+              "A junction table with foreign keys to both tables",
+              "A comma-separated string column",
+              "Duplicate columns tag1, tag2, tag3",
+              "No primary keys"
+            ],
+            "correctAnswer": "A junction table with foreign keys to both tables",
+            "explanation": "A junction table keeps data normalized and queryable.",
+            "hint": "Standard relational pattern.",
+            "difficulty": 3
+          }
+        ]
       }
     }
   ]

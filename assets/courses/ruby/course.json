@@ -6,8 +6,8 @@
   "color": "#CC342D",
   "category": "scripting",
   "difficulty": "beginner",
-  "totalLessons": 7,
-  "totalXP": 175,
+  "totalLessons": 16,
+  "totalXP": 475,
   "skills": [
     "puts",
     "variables",
@@ -15,7 +15,14 @@
     "conditions",
     "loops",
     "methods",
-    "arrays"
+    "arrays",
+    "hashes",
+    "blocks",
+    "modules",
+    "exceptions",
+    "metaprogramming",
+    "testing",
+    "performance"
   ],
   "units": [
     {
@@ -830,6 +837,993 @@
         ],
         "xpReward": 30,
         "isCompleted": false
+      }
+    },
+    {
+      "id": "ruby_unit4",
+      "name": "Intermediate — Core Mastery",
+      "nameAr": "المستوى المتوسط — إتقان الأساسيات",
+      "description": "Master hashes, blocks, iterators, and reusable modules in idiomatic Ruby.",
+      "descriptionAr": "أتقن الجداول الترابطية والكتل البرمجية والمكررات والوحدات القابلة لإعادة الاستخدام في Ruby.",
+      "requiredCrowns": 7,
+      "lessons": [
+        {
+          "id": "ruby_l8",
+          "name": "Hashes and Symbols",
+          "nameAr": "الجداول الترابطية والرموز",
+          "xpReward": 15,
+          "introduction": "Hashes store key-value pairs, and symbols (:key) are immutable, memory-efficient keys widely used in Ruby.",
+          "introductionAr": "تُخزّن الجداول الترابطية أزواج المفتاح والقيمة، وتُعد الرموز مفاتيح ثابتة وفعّالة للذاكرة في Ruby.",
+          "exampleCode": "user = { name: \"Amina\", role: :admin }\nputs user[:name]",
+          "keyTakeaway": "Prefer symbols as hash keys for faster lookups and cleaner syntax.",
+          "keyTakeawayAr": "استخدم الرموز كمفاتيح للجداول الترابطية لسرعة البحث ونظافة الصياغة.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "ruby_l8_q1",
+              "type": "multipleChoice",
+              "questionText": "Why are symbols commonly used as Hash keys in Ruby?",
+              "code": null,
+              "options": [
+                "They are immutable and reused in memory",
+                "They automatically sort the hash",
+                "They can be mutated in place",
+                "They convert values to integers"
+              ],
+              "correctAnswer": "They are immutable and reused in memory",
+              "explanation": "A symbol with the same name always refers to the same object in memory, saving allocations.",
+              "hint": "Think about memory reuse and immutability.",
+              "difficulty": 2
+            },
+            {
+              "id": "ruby_l8_q2",
+              "type": "fillInBlank",
+              "questionText": "Access the :role value from the user hash:",
+              "code": "user = { name: \"Amina\", role: :admin }\nputs user[____]",
+              "options": [],
+              "correctAnswer": ":role",
+              "explanation": "Hash values keyed by symbols are accessed using bracket notation with the symbol :role.",
+              "hint": "Remember to include the leading colon for a symbol.",
+              "difficulty": 2
+            },
+            {
+              "id": "ruby_l8_q3",
+              "type": "outputPrediction",
+              "questionText": "What does this Ruby snippet output?",
+              "code": "scores = { math: 95, science: 88 }\nputs scores.fetch(:english, 0)",
+              "options": [
+                "0",
+                "nil",
+                "95",
+                "KeyError"
+              ],
+              "correctAnswer": "0",
+              "explanation": "Hash#fetch returns the provided default value (0) when the key is missing.",
+              "hint": "Look at the second argument passed to fetch.",
+              "difficulty": 2
+            },
+            {
+              "id": "ruby_l8_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: In Ruby, { name: 'Ali' } creates a hash whose key is the Symbol :name.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "The shorthand key: value syntax always creates a Symbol key.",
+              "hint": "Recall Ruby's modern hash literal syntax.",
+              "difficulty": 2
+            },
+            {
+              "id": "ruby_l8_q5",
+              "type": "multipleChoice",
+              "questionText": "Which method merges two hashes without modifying the original hash?",
+              "code": null,
+              "options": [
+                "merge",
+                "merge!",
+                "push",
+                "concat"
+              ],
+              "correctAnswer": "merge",
+              "explanation": "Hash#merge returns a new combined hash, whereas merge! mutates the receiver.",
+              "hint": "In Ruby, bang (!) methods usually mutate in place.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "ruby_l9",
+          "name": "Blocks, Procs, and Enumerable",
+          "nameAr": "الكتل البرمجية و Enumerable",
+          "xpReward": 15,
+          "introduction": "Ruby's Enumerable module powers map, select, and reduce using blocks to transform collections cleanly.",
+          "introductionAr": "تمنحك وحدة Enumerable دوال مثل map و select و reduce لمعالجة المجموعات باستخدام الكتل البرمجية.",
+          "exampleCode": "nums = [1, 2, 3, 4]\nevens = nums.select { |n| n.even? }\nputs evens.inspect",
+          "keyTakeaway": "Use Enumerable methods with blocks instead of manual index loops.",
+          "keyTakeawayAr": "استخدم دوال Enumerable مع الكتل البرمجية بدلاً من الحلقات اليدوية.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "ruby_l9_q1",
+              "type": "outputPrediction",
+              "questionText": "What is the output of this code?",
+              "code": "nums = [1, 2, 3]\nputs nums.map { |n| n * 2 }.inspect",
+              "options": [
+                "[2, 4, 6]",
+                "[1, 2, 3]",
+                "6",
+                "[1, 4, 9]"
+              ],
+              "correctAnswer": "[2, 4, 6]",
+              "explanation": "Array#map returns a new array containing the result of running the block on each element.",
+              "hint": "Multiply each element by 2.",
+              "difficulty": 2
+            },
+            {
+              "id": "ruby_l9_q2",
+              "type": "fillInBlank",
+              "questionText": "Use the Enumerable method that keeps only matching elements:",
+              "code": "adults = ages.____ { |a| a >= 18 }",
+              "options": [],
+              "correctAnswer": "select",
+              "explanation": "select (or filter) returns elements for which the block evaluates to truthy.",
+              "hint": "Think of selecting elements that match a condition.",
+              "difficulty": 2
+            },
+            {
+              "id": "ruby_l9_q3",
+              "type": "multipleChoice",
+              "questionText": "Which keyword invokes an implicit block passed to a Ruby method?",
+              "code": null,
+              "options": [
+                "yield",
+                "call",
+                "invoke",
+                "emit"
+              ],
+              "correctAnswer": "yield",
+              "explanation": "Inside a method, yield transfers control to the passed block.",
+              "hint": "It is a 5-letter Ruby keyword.",
+              "difficulty": 2
+            },
+            {
+              "id": "ruby_l9_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: A lambda enforces strict argument count checking, unlike a standard Proc.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "Lambdas raise ArgumentError on wrong arity, whereas Procs assign nil or ignore extras.",
+              "hint": "Compare Proc.new and lambda behavior.",
+              "difficulty": 2
+            },
+            {
+              "id": "ruby_l9_q5",
+              "type": "outputPrediction",
+              "questionText": "What does this reduce expression evaluate to?",
+              "code": "[2, 3, 4].reduce(1) { |acc, n| acc * n }",
+              "options": [
+                "24",
+                "9",
+                "10",
+                "1"
+              ],
+              "correctAnswer": "24",
+              "explanation": "Starting with accumulator 1: 1 * 2 * 3 * 4 = 24.",
+              "hint": "Multiply the accumulator by each number starting from 1.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "ruby_l10",
+          "name": "Classes, Inheritance, and Modules",
+          "nameAr": "الأصناف والوراثة والوحدات",
+          "xpReward": 15,
+          "introduction": "Ruby supports single inheritance for classes and multiple mixins via modules using include and extend.",
+          "introductionAr": "تدعم Ruby الوراثة الأحادية للأصناف وخلط السلوك عبر الوحدات باستخدام include و extend.",
+          "exampleCode": "module Loggable\n  def log(msg)\n    puts \"[LOG] #{msg}\"\n  end\nend\n\nclass Service\n  include Loggable\nend",
+          "keyTakeaway": "Use modules to share reusable behavior across unrelated classes without deep inheritance.",
+          "keyTakeawayAr": "استخدم الوحدات لمشاركة السلوك بين الأصناف دون تعقيد الوراثة.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "ruby_l10_q1",
+              "type": "multipleChoice",
+              "questionText": "What does `include MyModule` do inside a Ruby class?",
+              "code": null,
+              "options": [
+                "Adds module methods as instance methods",
+                "Adds module methods as class methods only",
+                "Creates a new subclass",
+                "Freezes the class"
+              ],
+              "correctAnswer": "Adds module methods as instance methods",
+              "explanation": "include mixes a module's methods into instances of the class.",
+              "hint": "Compare include vs extend.",
+              "difficulty": 2
+            },
+            {
+              "id": "ruby_l10_q2",
+              "type": "fillInBlank",
+              "questionText": "Define a getter and setter for :title in one line:",
+              "code": "class Book\n  ____ :title\nend",
+              "options": [],
+              "correctAnswer": "attr_accessor",
+              "explanation": "attr_accessor defines both reader and writer methods for the attribute.",
+              "hint": "It starts with attr_.",
+              "difficulty": 2
+            },
+            {
+              "id": "ruby_l10_q3",
+              "type": "outputPrediction",
+              "questionText": "What does this snippet print?",
+              "code": "class Animal\n  def speak; 'sound'; end\nend\nclass Dog < Animal\n  def speak; 'woof'; end\nend\nputs Dog.new.speak",
+              "options": [
+                "woof",
+                "sound",
+                "nil",
+                "NoMethodError"
+              ],
+              "correctAnswer": "woof",
+              "explanation": "Dog overrides Animal#speak, so Dog.new.speak returns 'woof'.",
+              "hint": "Check which class defines the overriding method.",
+              "difficulty": 2
+            },
+            {
+              "id": "ruby_l10_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: `extend MyModule` adds the module's methods as class methods on the receiving class.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "extend mixes methods into the singleton class of the receiver (class methods when called inside a class).",
+              "hint": "Think about instance vs class level.",
+              "difficulty": 2
+            },
+            {
+              "id": "ruby_l10_q5",
+              "type": "multipleChoice",
+              "questionText": "Which method is automatically called when `ClassName.new` runs?",
+              "code": null,
+              "options": [
+                "initialize",
+                "constructor",
+                "new_instance",
+                "setup"
+              ],
+              "correctAnswer": "initialize",
+              "explanation": "Ruby's Class#new allocates the object and calls its private initialize method.",
+              "hint": "It is Ruby's constructor method name.",
+              "difficulty": 2
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "ruby_cp4",
+        "name": "Intermediate Ruby Checkpoint",
+        "nameAr": "نقطة تحقق Ruby المتوسطة",
+        "xpReward": 30,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "ruby_cp4_q1",
+            "type": "multipleChoice",
+            "questionText": "Which Enumerable method returns a single accumulated value from an array?",
+            "code": null,
+            "options": [
+              "reduce",
+              "map",
+              "select",
+              "each"
+            ],
+            "correctAnswer": "reduce",
+            "explanation": "reduce (alias inject) folds all elements into a single result.",
+            "hint": "Think of combining elements into one value.",
+            "difficulty": 2
+          },
+          {
+            "id": "ruby_cp4_q2",
+            "type": "outputPrediction",
+            "questionText": "What is printed?",
+            "code": "h = { a: 1, b: 2 }\nputs h.keys.inspect",
+            "options": [
+              "[:a, :b]",
+              "[\"a\", \"b\"]",
+              "[1, 2]",
+              "{a: 1, b: 2}"
+            ],
+            "correctAnswer": "[:a, :b]",
+            "explanation": "The hash uses symbol keys :a and :b.",
+            "hint": "Remember that key: value syntax creates Symbol keys.",
+            "difficulty": 2
+          },
+          {
+            "id": "ruby_cp4_q3",
+            "type": "trueFalse",
+            "questionText": "True or False: A Ruby class can inherit from multiple parent classes directly.",
+            "code": null,
+            "options": [
+              "True",
+              "False"
+            ],
+            "correctAnswer": "False",
+            "explanation": "Ruby only supports single class inheritance; use modules for multiple mixins.",
+            "hint": "Think about why modules exist in Ruby.",
+            "difficulty": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "ruby_unit5",
+      "name": "Advanced — Deep Techniques",
+      "nameAr": "المستوى المتقدم — تقنيات عميقة",
+      "description": "Handle exceptions cleanly, harness metaprogramming, and write idiomatic Ruby DSLs.",
+      "descriptionAr": "تعامل مع الاستثناءات باحترافية واستخدم البرمجة الوصفية وكتابة لغات DSL في Ruby.",
+      "requiredCrowns": 10,
+      "lessons": [
+        {
+          "id": "ruby_l11",
+          "name": "Exception Handling & Custom Errors",
+          "nameAr": "معالجة الاستثناءات والأخطاء المخصصة",
+          "xpReward": 20,
+          "introduction": "Use begin/rescue/ensure to recover gracefully from runtime errors and define custom error hierarchies.",
+          "introductionAr": "استخدم begin و rescue و ensure للتعامل مع الأخطاء بمرونة وبناء استثناءات مخصصة.",
+          "exampleCode": "class PaymentError < StandardError; end\n\nbegin\n  raise PaymentError, 'Card declined'\nrescue PaymentError => e\n  puts e.message\nensure\n  puts 'Cleanup done'\nend",
+          "keyTakeaway": "Always rescue StandardError or specific subclasses—never bare Exception.",
+          "keyTakeawayAr": "احرص على التقاط StandardError أو أصناف فرعية محددة بدلاً من Exception العامة.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "ruby_l11_q1",
+              "type": "multipleChoice",
+              "questionText": "Which base class should custom application errors inherit from in Ruby?",
+              "code": null,
+              "options": [
+                "StandardError",
+                "Exception",
+                "BasicObject",
+                "SignalException"
+              ],
+              "correctAnswer": "StandardError",
+              "explanation": "Inheriting from StandardError ensures normal rescue blocks catch it without trapping system signals.",
+              "hint": "Avoid inheriting directly from Exception.",
+              "difficulty": 2
+            },
+            {
+              "id": "ruby_l11_q2",
+              "type": "fillInBlank",
+              "questionText": "Which clause always runs whether an exception was raised or not?",
+              "code": "begin\n  risky_call\nrescue StandardError\n  handle_error\n____\n  close_file\nend",
+              "options": [],
+              "correctAnswer": "ensure",
+              "explanation": "ensure is Ruby's equivalent of finally in other languages.",
+              "hint": "It guarantees cleanup code runs.",
+              "difficulty": 2
+            },
+            {
+              "id": "ruby_l11_q3",
+              "type": "outputPrediction",
+              "questionText": "What does this snippet output?",
+              "code": "begin\n  puts 10 / 0\nrescue ZeroDivisionError\n  puts 'Cannot divide'\nend",
+              "options": [
+                "Cannot divide",
+                "0",
+                "Infinity",
+                "Unhandled crash"
+              ],
+              "correctAnswer": "Cannot divide",
+              "explanation": "10 / 0 raises ZeroDivisionError, which is caught by the rescue clause.",
+              "hint": "Trace the rescued exception.",
+              "difficulty": 2
+            },
+            {
+              "id": "ruby_l11_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: `retry` inside a rescue block re-executes the begin block from the start.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "retry jumps back to the beginning of the begin block, useful for bounded transient retries.",
+              "hint": "Think about transient network failures.",
+              "difficulty": 3
+            },
+            {
+              "id": "ruby_l11_q5",
+              "type": "multipleChoice",
+              "questionText": "Why is `rescue Exception` discouraged in normal Ruby code?",
+              "code": null,
+              "options": [
+                "It catches system exits and interrupts like Ctrl+C",
+                "It is a syntax error",
+                "It only catches syntax errors",
+                "It disables garbage collection"
+              ],
+              "correctAnswer": "It catches system exits and interrupts like Ctrl+C",
+              "explanation": "Exception is the parent of Interrupt, SystemExit, and NoMemoryError.",
+              "hint": "Consider what subclasses Exception has.",
+              "difficulty": 3
+            }
+          ]
+        },
+        {
+          "id": "ruby_l12",
+          "name": "Metaprogramming & Dynamic Dispatch",
+          "nameAr": "البرمجة الوصفية والاستدعاء الديناميكي",
+          "xpReward": 20,
+          "introduction": "Ruby lets you define methods dynamically with define_method, invoke them via public_send, and intercept calls with method_missing.",
+          "introductionAr": "تتيح لك Ruby تعريف الدوال ديناميكياً عبر define_method واستدعاءها عبر public_send واعتراضها عبر method_missing.",
+          "exampleCode": "class Greeter\n  [:hello, :hi].each do |word|\n    define_method(word) { |name| \"#{word.capitalize}, #{name}!\" }\n  end\nend\nputs Greeter.new.public_send(:hi, 'Omar')",
+          "keyTakeaway": "Prefer public_send over send to respect method visibility, and always pair method_missing with respond_to_missing?.",
+          "keyTakeawayAr": "فضّل public_send على send للحفاظ على الخصوصية، واقرن method_missing بـ respond_to_missing?.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "ruby_l12_q1",
+              "type": "multipleChoice",
+              "questionText": "Why is `public_send` safer than `send` when dispatching user-supplied method names?",
+              "code": null,
+              "options": [
+                "public_send refuses to call private methods",
+                "public_send is faster at compile time",
+                "send cannot take arguments",
+                "public_send ignores exceptions"
+              ],
+              "correctAnswer": "public_send refuses to call private methods",
+              "explanation": "send bypasses visibility checks and can invoke private methods, whereas public_send only calls public ones.",
+              "hint": "Think about encapsulation.",
+              "difficulty": 3
+            },
+            {
+              "id": "ruby_l12_q2",
+              "type": "fillInBlank",
+              "questionText": "Dynamically define a method named :status on a class:",
+              "code": "____(:status) { 'active' }",
+              "options": [],
+              "correctAnswer": "define_method",
+              "explanation": "define_method creates an instance method dynamically using a block.",
+              "hint": "Two words joined by an underscore.",
+              "difficulty": 2
+            },
+            {
+              "id": "ruby_l12_q3",
+              "type": "outputPrediction",
+              "questionText": "What is printed?",
+              "code": "str = 'ruby'\nputs str.public_send(:upcase)",
+              "options": [
+                "RUBY",
+                "ruby",
+                ":upcase",
+                "NoMethodError"
+              ],
+              "correctAnswer": "RUBY",
+              "explanation": "public_send(:upcase) invokes String#upcase on 'ruby'.",
+              "hint": "Apply upcase to 'ruby'.",
+              "difficulty": 2
+            },
+            {
+              "id": "ruby_l12_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: Whenever you override `method_missing`, you should also override `respond_to_missing?`.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "Overriding respond_to_missing? keeps respond_to? and method() consistent with dynamic methods.",
+              "hint": "Think about introspection.",
+              "difficulty": 3
+            },
+            {
+              "id": "ruby_l12_q5",
+              "type": "multipleChoice",
+              "questionText": "Which method returns the list of ancestors searched during Ruby method lookup?",
+              "code": null,
+              "options": [
+                "Class.ancestors",
+                "Class.parents",
+                "Class.superclasses",
+                "Class.lookup_chain"
+              ],
+              "correctAnswer": "Class.ancestors",
+              "explanation": "Module#ancestors returns the ordered array of classes and modules in the lookup chain.",
+              "hint": "It is named after family lineage.",
+              "difficulty": 3
+            }
+          ]
+        },
+        {
+          "id": "ruby_l13",
+          "name": "File I/O, JSON, and Regex",
+          "nameAr": "ملفات الإدخال و JSON والتعابير النمطية",
+          "xpReward": 20,
+          "introduction": "Process files safely with block-scoped File.open, parse structured JSON, and extract patterns with Regexp.",
+          "introductionAr": "تعامل مع الملفات بأمان عبر File.open وحلّل JSON واستخرج الأنماط باستخدام التعابير النمطية.",
+          "exampleCode": "require 'json'\ndata = JSON.parse('{\"lang\":\"Ruby\"}')\nputs data['lang']",
+          "keyTakeaway": "Use block form with File.open so file descriptors close automatically even on error.",
+          "keyTakeawayAr": "استخدم الكتلة البرمجية مع File.open لإغلاق الملفات تلقائياً حتى عند حدوث خطأ.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "ruby_l13_q1",
+              "type": "multipleChoice",
+              "questionText": "Why should you pass a block to `File.open('data.txt') { |f| ... }`?",
+              "code": null,
+              "options": [
+                "Ruby automatically closes the file when the block finishes",
+                "It reads the file twice as fast",
+                "It encrypts the file",
+                "It prevents syntax errors"
+              ],
+              "correctAnswer": "Ruby automatically closes the file when the block finishes",
+              "explanation": "The block form ensures the file handle is closed even if an exception occurs.",
+              "hint": "Think about resource cleanup.",
+              "difficulty": 2
+            },
+            {
+              "id": "ruby_l13_q2",
+              "type": "fillInBlank",
+              "questionText": "Parse a JSON string into a Ruby hash:",
+              "code": "require 'json'\nobj = JSON.____(raw_text)",
+              "options": [],
+              "correctAnswer": "parse",
+              "explanation": "JSON.parse converts a JSON-formatted string into Ruby objects.",
+              "hint": "Standard verb for reading structured text.",
+              "difficulty": 2
+            },
+            {
+              "id": "ruby_l13_q3",
+              "type": "outputPrediction",
+              "questionText": "What does this regex match return?",
+              "code": "puts 'Order #42'[/\\d+/]",
+              "options": [
+                "42",
+                "Order",
+                "#42",
+                "nil"
+              ],
+              "correctAnswer": "42",
+              "explanation": "\\d+ matches one or more consecutive digits, returning '42'.",
+              "hint": "\\d+ matches digits.",
+              "difficulty": 2
+            },
+            {
+              "id": "ruby_l13_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: `JSON.parse(str, symbolize_names: true)` converts JSON object keys into Ruby Symbols.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "Passing symbolize_names: true returns hashes with Symbol keys instead of String keys.",
+              "hint": "Recall Ruby's JSON options.",
+              "difficulty": 2
+            },
+            {
+              "id": "ruby_l13_q5",
+              "type": "multipleChoice",
+              "questionText": "Which operator returns the index of the first regex match or nil?",
+              "code": null,
+              "options": [
+                "=~",
+                "==",
+                "===",
+                "<=>"
+              ],
+              "correctAnswer": "=~",
+              "explanation": "The =~ operator matches a string against a Regexp and returns the starting index or nil.",
+              "hint": "It uses an equals sign and a tilde.",
+              "difficulty": 3
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "ruby_cp5",
+        "name": "Advanced Ruby Checkpoint",
+        "nameAr": "نقطة تحقق Ruby المتقدمة",
+        "xpReward": 40,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "ruby_cp5_q1",
+            "type": "multipleChoice",
+            "questionText": "Which clause guarantees cleanup code executes after begin/rescue?",
+            "code": null,
+            "options": [
+              "ensure",
+              "finally",
+              "always",
+              "defer"
+            ],
+            "correctAnswer": "ensure",
+            "explanation": "Ruby uses ensure for guaranteed cleanup.",
+            "hint": "Not finally—Ruby's own keyword.",
+            "difficulty": 3
+          },
+          {
+            "id": "ruby_cp5_q2",
+            "type": "trueFalse",
+            "questionText": "True or False: `public_send` can invoke private methods on an object.",
+            "code": null,
+            "options": [
+              "True",
+              "False"
+            ],
+            "correctAnswer": "False",
+            "explanation": "public_send respects visibility and raises NoMethodError for private methods.",
+            "hint": "Compare send vs public_send.",
+            "difficulty": 3
+          },
+          {
+            "id": "ruby_cp5_q3",
+            "type": "outputPrediction",
+            "questionText": "What does this expression evaluate to?",
+            "code": "'ruby-3.3'[/\\d+\\.\\d+/]",
+            "options": [
+              "3.3",
+              "ruby",
+              "3",
+              "nil"
+            ],
+            "correctAnswer": "3.3",
+            "explanation": "The regex matches digits, a literal dot, and digits: '3.3'.",
+            "hint": "Trace the regex pattern.",
+            "difficulty": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "ruby_unit6",
+      "name": "Hero — Production Architecture & Patterns",
+      "nameAr": "المستوى الاحترافي — العمارة والإنتاج",
+      "description": "Design clean service objects, write RSpec-style tests, and optimize memory & concurrency in production Ruby.",
+      "descriptionAr": "صمّم كائنات الخدمات واكتب الاختبارات وحسّن الأداء والتزامن في تطبيقات Ruby الإنتاجية.",
+      "requiredCrowns": 13,
+      "lessons": [
+        {
+          "id": "ruby_l14",
+          "name": "Service Objects & Dependency Injection",
+          "nameAr": "كائنات الخدمات وحقن التبعيات",
+          "xpReward": 25,
+          "introduction": "Keep business logic modular and testable by encapsulating workflows in single-responsibility service objects with injected dependencies.",
+          "introductionAr": "حافظ على نظافة منطق الأعمال وقابليته للاختبار عبر كائنات الخدمات وحقن التبعيات.",
+          "exampleCode": "class SendInvoice\n  def initialize(mailer: DefaultMailer.new)\n    @mailer = mailer\n  end\n  def call(invoice)\n    @mailer.deliver(invoice)\n  end\nend",
+          "keyTakeaway": "Inject collaborators via keyword arguments with sensible defaults for effortless unit testing.",
+          "keyTakeawayAr": "احقن التبعيات عبر معاملات مسماة بقيم افتراضية لتسهيل الاختبارات.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "ruby_l14_q1",
+              "type": "multipleChoice",
+              "questionText": "What is the main benefit of injecting `@mailer` into `SendInvoice#initialize`?",
+              "code": null,
+              "options": [
+                "Tests can pass a fake/stub mailer without sending real emails",
+                "It makes Ruby compile to C",
+                "It removes the need for classes",
+                "It disables garbage collection"
+              ],
+              "correctAnswer": "Tests can pass a fake/stub mailer without sending real emails",
+              "explanation": "Dependency injection decouples business logic from external I/O, making tests fast and deterministic.",
+              "hint": "Think about isolating unit tests.",
+              "difficulty": 3
+            },
+            {
+              "id": "ruby_l14_q2",
+              "type": "fillInBlank",
+              "questionText": "Complete the conventional entry-point method name for a Ruby service object:",
+              "code": "class CreateOrder\n  def ____(params)\n    # process order\n  end\nend",
+              "options": [],
+              "correctAnswer": "call",
+              "explanation": "Using `call` makes service objects uniform and even compatible with Proc-like interfaces.",
+              "hint": "Same method name used by Procs and lambdas.",
+              "difficulty": 3
+            },
+            {
+              "id": "ruby_l14_q3",
+              "type": "trueFalse",
+              "questionText": "True or False: Keyword arguments with defaults allow callers to omit dependencies in production while overriding them in tests.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "Default keyword arguments keep production calls concise and test setups flexible.",
+              "hint": "Look at `def initialize(mailer: DefaultMailer.new)`.",
+              "difficulty": 3
+            },
+            {
+              "id": "ruby_l14_q4",
+              "type": "multipleChoice",
+              "questionText": "Which SOLID principle is most directly served by giving each service object one clear job?",
+              "code": null,
+              "options": [
+                "Single Responsibility Principle",
+                "Liskov Substitution Principle",
+                "Interface Segregation Principle",
+                "Law of Demeter"
+              ],
+              "correctAnswer": "Single Responsibility Principle",
+              "explanation": "Each service object encapsulates a single business action.",
+              "hint": "One class, one reason to change.",
+              "difficulty": 3
+            },
+            {
+              "id": "ruby_l14_q5",
+              "type": "outputPrediction",
+              "questionText": "What does this frozen Result object return?",
+              "code": "Result = Struct.new(:ok, :value, keyword_init: true)\nr = Result.new(ok: true, value: 42)\nputs r.ok",
+              "options": [
+                "true",
+                "42",
+                "nil",
+                "ArgumentError"
+              ],
+              "correctAnswer": "true",
+              "explanation": "Struct generates reader methods for each member, so r.ok returns true.",
+              "hint": "Check the :ok attribute.",
+              "difficulty": 3
+            }
+          ]
+        },
+        {
+          "id": "ruby_l15",
+          "name": "Testing, Mocking, and Bundler",
+          "nameAr": "الاختبارات والمحاكاة و Bundler",
+          "xpReward": 25,
+          "introduction": "Reliable Ruby apps rely on automated tests (RSpec/Minitest), test doubles, and deterministic dependency locking with Bundler.",
+          "introductionAr": "تعتمد تطبيقات Ruby الموثوقة على الاختبارات الآلية والمحاكاة وتثبيت الحزم عبر Bundler.",
+          "exampleCode": "# Gemfile\nsource 'https://rubygems.org'\ngem 'rspec', '~> 3.13'\n\n# RSpec example\nexpect(2 + 2).to eq(4)",
+          "keyTakeaway": "Commit Gemfile.lock for applications so every environment runs the exact same gem versions.",
+          "keyTakeawayAr": "احفظ ملف Gemfile.lock في مستودع التطبيق لضمان تطابق إصدارات الحزم في كل البيئات.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "ruby_l15_q1",
+              "type": "multipleChoice",
+              "questionText": "What does the pessimistic version constraint `'~> 3.13'` allow?",
+              "code": null,
+              "options": [
+                "Versions >= 3.13 and < 4.0",
+                "Only version 3.13.0",
+                "Any version including 4.0",
+                "Versions < 3.13"
+              ],
+              "correctAnswer": "Versions >= 3.13 and < 4.0",
+              "explanation": "The twiddle-wakka (~>) operator allows minor/patch updates up to the next major version.",
+              "hint": "It prevents breaking major version bumps.",
+              "difficulty": 3
+            },
+            {
+              "id": "ruby_l15_q2",
+              "type": "fillInBlank",
+              "questionText": "Which file records the exact resolved versions of all gems in a Bundler project?",
+              "code": "Commit ____ to lock application dependencies.",
+              "options": [],
+              "correctAnswer": "Gemfile.lock",
+              "explanation": "Gemfile.lock guarantees reproducible installs across dev, CI, and production.",
+              "hint": "It ends with .lock.",
+              "difficulty": 3
+            },
+            {
+              "id": "ruby_l15_q3",
+              "type": "trueFalse",
+              "questionText": "True or False: Running `bundle exec rspec` ensures RSpec runs with the exact gem versions specified in Gemfile.lock.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "bundle exec activates the locked dependency graph before executing the command.",
+              "hint": "Think about avoiding global gem version conflicts.",
+              "difficulty": 3
+            },
+            {
+              "id": "ruby_l15_q4",
+              "type": "multipleChoice",
+              "questionText": "In testing, what is a stub used for?",
+              "code": null,
+              "options": [
+                "Returning canned responses from a collaborator",
+                "Running database migrations",
+                "Compiling Ruby bytecode",
+                "Formatting source code"
+              ],
+              "correctAnswer": "Returning canned responses from a collaborator",
+              "explanation": "Stubs provide controlled return values so the unit under test can be exercised in isolation.",
+              "hint": "Think about isolating external calls.",
+              "difficulty": 3
+            },
+            {
+              "id": "ruby_l15_q5",
+              "type": "outputPrediction",
+              "questionText": "What does `expect([1, 2, 3]).to include(2)` do in RSpec?",
+              "code": null,
+              "options": [
+                "Passes the expectation",
+                "Fails the expectation",
+                "Raises SyntaxError",
+                "Modifies the array"
+              ],
+              "correctAnswer": "Passes the expectation",
+              "explanation": "The array [1, 2, 3] contains 2, so the include matcher passes.",
+              "hint": "Check whether 2 is in [1, 2, 3].",
+              "difficulty": 3
+            }
+          ]
+        },
+        {
+          "id": "ruby_l16",
+          "name": "Performance, Frozen Strings & Concurrency",
+          "nameAr": "الأداء والسلاسل المجمدة والتزامن",
+          "xpReward": 25,
+          "introduction": "Write high-throughput Ruby by reducing allocations with frozen_string_literal, lazy enumerators, and Fibers/Ractors.",
+          "introductionAr": "اكتب شيفرة Ruby عالية الأداء بتقليل تخصيص الذاكرة عبر frozen_string_literal والمكررات الكسولة و Fibers.",
+          "exampleCode": "# frozen_string_literal: true\n\nlazy_evens = (1..Float::INFINITY).lazy.select(&:even?).first(3)\nputs lazy_evens.inspect",
+          "keyTakeaway": "Profile before optimizing, freeze string literals to cut GC pressure, and use lazy enumerators for large streams.",
+          "keyTakeawayAr": "قِس الأداء قبل التحسين، وجمّد السلاسل النصية لتقليل ضغط جامع القمامة، واستخدم المكررات الكسولة.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "ruby_l16_q1",
+              "type": "multipleChoice",
+              "questionText": "What does `# frozen_string_literal: true` at the top of a Ruby file do?",
+              "code": null,
+              "options": [
+                "Makes all string literals in that file immutable to reduce memory allocations",
+                "Disables string interpolation",
+                "Prevents the file from being edited",
+                "Turns strings into symbols"
+              ],
+              "correctAnswer": "Makes all string literals in that file immutable to reduce memory allocations",
+              "explanation": "Frozen string literals are reused instead of allocating a new String object on every execution.",
+              "hint": "Think about garbage collection pressure.",
+              "difficulty": 3
+            },
+            {
+              "id": "ruby_l16_q2",
+              "type": "fillInBlank",
+              "questionText": "Convert an infinite range into a lazy enumerator:",
+              "code": "(1..Float::INFINITY).____.select(&:odd?).first(5)",
+              "options": [],
+              "correctAnswer": "lazy",
+              "explanation": "Enumerable#lazy defers evaluation so infinite or huge streams don't exhaust memory.",
+              "hint": "4-letter method name.",
+              "difficulty": 3
+            },
+            {
+              "id": "ruby_l16_q3",
+              "type": "outputPrediction",
+              "questionText": "What does this snippet output?",
+              "code": "puts (1..Float::INFINITY).lazy.select(&:even?).first(3).inspect",
+              "options": [
+                "[2, 4, 6]",
+                "[1, 2, 3]",
+                "Infinite loop",
+                "[0, 2, 4]"
+              ],
+              "correctAnswer": "[2, 4, 6]",
+              "explanation": "Lazy evaluation stops as soon as 3 even numbers are collected: 2, 4, 6.",
+              "hint": "Find the first 3 even numbers starting from 1.",
+              "difficulty": 3
+            },
+            {
+              "id": "ruby_l16_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: Ruby's GVL (Global VM Lock) prevents multiple CRuby threads from executing Ruby code in parallel on multiple CPU cores, though I/O releases it.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "Threads excel at I/O-bound concurrency in CRuby because the GVL is released during blocking I/O.",
+              "hint": "Distinguish CPU-bound vs I/O-bound workloads.",
+              "difficulty": 3
+            },
+            {
+              "id": "ruby_l16_q5",
+              "type": "multipleChoice",
+              "questionText": "Which Ruby 3+ primitive enables true parallel CPU execution via isolated actors?",
+              "code": null,
+              "options": [
+                "Ractor",
+                "Fiber",
+                "Struct",
+                "OpenStruct"
+              ],
+              "correctAnswer": "Ractor",
+              "explanation": "Ractors (Ruby Actors) run in parallel without sharing mutable objects.",
+              "hint": "Short for Ruby Actor.",
+              "difficulty": 3
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "ruby_cp6",
+        "name": "Ruby Hero Checkpoint",
+        "nameAr": "نقطة تحقق Ruby الاحترافية",
+        "xpReward": 50,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "ruby_cp6_q1",
+            "type": "multipleChoice",
+            "questionText": "Why should `# frozen_string_literal: true` be used in production Ruby files?",
+            "code": null,
+            "options": [
+              "It avoids repeated String allocations and reduces GC overhead",
+              "It makes variables constants",
+              "It enables multithreading",
+              "It auto-formats code"
+            ],
+            "correctAnswer": "It avoids repeated String allocations and reduces GC overhead",
+            "explanation": "Reusing frozen string literals significantly lowers memory churn.",
+            "hint": "Think about memory allocations.",
+            "difficulty": 3
+          },
+          {
+            "id": "ruby_cp6_q2",
+            "type": "trueFalse",
+            "questionText": "True or False: Enumerable#lazy lets you chain map and select on an infinite range without hanging.",
+            "code": null,
+            "options": [
+              "True",
+              "False"
+            ],
+            "correctAnswer": "True",
+            "explanation": "Elements are computed on demand until a terminal operation like first(n) stops.",
+            "hint": "Recall lazy evaluation.",
+            "difficulty": 3
+          },
+          {
+            "id": "ruby_cp6_q3",
+            "type": "multipleChoice",
+            "questionText": "Which file ensures every developer and CI server installs the exact same gem versions?",
+            "code": null,
+            "options": [
+              "Gemfile.lock",
+              "Rakefile",
+              "README.md",
+              ".ruby-version"
+            ],
+            "correctAnswer": "Gemfile.lock",
+            "explanation": "Gemfile.lock pins the full transitive dependency tree.",
+            "hint": "Generated by bundle install.",
+            "difficulty": 3
+          }
+        ]
       }
     }
   ]

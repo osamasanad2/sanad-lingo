@@ -6,8 +6,8 @@
   "color": "#E34F26",
   "category": "web",
   "difficulty": "beginner",
-  "totalLessons": 7,
-  "totalXP": 175,
+  "totalLessons": 16,
+  "totalXP": 475,
   "skills": [
     "elements",
     "headings",
@@ -15,7 +15,15 @@
     "lists",
     "images",
     "forms",
-    "semantic HTML"
+    "semantic HTML",
+    "accessibility",
+    "tables",
+    "responsive media",
+    "ARIA",
+    "dialog",
+    "SEO",
+    "performance",
+    "security"
   ],
   "units": [
     {
@@ -830,6 +838,993 @@
         ],
         "xpReward": 30,
         "isCompleted": false
+      }
+    },
+    {
+      "id": "html_unit4",
+      "name": "Intermediate — Core Mastery",
+      "nameAr": "المستوى المتوسط — إتقان النماذج والوصولية",
+      "description": "Build accessible forms with native validation, structured tables, and responsive media.",
+      "descriptionAr": "أنشئ نماذج متاحة مع التحقق الأصلي وجداول منظمة ووسائط متجاوبة.",
+      "requiredCrowns": 7,
+      "lessons": [
+        {
+          "id": "html_l8",
+          "name": "Accessible Forms & Native Validation",
+          "nameAr": "النماذج المتاحة والتحقق الأصلي",
+          "xpReward": 15,
+          "introduction": "Connect every input to a <label> and use built-in HTML5 attributes like required, type='email', and pattern for zero-JS validation.",
+          "introductionAr": "اربط كل حقل إدخال بوسم <label> واستخدم خصائص HTML5 مثل required و type='email' للتحقق التلقائي.",
+          "exampleCode": "<form>\n  <label for=\"email\">Email</label>\n  <input id=\"email\" name=\"email\" type=\"email\" required>\n  <button type=\"submit\">Join</button>\n</form>",
+          "keyTakeaway": "Pair <label for='id'> with matching input ids and leverage native HTML validation attributes.",
+          "keyTakeawayAr": "اربط <label> بمعرّف الحقل واستفد من خصائص التحقق الأصلية في HTML.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "html_l8_q1",
+              "type": "multipleChoice",
+              "questionText": "Which attribute on `<label>` explicitly links it to an `<input id=\"phone\">`?",
+              "code": null,
+              "options": [
+                "for=\"phone\"",
+                "target=\"phone\"",
+                "name=\"phone\"",
+                "aria-id=\"phone\""
+              ],
+              "correctAnswer": "for=\"phone\"",
+              "explanation": "The `for` attribute matches the input's `id`, improving click targets and screen reader support.",
+              "hint": "Look at the example `<label ___=\"email\">`.",
+              "difficulty": 2
+            },
+            {
+              "id": "html_l8_q2",
+              "type": "fillInBlank",
+              "questionText": "Make this input mandatory before form submission:",
+              "code": "<input type=\"text\" name=\"username\" ____>",
+              "options": [],
+              "correctAnswer": "required",
+              "explanation": "The boolean `required` attribute prevents submission when the field is empty.",
+              "hint": "8-letter boolean attribute.",
+              "difficulty": 2
+            },
+            {
+              "id": "html_l8_q3",
+              "type": "outputPrediction",
+              "questionText": "What happens when a user submits `<input type=\"email\" value=\"not-an-email\" required>` in a modern browser?",
+              "code": null,
+              "options": [
+                "The browser blocks submission and shows a validation message",
+                "The form submits normally",
+                "The page reloads immediately",
+                "JavaScript throws a SyntaxError"
+              ],
+              "correctAnswer": "The browser blocks submission and shows a validation message",
+              "explanation": "Native constraint validation checks email format before submitting.",
+              "hint": "Think about HTML5 input types.",
+              "difficulty": 2
+            },
+            {
+              "id": "html_l8_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: `<fieldset>` and `<legend>` group related form controls with an accessible caption.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "Screen readers announce the `<legend>` when entering the `<fieldset>` group.",
+              "hint": "Useful for radio button groups.",
+              "difficulty": 2
+            },
+            {
+              "id": "html_l8_q5",
+              "type": "multipleChoice",
+              "questionText": "Which attribute provides a regular expression that an `<input>` value must match?",
+              "code": null,
+              "options": [
+                "pattern",
+                "regex",
+                "match",
+                "validate"
+              ],
+              "correctAnswer": "pattern",
+              "explanation": "The `pattern` attribute validates text input against a JavaScript-style regex.",
+              "hint": "7-letter HTML attribute.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "html_l9",
+          "name": "Accessible Tables & Data Structure",
+          "nameAr": "الجداول المنظمة وإمكانية الوصول",
+          "xpReward": 15,
+          "introduction": "Use <thead>, <tbody>, <th> with scope, and <caption> so tabular data is clear to both sighted users and assistive technology.",
+          "introductionAr": "استخدم <thead> و <tbody> و <th> مع scope و <caption> لجعل الجداول واضحة للجميع ولقارئات الشاشة.",
+          "exampleCode": "<table>\n  <caption>Q1 Sales</caption>\n  <thead><tr><th scope=\"col\">Month</th><th scope=\"col\">Revenue</th></tr></thead>\n  <tbody><tr><td>Jan</td><td>$12k</td></tr></tbody>\n</table>",
+          "keyTakeaway": "Reserve <table> strictly for tabular data and always mark header cells with <th scope='col|row'>.",
+          "keyTakeawayAr": "خصّص <table> للبيانات الجدولية فقط وحدد خلايا العناوين بـ <th> مع scope.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "html_l9_q1",
+              "type": "multipleChoice",
+              "questionText": "Which element provides an accessible title for an HTML `<table>`?",
+              "code": null,
+              "options": [
+                "<caption>",
+                "<title>",
+                "<label>",
+                "<summary>"
+              ],
+              "correctAnswer": "<caption>",
+              "explanation": "<caption> must be the first child of <table> and describes the table's purpose.",
+              "hint": "It is placed right inside <table>.",
+              "difficulty": 2
+            },
+            {
+              "id": "html_l9_q2",
+              "type": "fillInBlank",
+              "questionText": "Indicate that a header cell applies to a column:",
+              "code": "<th ____=\"col\">Price</th>",
+              "options": [],
+              "correctAnswer": "scope",
+              "explanation": "The `scope` attribute tells assistive technologies whether a header applies to a column or row.",
+              "hint": "5-letter attribute.",
+              "difficulty": 2
+            },
+            {
+              "id": "html_l9_q3",
+              "type": "trueFalse",
+              "questionText": "True or False: Using `<table>` for general page layout is a recommended modern best practice.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "Use CSS Flexbox and Grid for page layout; reserve `<table>` for tabular data.",
+              "hint": "Think about semantic HTML.",
+              "difficulty": 2
+            },
+            {
+              "id": "html_l9_q4",
+              "type": "multipleChoice",
+              "questionText": "Which attribute lets a `<td>` cell stretch across two columns?",
+              "code": null,
+              "options": [
+                "colspan=\"2\"",
+                "rowspan=\"2\"",
+                "span=\"2\"",
+                "width=\"2\""
+              ],
+              "correctAnswer": "colspan=\"2\"",
+              "explanation": "`colspan` merges horizontally across columns; `rowspan` merges vertically.",
+              "hint": "Short for column span.",
+              "difficulty": 2
+            },
+            {
+              "id": "html_l9_q5",
+              "type": "multipleChoice",
+              "questionText": "Which semantic tag wraps the header row(s) of a table?",
+              "code": null,
+              "options": [
+                "<thead>",
+                "<header>",
+                "<top>",
+                "<thgroup>"
+              ],
+              "correctAnswer": "<thead>",
+              "explanation": "<thead> groups header rows, separating them from <tbody> and <tfoot>.",
+              "hint": "Short for table head.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "html_l10",
+          "name": "Responsive Images, Audio & Video",
+          "nameAr": "الصور المتجاوبة والصوت والفيديو",
+          "xpReward": 15,
+          "introduction": "Deliver crisp, fast media using <picture>, srcset, lazy loading, and native <video>/<audio> with captions.",
+          "introductionAr": "قدّم وسائط سريعة وعالية الدقة باستخدام <picture> و srcset والتحميل الكسول ووسوم <video>.",
+          "exampleCode": "<img src=\"hero-800.jpg\"\n     srcset=\"hero-400.jpg 400w, hero-800.jpg 800w\"\n     sizes=\"(max-width: 600px) 400px, 800px\"\n     alt=\"Mountain sunrise\" loading=\"lazy\">",
+          "keyTakeaway": "Use srcset/sizes and loading='lazy' so browsers download the right image size only when needed.",
+          "keyTakeawayAr": "استخدم srcset و loading='lazy' لتنزيل الحجم المناسب من الصورة عند الحاجة فقط.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "html_l10_q1",
+              "type": "multipleChoice",
+              "questionText": "What does `loading=\"lazy\"` on an `<img>` tag do?",
+              "code": null,
+              "options": [
+                "Defers loading off-screen images until the user scrolls near them",
+                "Lowers image resolution permanently",
+                "Disables alt text",
+                "Converts PNG to SVG"
+              ],
+              "correctAnswer": "Defers loading off-screen images until the user scrolls near them",
+              "explanation": "Native lazy loading improves initial page load speed and saves bandwidth.",
+              "hint": "Think about below-the-fold images.",
+              "difficulty": 2
+            },
+            {
+              "id": "html_l10_q2",
+              "type": "fillInBlank",
+              "questionText": "Provide multiple image resolutions for the browser to choose from:",
+              "code": "<img src=\"a.jpg\" ____=\"a-400.jpg 400w, a-800.jpg 800w\" alt=\"View\">",
+              "options": [],
+              "correctAnswer": "srcset",
+              "explanation": "`srcset` lists candidate image URLs with width or pixel-density descriptors.",
+              "hint": "6-letter attribute starting with src.",
+              "difficulty": 2
+            },
+            {
+              "id": "html_l10_q3",
+              "type": "trueFalse",
+              "questionText": "True or False: The `<track>` element inside `<video>` adds accessible subtitles or captions.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "`<track kind=\"captions\" src=\"captions.vtt\" srclang=\"en\">` supplies timed text tracks.",
+              "hint": "Think about video accessibility.",
+              "difficulty": 2
+            },
+            {
+              "id": "html_l10_q4",
+              "type": "multipleChoice",
+              "questionText": "Which element allows art direction (serving different cropped images or modern formats like WebP/AVIF with a fallback)?",
+              "code": null,
+              "options": [
+                "<picture>",
+                "<canvas>",
+                "<figure>",
+                "<embed>"
+              ],
+              "correctAnswer": "<picture>",
+              "explanation": "`<picture>` wraps one or more `<source>` elements and a fallback `<img>`.",
+              "hint": "Think of a wrapper around `<source>` and `<img>`.",
+              "difficulty": 2
+            },
+            {
+              "id": "html_l10_q5",
+              "type": "multipleChoice",
+              "questionText": "Why should decorative images use an empty `alt=\"\"` attribute?",
+              "code": null,
+              "options": [
+                "So screen readers skip them instead of reading the filename",
+                "To hide the image visually",
+                "To make the image load faster",
+                "Because alt is forbidden on icons"
+              ],
+              "correctAnswer": "So screen readers skip them instead of reading the filename",
+              "explanation": "Omitting `alt` entirely causes screen readers to announce the file URL; `alt=\"\"` marks it decorative.",
+              "hint": "Compare missing `alt` vs empty `alt=\"\"`.",
+              "difficulty": 2
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "html_cp4",
+        "name": "Intermediate HTML Checkpoint",
+        "nameAr": "نقطة تحقق HTML المتوسطة",
+        "xpReward": 30,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "html_cp4_q1",
+            "type": "multipleChoice",
+            "questionText": "Which attribute links a `<label>` to its corresponding `<input>`?",
+            "code": null,
+            "options": [
+              "for",
+              "name",
+              "id",
+              "rel"
+            ],
+            "correctAnswer": "for",
+            "explanation": "`for` must match the input's `id`.",
+            "hint": "Matches the input id.",
+            "difficulty": 2
+          },
+          {
+            "id": "html_cp4_q2",
+            "type": "trueFalse",
+            "questionText": "True or False: `loading=\"lazy\"` defers loading off-screen images until needed.",
+            "code": null,
+            "options": [
+              "True",
+              "False"
+            ],
+            "correctAnswer": "True",
+            "explanation": "Native lazy loading saves bandwidth and speeds up initial rendering.",
+            "hint": "Recall responsive media attributes.",
+            "difficulty": 2
+          },
+          {
+            "id": "html_cp4_q3",
+            "type": "multipleChoice",
+            "questionText": "Which element adds a title/caption to a `<table>`?",
+            "code": null,
+            "options": [
+              "<caption>",
+              "<figcaption>",
+              "<legend>",
+              "<summary>"
+            ],
+            "correctAnswer": "<caption>",
+            "explanation": "<caption> is specifically designed for tables.",
+            "hint": "First child of `<table>`.",
+            "difficulty": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "html_unit5",
+      "name": "Advanced — Deep Techniques",
+      "nameAr": "المستوى المتقدم — تقنيات عميقة",
+      "description": "Master ARIA accessibility, native interactive elements (<dialog>, <details>), and SEO metadata.",
+      "descriptionAr": "أتقن وصولية ARIA والعناصر التفاعلية الأصلية مثل <dialog> و <details> وبيانات SEO.",
+      "requiredCrowns": 10,
+      "lessons": [
+        {
+          "id": "html_l11",
+          "name": "ARIA & Keyboard Accessibility",
+          "nameAr": "وصولية ARIA والتنقل بلوحة المفاتيح",
+          "xpReward": 20,
+          "introduction": "Follow the first rule of ARIA: prefer native semantic HTML elements first, and use ARIA attributes only when native semantics aren't enough.",
+          "introductionAr": "طبّق القاعدة الأولى لـ ARIA: استخدم عناصر HTML الدلالية الأصلية أولاً، ولا تلجأ لـ ARIA إلا عند الحاجة.",
+          "exampleCode": "<button aria-expanded=\"false\" aria-controls=\"menu-list\">\n  Menu\n</button>\n<ul id=\"menu-list\" hidden>...</ul>",
+          "keyTakeaway": "Native <button> and <a> give keyboard and focus support for free; use ARIA to communicate dynamic state.",
+          "keyTakeawayAr": "توفر <button> و <a> دعم لوحة المفاتيح تلقائياً؛ استخدم ARIA لوصف الحالة الديناميكية.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "html_l11_q1",
+              "type": "multipleChoice",
+              "questionText": "What is the First Rule of ARIA?",
+              "code": null,
+              "options": [
+                "Use a native HTML element instead of ARIA whenever one exists",
+                "Add role attributes to every div",
+                "Never use button elements",
+                "Hide all headings from screen readers"
+              ],
+              "correctAnswer": "Use a native HTML element instead of ARIA whenever one exists",
+              "explanation": "Native elements like `<button>` include built-in keyboard handling and accessibility roles.",
+              "hint": "Native HTML first.",
+              "difficulty": 2
+            },
+            {
+              "id": "html_l11_q2",
+              "type": "fillInBlank",
+              "questionText": "Provide an accessible name for an icon-only button:",
+              "code": "<button ____=\"Close dialog\">×</button>",
+              "options": [],
+              "correctAnswer": "aria-label",
+              "explanation": "`aria-label` supplies an invisible accessible name for assistive technologies.",
+              "hint": "Hyphenated ARIA attribute for labeling.",
+              "difficulty": 2
+            },
+            {
+              "id": "html_l11_q3",
+              "type": "trueFalse",
+              "questionText": "True or False: `tabindex=\"0\"` makes a custom element focusable in the natural keyboard tab order.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "`tabindex=\"0\"` inserts the element into natural tab order; avoid positive tabindex values (>0).",
+              "hint": "Think about keyboard navigation.",
+              "difficulty": 2
+            },
+            {
+              "id": "html_l11_q4",
+              "type": "multipleChoice",
+              "questionText": "Which attribute announces dynamic status updates (like toast notifications) to screen readers without moving focus?",
+              "code": null,
+              "options": [
+                "aria-live=\"polite\"",
+                "aria-hidden=\"true\"",
+                "tabindex=\"-1\"",
+                "autofocus"
+              ],
+              "correctAnswer": "aria-live=\"polite\"",
+              "explanation": "ARIA live regions notify screen readers when their text content changes.",
+              "hint": "Think about live updates.",
+              "difficulty": 3
+            },
+            {
+              "id": "html_l11_q5",
+              "type": "multipleChoice",
+              "questionText": "Why is `<div onclick=\"...\">` worse than `<button>` for actions?",
+              "code": null,
+              "options": [
+                "A div lacks native keyboard activation (Enter/Space), focusability, and button role",
+                "Divs cannot be styled with CSS",
+                "Buttons cannot run onclick",
+                "Divs are deprecated in HTML5"
+              ],
+              "correctAnswer": "A div lacks native keyboard activation (Enter/Space), focusability, and button role",
+              "explanation": "Using `<button>` gives accessibility and keyboard ergonomics out of the box.",
+              "hint": "Think about keyboard-only users.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "html_l12",
+          "name": "Native Interactive Elements (<dialog>, <details>, <template>)",
+          "nameAr": "العناصر التفاعلية الأصلية (<dialog> و <details>)",
+          "xpReward": 20,
+          "introduction": "Modern HTML provides built-in disclosure widgets (<details>), modal dialogs (<dialog>), and inert DOM blueprints (<template>).",
+          "introductionAr": "توفر HTML الحديثة عناصر تفاعلية مدمجة مثل <details> للقوائم المنسدلة و <dialog> للنوافذ المنبثقة و <template> للقوالب.",
+          "exampleCode": "<details>\n  <summary>Shipping Info</summary>\n  <p>Ships within 2 business days.</p>\n</details>",
+          "keyTakeaway": "Reach for native <details> and <dialog> before pulling in heavy JavaScript UI libraries.",
+          "keyTakeawayAr": "استخدم <details> و <dialog> الأصلية قبل اللجوء لمكتبات JavaScript الثقيلة.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "html_l12_q1",
+              "type": "multipleChoice",
+              "questionText": "Which child element defines the clickable heading of a `<details>` widget?",
+              "code": null,
+              "options": [
+                "<summary>",
+                "<legend>",
+                "<caption>",
+                "<title>"
+              ],
+              "correctAnswer": "<summary>",
+              "explanation": "`<summary>` is the visible toggle label for `<details>`.",
+              "hint": "Look at the example code.",
+              "difficulty": 2
+            },
+            {
+              "id": "html_l12_q2",
+              "type": "fillInBlank",
+              "questionText": "Open a `<dialog>` element as a modal with a backdrop using JavaScript:",
+              "code": "dialog.____();",
+              "options": [],
+              "correctAnswer": "showModal",
+              "explanation": "`showModal()` opens the dialog in the top layer with a `::backdrop` and focus trapping.",
+              "hint": "camelCase method starting with show.",
+              "difficulty": 3
+            },
+            {
+              "id": "html_l12_q3",
+              "type": "trueFalse",
+              "questionText": "True or False: Content inside a `<template>` tag is rendered immediately on page load.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "`<template>` holds inert HTML that is not rendered until cloned and inserted via JavaScript.",
+              "hint": "Think about why `<template>` exists.",
+              "difficulty": 2
+            },
+            {
+              "id": "html_l12_q4",
+              "type": "multipleChoice",
+              "questionText": "What does the `<dialog>` element automatically support when opened with `showModal()`?",
+              "code": null,
+              "options": [
+                "Closing on Escape key and rendering in the browser's top layer",
+                "Automatic database saving",
+                "Sending an HTTP POST request",
+                "Disabling CSS"
+              ],
+              "correctAnswer": "Closing on Escape key and rendering in the browser's top layer",
+              "explanation": "Top-layer rendering avoids z-index wars, and Escape closes the modal natively.",
+              "hint": "Think about modal UX.",
+              "difficulty": 3
+            },
+            {
+              "id": "html_l12_q5",
+              "type": "multipleChoice",
+              "questionText": "Which attribute on `<details>` makes it expanded by default?",
+              "code": null,
+              "options": [
+                "open",
+                "expanded",
+                "visible",
+                "active"
+              ],
+              "correctAnswer": "open",
+              "explanation": "Adding the boolean `open` attribute displays the `<details>` content initially.",
+              "hint": "4-letter boolean attribute.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "html_l13",
+          "name": "SEO, Metadata & Open Graph",
+          "nameAr": "تحسين محركات البحث والبيانات الوصفية",
+          "xpReward": 20,
+          "introduction": "Help search engines and social platforms understand your pages using <meta>, canonical links, Open Graph tags, and JSON-LD.",
+          "introductionAr": "ساعد محركات البحث ومنصات التواصل على فهم صفحاتك عبر <meta> والروابط القانونية و Open Graph.",
+          "exampleCode": "<head>\n  <meta name=\"description\" content=\"Learn HTML from zero to hero.\">\n  <link rel=\"canonical\" href=\"https://example.com/html\">\n  <meta property=\"og:title\" content=\"HTML Mastery\">\n</head>",
+          "keyTakeaway": "Include a unique <title>, meta description, canonical URL, and Open Graph tags on every public page.",
+          "keyTakeawayAr": "أضف عنواناً فريداً ووصفاً ورابطاً قانونياً ووسوم Open Graph لكل صفحة عامة.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "html_l13_q1",
+              "type": "multipleChoice",
+              "questionText": "What is the purpose of `<link rel=\"canonical\" href=\"...\">`?",
+              "code": null,
+              "options": [
+                "Tells search engines the preferred URL when duplicate or parameterized URLs exist",
+                "Loads a CSS stylesheet",
+                "Preloads a font",
+                "Redirects users immediately"
+              ],
+              "correctAnswer": "Tells search engines the preferred URL when duplicate or parameterized URLs exist",
+              "explanation": "Canonical links consolidate SEO ranking signals to one authoritative URL.",
+              "hint": "Think about duplicate URLs.",
+              "difficulty": 2
+            },
+            {
+              "id": "html_l13_q2",
+              "type": "fillInBlank",
+              "questionText": "Set the responsive viewport meta tag for mobile devices:",
+              "code": "<meta name=\"____\" content=\"width=device-width, initial-scale=1\">",
+              "options": [],
+              "correctAnswer": "viewport",
+              "explanation": "The `viewport` meta tag ensures pages scale properly on mobile screens.",
+              "hint": "8-letter meta name.",
+              "difficulty": 2
+            },
+            {
+              "id": "html_l13_q3",
+              "type": "trueFalse",
+              "questionText": "True or False: Open Graph (`og:title`, `og:image`) meta tags control how links preview when shared on social media.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "Social platforms read Open Graph tags to render rich link cards.",
+              "hint": "Think about link previews.",
+              "difficulty": 2
+            },
+            {
+              "id": "html_l13_q4",
+              "type": "multipleChoice",
+              "questionText": "Which `<script>` type is commonly used to embed structured SEO data (Schema.org)?",
+              "code": null,
+              "options": [
+                "application/ld+json",
+                "text/css",
+                "text/plain",
+                "module/seo"
+              ],
+              "correctAnswer": "application/ld+json",
+              "explanation": "JSON-LD inside `<script type=\"application/ld+json\">` provides machine-readable structured data.",
+              "hint": "Short for Linked Data JSON.",
+              "difficulty": 3
+            },
+            {
+              "id": "html_l13_q5",
+              "type": "multipleChoice",
+              "questionText": "Why should each page have a clear heading hierarchy starting with `<h1>`?",
+              "code": null,
+              "options": [
+                "It aids both screen reader navigation and search engine topic understanding",
+                "Browsers refuse to render pages without h1",
+                "It makes images load faster",
+                "It replaces the <title> tag"
+              ],
+              "correctAnswer": "It aids both screen reader navigation and search engine topic understanding",
+              "explanation": "Logical headings create a clear document outline for users and crawlers.",
+              "hint": "Think about document structure.",
+              "difficulty": 2
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "html_cp5",
+        "name": "Advanced HTML Checkpoint",
+        "nameAr": "نقطة تحقق HTML المتقدمة",
+        "xpReward": 40,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "html_cp5_q1",
+            "type": "multipleChoice",
+            "questionText": "Which attribute gives an icon-only `<button>` an accessible name?",
+            "code": null,
+            "options": [
+              "aria-label",
+              "placeholder",
+              "alt",
+              "for"
+            ],
+            "correctAnswer": "aria-label",
+            "explanation": "`aria-label` names interactive controls that lack visible text.",
+            "hint": "ARIA labeling attribute.",
+            "difficulty": 3
+          },
+          {
+            "id": "html_cp5_q2",
+            "type": "trueFalse",
+            "questionText": "True or False: `<template>` content is rendered visibly as soon as the HTML loads.",
+            "code": null,
+            "options": [
+              "True",
+              "False"
+            ],
+            "correctAnswer": "False",
+            "explanation": "It remains inert until instantiated with JavaScript.",
+            "hint": "Blueprint, not rendered output.",
+            "difficulty": 3
+          },
+          {
+            "id": "html_cp5_q3",
+            "type": "multipleChoice",
+            "questionText": "Which `<link>` relation tells search engines the preferred URL for duplicate pages?",
+            "code": null,
+            "options": [
+              "canonical",
+              "stylesheet",
+              "icon",
+              "preconnect"
+            ],
+            "correctAnswer": "canonical",
+            "explanation": "`rel=\"canonical\"` designates the authoritative URL.",
+            "hint": "Prevents duplicate-content dilution.",
+            "difficulty": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "html_unit6",
+      "name": "Hero — Production Architecture & Performance",
+      "nameAr": "المستوى الاحترافي — الأداء والأمان الإنتاجي",
+      "description": "Optimize Core Web Vitals with resource hints, secure markup against XSS, and architect scalable HTML.",
+      "descriptionAr": "حسّن مؤشرات الويب الأساسية بتلميحات الموارد وأمّن الصفحات ضد XSS في بيئة الإنتاج.",
+      "requiredCrowns": 13,
+      "lessons": [
+        {
+          "id": "html_l14",
+          "name": "Script Loading & Resource Hints",
+          "nameAr": "تحميل السكربتات وتلميحات الموارد",
+          "xpReward": 25,
+          "introduction": "Prevent render-blocking scripts with defer/async and speed up critical assets using preload and preconnect.",
+          "introductionAr": "امنع حجب العرض باستخدام defer و async وسرّع الموارد الحرجة عبر preload و preconnect.",
+          "exampleCode": "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<script src=\"app.js\" defer></script>",
+          "keyTakeaway": "Use `defer` for application scripts so HTML parsing is never blocked and execution order is preserved.",
+          "keyTakeawayAr": "استخدم `defer` لسكربتات التطبيق حتى لا تحجب تحليل HTML مع الحفاظ على ترتيب التنفيذ.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "html_l14_q1",
+              "type": "multipleChoice",
+              "questionText": "How does `<script src=\"app.js\" defer>` behave compared to a plain `<script>` tag?",
+              "code": null,
+              "options": [
+                "Downloads in parallel and executes in order after HTML parsing completes",
+                "Blocks HTML parsing immediately",
+                "Executes in random order before HTML finishes",
+                "Only runs when the user clicks"
+              ],
+              "correctAnswer": "Downloads in parallel and executes in order after HTML parsing completes",
+              "explanation": "`defer` avoids render blocking while preserving script execution order.",
+              "hint": "Compare defer vs async.",
+              "difficulty": 3
+            },
+            {
+              "id": "html_l14_q2",
+              "type": "fillInBlank",
+              "questionText": "Tell the browser to fetch a critical hero image or font as early as possible:",
+              "code": "<link rel=\"____\" href=\"/fonts/inter.woff2\" as=\"font\" crossorigin>",
+              "options": [],
+              "correctAnswer": "preload",
+              "explanation": "`rel=\"preload\"` prioritizes fetching a critical resource needed for the current navigation.",
+              "hint": "7-letter resource hint.",
+              "difficulty": 3
+            },
+            {
+              "id": "html_l14_q3",
+              "type": "trueFalse",
+              "questionText": "True or False: `<script type=\"module\">` is deferred by default.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "ES module scripts automatically behave as if `defer` were set.",
+              "hint": "Recall modern ES module script behavior.",
+              "difficulty": 3
+            },
+            {
+              "id": "html_l14_q4",
+              "type": "multipleChoice",
+              "questionText": "When is `async` more appropriate than `defer`?",
+              "code": null,
+              "options": [
+                "For independent third-party scripts (like analytics) that don't depend on DOM or other scripts",
+                "For scripts that must run in strict order",
+                "For CSS files",
+                "For inline JSON-LD"
+              ],
+              "correctAnswer": "For independent third-party scripts (like analytics) that don't depend on DOM or other scripts",
+              "explanation": "`async` executes as soon as downloaded, potentially out of order.",
+              "hint": "Think about independent scripts.",
+              "difficulty": 3
+            },
+            {
+              "id": "html_l14_q5",
+              "type": "multipleChoice",
+              "questionText": "What does `<link rel=\"preconnect\" href=\"https://cdn.example.com\">` do?",
+              "code": null,
+              "options": [
+                "Performs DNS, TCP, and TLS handshake early for a critical third-party origin",
+                "Downloads the entire remote website",
+                "Blocks cookies",
+                "Caches HTML forever"
+              ],
+              "correctAnswer": "Performs DNS, TCP, and TLS handshake early for a critical third-party origin",
+              "explanation": "Preconnecting shaves round-trip latency off requests to important external origins.",
+              "hint": "Early connection setup.",
+              "difficulty": 3
+            }
+          ]
+        },
+        {
+          "id": "html_l15",
+          "name": "HTML Security: XSS, Sandbox & Referrer Policy",
+          "nameAr": "أمان HTML: الحماية من XSS و Sandbox",
+          "xpReward": 25,
+          "introduction": "Harden HTML against untrusted links and embeds using rel='noopener', iframe sandbox, and Subresource Integrity (SRI).",
+          "introductionAr": "حصّن صفحات HTML ضد الروابط والتضمينات غير الموثوقة عبر noopener و sandbox و SRI.",
+          "exampleCode": "<a href=\"https://external.example\" target=\"_blank\" rel=\"noopener noreferrer\">Docs</a>\n<iframe src=\"widget.html\" sandbox=\"allow-scripts\"></iframe>",
+          "keyTakeaway": "Always pair target='_blank' with rel='noopener', sandbox untrusted iframes, and verify CDN scripts with integrity hashes.",
+          "keyTakeawayAr": "اقرن target='_blank' بـ noopener واعزل إطارات iframe بـ sandbox وتحقق من ملفات CDN بـ integrity.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "html_l15_q1",
+              "type": "multipleChoice",
+              "questionText": "What does the `integrity` attribute on a CDN `<script>` tag verify?",
+              "code": null,
+              "options": [
+                "That the fetched file matches a known cryptographic hash (Subresource Integrity)",
+                "That the script has no syntax errors",
+                "That the user is logged in",
+                "That the script is minified"
+              ],
+              "correctAnswer": "That the fetched file matches a known cryptographic hash (Subresource Integrity)",
+              "explanation": "SRI prevents a compromised CDN from serving tampered JavaScript or CSS.",
+              "hint": "Think about cryptographic hashes.",
+              "difficulty": 3
+            },
+            {
+              "id": "html_l15_q2",
+              "type": "fillInBlank",
+              "questionText": "Restrict an untrusted `<iframe>` to minimal capabilities:",
+              "code": "<iframe src=\"embed.html\" ____></iframe>",
+              "options": [],
+              "correctAnswer": "sandbox",
+              "explanation": "An empty `sandbox` attribute applies all restrictions (no scripts, no forms, unique origin).",
+              "hint": "7-letter security attribute.",
+              "difficulty": 3
+            },
+            {
+              "id": "html_l15_q3",
+              "type": "trueFalse",
+              "questionText": "True or False: `rel=\"noopener\"` prevents a newly opened tab from accessing `window.opener`.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "This protects against reverse tabnabbing attacks.",
+              "hint": "Think about cross-tab security.",
+              "difficulty": 3
+            },
+            {
+              "id": "html_l15_q4",
+              "type": "multipleChoice",
+              "questionText": "Why must user-supplied text be HTML-escaped before inserting into HTML?",
+              "code": null,
+              "options": [
+                "To prevent Cross-Site Scripting (XSS) from injected `<script>` or event-handler markup",
+                "To make text bold",
+                "To compress the HTML file",
+                "To enable SEO"
+              ],
+              "correctAnswer": "To prevent Cross-Site Scripting (XSS) from injected `<script>` or event-handler markup",
+              "explanation": "Escaping `<`, `>`, `&`, `\"`, `'` ensures user input is rendered as text, not executed as HTML/JS.",
+              "hint": "Think about XSS prevention.",
+              "difficulty": 3
+            },
+            {
+              "id": "html_l15_q5",
+              "type": "multipleChoice",
+              "questionText": "Which attribute controls how much URL information is sent in the Referer header when navigating away?",
+              "code": null,
+              "options": [
+                "referrerpolicy",
+                "crossorigin",
+                "integrity",
+                "nonce"
+              ],
+              "correctAnswer": "referrerpolicy",
+              "explanation": "`referrerpolicy=\"strict-origin-when-cross-origin\"` limits sensitive URL path leakage.",
+              "hint": "Starts with referrer.",
+              "difficulty": 3
+            }
+          ]
+        },
+        {
+          "id": "html_l16",
+          "name": "Core Web Vitals & Layout Stability (CLS/LCP)",
+          "nameAr": "مؤشرات الويب الأساسية واستقرار التخطيط",
+          "xpReward": 25,
+          "introduction": "Eliminate layout shifts (CLS) by reserving explicit image dimensions and accelerate Largest Contentful Paint (LCP) with fetchpriority.",
+          "introductionAr": "اقضِ على اهتزاز التخطيط (CLS) بتحديد أبعاد الصور، وسرّع أكبر عنصر مرئي (LCP) عبر fetchpriority.",
+          "exampleCode": "<img src=\"hero.webp\" width=\"1200\" height=\"630\"\n     fetchpriority=\"high\" alt=\"Hero banner\">",
+          "keyTakeaway": "Set width/height on images to prevent CLS, and never lazy-load your above-the-fold LCP hero image.",
+          "keyTakeawayAr": "حدد العرض والارتفاع للصور لمنع CLS، ولا تستخدم التحميل الكسول لصورة LCP الرئيسية.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "html_l16_q1",
+              "type": "multipleChoice",
+              "questionText": "Why should `<img>` tags include explicit `width` and `height` attributes even when styled responsively with CSS?",
+              "code": null,
+              "options": [
+                "The browser reserves the aspect ratio space before the image loads, preventing layout shift (CLS)",
+                "It disables CSS max-width",
+                "It converts the image to JPEG",
+                "It is required for alt text"
+              ],
+              "correctAnswer": "The browser reserves the aspect ratio space before the image loads, preventing layout shift (CLS)",
+              "explanation": "Modern browsers compute intrinsic aspect ratio from width/height attributes to avoid jumping content.",
+              "hint": "Think about Cumulative Layout Shift (CLS).",
+              "difficulty": 3
+            },
+            {
+              "id": "html_l16_q2",
+              "type": "fillInBlank",
+              "questionText": "Prioritize downloading the above-the-fold LCP hero image:",
+              "code": "<img src=\"hero.webp\" width=\"1200\" height=\"630\" ____=\"high\" alt=\"Hero\">",
+              "options": [],
+              "correctAnswer": "fetchpriority",
+              "explanation": "`fetchpriority=\"high\"` signals the browser to fetch the LCP image immediately.",
+              "hint": "Compound attribute: fetch + priority.",
+              "difficulty": 3
+            },
+            {
+              "id": "html_l16_q3",
+              "type": "trueFalse",
+              "questionText": "True or False: Putting `loading=\"lazy\"` on the main above-the-fold hero image improves LCP.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "Lazy-loading the LCP image delays its fetch and hurts Largest Contentful Paint.",
+              "hint": "Only lazy-load below-the-fold images.",
+              "difficulty": 3
+            },
+            {
+              "id": "html_l16_q4",
+              "type": "multipleChoice",
+              "questionText": "What does CLS measure in Core Web Vitals?",
+              "code": null,
+              "options": [
+                "Cumulative Layout Shift — unexpected visual movement of page elements",
+                "CSS Line Size",
+                "Client Login Speed",
+                "Cache Lifetime Score"
+              ],
+              "correctAnswer": "Cumulative Layout Shift — unexpected visual movement of page elements",
+              "explanation": "A low CLS (< 0.1) means the page feels stable while loading.",
+              "hint": "C-L-S stands for Cumulative Layout Shift.",
+              "difficulty": 3
+            },
+            {
+              "id": "html_l16_q5",
+              "type": "multipleChoice",
+              "questionText": "Which attribute lets the browser decode a non-critical image asynchronously off the main thread?",
+              "code": null,
+              "options": [
+                "decoding=\"async\"",
+                "loading=\"eager\"",
+                "defer",
+                "async"
+              ],
+              "correctAnswer": "decoding=\"async\"",
+              "explanation": "`decoding=\"async\"` allows other content to paint without waiting for image decoding.",
+              "hint": "Starts with decoding.",
+              "difficulty": 3
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "html_cp6",
+        "name": "HTML Hero Checkpoint",
+        "nameAr": "نقطة تحقق HTML الاحترافية",
+        "xpReward": 50,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "html_cp6_q1",
+            "type": "multipleChoice",
+            "questionText": "Which attribute prevents a `<script>` from blocking HTML parsing while keeping execution order?",
+            "code": null,
+            "options": [
+              "defer",
+              "async",
+              "preload",
+              "sandbox"
+            ],
+            "correctAnswer": "defer",
+            "explanation": "`defer` downloads in parallel and executes in document order after parsing.",
+            "hint": "Preserves order without blocking.",
+            "difficulty": 3
+          },
+          {
+            "id": "html_cp6_q2",
+            "type": "trueFalse",
+            "questionText": "True or False: Setting `width` and `height` on `<img>` helps prevent Cumulative Layout Shift (CLS).",
+            "code": null,
+            "options": [
+              "True",
+              "False"
+            ],
+            "correctAnswer": "True",
+            "explanation": "Reserving space via aspect ratio prevents content from jumping when images arrive.",
+            "hint": "Recall CLS best practices.",
+            "difficulty": 3
+          },
+          {
+            "id": "html_cp6_q3",
+            "type": "multipleChoice",
+            "questionText": "Which attribute verifies that a third-party CDN script has not been tampered with?",
+            "code": null,
+            "options": [
+              "integrity",
+              "crossorigin",
+              "sandbox",
+              "rel"
+            ],
+            "correctAnswer": "integrity",
+            "explanation": "Subresource Integrity (SRI) checks the cryptographic hash of the fetched file.",
+            "hint": "Checks a sha384 hash.",
+            "difficulty": 3
+          }
+        ]
       }
     }
   ]

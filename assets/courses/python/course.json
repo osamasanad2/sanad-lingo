@@ -6,9 +6,30 @@
   "color": "#3776AB",
   "category": "scripting",
   "difficulty": "beginner",
-  "totalLessons": 7,
-  "totalXP": 175,
-  "skills": ["print", "variables", "data types", "conditions", "loops", "functions", "lists"],
+  "totalLessons": 16,
+  "totalXP": 475,
+  "skills": [
+    "print",
+    "variables",
+    "data types",
+    "conditions",
+    "loops",
+    "functions",
+    "lists",
+    "dictionaries",
+    "sets",
+    "comprehensions",
+    "sorting",
+    "classes",
+    "dataclasses",
+    "exceptions",
+    "context managers",
+    "asyncio",
+    "type hints",
+    "pytest",
+    "generators",
+    "performance"
+  ],
   "units": [
     {
       "id": "python_unit1",
@@ -36,7 +57,12 @@
               "type": "multipleChoice",
               "questionText": "What is the correct way to print text in Python?",
               "code": null,
-              "options": ["print(\"Hello\")", "echo \"Hello\"", "Console.WriteLine(\"Hello\")", "printf(\"Hello\")"],
+              "options": [
+                "print(\"Hello\")",
+                "echo \"Hello\"",
+                "Console.WriteLine(\"Hello\")",
+                "printf(\"Hello\")"
+              ],
               "correctAnswer": "print(\"Hello\")",
               "explanation": "Python uses the print() function to output text to the console.",
               "hint": "Think about the simplest output function in Python.",
@@ -58,7 +84,10 @@
               "type": "trueFalse",
               "questionText": "In Python, every statement must end with a semicolon (;).",
               "code": null,
-              "options": ["True", "False"],
+              "options": [
+                "True",
+                "False"
+              ],
               "correctAnswer": "False",
               "explanation": "Python does not require semicolons. They are optional and rarely used.",
               "hint": "Unlike C, Java, or JavaScript...",
@@ -69,7 +98,12 @@
               "type": "outputPrediction",
               "questionText": "What is the output of this code?",
               "code": "print(\"Hello\")\nprint(\"World\")",
-              "options": ["Hello World", "Hello\\nWorld", "HelloWorld", "Error"],
+              "options": [
+                "Hello World",
+                "Hello\\nWorld",
+                "HelloWorld",
+                "Error"
+              ],
               "correctAnswer": "Hello\\nWorld",
               "explanation": "Each print() call outputs on a new line, so you get 'Hello' then 'World' on the next line.",
               "hint": "print() adds a newline by default.",
@@ -80,7 +114,12 @@
               "type": "multipleChoice",
               "questionText": "Which symbol is used for comments in Python?",
               "code": null,
-              "options": ["#", "//", "/* */", "--"],
+              "options": [
+                "#",
+                "//",
+                "/* */",
+                "--"
+              ],
               "correctAnswer": "#",
               "explanation": "In Python, single-line comments start with the # symbol.",
               "hint": "It's the number sign or hash.",
@@ -106,7 +145,12 @@
               "type": "multipleChoice",
               "questionText": "Which is a valid variable name in Python?",
               "code": null,
-              "options": ["my_var", "2var", "my-var", "my var"],
+              "options": [
+                "my_var",
+                "2var",
+                "my-var",
+                "my var"
+              ],
               "correctAnswer": "my_var",
               "explanation": "Variable names can contain letters, numbers, and underscores. They cannot start with a number or contain spaces/hyphens.",
               "hint": "Underscores are allowed in Python variable names.",
@@ -117,7 +161,12 @@
               "type": "outputPrediction",
               "questionText": "What is the output?",
               "code": "x = 10\ny = 5\nprint(x + y)",
-              "options": ["15", "105", "50", "Error"],
+              "options": [
+                "15",
+                "105",
+                "50",
+                "Error"
+              ],
               "correctAnswer": "15",
               "explanation": "The + operator adds the two numbers: 10 + 5 = 15.",
               "hint": "Think about numeric addition.",
@@ -139,7 +188,10 @@
               "type": "trueFalse",
               "questionText": "In Python, you must declare a variable type before using it.",
               "code": null,
-              "options": ["True", "False"],
+              "options": [
+                "True",
+                "False"
+              ],
               "correctAnswer": "False",
               "explanation": "Python is dynamically typed - you don't need to declare variable types.",
               "hint": "Python figures out the type automatically.",
@@ -150,7 +202,12 @@
               "type": "outputPrediction",
               "questionText": "What is the output?",
               "code": "name = \"Alice\"\nprint(name)",
-              "options": ["Alice", "name", "\"Alice\"", "Error"],
+              "options": [
+                "Alice",
+                "name",
+                "\"Alice\"",
+                "Error"
+              ],
               "correctAnswer": "Alice",
               "explanation": "The variable 'name' holds the string 'Alice', and print() displays its value.",
               "hint": "print() shows the value, not the variable name.",
@@ -176,7 +233,12 @@
               "type": "multipleChoice",
               "questionText": "What is the type of the value 3.14 in Python?",
               "code": null,
-              "options": ["int", "float", "double", "decimal"],
+              "options": [
+                "int",
+                "float",
+                "double",
+                "decimal"
+              ],
               "correctAnswer": "float",
               "explanation": "Numbers with decimal points are of type 'float' in Python.",
               "hint": "It has a decimal point.",
@@ -187,7 +249,12 @@
               "type": "matching",
               "questionText": "Match each value with its Python type:",
               "code": null,
-              "options": ["int", "float", "str", "bool"],
+              "options": [
+                "int",
+                "float",
+                "str",
+                "bool"
+              ],
               "correctAnswer": "int",
               "explanation": "42 is an integer (int), 3.14 is a float, 'hello' is a string (str), True is a boolean (bool).",
               "hint": "Think about what each data type represents.",
@@ -198,7 +265,12 @@
               "type": "outputPrediction",
               "questionText": "What is the output?",
               "code": "print(type(42))",
-              "options": ["<class 'int'>", "<class 'float'>", "<class 'str'>", "42"],
+              "options": [
+                "<class 'int'>",
+                "<class 'float'>",
+                "<class 'str'>",
+                "42"
+              ],
               "correctAnswer": "<class 'int'>",
               "explanation": "The type() function returns the type of a value. 42 is an integer.",
               "hint": "42 is a whole number without decimal.",
@@ -209,7 +281,10 @@
               "type": "trueFalse",
               "questionText": "In Python, 'True' and 'true' are the same.",
               "code": null,
-              "options": ["True", "False"],
+              "options": [
+                "True",
+                "False"
+              ],
               "correctAnswer": "False",
               "explanation": "Python booleans are capitalized: True and False (not true/false).",
               "hint": "Python is case-sensitive.",
@@ -220,7 +295,12 @@
               "type": "multipleChoice",
               "questionText": "Which function converts a string to an integer?",
               "code": null,
-              "options": ["int()", "str()", "float()", "bool()"],
+              "options": [
+                "int()",
+                "str()",
+                "float()",
+                "bool()"
+              ],
               "correctAnswer": "int()",
               "explanation": "The int() function converts a value to an integer type.",
               "hint": "The function name matches the type.",
@@ -240,7 +320,12 @@
             "type": "multipleChoice",
             "questionText": "What will this code print?",
             "code": "x = 5\ny = x * 2\nprint(y)",
-            "options": ["10", "7", "52", "Error"],
+            "options": [
+              "10",
+              "7",
+              "52",
+              "Error"
+            ],
             "correctAnswer": "10",
             "explanation": "5 * 2 = 10. The * operator performs multiplication.",
             "hint": "Think about multiplication.",
@@ -262,7 +347,12 @@
             "type": "outputPrediction",
             "questionText": "What is the output?",
             "code": "print(\"3\" + \"4\")",
-            "options": ["34", "7", "Error", "3 4"],
+            "options": [
+              "34",
+              "7",
+              "Error",
+              "3 4"
+            ],
             "correctAnswer": "34",
             "explanation": "The + operator concatenates strings. \"3\" + \"4\" = \"34\".",
             "hint": "Both values are strings.",
@@ -297,7 +387,12 @@
               "type": "multipleChoice",
               "questionText": "What is the output?",
               "code": "x = 10\nif x > 5:\n    print(\"Big\")\nelse:\n    print(\"Small\")",
-              "options": ["Big", "Small", "Error", "Nothing"],
+              "options": [
+                "Big",
+                "Small",
+                "Error",
+                "Nothing"
+              ],
               "correctAnswer": "Big",
               "explanation": "10 > 5 is True, so the 'if' block executes.",
               "hint": "Is 10 greater than 5?",
@@ -319,7 +414,12 @@
               "type": "outputPrediction",
               "questionText": "What is the output?",
               "code": "x = 3\nif x == 5:\n    print(\"Five\")\nelif x == 3:\n    print(\"Three\")\nelse:\n    print(\"Other\")",
-              "options": ["Five", "Three", "Other", "Error"],
+              "options": [
+                "Five",
+                "Three",
+                "Other",
+                "Error"
+              ],
               "correctAnswer": "Three",
               "explanation": "x is 3, so the elif condition is True and 'Three' is printed.",
               "hint": "Check each condition in order.",
@@ -330,7 +430,10 @@
               "type": "trueFalse",
               "questionText": "In Python, 'elif' is used instead of 'else if'.",
               "code": null,
-              "options": ["True", "False"],
+              "options": [
+                "True",
+                "False"
+              ],
               "correctAnswer": "True",
               "explanation": "Python uses 'elif' as a shorthand for 'else if'.",
               "hint": "It's a Python-specific keyword.",
@@ -341,7 +444,12 @@
               "type": "outputPrediction",
               "questionText": "What is printed?",
               "code": "score = 7\nif score >= 8:\n    print(\"Great\")\nelif score >= 5:\n    print(\"Keep going\")\nelse:\n    print(\"Retry\")",
-              "options": ["Keep going", "Great", "Retry", "Nothing"],
+              "options": [
+                "Keep going",
+                "Great",
+                "Retry",
+                "Nothing"
+              ],
               "correctAnswer": "Keep going",
               "explanation": "7 is below 8 but at least 5, so the elif branch runs.",
               "hint": "Check the conditions from top to bottom.",
@@ -367,7 +475,12 @@
               "type": "outputPrediction",
               "questionText": "What is the output?",
               "code": "for i in range(3):\n    print(i)",
-              "options": ["0 1 2", "1 2 3", "0 1 2 3", "1 2"],
+              "options": [
+                "0 1 2",
+                "1 2 3",
+                "0 1 2 3",
+                "1 2"
+              ],
               "correctAnswer": "0 1 2",
               "explanation": "range(3) generates 0, 1, 2. The loop prints each value.",
               "hint": "range(3) starts at 0.",
@@ -389,7 +502,12 @@
               "type": "outputPrediction",
               "questionText": "How many times will 'Hello' be printed?",
               "code": "for i in range(4):\n    print(\"Hello\")",
-              "options": ["4", "3", "5", "Infinite"],
+              "options": [
+                "4",
+                "3",
+                "5",
+                "Infinite"
+              ],
               "correctAnswer": "4",
               "explanation": "range(4) produces 4 values (0,1,2,3), so the loop runs 4 times.",
               "hint": "range(4) has 4 numbers.",
@@ -400,7 +518,12 @@
               "type": "multipleChoice",
               "questionText": "Which keyword is used to exit a loop early?",
               "code": null,
-              "options": ["break", "exit", "stop", "return"],
+              "options": [
+                "break",
+                "exit",
+                "stop",
+                "return"
+              ],
               "correctAnswer": "break",
               "explanation": "The 'break' keyword exits the current loop immediately.",
               "hint": "It 'breaks' out of the loop.",
@@ -411,7 +534,12 @@
               "type": "outputPrediction",
               "questionText": "What list is printed?",
               "code": "print(list(range(2, 5)))",
-              "options": ["[2, 3, 4]", "[2, 3, 4, 5]", "[1, 2, 3, 4]", "[5]"],
+              "options": [
+                "[2, 3, 4]",
+                "[2, 3, 4, 5]",
+                "[1, 2, 3, 4]",
+                "[5]"
+              ],
               "correctAnswer": "[2, 3, 4]",
               "explanation": "range(2, 5) starts at 2 and stops before 5.",
               "hint": "The range stop value is excluded.",
@@ -431,7 +559,12 @@
             "type": "outputPrediction",
             "questionText": "What is the output?",
             "code": "for i in range(5):\n    if i == 3:\n        break\n    print(i)",
-            "options": ["0 1 2", "0 1 2 3", "0 1 2 3 4", "3"],
+            "options": [
+              "0 1 2",
+              "0 1 2 3",
+              "0 1 2 3 4",
+              "3"
+            ],
             "correctAnswer": "0 1 2",
             "explanation": "When i equals 3, break exits the loop. So 0, 1, 2 are printed.",
             "hint": "break stops the loop immediately.",
@@ -442,7 +575,12 @@
             "type": "outputPrediction",
             "questionText": "What is the final value of total?",
             "code": "total = 1\nfor number in range(2, 5):\n    total += number\nprint(total)",
-            "options": ["10", "9", "12", "15"],
+            "options": [
+              "10",
+              "9",
+              "12",
+              "15"
+            ],
             "correctAnswer": "10",
             "explanation": "The loop adds 2, 3, and 4 to the starting value 1.",
             "hint": "Calculate 1 + 2 + 3 + 4.",
@@ -453,7 +591,12 @@
             "type": "multipleChoice",
             "questionText": "Which keyword skips the rest of the current loop iteration?",
             "code": null,
-            "options": ["continue", "break", "return", "def"],
+            "options": [
+              "continue",
+              "break",
+              "return",
+              "def"
+            ],
             "correctAnswer": "continue",
             "explanation": "continue moves to the next iteration without ending the loop.",
             "hint": "It continues with the next item.",
@@ -462,7 +605,7 @@
         ]
       }
     },
-{
+    {
       "id": "python_unit3",
       "name": "Reusable Tools",
       "description": "Create reusable functions and organize related values into lists.",
@@ -488,7 +631,12 @@
               "type": "multipleChoice",
               "questionText": "Which keyword begins a Python function definition?",
               "code": null,
-              "options": ["def", "make", "function", "return"],
+              "options": [
+                "def",
+                "make",
+                "function",
+                "return"
+              ],
               "correctAnswer": "def",
               "explanation": "Python uses def to define a named function, followed by its name and parentheses.",
               "hint": "It is a short, three-letter keyword.",
@@ -510,7 +658,12 @@
               "type": "outputPrediction",
               "questionText": "What does this function print?",
               "code": "def double(number):\n    return number * 2\n\nprint(double(4))",
-              "options": ["8", "4", "44", "Error"],
+              "options": [
+                "8",
+                "4",
+                "44",
+                "Error"
+              ],
               "correctAnswer": "8",
               "explanation": "double(4) returns 4 multiplied by 2, so print displays 8.",
               "hint": "Replace number with 4, then multiply by 2.",
@@ -521,7 +674,10 @@
               "type": "trueFalse",
               "questionText": "A return statement can send a function's result back to its caller.",
               "code": null,
-              "options": ["True", "False"],
+              "options": [
+                "True",
+                "False"
+              ],
               "correctAnswer": "True",
               "explanation": "return sends a value out of the function so the calling code can use it.",
               "hint": "Think about what happens to the value after the function runs.",
@@ -532,7 +688,12 @@
               "type": "outputPrediction",
               "questionText": "What is stored in message?",
               "code": "def greet(name):\n    return \"Hi \" + name\n\nmessage = greet(\"Ari\")\nprint(message)",
-              "options": ["Hi Ari", "Ari Hi", "name", "Error"],
+              "options": [
+                "Hi Ari",
+                "Ari Hi",
+                "name",
+                "Error"
+              ],
               "correctAnswer": "Hi Ari",
               "explanation": "The argument \"Ari\" becomes name, and the function returns \"Hi \" joined with it.",
               "hint": "Read the returned text before the name.",
@@ -558,7 +719,12 @@
               "type": "multipleChoice",
               "questionText": "Which line creates a list in Python?",
               "code": null,
-              "options": ["colors = [\"blue\", \"gold\"]", "colors = \"blue, gold\"", "colors = (\"blue\"; \"gold\")", "colors = {\"blue\"}"],
+              "options": [
+                "colors = [\"blue\", \"gold\"]",
+                "colors = \"blue, gold\"",
+                "colors = (\"blue\"; \"gold\")",
+                "colors = {\"blue\"}"
+              ],
               "correctAnswer": "colors = [\"blue\", \"gold\"]",
               "explanation": "Square brackets create a list, and commas separate its items.",
               "hint": "Look for square brackets around both values.",
@@ -569,7 +735,12 @@
               "type": "outputPrediction",
               "questionText": "What does the first list position contain?",
               "code": "tools = [\"pen\", \"book\", \"lamp\"]\nprint(tools[0])",
-              "options": ["pen", "book", "lamp", "Error"],
+              "options": [
+                "pen",
+                "book",
+                "lamp",
+                "Error"
+              ],
               "correctAnswer": "pen",
               "explanation": "Python counts list positions from zero, so tools[0] is the first item: \"pen\".",
               "hint": "The first position is index 0.",
@@ -591,7 +762,12 @@
               "type": "outputPrediction",
               "questionText": "How many items are in this list?",
               "code": "items = [\"tea\", \"code\"]\nprint(len(items))",
-              "options": ["2", "1", "3", "Error"],
+              "options": [
+                "2",
+                "1",
+                "3",
+                "Error"
+              ],
               "correctAnswer": "2",
               "explanation": "len() returns the number of items. This list contains two strings.",
               "hint": "Count the values between the brackets.",
@@ -602,7 +778,10 @@
               "type": "trueFalse",
               "questionText": "The first item in a Python list has index 1.",
               "code": null,
-              "options": ["True", "False"],
+              "options": [
+                "True",
+                "False"
+              ],
               "correctAnswer": "False",
               "explanation": "Python uses zero-based indexing, so the first item has index 0.",
               "hint": "The first index is one less than the first position number.",
@@ -622,7 +801,12 @@
             "type": "outputPrediction",
             "questionText": "What does badge(\"Sam\") return?",
             "code": "def badge(name):\n    return \"Coder: \" + name\n\nprint(badge(\"Sam\"))",
-            "options": ["Coder: Sam", "Sam: Coder", "name", "Error"],
+            "options": [
+              "Coder: Sam",
+              "Sam: Coder",
+              "name",
+              "Error"
+            ],
             "correctAnswer": "Coder: Sam",
             "explanation": "The function joins its label with the name passed as its argument.",
             "hint": "Substitute \"Sam\" for name.",
@@ -633,7 +817,12 @@
             "type": "outputPrediction",
             "questionText": "What does scores[-1] select?",
             "code": "scores = [4, 8, 12]\nprint(scores[-1])",
-            "options": ["12", "4", "8", "Error"],
+            "options": [
+              "12",
+              "4",
+              "8",
+              "Error"
+            ],
             "correctAnswer": "12",
             "explanation": "Index -1 selects the last item in a Python list.",
             "hint": "Negative one points from the end of the list.",
@@ -648,6 +837,999 @@
             "correctAnswer": "def",
             "explanation": "A function definition starts with def, followed by its name and parameters.",
             "hint": "Use the same keyword that begins every function.",
+            "difficulty": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "python_unit4",
+      "name": "Intermediate: Data Structures & Comprehensions",
+      "description": "Master dictionaries, sets, tuples, comprehensions, and algorithmic problem solving",
+      "nameAr": "المستوى المتوسط: هياكل البيانات والاختصارات",
+      "descriptionAr": "أتقن القواميس والمجموعات والصفوف والاختصارات وحل المشكلات الخوارزمية",
+      "requiredCrowns": 7,
+      "lessons": [
+        {
+          "id": "python_l8",
+          "name": "Dictionaries & Sets",
+          "nameAr": "القواميس والمجموعات",
+          "xpReward": 15,
+          "introduction": "Dictionaries map keys to values in O(1) average time, while sets store unique items and support fast membership checks.",
+          "introductionAr": "تربط القواميس المفاتيح بالقيم بسرعة عالية، بينما تخزن المجموعات قيماً فريدة وتدعم التحقق السريع من الانتماء.",
+          "exampleCode": "user = {\"name\": \"Sara\", \"role\": \"dev\"}\nprint(user.get(\"role\", \"guest\"))\ntags = {\"python\", \"backend\", \"python\"}\nprint(len(tags))",
+          "keyTakeaway": "Use dict.get(key, default) to avoid KeyError, and sets to deduplicate collections efficiently.",
+          "keyTakeawayAr": "استخدم dict.get(key, default) لتجنب KeyError، والمجموعات لإزالة التكرار بكفاءة.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "py_q8_1",
+              "type": "outputPrediction",
+              "questionText": "What does this code print?",
+              "code": "d = {\"a\": 1, \"b\": 2}\nprint(d.get(\"c\", 99))",
+              "options": [
+                "None",
+                "99",
+                "KeyError",
+                "0"
+              ],
+              "correctAnswer": "99",
+              "explanation": "dict.get() returns the provided default value (99) when the key is missing.",
+              "hint": "get() takes a second argument as default.",
+              "difficulty": 2
+            },
+            {
+              "id": "py_q8_2",
+              "type": "outputPrediction",
+              "questionText": "What is the output?",
+              "code": "s = {1, 2, 2, 3, 3, 3}\nprint(len(s))",
+              "options": [
+                "6",
+                "3",
+                "2",
+                "Error"
+              ],
+              "correctAnswer": "3",
+              "explanation": "Sets automatically remove duplicate elements, leaving {1, 2, 3}.",
+              "hint": "Sets only store unique items.",
+              "difficulty": 2
+            },
+            {
+              "id": "py_q8_3",
+              "type": "fillInBlank",
+              "questionText": "Complete the code to iterate over both keys and values of a dictionary:",
+              "code": "for k, v in scores.____():\n    print(k, v)",
+              "options": [],
+              "correctAnswer": "items",
+              "explanation": "The .items() method returns (key, value) pairs from a dictionary.",
+              "hint": "Which dict method returns key-value tuples?",
+              "difficulty": 2
+            },
+            {
+              "id": "py_q8_4",
+              "type": "trueFalse",
+              "questionText": "A Python list can be used as a dictionary key.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "Dictionary keys must be hashable (immutable). Lists are mutable and unhashable.",
+              "hint": "Can a mutable object be hashed?",
+              "difficulty": 2
+            },
+            {
+              "id": "py_q8_5",
+              "type": "multipleChoice",
+              "questionText": "Which operator computes the intersection of two sets `a` and `b`?",
+              "code": null,
+              "options": [
+                "a & b",
+                "a | b",
+                "a - b",
+                "a + b"
+              ],
+              "correctAnswer": "a & b",
+              "explanation": "The & operator returns elements present in both sets.",
+              "hint": "Think of bitwise AND for 'in both'.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "python_l9",
+          "name": "List & Dict Comprehensions",
+          "nameAr": "اختصارات القوائم والقواميس",
+          "xpReward": 15,
+          "introduction": "Comprehensions let you transform and filter iterables in a single readable expression without verbose loops.",
+          "introductionAr": "تتيح لك الاختصارات تحويل وتصفية المجموعات في تعبير واحد مقروء دون حلقات طويلة.",
+          "exampleCode": "nums = [1, 2, 3, 4, 5]\nevens_sq = [n * n for n in nums if n % 2 == 0]\nprint(evens_sq)\nlengths = {w: len(w) for w in [\"hi\", \"python\"]}",
+          "keyTakeaway": "Use comprehensions for concise mapping and filtering; keep them simple so they remain readable.",
+          "keyTakeawayAr": "استخدم الاختصارات للتحويل والتصفية بإيجاز، واحرص على بقائها بسيطة وسهلة القراءة.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "py_q9_1",
+              "type": "outputPrediction",
+              "questionText": "What is the output?",
+              "code": "res = [x * 2 for x in range(4) if x % 2 == 1]\nprint(res)",
+              "options": [
+                "[2, 6]",
+                "[0, 2, 4, 6]",
+                "[1, 3]",
+                "[2, 4]"
+              ],
+              "correctAnswer": "[2, 6]",
+              "explanation": "Odd numbers in range(4) are 1 and 3; doubled they become [2, 6].",
+              "hint": "range(4) is 0, 1, 2, 3.",
+              "difficulty": 2
+            },
+            {
+              "id": "py_q9_2",
+              "type": "fillInBlank",
+              "questionText": "Complete the dictionary comprehension to map each number to its square:",
+              "code": "squares = {n: n**2 ____ n in range(1, 4)}",
+              "options": [],
+              "correctAnswer": "for",
+              "explanation": "Comprehensions use the `for` keyword to iterate over an iterable.",
+              "hint": "Same keyword used in a loop.",
+              "difficulty": 2
+            },
+            {
+              "id": "py_q9_3",
+              "type": "multipleChoice",
+              "questionText": "What does `(x for x in range(1000))` create?",
+              "code": null,
+              "options": [
+                "A generator expression",
+                "A tuple",
+                "A list",
+                "A set"
+              ],
+              "correctAnswer": "A generator expression",
+              "explanation": "Parentheses around a comprehension create a lazy generator expression, not a tuple.",
+              "hint": "It yields items on demand.",
+              "difficulty": 2
+            },
+            {
+              "id": "py_q9_4",
+              "type": "trueFalse",
+              "questionText": "A list comprehension always evaluates all elements immediately in memory.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "List comprehensions build the full list eagerly, unlike generator expressions.",
+              "hint": "Contrast list [...] with generator (...).",
+              "difficulty": 2
+            },
+            {
+              "id": "py_q9_5",
+              "type": "outputPrediction",
+              "questionText": "What is the output?",
+              "code": "words = [\"a\", \"bb\", \"ccc\"]\nprint({w: len(w) for w in words}[\"bb\"])",
+              "options": [
+                "2",
+                "bb",
+                "3",
+                "Error"
+              ],
+              "correctAnswer": "2",
+              "explanation": "The dict maps each word to its length; 'bb' has length 2.",
+              "hint": "Check the value for key 'bb'.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "python_l10",
+          "name": "Sorting, Slicing & Algorithms",
+          "nameAr": "الترتيب والتقطيع والخوارزميات",
+          "xpReward": 15,
+          "introduction": "Combine Python's slicing syntax, `sorted()` with `key` functions, and `collections.Counter` to solve algorithmic problems cleanly.",
+          "introductionAr": "ادمج تقطيع بايثون ودالة sorted() مع مفتاح الترتيب وCounter لحل المشكلات الخوارزمية بأناقة.",
+          "exampleCode": "from collections import Counter\nwords = [\"pear\", \"fig\", \"apple\"]\nprint(sorted(words, key=len))\nprint(Counter(\"banana\").most_common(1))",
+          "keyTakeaway": "sorted() returns a new sorted list and accepts a key function; slicing [start:stop:step] works on all sequences.",
+          "keyTakeawayAr": "تعيد sorted() قائمة مرتبة جديدة وتقبل دالة مفتاح، ويعمل التقطيع على جميع التسلسلات.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "py_q10_1",
+              "type": "outputPrediction",
+              "questionText": "What is the output?",
+              "code": "text = \"python\"\nprint(text[::-1])",
+              "options": [
+                "nohtyp",
+                "python",
+                "pytho",
+                "Error"
+              ],
+              "correctAnswer": "nohtyp",
+              "explanation": "A slice with step -1 reverses the sequence.",
+              "hint": "Negative step iterates backwards.",
+              "difficulty": 2
+            },
+            {
+              "id": "py_q10_2",
+              "type": "multipleChoice",
+              "questionText": "What is the difference between `list.sort()` and `sorted(list)`?",
+              "code": null,
+              "options": [
+                "sort() mutates in place; sorted() returns a new list",
+                "sorted() mutates in place; sort() returns a new list",
+                "They are identical",
+                "sorted() only works on numbers"
+              ],
+              "correctAnswer": "sort() mutates in place; sorted() returns a new list",
+              "explanation": "list.sort() modifies the original list and returns None, while sorted() works on any iterable and returns a new list.",
+              "hint": "One mutates, one creates a copy.",
+              "difficulty": 2
+            },
+            {
+              "id": "py_q10_3",
+              "type": "fillInBlank",
+              "questionText": "Sort `users` by their `age` field using a lambda:",
+              "code": "ordered = sorted(users, ____=lambda u: u[\"age\"])",
+              "options": [],
+              "correctAnswer": "key",
+              "explanation": "The `key` parameter specifies a function to extract a comparison key from each element.",
+              "hint": "Parameter name for custom sorting.",
+              "difficulty": 2
+            },
+            {
+              "id": "py_q10_4",
+              "type": "outputPrediction",
+              "questionText": "What is the output?",
+              "code": "from collections import Counter\nc = Counter(\"aabbbc\")\nprint(c[\"b\"])",
+              "options": [
+                "3",
+                "2",
+                "1",
+                "Error"
+              ],
+              "correctAnswer": "3",
+              "explanation": "Counter counts occurrences of each element; 'b' appears 3 times.",
+              "hint": "Count the 'b' characters.",
+              "difficulty": 2
+            },
+            {
+              "id": "py_q10_5",
+              "type": "trueFalse",
+              "questionText": "Python's Timsort algorithm used by `sorted()` is stable (preserves relative order of equal items).",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "Python guarantees that sort() and sorted() are stable.",
+              "hint": "Stability matters for multi-key sorting.",
+              "difficulty": 2
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "python_cp4",
+        "name": "Intermediate Checkpoint",
+        "nameAr": "نقطة تحقق المستوى المتوسط",
+        "xpReward": 30,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "py_cp4_1",
+            "type": "outputPrediction",
+            "questionText": "What is the output?",
+            "code": "a = {1, 2, 3}\nb = {3, 4}\nprint(sorted(a | b))",
+            "options": [
+              "[1, 2, 3, 4]",
+              "[3]",
+              "[1, 2]",
+              "Error"
+            ],
+            "correctAnswer": "[1, 2, 3, 4]",
+            "explanation": "The | operator computes set union, and sorted() returns a sorted list.",
+            "hint": "Union combines all unique elements.",
+            "difficulty": 2
+          },
+          {
+            "id": "py_cp4_2",
+            "type": "multipleChoice",
+            "questionText": "Which expression creates a dictionary mapping each char in `'ab'` to its uppercase?",
+            "code": null,
+            "options": [
+              "{c: c.upper() for c in 'ab'}",
+              "[c: c.upper() for c in 'ab']",
+              "(c: c.upper() for c in 'ab')",
+              "dict(c.upper() for c in 'ab')"
+            ],
+            "correctAnswer": "{c: c.upper() for c in 'ab'}",
+            "explanation": "Dict comprehensions use curly braces with key: value syntax.",
+            "hint": "Curly braces with a colon.",
+            "difficulty": 2
+          },
+          {
+            "id": "py_cp4_3",
+            "type": "outputPrediction",
+            "questionText": "What is the output?",
+            "code": "nums = [10, 20, 30, 40, 50]\nprint(nums[1:4:2])",
+            "options": [
+              "[20, 40]",
+              "[10, 30]",
+              "[20, 30, 40]",
+              "[20, 50]"
+            ],
+            "correctAnswer": "[20, 40]",
+            "explanation": "Index 1 is 20, step 2 jumps to index 3 which is 40, stopping before index 4.",
+            "hint": "Start at 1, stop before 4, step 2.",
+            "difficulty": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "python_unit5",
+      "name": "Advanced: OOP, Modules, Errors & Async",
+      "description": "Build classes, handle exceptions cleanly, organize modules, and write async Python",
+      "nameAr": "المستوى المتقدم: البرمجة الكائنية والوحدات والأخطاء واللاتزامن",
+      "descriptionAr": "ابنِ الفئات وعالج الاستثناءات ونظّم الوحدات واكتب كود بايثون غير متزامن",
+      "requiredCrowns": 10,
+      "lessons": [
+        {
+          "id": "python_l11",
+          "name": "Classes, Inheritance & Dataclasses",
+          "nameAr": "الفئات والوراثة وDataclasses",
+          "xpReward": 20,
+          "introduction": "Object-oriented Python lets you bundle state and behavior in classes, extend them via inheritance, and reduce boilerplate with `@dataclass`.",
+          "introductionAr": "تتيح لك البرمجة الكائنية في بايثون تجميع الحالة والسلوك في فئات وتقليل الكود المكرر عبر @dataclass.",
+          "exampleCode": "from dataclasses import dataclass\n\n@dataclass\nclass Task:\n    title: str\n    done: bool = False\n\nt = Task(\"Ship v2\")\nprint(t.title, t.done)",
+          "keyTakeaway": "Use `@dataclass` for data-holding classes to automatically get `__init__`, `__repr__`, and `__eq__`.",
+          "keyTakeawayAr": "استخدم @dataclass للفئات الحاملة للبيانات للحصول تلقائياً على __init__ و __repr__ و __eq__.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "py_q11_1",
+              "type": "multipleChoice",
+              "questionText": "What is the first parameter of an instance method in a Python class?",
+              "code": null,
+              "options": [
+                "self",
+                "this",
+                "cls",
+                "super"
+              ],
+              "correctAnswer": "self",
+              "explanation": "By convention, instance methods receive the instance as their first parameter named `self`.",
+              "hint": "Python passes the instance explicitly.",
+              "difficulty": 2
+            },
+            {
+              "id": "py_q11_2",
+              "type": "fillInBlank",
+              "questionText": "Complete the special method name used to initialize a new object:",
+              "code": "class User:\n    def ____(self, name):\n        self.name = name",
+              "options": [],
+              "correctAnswer": "__init__",
+              "explanation": "`__init__` is the initializer method called when creating an instance.",
+              "hint": "Starts and ends with double underscores.",
+              "difficulty": 2
+            },
+            {
+              "id": "py_q11_3",
+              "type": "outputPrediction",
+              "questionText": "What is the output?",
+              "code": "from dataclasses import dataclass\n@dataclass\nclass Point:\n    x: int\n    y: int\nprint(Point(1, 2) == Point(1, 2))",
+              "options": [
+                "True",
+                "False",
+                "None",
+                "Error"
+              ],
+              "correctAnswer": "True",
+              "explanation": "`@dataclass` automatically generates `__eq__` comparing fields by value.",
+              "hint": "Dataclasses compare by value.",
+              "difficulty": 2
+            },
+            {
+              "id": "py_q11_4",
+              "type": "multipleChoice",
+              "questionText": "How do you call a parent class's `__init__` from a subclass?",
+              "code": null,
+              "options": [
+                "super().__init__()",
+                "parent.__init__()",
+                "base.init()",
+                "this.super()"
+              ],
+              "correctAnswer": "super().__init__()",
+              "explanation": "`super()` returns a proxy object to delegate method calls to a parent class.",
+              "hint": "Uses the built-in `super()` function.",
+              "difficulty": 2
+            },
+            {
+              "id": "py_q11_5",
+              "type": "trueFalse",
+              "questionText": "In Python, a class can inherit from multiple parent classes.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "Python supports multiple inheritance and resolves methods using C3 linearization (MRO).",
+              "hint": "Python has an MRO (Method Resolution Order).",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "python_l12",
+          "name": "Exceptions, Context Managers & Modules",
+          "nameAr": "الاستثناءات ومديرو السياق والوحدات",
+          "xpReward": 20,
+          "introduction": "Handle runtime failures with `try/except/finally`, manage resources safely with `with`, and structure code into reusable modules.",
+          "introductionAr": "عالج أخطاء التشغيل عبر try/except/finally، وأدِر الموارد بأمان باستخدام with، ونظّم الكود في وحدات.",
+          "exampleCode": "try:\n    value = int(\"42\")\nexcept ValueError as err:\n    print(\"Invalid:\", err)\nelse:\n    print(\"Parsed:\", value)",
+          "keyTakeaway": "Catch specific exception types, and use `with` statements so files and locks are always closed.",
+          "keyTakeawayAr": "التقط أنواع الاستثناءات المحددة واستخدم with لضمان إغلاق الملفات والموارد دائماً.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "py_q12_1",
+              "type": "multipleChoice",
+              "questionText": "When does the `else` block of a `try/except/else` statement run?",
+              "code": null,
+              "options": [
+                "Only when no exception was raised",
+                "Always, even if an exception occurred",
+                "Only when an exception was caught",
+                "Never"
+              ],
+              "correctAnswer": "Only when no exception was raised",
+              "explanation": "The `else` clause executes if the `try` block finishes without raising an exception.",
+              "hint": "Contrast `else` with `finally`.",
+              "difficulty": 2
+            },
+            {
+              "id": "py_q12_2",
+              "type": "fillInBlank",
+              "questionText": "Use a context manager to safely open a file:",
+              "code": "____ open(\"data.txt\") as f:\n    content = f.read()",
+              "options": [],
+              "correctAnswer": "with",
+              "explanation": "The `with` statement ensures `f.close()` is called even if an error occurs.",
+              "hint": "Keyword for context managers.",
+              "difficulty": 2
+            },
+            {
+              "id": "py_q12_3",
+              "type": "outputPrediction",
+              "questionText": "What is the output?",
+              "code": "try:\n    x = 1 / 0\nexcept ZeroDivisionError:\n    print(\"caught\")\nfinally:\n    print(\"done\")",
+              "options": [
+                "caught\\ndone",
+                "caught",
+                "done",
+                "Error"
+              ],
+              "correctAnswer": "caught\\ndone",
+              "explanation": "The exception is caught, and `finally` always runs afterward.",
+              "hint": "finally always executes.",
+              "difficulty": 2
+            },
+            {
+              "id": "py_q12_4",
+              "type": "multipleChoice",
+              "questionText": "Why do Python scripts often include `if __name__ == \"__main__\":`?",
+              "code": null,
+              "options": [
+                "To run code only when executed directly, not when imported",
+                "To speed up module imports",
+                "To define private variables",
+                "To enable async mode"
+              ],
+              "correctAnswer": "To run code only when executed directly, not when imported",
+              "explanation": "When imported, `__name__` is the module name; when run directly, it is `'__main__'`.",
+              "hint": "Prevents side effects on import.",
+              "difficulty": 2
+            },
+            {
+              "id": "py_q12_5",
+              "type": "trueFalse",
+              "questionText": "Using a bare `except:` is recommended over catching specific exceptions.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "Bare `except:` catches `KeyboardInterrupt` and `SystemExit`, hiding bugs and preventing clean exits.",
+              "hint": "Always catch specific exception classes.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "python_l13",
+          "name": "Asyncio & Concurrency",
+          "nameAr": "البرمجة غير المتزامنة مع Asyncio",
+          "xpReward": 20,
+          "introduction": "Use `async def`, `await`, and `asyncio.gather()` to run I/O-bound tasks concurrently without blocking the event loop.",
+          "introductionAr": "استخدم async def و await و asyncio.gather() لتشغيل مهام الإدخال والإخراج بشكل متزامن دون تعطيل حلقة الأحداث.",
+          "exampleCode": "import asyncio\n\nasync def fetch(n):\n    await asyncio.sleep(0.1)\n    return n * 10\n\nasync def main():\n    results = await asyncio.gather(fetch(1), fetch(2))\n    print(results)",
+          "keyTakeaway": "`await` pauses only the current coroutine so the event loop can run other tasks while waiting on I/O.",
+          "keyTakeawayAr": "توقف await الكوروتين الحالي فقط لتسمح لحلقة الأحداث بتشغيل مهام أخرى أثناء الانتظار.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "py_q13_1",
+              "type": "multipleChoice",
+              "questionText": "What does calling an `async def` function directly return?",
+              "code": null,
+              "options": [
+                "A coroutine object",
+                "The final result immediately",
+                "A Thread",
+                "None"
+              ],
+              "correctAnswer": "A coroutine object",
+              "explanation": "Calling an async function returns a coroutine that must be awaited or scheduled.",
+              "hint": "It does not run until awaited.",
+              "difficulty": 3
+            },
+            {
+              "id": "py_q13_2",
+              "type": "fillInBlank",
+              "questionText": "Run two coroutines concurrently and wait for both results:",
+              "code": "res = await asyncio.____(task1(), task2())",
+              "options": [],
+              "correctAnswer": "gather",
+              "explanation": "`asyncio.gather()` schedules awaitables concurrently and returns their results in order.",
+              "hint": "Function that gathers multiple coroutines.",
+              "difficulty": 2
+            },
+            {
+              "id": "py_q13_3",
+              "type": "trueFalse",
+              "questionText": "You should use `time.sleep(1)` inside an `async def` coroutine to wait without blocking other tasks.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "`time.sleep()` blocks the entire event loop; use `await asyncio.sleep(1)` instead.",
+              "hint": "One is blocking, one is non-blocking.",
+              "difficulty": 3
+            },
+            {
+              "id": "py_q13_4",
+              "type": "multipleChoice",
+              "questionText": "Which function is the standard entry point to run a top-level coroutine in Python 3.7+?",
+              "code": null,
+              "options": [
+                "asyncio.run(main())",
+                "asyncio.start(main())",
+                "await main()",
+                "async.exec(main())"
+              ],
+              "correctAnswer": "asyncio.run(main())",
+              "explanation": "`asyncio.run()` creates an event loop, runs the coroutine, and closes the loop cleanly.",
+              "hint": "Standard helper in the `asyncio` module.",
+              "difficulty": 2
+            },
+            {
+              "id": "py_q13_5",
+              "type": "multipleChoice",
+              "questionText": "For which workload is `asyncio` best suited?",
+              "code": null,
+              "options": [
+                "High-concurrency I/O-bound tasks (network, DB)",
+                "Heavy CPU-bound matrix multiplication",
+                "Direct GPU rendering",
+                "Single-threaded file compression"
+              ],
+              "correctAnswer": "High-concurrency I/O-bound tasks (network, DB)",
+              "explanation": "Asyncio excels at I/O-bound concurrency; CPU-bound work needs multiprocessing or native extensions.",
+              "hint": "Think about waiting on network sockets.",
+              "difficulty": 3
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "python_cp5",
+        "name": "Advanced Checkpoint",
+        "nameAr": "نقطة تحقق المستوى المتقدم",
+        "xpReward": 40,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "py_cp5_1",
+            "type": "multipleChoice",
+            "questionText": "Which decorator automatically generates `__init__` and `__repr__` from type-annotated class fields?",
+            "code": null,
+            "options": [
+              "@dataclass",
+              "@staticmethod",
+              "@property",
+              "@classmethod"
+            ],
+            "correctAnswer": "@dataclass",
+            "explanation": "`@dataclass` eliminates boilerplate for data-centric classes.",
+            "hint": "From the `dataclasses` module.",
+            "difficulty": 2
+          },
+          {
+            "id": "py_cp5_2",
+            "type": "outputPrediction",
+            "questionText": "What is the output?",
+            "code": "def run():\n    try:\n        return \"try\"\n    finally:\n        print(\"cleanup\")\nprint(run())",
+            "options": [
+              "cleanup\\ntry",
+              "try\\ncleanup",
+              "try",
+              "cleanup"
+            ],
+            "correctAnswer": "cleanup\\ntry",
+            "explanation": "`finally` runs right before the function returns `'try'`, so `'cleanup'` prints first.",
+            "hint": "finally runs before return completes.",
+            "difficulty": 3
+          },
+          {
+            "id": "py_cp5_3",
+            "type": "multipleChoice",
+            "questionText": "Which call yields control back to the asyncio event loop for 1 second?",
+            "code": null,
+            "options": [
+              "await asyncio.sleep(1)",
+              "time.sleep(1)",
+              "asyncio.wait(1)",
+              "yield 1"
+            ],
+            "correctAnswer": "await asyncio.sleep(1)",
+            "explanation": "`await asyncio.sleep(1)` suspends the coroutine without blocking the loop.",
+            "hint": "Non-blocking sleep in asyncio.",
+            "difficulty": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "python_unit6",
+      "name": "Hero: Architecture, Testing & Performance",
+      "description": "Write production-grade Python with type hints, pytest, generators, and profiling",
+      "nameAr": "مستوى البطل: المعمارية والاختبارات والأداء",
+      "descriptionAr": "اكتب كود بايثون إنتاجياً باستخدام تلميحات الأنواع وpytest والمولدات وتحسين الأداء",
+      "requiredCrowns": 13,
+      "lessons": [
+        {
+          "id": "python_l14",
+          "name": "Type Hints & Protocols",
+          "nameAr": "تلميحات الأنواع والبروتوكولات",
+          "xpReward": 25,
+          "introduction": "Modern Python uses type annotations (`list[str]`, `int | None`, `Protocol`) so static checkers like mypy catch bugs before runtime.",
+          "introductionAr": "تستخدم بايثون الحديثة تلميحات الأنواع مثل list[str] و Protocol ليكتشف المدقق الساكن الأخطاء قبل التشغيل.",
+          "exampleCode": "from typing import Protocol\n\nclass Renderable(Protocol):\n    def render(self) -> str: ...\n\ndef display(item: Renderable) -> None:\n    print(item.render())",
+          "keyTakeaway": "Type hints document contracts and enable static analysis without slowing down runtime execution.",
+          "keyTakeawayAr": "توثّق تلميحات الأنواع العقود البرمجية وتمكّن التحليل الساكن دون إبطاء التنفيذ.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "py_q14_1",
+              "type": "multipleChoice",
+              "questionText": "In Python 3.10+, how can you annotate a parameter that accepts either `int` or `None`?",
+              "code": null,
+              "options": [
+                "int | None",
+                "int && None",
+                "nullable<int>",
+                "int?"
+              ],
+              "correctAnswer": "int | None",
+              "explanation": "PEP 604 introduced the `|` union syntax, so `int | None` replaces `Optional[int]`.",
+              "hint": "Uses the pipe operator.",
+              "difficulty": 2
+            },
+            {
+              "id": "py_q14_2",
+              "type": "trueFalse",
+              "questionText": "Python raises a `TypeError` automatically at runtime whenever a function's type hint is violated.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "Type hints are ignored at runtime by default; static tools like mypy or pyright check them.",
+              "hint": "Are type hints enforced by CPython?",
+              "difficulty": 3
+            },
+            {
+              "id": "py_q14_3",
+              "type": "multipleChoice",
+              "questionText": "What does `typing.Protocol` enable in Python?",
+              "code": null,
+              "options": [
+                "Structural subtyping (static duck typing)",
+                "Network socket encryption",
+                "Automatic SQL generation",
+                "Thread locking"
+              ],
+              "correctAnswer": "Structural subtyping (static duck typing)",
+              "explanation": "A `Protocol` defines required methods/attributes without requiring explicit inheritance.",
+              "hint": "Think of duck typing checked statically.",
+              "difficulty": 3
+            },
+            {
+              "id": "py_q14_4",
+              "type": "fillInBlank",
+              "questionText": "Annotate a function that returns nothing:",
+              "code": "def log_event(msg: str) -> ____:\n    print(msg)",
+              "options": [],
+              "correctAnswer": "None",
+              "explanation": "Functions that don't return a meaningful value are annotated with `-> None`.",
+              "hint": "Python's null/void value.",
+              "difficulty": 2
+            },
+            {
+              "id": "py_q14_5",
+              "type": "multipleChoice",
+              "questionText": "Which tool is commonly used to statically type-check Python code?",
+              "code": null,
+              "options": [
+                "mypy",
+                "pip",
+                "venv",
+                "black"
+              ],
+              "correctAnswer": "mypy",
+              "explanation": "`mypy` (and `pyright`) statically checks Python type annotations.",
+              "hint": "One of these is a type checker, not a formatter or package manager.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "python_l15",
+          "name": "Testing with Pytest",
+          "nameAr": "الاختبار باستخدام Pytest",
+          "xpReward": 25,
+          "introduction": "Reliable software relies on automated tests. Pytest makes testing clean with plain `assert` statements, fixtures, and parametrization.",
+          "introductionAr": "تعتمد البرمجيات الموثوقة على الاختبارات الآلية. يجعل pytest الاختبار سهلاً عبر assert وfixtures وparametrize.",
+          "exampleCode": "import pytest\n\n@pytest.mark.parametrize(\"a,b,expected\", [(2, 3, 5), (-1, 1, 0)])\ndef test_add(a, b, expected):\n    assert a + b == expected",
+          "keyTakeaway": "Use `@pytest.fixture` for reusable setup and `@pytest.mark.parametrize` to test many inputs cleanly.",
+          "keyTakeawayAr": "استخدم @pytest.fixture للإعداد القابل لإعادة الاستخدام وparametrize لاختبار عدة مدخلات بوضوح.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "py_q15_1",
+              "type": "multipleChoice",
+              "questionText": "How does `pytest` check expectations inside a test function?",
+              "code": null,
+              "options": [
+                "Standard Python `assert` statements",
+                "self.assertEqual() only",
+                "expect().toBe()",
+                "verify()"
+              ],
+              "correctAnswer": "Standard Python `assert` statements",
+              "explanation": "Pytest rewrites plain `assert` statements to provide rich failure diffs.",
+              "hint": "Simplest Python assertion keyword.",
+              "difficulty": 2
+            },
+            {
+              "id": "py_q15_2",
+              "type": "fillInBlank",
+              "questionText": "Complete the decorator to assert that a function raises `ValueError`:",
+              "code": "with pytest.____(ValueError):\n    int(\"abc\")",
+              "options": [],
+              "correctAnswer": "raises",
+              "explanation": "`pytest.raises(ValueError)` passes only if the block raises `ValueError`.",
+              "hint": "Context manager for expected exceptions.",
+              "difficulty": 2
+            },
+            {
+              "id": "py_q15_3",
+              "type": "multipleChoice",
+              "questionText": "What is a pytest fixture used for?",
+              "code": null,
+              "options": [
+                "Providing reusable test setup and dependencies",
+                "Formatting Python files",
+                "Compiling C extensions",
+                "Deploying to production"
+              ],
+              "correctAnswer": "Providing reusable test setup and dependencies",
+              "explanation": "Fixtures supply test data, temp directories, or mock clients via function parameters.",
+              "hint": "Think of setup/teardown.",
+              "difficulty": 2
+            },
+            {
+              "id": "py_q15_4",
+              "type": "trueFalse",
+              "questionText": "`@pytest.mark.parametrize` runs a single test function multiple times with different input tuples.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "Parametrization avoids duplicating test functions for different input cases.",
+              "hint": "One test function, many cases.",
+              "difficulty": 2
+            },
+            {
+              "id": "py_q15_5",
+              "type": "multipleChoice",
+              "questionText": "By default, which function names does pytest automatically discover as tests?",
+              "code": null,
+              "options": [
+                "Functions starting with `test_`",
+                "Functions starting with `run_`",
+                "Any function in the project",
+                "Only functions inside `TestCase`"
+              ],
+              "correctAnswer": "Functions starting with `test_`",
+              "explanation": "Pytest discovers `test_*.py` files and `test_*` functions automatically.",
+              "hint": "Look at the prefix convention.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "python_l16",
+          "name": "Generators, Caching & Performance",
+          "nameAr": "المولدات والتخزين المؤقت والأداء",
+          "xpReward": 25,
+          "introduction": "Scale Python apps by streaming large datasets with `yield` generators, memoizing expensive calls with `lru_cache`, and profiling bottlenecks.",
+          "introductionAr": "طوّر أداء تطبيقات بايثون عبر معالجة البيانات الكبيرة بالمولدات yield، والتخزين المؤقت بـ lru_cache، وقياس الاختناقات.",
+          "exampleCode": "from functools import lru_cache\n\n@lru_cache(maxsize=128)\ndef fib(n: int) -> int:\n    return n if n < 2 else fib(n - 1) + fib(n - 2)\n\nprint(fib(30))",
+          "keyTakeaway": "Stream data lazily with generators to save memory, and profile before optimizing.",
+          "keyTakeawayAr": "عالج البيانات كسولاً بالمولدات لتوفير الذاكرة، وقِس الأداء قبل التحسين.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "py_q16_1",
+              "type": "fillInBlank",
+              "questionText": "Turn this function into a generator that produces values lazily:",
+              "code": "def countdown(n):\n    while n > 0:\n        ____ n\n        n -= 1",
+              "options": [],
+              "correctAnswer": "yield",
+              "explanation": "`yield` produces a value and suspends the generator's state until the next item is requested.",
+              "hint": "Keyword that makes a function a generator.",
+              "difficulty": 2
+            },
+            {
+              "id": "py_q16_2",
+              "type": "multipleChoice",
+              "questionText": "What does `@functools.lru_cache` do?",
+              "code": null,
+              "options": [
+                "Caches function return values for repeated arguments",
+                "Compiles Python to machine code",
+                "Runs the function in a background thread",
+                "Deletes unused variables"
+              ],
+              "correctAnswer": "Caches function return values for repeated arguments",
+              "explanation": "Memoization avoids recomputing results for previously seen hashable inputs.",
+              "hint": "LRU stands for Least Recently Used.",
+              "difficulty": 3
+            },
+            {
+              "id": "py_q16_3",
+              "type": "multipleChoice",
+              "questionText": "Why is `''.join(parts)` faster than concatenating strings in a loop with `+=`?",
+              "code": null,
+              "options": [
+                "Strings are immutable, so repeated `+=` can allocate many intermediate copies",
+                "`join()` runs on multiple CPU cores",
+                "`+=` does not work on strings",
+                "`join()` skips UTF-8 encoding"
+              ],
+              "correctAnswer": "Strings are immutable, so repeated `+=` can allocate many intermediate copies",
+              "explanation": "`str.join()` precomputes total length and allocates once.",
+              "hint": "Think about string immutability.",
+              "difficulty": 3
+            },
+            {
+              "id": "py_q16_4",
+              "type": "trueFalse",
+              "questionText": "Checking `x in my_set` is generally O(1), whereas `x in my_list` is O(n).",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "Sets use hash tables for O(1) average lookup; lists scan linearly.",
+              "hint": "Hash table vs linear scan.",
+              "difficulty": 2
+            },
+            {
+              "id": "py_q16_5",
+              "type": "multipleChoice",
+              "questionText": "Which standard library module profiles where a Python program spends its CPU time?",
+              "code": null,
+              "options": [
+                "cProfile",
+                "json",
+                "pathlib",
+                "shutil"
+              ],
+              "correctAnswer": "cProfile",
+              "explanation": "`cProfile` measures function call counts and execution times with low overhead.",
+              "hint": "Its name literally contains 'Profile'.",
+              "difficulty": 3
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "python_cp6",
+        "name": "Hero Checkpoint",
+        "nameAr": "نقطة تحقق مستوى البطل",
+        "xpReward": 50,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "py_cp6_1",
+            "type": "multipleChoice",
+            "questionText": "Which combination best handles a 5GB log file without exhausting RAM?",
+            "code": null,
+            "options": [
+              "Streaming line-by-line with a generator",
+              "Reading the whole file with `.read()`",
+              "Loading all lines into a list with `.readlines()`",
+              "Converting the file to a tuple"
+            ],
+            "correctAnswer": "Streaming line-by-line with a generator",
+            "explanation": "Generators process one item at a time in O(1) memory.",
+            "hint": "Avoid loading all 5GB at once.",
+            "difficulty": 3
+          },
+          {
+            "id": "py_cp6_2",
+            "type": "outputPrediction",
+            "questionText": "What is the output?",
+            "code": "def gen():\n    yield 1\n    yield 2\ng = gen()\nprint(next(g), next(g))",
+            "options": [
+              "1 2",
+              "1 1",
+              "[1, 2]",
+              "Error"
+            ],
+            "correctAnswer": "1 2",
+            "explanation": "Each call to `next(g)` resumes the generator up to the next `yield`.",
+            "hint": "Follow each next() call.",
+            "difficulty": 2
+          },
+          {
+            "id": "py_cp6_3",
+            "type": "multipleChoice",
+            "questionText": "Which pytest feature lets you run the same test logic against 10 different input/output pairs?",
+            "code": null,
+            "options": [
+              "@pytest.mark.parametrize",
+              "@pytest.skip",
+              "@dataclass",
+              "@lru_cache"
+            ],
+            "correctAnswer": "@pytest.mark.parametrize",
+            "explanation": "Parametrization runs the test once per parameter set and reports each case individually.",
+            "hint": "Look for the word 'parametrize'.",
             "difficulty": 2
           }
         ]

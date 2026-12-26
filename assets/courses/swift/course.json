@@ -6,8 +6,8 @@
   "color": "#FA7343",
   "category": "mobile",
   "difficulty": "beginner",
-  "totalLessons": 7,
-  "totalXP": 175,
+  "totalLessons": 16,
+  "totalXP": 475,
   "skills": [
     "print",
     "constants",
@@ -17,7 +17,17 @@
     "loops",
     "functions",
     "arrays",
-    "dictionaries"
+    "dictionaries",
+    "Dictionaries",
+    "Sets",
+    "Generics",
+    "guard let",
+    "Protocols",
+    "Codable",
+    "Async/Await",
+    "Actors",
+    "Swift Testing",
+    "MVVM"
   ],
   "units": [
     {
@@ -830,6 +840,983 @@
             "correctAnswer": "Dictionary",
             "explanation": "Dictionary maps keys to values.",
             "hint": "It is named for looking up a value by a key.",
+            "difficulty": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "swift_unit4",
+      "name": "Intermediate — Collections, Generics & Optionals",
+      "nameAr": "متوسط — المجموعات، الأنواع العامة والقيم الاختيارية",
+      "description": "Master Dictionaries, Sets, Generics, and safe Optional unwrapping with guard let and nil-coalescing.",
+      "descriptionAr": "أتقن القواميس والمجموعات والأنواع العامة وفك القيم الاختيارية بأمان عبر guard let و ??.",
+      "requiredCrowns": 7,
+      "lessons": [
+        {
+          "id": "swift_l9",
+          "name": "Dictionaries & Sets",
+          "nameAr": "القواميس والمجموعات",
+          "introduction": "Dictionaries store key-value pairs and Sets store unique Hashable values with fast lookup.",
+          "introductionAr": "تخزن القواميس أزواج المفتاح والقيمة وتخزن المجموعات قيماً فريدة قابلة للتجزئة للبحث السريع.",
+          "exampleCode": "var scores = [\"Ali\": 95, \"Sara\": 98]\nlet uniqueTags: Set<String> = [\"ios\", \"swift\", \"ios\"]\nprint(scores[\"Ali\"] ?? 0)\nprint(uniqueTags.count)",
+          "keyTakeaway": "Use Dictionary for key-based lookups and Set when element uniqueness matters.",
+          "keyTakeawayAr": "استخدم Dictionary للبحث بالمفاتيح و Set عندما يكون عدم التكرار مهماً.",
+          "xpReward": 15,
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "sw_q9_1",
+              "type": "multipleChoice",
+              "questionText": "What type does looking up a key in a Swift Dictionary return?",
+              "code": null,
+              "options": [
+                "An Optional value (Value?)",
+                "A non-optional Value",
+                "A Boolean",
+                "An Array"
+              ],
+              "correctAnswer": "An Optional value (Value?)",
+              "explanation": "Dictionary subscripting returns Value? because the key might not exist.",
+              "hint": "Might be nil.",
+              "difficulty": 2
+            },
+            {
+              "id": "sw_q9_2",
+              "type": "outputPrediction",
+              "questionText": "What does this code print?",
+              "code": "let s: Set<Int> = [1, 2, 2, 3]\nprint(s.count)",
+              "options": [
+                "3",
+                "4",
+                "2",
+                "Error"
+              ],
+              "correctAnswer": "3",
+              "explanation": "Sets automatically remove duplicate elements, leaving 3 unique numbers.",
+              "hint": "Unique items only.",
+              "difficulty": 2
+            },
+            {
+              "id": "sw_q9_3",
+              "type": "fillInBlank",
+              "questionText": "Provide a default value when a dictionary key is missing:",
+              "code": "let v = scores[\"Omar\"] ____ 0",
+              "options": [],
+              "correctAnswer": "??",
+              "explanation": "The nil-coalescing operator ?? returns the right-hand value if the left is nil.",
+              "hint": "Two question marks.",
+              "difficulty": 2
+            },
+            {
+              "id": "sw_q9_4",
+              "type": "trueFalse",
+              "questionText": "Elements stored in a Swift Set must conform to the Hashable protocol.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "Set uses hash values for O(1) average lookup, requiring Hashable conformance.",
+              "hint": "Hashing requirement.",
+              "difficulty": 2
+            },
+            {
+              "id": "sw_q9_5",
+              "type": "multipleChoice",
+              "questionText": "Which higher-order method transforms every element of an Array into a new Array?",
+              "code": null,
+              "options": [
+                "map",
+                "filter",
+                "contains",
+                "append"
+              ],
+              "correctAnswer": "map",
+              "explanation": "map applies a closure to each element and returns a new array of the results.",
+              "hint": "1-to-1 transformation.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "swift_l10",
+          "name": "Generics & Type Constraints",
+          "nameAr": "الأنواع العامة وقيود النوع",
+          "introduction": "Swift Generics let you write flexible, type-safe functions and structs with protocol constraints.",
+          "introductionAr": "تتيح لك الأنواع العامة في سويفت كتابة دوال وهياكل مرنة وآمنة مع قيود البروتوكولات.",
+          "exampleCode": "struct Stack<Element> {\n  private var items: [Element] = []\n  mutating func push(_ item: Element) { items.append(item) }\n  mutating func pop() -> Element? { items.popLast() }\n}",
+          "keyTakeaway": "Use generics with protocol constraints like <T: Equatable> to write reusable algorithms.",
+          "keyTakeawayAr": "استخدم الأنواع العامة مع قيود البروتوكولات مثل <T: Equatable> لكتابة خوارزميات قابلة لإعادة الاستخدام.",
+          "xpReward": 15,
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "sw_q10_1",
+              "type": "multipleChoice",
+              "questionText": "How do you constrain a generic type T to conform to Equatable in Swift?",
+              "code": null,
+              "options": [
+                "func eq<T: Equatable>(_ a: T, _ b: T)",
+                "func eq<T extends Equatable>(_ a: T, _ b: T)",
+                "func eq<T is Equatable>(_ a: T, _ b: T)",
+                "func eq<T => Equatable>(_ a: T, _ b: T)"
+              ],
+              "correctAnswer": "func eq<T: Equatable>(_ a: T, _ b: T)",
+              "explanation": "Swift uses a colon ':' to specify protocol conformance constraints.",
+              "hint": "Uses a colon.",
+              "difficulty": 2
+            },
+            {
+              "id": "sw_q10_2",
+              "type": "fillInBlank",
+              "questionText": "Mark a struct method that modifies its own properties:",
+              "code": "____ func push(_ x: Element) { items.append(x) }",
+              "options": [],
+              "correctAnswer": "mutating",
+              "explanation": "Value types (structs/enums) require 'mutating' on methods that change self.",
+              "hint": "Modifies self.",
+              "difficulty": 2
+            },
+            {
+              "id": "sw_q10_3",
+              "type": "trueFalse",
+              "questionText": "Swift Array<T> and Optional<T> are both implemented using Generics.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "Both [T] (Array<T>) and T? (Optional<T>) are generic types in the Swift standard library.",
+              "hint": "Core stdlib types.",
+              "difficulty": 2
+            },
+            {
+              "id": "sw_q10_4",
+              "type": "multipleChoice",
+              "questionText": "Which keyword introduces a placeholder type inside a Swift protocol?",
+              "code": null,
+              "options": [
+                "associatedtype",
+                "typedef",
+                "generic",
+                "typealias"
+              ],
+              "correctAnswer": "associatedtype",
+              "explanation": "Protocols use 'associatedtype' to declare a generic placeholder type.",
+              "hint": "Associated + type.",
+              "difficulty": 3
+            },
+            {
+              "id": "sw_q10_5",
+              "type": "multipleChoice",
+              "questionText": "What does 'where' allow in a generic function signature?",
+              "code": null,
+              "options": [
+                "Additional type constraints on generic parameters",
+                "Looping over arrays",
+                "Error catching",
+                "Memory allocation"
+              ],
+              "correctAnswer": "Additional type constraints on generic parameters",
+              "explanation": "A where clause expresses complex constraints such as Element: Hashable.",
+              "hint": "Extra constraints.",
+              "difficulty": 3
+            }
+          ]
+        },
+        {
+          "id": "swift_l11",
+          "name": "Optional Safety & guard let",
+          "nameAr": "سلامة القيم الاختيارية و guard let",
+          "introduction": "Safely unwrap Optionals using if let, guard let, optional chaining (?.), and nil-coalescing (??).",
+          "introductionAr": "فك القيم الاختيارية بأمان باستخدام if let و guard let والتسلسل الاختياري (?.) و ??.",
+          "exampleCode": "func greet(_ name: String?) {\n  guard let validName = name else {\n    print(\"Hello, Guest\")\n    return\n  }\n  print(\"Hello, \\(validName)\")\n}",
+          "keyTakeaway": "Prefer guard let for early exits and avoid force unwrapping (!) in production code.",
+          "keyTakeawayAr": "فضّل guard let للخروج المبكر وتجنب فك التغليف القسري (!) في شيفرة الإنتاج.",
+          "xpReward": 20,
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "sw_q11_1",
+              "type": "multipleChoice",
+              "questionText": "What must the 'else' block of a 'guard let' statement always do?",
+              "code": null,
+              "options": [
+                "Exit the current scope (e.g., return, throw, break)",
+                "Print a message",
+                "Assign nil",
+                "Continue execution normally"
+              ],
+              "correctAnswer": "Exit the current scope (e.g., return, throw, break)",
+              "explanation": "guard guarantees the unwrapped variable is valid for the rest of the scope by requiring early exit.",
+              "hint": "Early exit.",
+              "difficulty": 2
+            },
+            {
+              "id": "sw_q11_2",
+              "type": "outputPrediction",
+              "questionText": "What does this code print?",
+              "code": "let text: String? = nil\nprint(text?.count ?? 0)",
+              "options": [
+                "0",
+                "nil",
+                "Error",
+                "1"
+              ],
+              "correctAnswer": "0",
+              "explanation": "Optional chaining returns nil, and ?? falls back to 0.",
+              "hint": "Nil-coalescing fallback.",
+              "difficulty": 2
+            },
+            {
+              "id": "sw_q11_3",
+              "type": "fillInBlank",
+              "questionText": "Unwrap an optional early and return if it is nil:",
+              "code": "____ let user = currentUser else { return }",
+              "options": [],
+              "correctAnswer": "guard",
+              "explanation": "guard let unwraps an optional for the remainder of the enclosing scope.",
+              "hint": "5-letter keyword.",
+              "difficulty": 2
+            },
+            {
+              "id": "sw_q11_4",
+              "type": "trueFalse",
+              "questionText": "Force unwrapping a nil Optional with '!' causes a runtime crash.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "Force unwrapping nil triggers a fatal runtime error.",
+              "hint": "Avoid '!' unless guaranteed.",
+              "difficulty": 2
+            },
+            {
+              "id": "sw_q11_5",
+              "type": "multipleChoice",
+              "questionText": "In Swift 5.7+, what is the shorthand for 'if let name = name'?",
+              "code": null,
+              "options": [
+                "if let name",
+                "if unwrap name",
+                "if name?",
+                "let? name"
+              ],
+              "correctAnswer": "if let name",
+              "explanation": "Swift 5.7 introduced shorthand optional binding: if let name { ... }.",
+              "hint": "Shorter syntax.",
+              "difficulty": 2
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "swift_cp4",
+        "name": "Intermediate Checkpoint",
+        "nameAr": "نقطة تفتيش المستوى المتوسط",
+        "xpReward": 30,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "sw_cp4_1",
+            "type": "multipleChoice",
+            "questionText": "Which operator provides a default value when an Optional is nil?",
+            "code": null,
+            "options": [
+              "??",
+              "?.",
+              "!",
+              "->"
+            ],
+            "correctAnswer": "??",
+            "explanation": "The nil-coalescing operator ?? supplies a fallback value.",
+            "hint": "Two question marks.",
+            "difficulty": 2
+          },
+          {
+            "id": "sw_cp4_2",
+            "type": "trueFalse",
+            "questionText": "A Swift struct method that modifies a property must be marked 'mutating'.",
+            "code": null,
+            "options": [
+              "True",
+              "False"
+            ],
+            "correctAnswer": "True",
+            "explanation": "Structs are value types, so mutating methods must be explicitly marked.",
+            "hint": "Value semantics.",
+            "difficulty": 2
+          },
+          {
+            "id": "sw_cp4_3",
+            "type": "fillInBlank",
+            "questionText": "Unwrap an optional with early exit:",
+            "code": "____ let id = userId else { return }",
+            "options": [],
+            "correctAnswer": "guard",
+            "explanation": "guard let keeps the happy path unindented and exits early on nil.",
+            "hint": "Early exit keyword.",
+            "difficulty": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "swift_unit5",
+      "name": "Advanced — Protocols, Value Types & Concurrency",
+      "nameAr": "متقدم — البروتوكولات، أنواع القيم والتزامن",
+      "description": "Master Protocol-Oriented Programming, structs vs classes, and Swift Concurrency (async/await & actors).",
+      "descriptionAr": "أتقن البرمجة الموجهة بالبروتوكولات، والفرق بين struct و class، وتزامن سويفت (async/await و actors).",
+      "requiredCrowns": 10,
+      "lessons": [
+        {
+          "id": "swift_l12",
+          "name": "Protocols & Extensions",
+          "nameAr": "البروتوكولات والتوسيعات",
+          "introduction": "Protocols define blueprints of methods and properties, and protocol extensions provide default implementations.",
+          "introductionAr": "تحدد البروتوكولات مخططات الدوال والخصائص، وتوفر توسيعات البروتوكولات تنفيذاً افتراضياً.",
+          "exampleCode": "protocol Describable {\n  var label: String { get }\n}\nextension Describable {\n  func printLabel() { print(label) }\n}",
+          "keyTakeaway": "Swift favors Protocol-Oriented Programming: compose behavior with protocols and structs.",
+          "keyTakeawayAr": "تفضل سويفت البرمجة الموجهة بالبروتوكولات: ركّب السلوك باستخدام البروتوكولات والهياكل.",
+          "xpReward": 20,
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "sw_q12_1",
+              "type": "multipleChoice",
+              "questionText": "What is a key difference between a struct and a class in Swift?",
+              "code": null,
+              "options": [
+                "Structs are value types; classes are reference types",
+                "Classes cannot have methods",
+                "Structs support inheritance",
+                "Classes cannot conform to protocols"
+              ],
+              "correctAnswer": "Structs are value types; classes are reference types",
+              "explanation": "Structs are copied on assignment; classes share a reference.",
+              "hint": "Value vs reference.",
+              "difficulty": 2
+            },
+            {
+              "id": "sw_q12_2",
+              "type": "fillInBlank",
+              "questionText": "Add a default implementation to a protocol:",
+              "code": "____ Describable {\n  func printLabel() { print(label) }\n}",
+              "options": [],
+              "correctAnswer": "extension",
+              "explanation": "Protocol extensions add default behavior to all conforming types.",
+              "hint": "Extends a type or protocol.",
+              "difficulty": 2
+            },
+            {
+              "id": "sw_q12_3",
+              "type": "trueFalse",
+              "questionText": "A Swift struct can conform to multiple protocols.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "Structs cannot inherit from other structs, but they can conform to any number of protocols.",
+              "hint": "Protocol composition.",
+              "difficulty": 2
+            },
+            {
+              "id": "sw_q12_4",
+              "type": "multipleChoice",
+              "questionText": "Which keyword prevents a class reference from creating a retain cycle in ARC?",
+              "code": null,
+              "options": [
+                "weak",
+                "static",
+                "lazy",
+                "final"
+              ],
+              "correctAnswer": "weak",
+              "explanation": "weak references do not increase the reference count, preventing strong reference cycles.",
+              "hint": "ARC memory safety.",
+              "difficulty": 3
+            },
+            {
+              "id": "sw_q12_5",
+              "type": "multipleChoice",
+              "questionText": "Which protocol lets a Swift type be encoded to and decoded from JSON?",
+              "code": null,
+              "options": [
+                "Codable",
+                "Printable",
+                "Serializable",
+                "Jsonable"
+              ],
+              "correctAnswer": "Codable",
+              "explanation": "Codable is a typealias for Encodable & Decodable.",
+              "hint": "Encodable + Decodable.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "swift_l13",
+          "name": "Error Handling with throws & Result",
+          "nameAr": "معالجة الأخطاء باستخدام throws و Result",
+          "introduction": "Swift uses typed throwing functions (throws / try / do-catch) and Result<Success, Failure> for explicit error handling.",
+          "introductionAr": "تستخدم سويفت الدوال القاذفة للأخطاء (throws / try / do-catch) و Result لمعالجة الأخطاء بوضوح.",
+          "exampleCode": "enum ParseError: Error { case empty }\nfunc parse(_ s: String) throws -> Int {\n  guard !s.isEmpty else { throw ParseError.empty }\n  return s.count\n}",
+          "keyTakeaway": "Model domain errors as enums conforming to Error and handle them cleanly with do-catch.",
+          "keyTakeawayAr": "مثّل أخطاء النطاق كـ enums تتوافق مع Error وتعامل معها بوضوح عبر do-catch.",
+          "xpReward": 20,
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "sw_q13_1",
+              "type": "multipleChoice",
+              "questionText": "Which protocol must an enum conform to in order to be thrown in Swift?",
+              "code": null,
+              "options": [
+                "Error",
+                "Exception",
+                "Throwable",
+                "Failure"
+              ],
+              "correctAnswer": "Error",
+              "explanation": "Any type conforming to the Error protocol can be thrown.",
+              "hint": "5-letter protocol.",
+              "difficulty": 2
+            },
+            {
+              "id": "sw_q13_2",
+              "type": "fillInBlank",
+              "questionText": "Convert a throwing call's result into an Optional (nil on error):",
+              "code": "let val = ____ parse(input)",
+              "options": [],
+              "correctAnswer": "try?",
+              "explanation": "try? returns nil if the throwing function throws an error.",
+              "hint": "try + question mark.",
+              "difficulty": 2
+            },
+            {
+              "id": "sw_q13_3",
+              "type": "trueFalse",
+              "questionText": "Every call to a throwing function in Swift must be marked with try, try?, or try!.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "Swift requires explicit 'try' so error propagation points are always visible.",
+              "hint": "Explicit error points.",
+              "difficulty": 2
+            },
+            {
+              "id": "sw_q13_4",
+              "type": "multipleChoice",
+              "questionText": "What happens if 'try!' is used and the function throws an error?",
+              "code": null,
+              "options": [
+                "The program crashes at runtime",
+                "It returns nil",
+                "It retries automatically",
+                "It ignores the error"
+              ],
+              "correctAnswer": "The program crashes at runtime",
+              "explanation": "try! disables error propagation and triggers a runtime crash if an error is thrown.",
+              "hint": "Force try.",
+              "difficulty": 2
+            },
+            {
+              "id": "sw_q13_5",
+              "type": "multipleChoice",
+              "questionText": "Which standard library enum represents either .success(Value) or .failure(Error)?",
+              "code": null,
+              "options": [
+                "Result",
+                "Either",
+                "Outcome",
+                "Status"
+              ],
+              "correctAnswer": "Result",
+              "explanation": "Result<Success, Failure> is built into the Swift standard library.",
+              "hint": "Success or Failure.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "swift_l14",
+          "name": "Async/Await & Actors",
+          "nameAr": "التزامن باستخدام Async/Await و Actors",
+          "introduction": "Swift Concurrency uses async/await for readable asynchronous code and actors to protect mutable state from data races.",
+          "introductionAr": "يستخدم تزامن سويفت async/await لكتابة شيفرة غير متزامنة مقروءة و actors لحماية الحالة من سباقات البيانات.",
+          "exampleCode": "actor Counter {\n  private var value = 0\n  func increment() { value += 1 }\n  func current() -> Int { value }\n}\n// Usage: await counter.increment()",
+          "keyTakeaway": "Use actors to isolate shared mutable state and @MainActor for UI updates.",
+          "keyTakeawayAr": "استخدم actors لعزل الحالة المتغيرة المشتركة و @MainActor لتحديثات الواجهة.",
+          "xpReward": 20,
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "sw_q14_1",
+              "type": "multipleChoice",
+              "questionText": "Which keyword pauses execution until an async function produces its result?",
+              "code": null,
+              "options": [
+                "await",
+                "wait",
+                "yield",
+                "sync"
+              ],
+              "correctAnswer": "await",
+              "explanation": "await marks a suspension point when calling an async function.",
+              "hint": "Paired with async.",
+              "difficulty": 2
+            },
+            {
+              "id": "sw_q14_2",
+              "type": "fillInBlank",
+              "questionText": "Define a concurrency-safe reference type that isolates its mutable state:",
+              "code": "____ BankAccount {\n  var balance = 0\n}",
+              "options": [],
+              "correctAnswer": "actor",
+              "explanation": "Actors serialize access to their mutable state to prevent data races.",
+              "hint": "5-letter keyword.",
+              "difficulty": 2
+            },
+            {
+              "id": "sw_q14_3",
+              "type": "trueFalse",
+              "questionText": "Calling an actor's method from outside the actor requires 'await'.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "Cross-actor calls are asynchronous suspension points and must use await.",
+              "hint": "Actor isolation.",
+              "difficulty": 3
+            },
+            {
+              "id": "sw_q14_4",
+              "type": "multipleChoice",
+              "questionText": "Which attribute ensures a class or function runs on the main UI thread?",
+              "code": null,
+              "options": [
+                "@MainActor",
+                "@UIThread",
+                "@MainOnly",
+                "@SyncMain"
+              ],
+              "correctAnswer": "@MainActor",
+              "explanation": "@MainActor binds declarations to the global main actor for safe UI updates.",
+              "hint": "Main + Actor.",
+              "difficulty": 2
+            },
+            {
+              "id": "sw_q14_5",
+              "type": "multipleChoice",
+              "questionText": "How do you run two async calls in parallel inside an async function?",
+              "code": null,
+              "options": [
+                "async let",
+                "parallel var",
+                "thread let",
+                "sync let"
+              ],
+              "correctAnswer": "async let",
+              "explanation": "async let starts child tasks concurrently and awaits their results when read.",
+              "hint": "Structured concurrency.",
+              "difficulty": 3
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "swift_cp5",
+        "name": "Advanced Checkpoint",
+        "nameAr": "نقطة تفتيش المستوى المتقدم",
+        "xpReward": 40,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "sw_cp5_1",
+            "type": "multipleChoice",
+            "questionText": "Which Swift type isolates mutable state to prevent data races?",
+            "code": null,
+            "options": [
+              "actor",
+              "struct",
+              "tuple",
+              "protocol"
+            ],
+            "correctAnswer": "actor",
+            "explanation": "Actors protect their internal state by serializing access.",
+            "hint": "Concurrency primitive.",
+            "difficulty": 2
+          },
+          {
+            "id": "sw_cp5_2",
+            "type": "trueFalse",
+            "questionText": "Structs in Swift are value types, while classes are reference types.",
+            "code": null,
+            "options": [
+              "True",
+              "False"
+            ],
+            "correctAnswer": "True",
+            "explanation": "Structs are copied when passed around; classes share references.",
+            "hint": "Value vs reference.",
+            "difficulty": 2
+          },
+          {
+            "id": "sw_cp5_3",
+            "type": "fillInBlank",
+            "questionText": "Ensure UI code executes on the main thread:",
+            "code": "____ class ProfileViewModel {}",
+            "options": [],
+            "correctAnswer": "@MainActor",
+            "explanation": "@MainActor guarantees execution on the main thread.",
+            "hint": "Attribute with MainActor.",
+            "difficulty": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "swift_unit6",
+      "name": "Hero — Architecture, Testing & Production",
+      "nameAr": "بطل — المعمارية، الاختبارات وبيئة الإنتاج",
+      "description": "Write automated tests with XCTest/Swift Testing, apply MVVM & DI, and follow production best practices.",
+      "descriptionAr": "اكتب اختبارات آلية باستخدام XCTest/Swift Testing، وطبّق MVVM وحقن التبعيات وأفضل ممارسات الإنتاج.",
+      "requiredCrowns": 13,
+      "lessons": [
+        {
+          "id": "swift_l15",
+          "name": "Testing with XCTest & Swift Testing",
+          "nameAr": "الاختبار باستخدام XCTest و Swift Testing",
+          "introduction": "Write fast unit tests using XCTest or the modern Swift Testing framework (@Test and #expect).",
+          "introductionAr": "اكتب اختبارات وحدة سريعة باستخدام XCTest أو إطار Swift Testing الحديث (@Test و #expect).",
+          "exampleCode": "import Testing\n\n@Test func calculatesDiscount() {\n  let total = applyDiscount(100, percent: 20)\n  #expect(total == 80)\n}",
+          "keyTakeaway": "Test business logic in isolation using protocol-based mocks and async test functions.",
+          "keyTakeawayAr": "اختبر منطق الأعمال بمعزل عن الشبكة باستخدام محاكيات مبنية على البروتوكولات.",
+          "xpReward": 20,
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "sw_q15_1",
+              "type": "multipleChoice",
+              "questionText": "Which macro verifies a condition in the modern Swift Testing framework?",
+              "code": null,
+              "options": [
+                "#expect",
+                "#assertTrue",
+                "#verify",
+                "#check"
+              ],
+              "correctAnswer": "#expect",
+              "explanation": "#expect(expression) evaluates a Boolean expression and captures rich failure diagnostics.",
+              "hint": "Starts with #.",
+              "difficulty": 2
+            },
+            {
+              "id": "sw_q15_2",
+              "type": "fillInBlank",
+              "questionText": "Mark a test function in Swift Testing:",
+              "code": "____ func addsTwoNumbers() { #expect(2 + 2 == 4) }",
+              "options": [],
+              "correctAnswer": "@Test",
+              "explanation": "@Test marks a function as a test case in Swift Testing.",
+              "hint": "Attribute with Test.",
+              "difficulty": 2
+            },
+            {
+              "id": "sw_q15_3",
+              "type": "trueFalse",
+              "questionText": "Swift unit tests can be marked 'async throws' to test async throwing functions directly.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "Both XCTest and Swift Testing natively support async throws test functions.",
+              "hint": "Native async tests.",
+              "difficulty": 2
+            },
+            {
+              "id": "sw_q15_4",
+              "type": "multipleChoice",
+              "questionText": "In XCTest, which function asserts that two values are equal?",
+              "code": null,
+              "options": [
+                "XCTAssertEqual",
+                "XCTCheck",
+                "XCTMatch",
+                "XCTVerify"
+              ],
+              "correctAnswer": "XCTAssertEqual",
+              "explanation": "XCTAssertEqual(a, b) fails the test if a != b.",
+              "hint": "XCT + AssertEqual.",
+              "difficulty": 2
+            },
+            {
+              "id": "sw_q15_5",
+              "type": "multipleChoice",
+              "questionText": "Why inject a protocol (e.g., NetworkClient) into a ViewModel?",
+              "code": null,
+              "options": [
+                "To swap in a mock during unit tests",
+                "Because Swift forbids classes in ViewModels",
+                "To disable ARC",
+                "To avoid Codable"
+              ],
+              "correctAnswer": "To swap in a mock during unit tests",
+              "explanation": "Protocol-based DI lets tests verify ViewModel logic without real network calls.",
+              "hint": "Testability.",
+              "difficulty": 3
+            }
+          ]
+        },
+        {
+          "id": "swift_l16",
+          "name": "MVVM & Dependency Injection",
+          "nameAr": "نمط MVVM وحقن التبعيات",
+          "introduction": "Separate views from business logic with MVVM, protocols, and initializer-based Dependency Injection.",
+          "introductionAr": "افصل الواجهات عن منطق الأعمال باستخدام MVVM والبروتوكولات وحقن التبعيات عبر المُهيّئ.",
+          "exampleCode": "protocol AuthService { func login() async throws -> Bool }\n@MainActor\nfinal class LoginViewModel {\n  private let auth: AuthService\n  init(auth: AuthService) { self.auth = auth }\n}",
+          "keyTakeaway": "Inject dependencies via init() and mark concrete classes 'final' when inheritance is not needed.",
+          "keyTakeawayAr": "احقن التبعيات عبر init() وحدد الأصناف بـ final عند عدم الحاجة للوراثة.",
+          "xpReward": 25,
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "sw_q16_1",
+              "type": "multipleChoice",
+              "questionText": "What does marking a Swift class 'final' do?",
+              "code": null,
+              "options": [
+                "Prevents subclassing and enables faster dispatch",
+                "Makes all properties constants",
+                "Converts it to a struct",
+                "Disables protocols"
+              ],
+              "correctAnswer": "Prevents subclassing and enables faster dispatch",
+              "explanation": "final prevents inheritance and lets the compiler use static dispatch.",
+              "hint": "No subclassing.",
+              "difficulty": 2
+            },
+            {
+              "id": "sw_q16_2",
+              "type": "trueFalse",
+              "questionText": "Initializer injection makes a type's required dependencies explicit at compile time.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "Passing dependencies into init() ensures the object cannot be created in an incomplete state.",
+              "hint": "Explicit dependencies.",
+              "difficulty": 2
+            },
+            {
+              "id": "sw_q16_3",
+              "type": "fillInBlank",
+              "questionText": "Prevent a ViewModel from being subclassed:",
+              "code": "____ class ProfileViewModel {}",
+              "options": [],
+              "correctAnswer": "final",
+              "explanation": "final forbids subclassing.",
+              "hint": "5-letter keyword.",
+              "difficulty": 2
+            },
+            {
+              "id": "sw_q16_4",
+              "type": "multipleChoice",
+              "questionText": "In MVVM, where should network calls and state transformations live?",
+              "code": null,
+              "options": [
+                "ViewModel / Service layer",
+                "Inside View body directly",
+                "In Info.plist",
+                "In AppDelegate only"
+              ],
+              "correctAnswer": "ViewModel / Service layer",
+              "explanation": "Keeping Views thin and declarative makes UI code easier to test and maintain.",
+              "hint": "Separation of concerns.",
+              "difficulty": 2
+            },
+            {
+              "id": "sw_q16_5",
+              "type": "multipleChoice",
+              "questionText": "What is the benefit of making models immutable structs conforming to Sendable?",
+              "code": null,
+              "options": [
+                "Safe to pass across concurrency boundaries",
+                "Allows retain cycles",
+                "Requires manual locking",
+                "Slower compilation"
+              ],
+              "correctAnswer": "Safe to pass across concurrency boundaries",
+              "explanation": "Immutable value types are naturally Sendable and free of data races.",
+              "hint": "Concurrency safety.",
+              "difficulty": 3
+            }
+          ]
+        },
+        {
+          "id": "swift_l17",
+          "name": "Production Best Practices",
+          "nameAr": "أفضل ممارسات بيئة الإنتاج",
+          "introduction": "Ship rock-solid Swift apps with OSLog, defer for cleanup, weak self in escaping closures, and zero force-unwraps.",
+          "introductionAr": "أطلق تطبيقات سويفت موثوقة باستخدام OSLog و defer للتنظيف و weak self وتجنب فك التغليف القسري.",
+          "exampleCode": "func processFile() {\n  let handle = openResource()\n  defer { handle.close() }\n  // Guaranteed cleanup on exit\n}",
+          "keyTakeaway": "Use defer for cleanup, OSLog for structured logging, and [weak self] to prevent memory leaks.",
+          "keyTakeawayAr": "استخدم defer للتنظيف و OSLog للتسجيل المنظم و [weak self] لمنع تسرب الذاكرة.",
+          "xpReward": 25,
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "sw_q17_1",
+              "type": "multipleChoice",
+              "questionText": "When does a 'defer' block execute in Swift?",
+              "code": null,
+              "options": [
+                "Right before the current scope exits",
+                "Before the function starts",
+                "Only if an error is thrown",
+                "On a background thread"
+              ],
+              "correctAnswer": "Right before the current scope exits",
+              "explanation": "defer runs regardless of whether the scope exits normally or via an error.",
+              "hint": "Guaranteed cleanup.",
+              "difficulty": 2
+            },
+            {
+              "id": "sw_q17_2",
+              "type": "fillInBlank",
+              "questionText": "Avoid a strong reference cycle in an escaping closure:",
+              "code": "service.fetch { [____ self] data in self?.render(data) }",
+              "options": [],
+              "correctAnswer": "weak",
+              "explanation": "[weak self] captures self weakly so the closure does not keep it alive.",
+              "hint": "Prevents retain cycle.",
+              "difficulty": 2
+            },
+            {
+              "id": "sw_q17_3",
+              "type": "trueFalse",
+              "questionText": "OSLog / Logger is preferred over print() for production Apple platform apps.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "Logger supports log levels, privacy redaction, and low-overhead unified logging.",
+              "hint": "Unified logging.",
+              "difficulty": 2
+            },
+            {
+              "id": "sw_q17_4",
+              "type": "multipleChoice",
+              "questionText": "Why should you avoid '!' (force unwrap) on network JSON responses?",
+              "code": null,
+              "options": [
+                "Unexpected missing fields will crash the app",
+                "It slows down JSON decoding",
+                "It disables Codable",
+                "It prevents compilation"
+              ],
+              "correctAnswer": "Unexpected missing fields will crash the app",
+              "explanation": "Gracefully handle missing data with guard let, ??, or Codable error handling.",
+              "hint": "Prevent crashes.",
+              "difficulty": 2
+            },
+            {
+              "id": "sw_q17_5",
+              "type": "multipleChoice",
+              "questionText": "What does Task.isCancelled allow long-running async work to do?",
+              "code": null,
+              "options": [
+                "Stop early and save CPU/battery",
+                "Restart the app",
+                "Ignore errors",
+                "Force main thread execution"
+              ],
+              "correctAnswer": "Stop early and save CPU/battery",
+              "explanation": "Checking Task.isCancelled or calling Task.checkCancellation() implements cooperative cancellation.",
+              "hint": "Cooperative cancellation.",
+              "difficulty": 3
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "swift_cp6",
+        "name": "Hero Checkpoint",
+        "nameAr": "نقطة تفتيش مستوى البطل",
+        "xpReward": 50,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "sw_cp6_1",
+            "type": "multipleChoice",
+            "questionText": "Which macro is used for assertions in Swift Testing?",
+            "code": null,
+            "options": [
+              "#expect",
+              "#assert",
+              "#match",
+              "#test"
+            ],
+            "correctAnswer": "#expect",
+            "explanation": "#expect verifies conditions in Swift Testing.",
+            "hint": "Starts with #.",
+            "difficulty": 2
+          },
+          {
+            "id": "sw_cp6_2",
+            "type": "multipleChoice",
+            "questionText": "Which keyword schedules cleanup code to run when leaving the current scope?",
+            "code": null,
+            "options": [
+              "defer",
+              "finally",
+              "cleanup",
+              "using"
+            ],
+            "correctAnswer": "defer",
+            "explanation": "defer runs right before the enclosing scope exits.",
+            "hint": "5-letter keyword.",
+            "difficulty": 2
+          },
+          {
+            "id": "sw_cp6_3",
+            "type": "trueFalse",
+            "questionText": "Using [weak self] in escaping closures helps prevent retain cycles.",
+            "code": null,
+            "options": [
+              "True",
+              "False"
+            ],
+            "correctAnswer": "True",
+            "explanation": "Weak capture avoids strong reference cycles between objects and closures.",
+            "hint": "ARC safety.",
             "difficulty": 2
           }
         ]

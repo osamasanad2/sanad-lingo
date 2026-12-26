@@ -6,8 +6,8 @@
   "color": "#0175C2",
   "category": "mobile",
   "difficulty": "beginner",
-  "totalLessons": 7,
-  "totalXP": 175,
+  "totalLessons": 16,
+  "totalXP": 475,
   "skills": [
     "print",
     "final",
@@ -15,7 +15,19 @@
     "conditions",
     "loops",
     "functions",
-    "lists"
+    "lists",
+    "null safety",
+    "collections",
+    "records",
+    "pattern matching",
+    "mixins",
+    "sealed classes",
+    "futures",
+    "streams",
+    "extensions",
+    "testing",
+    "isolates",
+    "performance"
   ],
   "units": [
     {
@@ -830,6 +842,995 @@
         ],
         "xpReward": 30,
         "isCompleted": false
+      }
+    },
+    {
+      "id": "dart_unit4",
+      "name": "Intermediate: Collections, Null Safety & Patterns",
+      "description": "Master Dart collections, sound null safety, records, and pattern matching",
+      "nameAr": "المستوى المتوسط: المجموعات وأمان القيم الفارغة والأنماط",
+      "descriptionAr": "أتقن مجموعات دارت وأمان القيم الفارغة والسجلات ومطابقة الأنماط",
+      "requiredCrowns": 7,
+      "lessons": [
+        {
+          "id": "dart_l8",
+          "name": "Sound Null Safety",
+          "nameAr": "أمان القيم الفارغة (Null Safety)",
+          "xpReward": 15,
+          "introduction": "Dart's sound null safety distinguishes nullable (`String?`) from non-nullable (`String`) types at compile time, preventing null reference crashes.",
+          "introductionAr": "يميّز أمان القيم الفارغة في دارت بين الأنواع القابلة للفراغ وغير القابلة للفراغ وقت الترجمة لمنع أخطاء null.",
+          "exampleCode": "String? nickname;\nfinal display = nickname ?? \"Guest\";\nprint(display.toUpperCase());\nprint(nickname?.length);",
+          "keyTakeaway": "Use `?` for nullable types, `??` for fallbacks, and avoid `!` unless you are 100% certain the value is non-null.",
+          "keyTakeawayAr": "استخدم ? للأنواع القابلة للفراغ و ?? للقيم البديلة، وتجنب ! إلا عند التأكد التام من عدم كون القيمة null.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "dart_q8_1",
+              "type": "multipleChoice",
+              "questionText": "How do you declare a variable `name` that can hold either a `String` or `null`?",
+              "code": null,
+              "options": [
+                "String? name;",
+                "String name = null;",
+                "nullable String name;",
+                "Option<String> name;"
+              ],
+              "correctAnswer": "String? name;",
+              "explanation": "Adding `?` after a type makes it nullable in Dart.",
+              "hint": "Question mark after the type.",
+              "difficulty": 2
+            },
+            {
+              "id": "dart_q8_2",
+              "type": "outputPrediction",
+              "questionText": "What is the output?",
+              "code": "String? city;\nprint(city ?? \"Sanaa\");",
+              "options": [
+                "Sanaa",
+                "null",
+                "city",
+                "Error"
+              ],
+              "correctAnswer": "Sanaa",
+              "explanation": "The `??` operator returns the right-hand value when the left-hand side is `null`.",
+              "hint": "Null-coalescing operator.",
+              "difficulty": 2
+            },
+            {
+              "id": "dart_q8_3",
+              "type": "fillInBlank",
+              "questionText": "Assign a default value to `title` only if it is currently `null`:",
+              "code": "title ____ \"Untitled\";",
+              "options": [],
+              "correctAnswer": "??=",
+              "explanation": "`??=` is the null-aware assignment operator.",
+              "hint": "Combines `??` and `=`.",
+              "difficulty": 2
+            },
+            {
+              "id": "dart_q8_4",
+              "type": "trueFalse",
+              "questionText": "Using the null assertion operator (`!`) on a `null` value throws a runtime exception.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "`value!` asserts non-nullability and throws a `TypeError` if `value` is actually `null`.",
+              "hint": "Use `!` carefully.",
+              "difficulty": 2
+            },
+            {
+              "id": "dart_q8_5",
+              "type": "multipleChoice",
+              "questionText": "What does the `late` keyword tell the Dart compiler?",
+              "code": null,
+              "options": [
+                "The non-nullable variable will be initialized before it is read",
+                "The variable is nullable",
+                "The variable is computed asynchronously",
+                "The variable is global"
+              ],
+              "correctAnswer": "The non-nullable variable will be initialized before it is read",
+              "explanation": "`late` defers initialization while keeping the type non-nullable.",
+              "hint": "Deferred non-null initialization.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "dart_l9",
+          "name": "Collections, Spread & Collection-if/for",
+          "nameAr": "المجموعات والانتشار و if/for داخل المجموعات",
+          "xpReward": 15,
+          "introduction": "Dart supports `List`, `Set`, and `Map` with expressive collection-`if`, collection-`for`, and spread (`...`) operators—especially useful in Flutter UI.",
+          "introductionAr": "تدعم دارت List و Set و Map مع تعبيرات if و for والانتشار (...) داخل المجموعات، وهي مفيدة جداً في واجهات Flutter.",
+          "exampleCode": "final isAdmin = true;\nfinal tabs = [\n  \"Home\",\n  if (isAdmin) \"Admin\",\n  for (var i = 1; i <= 2; i++) \"Tab $i\",\n];\nprint(tabs);",
+          "keyTakeaway": "Use collection-`if`, collection-`for`, and `...` to build declarative lists and widget trees cleanly.",
+          "keyTakeawayAr": "استخدم if و for داخل المجموعات و ... لبناء القوائم وأشجار الواجهات بأسلوب تصريحي نظيف.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "dart_q9_1",
+              "type": "outputPrediction",
+              "questionText": "What is the output?",
+              "code": "final items = [1, if (false) 2, 3];\nprint(items);",
+              "options": [
+                "[1, 3]",
+                "[1, 2, 3]",
+                "[1, null, 3]",
+                "Error"
+              ],
+              "correctAnswer": "[1, 3]",
+              "explanation": "Collection-`if` only includes the element when the condition is `true`.",
+              "hint": "Condition is `false`.",
+              "difficulty": 2
+            },
+            {
+              "id": "dart_q9_2",
+              "type": "multipleChoice",
+              "questionText": "What does `{}` (empty curly braces with no type) create in Dart?",
+              "code": null,
+              "options": [
+                "An empty Map",
+                "An empty Set",
+                "An empty List",
+                "An error"
+              ],
+              "correctAnswer": "An empty Map",
+              "explanation": "Because `Map` literals came first, `{}` is a `Map`; use `<String>{}` for an empty `Set`.",
+              "hint": "Map takes precedence over Set.",
+              "difficulty": 2
+            },
+            {
+              "id": "dart_q9_3",
+              "type": "fillInBlank",
+              "questionText": "Use the null-aware spread operator to safely insert a nullable list `extra`:",
+              "code": "final all = [1, ____extra];",
+              "options": [],
+              "correctAnswer": "...?",
+              "explanation": "`...?` spreads `extra` only if it is not `null`.",
+              "hint": "Spread `...` plus `?`.",
+              "difficulty": 2
+            },
+            {
+              "id": "dart_q9_4",
+              "type": "outputPrediction",
+              "questionText": "What is the output?",
+              "code": "final nums = [1, 2, 3];\nprint(nums.where((n) => n > 1).toList());",
+              "options": [
+                "[2, 3]",
+                "[1, 2, 3]",
+                "(2, 3)",
+                "[1]"
+              ],
+              "correctAnswer": "[2, 3]",
+              "explanation": "`where()` filters lazily and `.toList()` materializes `[2, 3]`.",
+              "hint": "`where` is Dart's filter.",
+              "difficulty": 2
+            },
+            {
+              "id": "dart_q9_5",
+              "type": "trueFalse",
+              "questionText": "`List.map()` in Dart returns a lazy `Iterable`, not a `List`, until you call `.toList()`.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "Dart's `map` and `where` return lazy `Iterable`s.",
+              "hint": "Call `.toList()` when you need a `List`.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "dart_l10",
+          "name": "Records & Pattern Matching (Dart 3)",
+          "nameAr": "السجلات ومطابقة الأنماط في دارت 3",
+          "xpReward": 15,
+          "introduction": "Dart 3 introduced anonymous immutable `Records` for returning multiple values and expressive `switch` expressions with pattern matching.",
+          "introductionAr": "قدّمت دارت 3 السجلات (Records) لإرجاع عدة قيم بسهولة، وتعبيرات switch مع مطابقة الأنماط.",
+          "exampleCode": "(int, int) swap((int, int) pair) {\n  final (a, b) = pair;\n  return (b, a);\n}\nfinal label = switch (200) { 200 => \"OK\", 404 => \"Not Found\", _ => \"Other\" };",
+          "keyTakeaway": "Use records for lightweight multi-value returns and `switch` expressions for concise, exhaustive branching.",
+          "keyTakeawayAr": "استخدم السجلات لإرجاع عدة قيم خفيفة، وتعبيرات switch للتفرع الموجز والشامل.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "dart_q10_1",
+              "type": "outputPrediction",
+              "questionText": "What is the output?",
+              "code": "final point = (10, 20);\nprint(point.$2);",
+              "options": [
+                "20",
+                "10",
+                "Error",
+                "null"
+              ],
+              "correctAnswer": "20",
+              "explanation": "Positional record fields are 1-indexed: `$1` is 10 and `$2` is 20.",
+              "hint": "Record positional getters start at `$1`.",
+              "difficulty": 2
+            },
+            {
+              "id": "dart_q10_2",
+              "type": "multipleChoice",
+              "questionText": "How are two Dart records `(1, 'a')` and `(1, 'a')` compared with `==`?",
+              "code": null,
+              "options": [
+                "By value (structural equality) -> true",
+                "By reference -> false",
+                "Compile error",
+                "Records cannot use `==`"
+              ],
+              "correctAnswer": "By value (structural equality) -> true",
+              "explanation": "Records automatically implement structural `==` and `hashCode`.",
+              "hint": "Value equality out of the box.",
+              "difficulty": 2
+            },
+            {
+              "id": "dart_q10_3",
+              "type": "fillInBlank",
+              "questionText": "Destructure a record `(int, String)` into `id` and `name`:",
+              "code": "final (id, ____) = (1, \"Dart\");",
+              "options": [],
+              "correctAnswer": "name",
+              "explanation": "Pattern destructuring binds record fields to local variables.",
+              "hint": "Second variable name.",
+              "difficulty": 2
+            },
+            {
+              "id": "dart_q10_4",
+              "type": "trueFalse",
+              "questionText": "A Dart 3 `switch` expression requires a `break` statement at the end of every case.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "Switch expressions use `pattern => value,` syntax with no `break` needed.",
+              "hint": "Expression syntax uses `=>`.",
+              "difficulty": 2
+            },
+            {
+              "id": "dart_q10_5",
+              "type": "multipleChoice",
+              "questionText": "What does the `_` pattern match in a Dart `switch` expression?",
+              "code": null,
+              "options": [
+                "Any value (wildcard / default)",
+                "Only null",
+                "Only empty strings",
+                "Only zero"
+              ],
+              "correctAnswer": "Any value (wildcard / default)",
+              "explanation": "`_` acts as the wildcard catch-all pattern.",
+              "hint": "Wildcard pattern.",
+              "difficulty": 2
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "dart_cp4",
+        "name": "Intermediate Checkpoint",
+        "nameAr": "نقطة تحقق المستوى المتوسط",
+        "xpReward": 30,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "dart_cp4_1",
+            "type": "outputPrediction",
+            "questionText": "What is the output?",
+            "code": "int? count;\nprint(count ?? 5);",
+            "options": [
+              "5",
+              "null",
+              "0",
+              "Error"
+            ],
+            "correctAnswer": "5",
+            "explanation": "`??` evaluates to `5` because `count` is `null`.",
+            "hint": "Null-coalescing operator.",
+            "difficulty": 2
+          },
+          {
+            "id": "dart_cp4_2",
+            "type": "multipleChoice",
+            "questionText": "How do you create an empty `Set<int>` literal in Dart?",
+            "code": null,
+            "options": [
+              "<int>{}",
+              "{}",
+              "Set[]",
+              "()"
+            ],
+            "correctAnswer": "<int>{}",
+            "explanation": "Without a type argument, `{}` is a `Map`; `<int>{}` creates a `Set<int>`.",
+            "hint": "Specify the single type argument.",
+            "difficulty": 2
+          },
+          {
+            "id": "dart_cp4_3",
+            "type": "outputPrediction",
+            "questionText": "What is the output?",
+            "code": "final (x, y) = (3, 4);\nprint(x + y);",
+            "options": [
+              "7",
+              "(3, 4)",
+              "34",
+              "Error"
+            ],
+            "correctAnswer": "7",
+            "explanation": "The record `(3, 4)` is destructured into `x = 3` and `y = 4`.",
+            "hint": "Add x and y.",
+            "difficulty": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "dart_unit5",
+      "name": "Advanced: OOP, Mixins, Sealed Classes & Async",
+      "description": "Master classes, mixins, sealed classes, Futures, Streams, and error handling",
+      "nameAr": "المستوى المتقدم: الفئات والخلط والفئات المغلقة واللاتزامن",
+      "descriptionAr": "أتقن الفئات وMixins والفئات المغلقة وFutures وStreams ومعالجة الأخطاء",
+      "requiredCrowns": 10,
+      "lessons": [
+        {
+          "id": "dart_l11",
+          "name": "Classes, Mixins & Sealed Classes",
+          "nameAr": "الفئات و Mixins والفئات المغلقة",
+          "xpReward": 20,
+          "introduction": "Dart offers named/const constructors, `mixin` for reusable behavior across hierarchies, and Dart 3 `sealed` classes for exhaustive state modeling.",
+          "introductionAr": "تقدم دارت البانيات المسماة و const و mixin لإعادة استخدام السلوك، والفئات المغلقة sealed لنمذجة الحالات بدقة.",
+          "exampleCode": "sealed class AuthState {}\nclass LoggedOut extends AuthState {}\nclass LoggedIn extends AuthState {\n  final String user;\n  const LoggedIn(this.user);\n}",
+          "keyTakeaway": "Use `sealed` classes for closed hierarchies (like UI states) so `switch` verifies you handled every subtype.",
+          "keyTakeawayAr": "استخدم الفئات المغلقة sealed للحالات المحدودة ليتحقق switch من تغطية جميع الحالات.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "dart_q11_1",
+              "type": "multipleChoice",
+              "questionText": "Which keyword attaches a `mixin` to a Dart class?",
+              "code": null,
+              "options": [
+                "with",
+                "extends",
+                "implements",
+                "uses"
+              ],
+              "correctAnswer": "with",
+              "explanation": "`class Service with LoggerMixin {}` mixes in `LoggerMixin`'s methods.",
+              "hint": "Extends a class, ____ a mixin.",
+              "difficulty": 2
+            },
+            {
+              "id": "dart_q11_2",
+              "type": "multipleChoice",
+              "questionText": "What is the main advantage of a `sealed` class in Dart 3?",
+              "code": null,
+              "options": [
+                "The compiler knows all direct subtypes and enforces exhaustive `switch` checks",
+                "It makes all fields mutable",
+                "It allows subclassing from any package",
+                "It disables constructors"
+              ],
+              "correctAnswer": "The compiler knows all direct subtypes and enforces exhaustive `switch` checks",
+              "explanation": "Sealed classes can only be extended in the same library, enabling exhaustive pattern matching.",
+              "hint": "Closed set of subtypes.",
+              "difficulty": 3
+            },
+            {
+              "id": "dart_q11_3",
+              "type": "fillInBlank",
+              "questionText": "Make a class constructor callable at compile time for immutable objects:",
+              "code": "class Point {\n  final int x, y;\n  ____ Point(this.x, this.y);\n}",
+              "options": [],
+              "correctAnswer": "const",
+              "explanation": "`const` constructors allow creating compile-time constant instances (crucial for Flutter performance).",
+              "hint": "Five-letter keyword.",
+              "difficulty": 2
+            },
+            {
+              "id": "dart_q11_4",
+              "type": "trueFalse",
+              "questionText": "In Dart, prefixing an identifier with `_` makes it private to its library (file), not just its class.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "Dart's privacy is library-scoped via a leading underscore `_`.",
+              "hint": "Library-level privacy.",
+              "difficulty": 2
+            },
+            {
+              "id": "dart_q11_5",
+              "type": "multipleChoice",
+              "questionText": "What does a `factory` constructor allow that a normal generative constructor does not?",
+              "code": null,
+              "options": [
+                "Returning an existing cached instance or a subtype",
+                "Skipping field types",
+                "Running async code directly",
+                "Mutating `const` objects"
+              ],
+              "correctAnswer": "Returning an existing cached instance or a subtype",
+              "explanation": "Factory constructors don't always create a new instance of their class.",
+              "hint": "Useful for caching or `fromJson`.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "dart_l12",
+          "name": "Futures, Async/Await & Error Handling",
+          "nameAr": "Futures و Async/Await ومعالجة الأخطاء",
+          "xpReward": 20,
+          "introduction": "Handle asynchronous work with `Future<T>`, `async`/`await`, `Future.wait()`, and typed `on SpecificException catch (e)` blocks.",
+          "introductionAr": "أدِر العمل غير المتزامن عبر Future<T> و async/await و Future.wait() وكتل on ... catch.",
+          "exampleCode": "Future<String> loadProfile() async {\n  try {\n    final results = await Future.wait([fetchName(), fetchRole()]);\n    return results.join(\" - \");\n  } on FormatException catch (e) {\n    return \"Parse error: ${e.message}\";\n  }\n}",
+          "keyTakeaway": "Use `on ExceptionType catch (e)` to handle specific errors and `Future.wait()` to run independent futures in parallel.",
+          "keyTakeawayAr": "استخدم on ExceptionType catch (e) لمعالجة أخطاء محددة و Future.wait() لتشغيل المهام بالتوازي.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "dart_q12_1",
+              "type": "multipleChoice",
+              "questionText": "What is the return type of an `async` function in Dart that returns an `int`?",
+              "code": null,
+              "options": [
+                "Future<int>",
+                "int",
+                "Stream<int>",
+                "Async<int>"
+              ],
+              "correctAnswer": "Future<int>",
+              "explanation": "Async functions in Dart always return a `Future<T>`.",
+              "hint": "Dart's Promise equivalent is `Future`.",
+              "difficulty": 2
+            },
+            {
+              "id": "dart_q12_2",
+              "type": "fillInBlank",
+              "questionText": "Catch only `FormatException` in a Dart `try` block:",
+              "code": "try {\n  int.parse(\"x\");\n} ____ FormatException catch (e) {\n  print(e);\n}",
+              "options": [],
+              "correctAnswer": "on",
+              "explanation": "Dart uses `on Type` to filter exceptions by type.",
+              "hint": "Two-letter keyword.",
+              "difficulty": 2
+            },
+            {
+              "id": "dart_q12_3",
+              "type": "multipleChoice",
+              "questionText": "Which method runs multiple `Future`s concurrently and waits for all of them?",
+              "code": null,
+              "options": [
+                "Future.wait([...])",
+                "Future.all([...])",
+                "Future.join([...])",
+                "Future.sync([...])"
+              ],
+              "correctAnswer": "Future.wait([...])",
+              "explanation": "`Future.wait()` is Dart's equivalent of JavaScript's `Promise.all()`.",
+              "hint": "Uses the word 'wait'.",
+              "difficulty": 2
+            },
+            {
+              "id": "dart_q12_4",
+              "type": "trueFalse",
+              "questionText": "In Dart, `rethrow` preserves the original stack trace when rethrowing an exception.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "Using `rethrow;` instead of `throw e;` keeps the original stack trace intact for debugging.",
+              "hint": "Better than `throw e`.",
+              "difficulty": 3
+            },
+            {
+              "id": "dart_q12_5",
+              "type": "multipleChoice",
+              "questionText": "What does `Future.value(42)` create?",
+              "code": null,
+              "options": [
+                "A Future that is already completed with 42",
+                "A synchronous int",
+                "A Stream of 42 items",
+                "A delayed 42-second timer"
+              ],
+              "correctAnswer": "A Future that is already completed with 42",
+              "explanation": "Handy in tests and when returning cached values from async APIs.",
+              "hint": "Already resolved Future.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "dart_l13",
+          "name": "Streams & Reactive Data",
+          "nameAr": "التدفقات (Streams) والبيانات التفاعلية",
+          "xpReward": 20,
+          "introduction": "While a `Future` delivers one async value, a `Stream<T>` delivers a sequence of async events over time—ideal for sockets, timers, and state.",
+          "introductionAr": "بينما يعيد Future قيمة غير متزامنة واحدة، يبث Stream<T> سلسلة من الأحداث عبر الزمن.",
+          "exampleCode": "Stream<int> countTo(int max) async* {\n  for (var i = 1; i <= max; i++) {\n    yield i;\n  }\n}\n\nFuture<void> main() async {\n  await for (final n in countTo(3)) {\n    print(n);\n  }\n}",
+          "keyTakeaway": "Use `async*` with `yield` to create streams, and always cancel `StreamSubscription`s to prevent memory leaks.",
+          "keyTakeawayAr": "استخدم async* مع yield لإنشاء التدفقات، وألغِ اشتراكات Stream دائماً لمنع تسرب الذاكرة.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "dart_q13_1",
+              "type": "multipleChoice",
+              "questionText": "Which function modifier creates an asynchronous generator that returns a `Stream`?",
+              "code": null,
+              "options": [
+                "async*",
+                "async",
+                "sync*",
+                "stream"
+              ],
+              "correctAnswer": "async*",
+              "explanation": "`async*` functions use `yield` to emit events onto a `Stream`.",
+              "hint": "Async with an asterisk.",
+              "difficulty": 2
+            },
+            {
+              "id": "dart_q13_2",
+              "type": "fillInBlank",
+              "questionText": "Consume each event from a `Stream` inside an `async` function:",
+              "code": "____ for (final event in stream) {\n  print(event);\n}",
+              "options": [],
+              "correctAnswer": "await",
+              "explanation": "`await for` asynchronously iterates over every event emitted by a `Stream`.",
+              "hint": "Same keyword used for Futures.",
+              "difficulty": 2
+            },
+            {
+              "id": "dart_q13_3",
+              "type": "multipleChoice",
+              "questionText": "What is the difference between a single-subscription Stream and a broadcast Stream?",
+              "code": null,
+              "options": [
+                "A broadcast Stream allows multiple listeners; a single-subscription Stream allows only one",
+                "Single-subscription Streams are faster on GPUs",
+                "Broadcast Streams cannot emit errors",
+                "They are identical"
+              ],
+              "correctAnswer": "A broadcast Stream allows multiple listeners; a single-subscription Stream allows only one",
+              "explanation": "Use `StreamController.broadcast()` when multiple listeners need the same events.",
+              "hint": "One listener vs many listeners.",
+              "difficulty": 3
+            },
+            {
+              "id": "dart_q13_4",
+              "type": "trueFalse",
+              "questionText": "Forgetting to call `subscription.cancel()` on a long-lived `Stream` can cause memory leaks.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "Active subscriptions keep listeners and referenced objects alive in memory.",
+              "hint": "Always cancel in dispose/cleanup.",
+              "difficulty": 2
+            },
+            {
+              "id": "dart_q13_5",
+              "type": "multipleChoice",
+              "questionText": "Which class lets you manually add events and errors to a `Stream`?",
+              "code": null,
+              "options": [
+                "StreamController",
+                "StreamBuilder",
+                "FutureController",
+                "EventEmitter"
+              ],
+              "correctAnswer": "StreamController",
+              "explanation": "`StreamController` exposes `.sink.add(...)` and `.stream`.",
+              "hint": "Controls a Stream.",
+              "difficulty": 2
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "dart_cp5",
+        "name": "Advanced Checkpoint",
+        "nameAr": "نقطة تحقق المستوى المتقدم",
+        "xpReward": 40,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "dart_cp5_1",
+            "type": "multipleChoice",
+            "questionText": "When should you choose a `Stream<T>` over a `Future<T>`?",
+            "code": null,
+            "options": [
+              "When you expect multiple async values over time",
+              "When you need a single HTTP response",
+              "When you want synchronous execution",
+              "When storing a constant"
+            ],
+            "correctAnswer": "When you expect multiple async values over time",
+            "explanation": "`Future` = one async value; `Stream` = zero or more async values.",
+            "hint": "Single value vs sequence of events.",
+            "difficulty": 2
+          },
+          {
+            "id": "dart_cp5_2",
+            "type": "multipleChoice",
+            "questionText": "Which combination lets you reuse logging methods across unrelated classes in Dart?",
+            "code": null,
+            "options": [
+              "Define a `mixin` and apply it with `with`",
+              "Use multiple `extends`",
+              "Use `sealed`",
+              "Use `late`"
+            ],
+            "correctAnswer": "Define a `mixin` and apply it with `with`",
+            "explanation": "Dart supports single inheritance (`extends`) plus multiple `mixin`s (`with`).",
+            "hint": "Dart's mixin mechanism.",
+            "difficulty": 2
+          },
+          {
+            "id": "dart_cp5_3",
+            "type": "trueFalse",
+            "questionText": "A `sealed` class in Dart 3 can be directly instantiated with `new`.",
+            "code": null,
+            "options": [
+              "True",
+              "False"
+            ],
+            "correctAnswer": "False",
+            "explanation": "`sealed` classes are implicitly abstract and cannot be instantiated directly.",
+            "hint": "Only its subtypes can be instantiated.",
+            "difficulty": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "dart_unit6",
+      "name": "Hero: Architecture, Testing & Isolates",
+      "description": "Build production Dart & Flutter apps with extension methods, unit tests, and Isolates",
+      "nameAr": "مستوى البطل: المعمارية والاختبارات والعوازل (Isolates)",
+      "descriptionAr": "ابنِ تطبيقات دارت وفلاتر إنتاجية عبر الامتدادات واختبارات الوحدة وIsolates",
+      "requiredCrowns": 13,
+      "lessons": [
+        {
+          "id": "dart_l14",
+          "name": "Generics, Extensions & Clean Architecture",
+          "nameAr": "الأنواع العامة والامتدادات والمعمارية النظيفة",
+          "xpReward": 25,
+          "introduction": "Add ergonomic helpers to existing types with `extension`, write reusable generic repositories, and decouple layers via abstract interfaces.",
+          "introductionAr": "أضف دوال مساعدة للأنواع الحالية عبر extension، واكتب مستودعات عامة قابلة لإعادة الاستخدام.",
+          "exampleCode": "extension StringX on String {\n  String capitalized() =>\n      isEmpty ? this : \"${this[0].toUpperCase()}${substring(1)}\";\n}\n\nprint(\"dart\".capitalized());",
+          "keyTakeaway": "Use `extension` methods for clean utility APIs and `abstract interface class` to define dependency boundaries.",
+          "keyTakeawayAr": "استخدم دوال extension لواجهات مساعدة نظيفة و abstract interface class لتحديد حدود الاعتماديات.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "dart_q14_1",
+              "type": "fillInBlank",
+              "questionText": "Define an extension on `int` to check if it is even:",
+              "code": "____ IntHelpers on int {\n  bool get isEvenNum => this % 2 == 0;\n}",
+              "options": [],
+              "correctAnswer": "extension",
+              "explanation": "`extension Name on TargetType` adds static helper methods/getters to existing types.",
+              "hint": "Keyword for extension methods.",
+              "difficulty": 2
+            },
+            {
+              "id": "dart_q14_2",
+              "type": "multipleChoice",
+              "questionText": "What does `abstract interface class AuthRepo` communicate in Dart 3?",
+              "code": null,
+              "options": [
+                "A pure interface that other classes can `implement` but not `extend` outside its library",
+                "A class that cannot be implemented",
+                "A singleton class",
+                "A mixin"
+              ],
+              "correctAnswer": "A pure interface that other classes can `implement` but not `extend` outside its library",
+              "explanation": "Dart 3 class modifiers make architectural intent explicit.",
+              "hint": "Pure interface contract.",
+              "difficulty": 3
+            },
+            {
+              "id": "dart_q14_3",
+              "type": "trueFalse",
+              "questionText": "Dart generics are reified, meaning `list is List<int>` can be checked accurately at runtime.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "Unlike Java/TypeScript, Dart preserves generic type arguments at runtime.",
+              "hint": "Reified generics in Dart.",
+              "difficulty": 3
+            },
+            {
+              "id": "dart_q14_4",
+              "type": "multipleChoice",
+              "questionText": "Why is dependency injection (passing a repository into a service constructor) useful?",
+              "code": null,
+              "options": [
+                "It makes the service easy to test with fakes or mocks",
+                "It disables null safety",
+                "It removes the need for `async`",
+                "It shrinks `pubspec.yaml`"
+              ],
+              "correctAnswer": "It makes the service easy to test with fakes or mocks",
+              "explanation": "Injecting interfaces decouples business logic from concrete HTTP/DB implementations.",
+              "hint": "Testability and decoupling.",
+              "difficulty": 2
+            },
+            {
+              "id": "dart_q14_5",
+              "type": "multipleChoice",
+              "questionText": "Which Dart feature lets you create an inline, zero-cost wrapper around an existing type (Dart 3.3+)?",
+              "code": null,
+              "options": [
+                "extension type",
+                "mixin",
+                "typedef",
+                "enum"
+              ],
+              "correctAnswer": "extension type",
+              "explanation": "`extension type` provides compile-time type safety (e.g., `UserId(int)`) with zero runtime wrapper allocation.",
+              "hint": "Zero-cost type wrapper.",
+              "difficulty": 3
+            }
+          ]
+        },
+        {
+          "id": "dart_l15",
+          "name": "Testing with package:test & flutter_test",
+          "nameAr": "الاختبار باستخدام test و flutter_test",
+          "xpReward": 25,
+          "introduction": "Verify business logic and async flows using `group()`, `test()`, `expect()`, and matchers like `throwsA()` and `emitsInOrder()`.",
+          "introductionAr": "تحقّق من منطق التطبيق والتدفقات غير المتزامنة عبر group() و test() و expect() والمطابقات.",
+          "exampleCode": "import \"package:test/test.dart\";\n\nvoid main() {\n  group(\"Calculator\", () {\n    test(\"adds numbers\", () {\n      expect(2 + 3, equals(5));\n    });\n  });\n}",
+          "keyTakeaway": "Group related tests, use `setUp()` for fresh state, and test async streams with `emitsInOrder()`.",
+          "keyTakeawayAr": "اجمع الاختبارات المترابطة، واستخدم setUp() لحالة نظيفة، واختبر التدفقات بـ emitsInOrder().",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "dart_q15_1",
+              "type": "multipleChoice",
+              "questionText": "Which function verifies an expected outcome in Dart's `package:test`?",
+              "code": null,
+              "options": [
+                "expect(actual, matcher)",
+                "check(actual)",
+                "verify(actual)",
+                "assertEq(actual)"
+              ],
+              "correctAnswer": "expect(actual, matcher)",
+              "explanation": "`expect()` pairs an actual value with a matcher like `equals(5)` or `isNotEmpty`.",
+              "hint": "Standard Dart test assertion.",
+              "difficulty": 2
+            },
+            {
+              "id": "dart_q15_2",
+              "type": "fillInBlank",
+              "questionText": "Assert that calling `parse()` throws a `FormatException`:",
+              "code": "expect(() => parse(\"bad\"), ____(isA<FormatException>()));",
+              "options": [],
+              "correctAnswer": "throwsA",
+              "explanation": "`throwsA(matcher)` verifies that the callback throws a matching exception.",
+              "hint": "Matcher for thrown exceptions.",
+              "difficulty": 2
+            },
+            {
+              "id": "dart_q15_3",
+              "type": "multipleChoice",
+              "questionText": "Which matcher verifies a `Stream` emits `[1, 2, 3]` in sequence?",
+              "code": null,
+              "options": [
+                "emitsInOrder([1, 2, 3])",
+                "equals([1, 2, 3])",
+                "containsAll([1, 2, 3])",
+                "isList([1, 2, 3])"
+              ],
+              "correctAnswer": "emitsInOrder([1, 2, 3])",
+              "explanation": "`emitsInOrder` is built into `package:test` for testing `Stream` output.",
+              "hint": "Literally 'emits in order'.",
+              "difficulty": 3
+            },
+            {
+              "id": "dart_q15_4",
+              "type": "trueFalse",
+              "questionText": "`setUp()` runs once before each `test()` in the same `group()`.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "`setUp()` resets state before every test; `setUpAll()` runs once for the entire group.",
+              "hint": "Contrast `setUp` vs `setUpAll`.",
+              "difficulty": 2
+            },
+            {
+              "id": "dart_q15_5",
+              "type": "multipleChoice",
+              "questionText": "Which CLI command runs all unit tests in a Dart/Flutter project?",
+              "code": null,
+              "options": [
+                "dart test / flutter test",
+                "dart run test.json",
+                "pub check",
+                "flutter build test"
+              ],
+              "correctAnswer": "dart test / flutter test",
+              "explanation": "`dart test` (or `flutter test` in Flutter projects) discovers and runs `*_test.dart` files.",
+              "hint": "Standard test runner command.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "dart_l16",
+          "name": "Isolates & Performance Optimization",
+          "nameAr": "العوازل (Isolates) وتحسين الأداء",
+          "xpReward": 25,
+          "introduction": "Keep Flutter apps at 60/120fps by offloading heavy CPU work to background `Isolate.run()`, using `const` widgets, and profiling with DevTools.",
+          "introductionAr": "حافظ على سلاسة التطبيق عبر نقل العمل الثقيل للمعالج إلى Isolate.run() واستخدام const وقياس الأداء بـ DevTools.",
+          "exampleCode": "import \"dart:isolate\";\n\nFuture<int> heavySum(int n) async {\n  return Isolate.run(() {\n    var total = 0;\n    for (var i = 0; i < n; i++) total += i;\n    return total;\n  });\n}",
+          "keyTakeaway": "Use `Isolate.run()` for CPU-bound work (like parsing huge JSON) so the main UI isolate never drops frames.",
+          "keyTakeawayAr": "استخدم Isolate.run() للمهام الثقيلة على المعالج (مثل تحليل JSON ضخم) حتى لا يتجمد الخيط الرئيسي.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "dart_q16_1",
+              "type": "multipleChoice",
+              "questionText": "How do Dart `Isolate`s differ from traditional shared-memory threads?",
+              "code": null,
+              "options": [
+                "Each Isolate has its own memory heap and communicates via message passing",
+                "Isolates share all mutable global variables",
+                "Isolates only run on Android",
+                "Isolates cannot return values"
+              ],
+              "correctAnswer": "Each Isolate has its own memory heap and communicates via message passing",
+              "explanation": "Isolated memory avoids data races and locks.",
+              "hint": "Hence the name 'Isolate'.",
+              "difficulty": 3
+            },
+            {
+              "id": "dart_q16_2",
+              "type": "fillInBlank",
+              "questionText": "Run a heavy synchronous function on a background isolate and await its result:",
+              "code": "final data = await Isolate.____(() => parseLargeJson(raw));",
+              "options": [],
+              "correctAnswer": "run",
+              "explanation": "`Isolate.run()` spawns a short-lived worker isolate, runs the closure, and returns the result.",
+              "hint": "Simple Dart 2.19+ API.",
+              "difficulty": 2
+            },
+            {
+              "id": "dart_q16_3",
+              "type": "trueFalse",
+              "questionText": "Using `async`/`await` alone moves heavy CPU computation off the main isolate.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "`async`/`await` runs on the same isolate's event loop; use `Isolate.run()` for CPU-bound work.",
+              "hint": "Concurrency vs parallelism.",
+              "difficulty": 3
+            },
+            {
+              "id": "dart_q16_4",
+              "type": "multipleChoice",
+              "questionText": "Why do `const` constructors improve performance in Dart & Flutter?",
+              "code": null,
+              "options": [
+                "Compile-time canonicalized instances are reused instead of reallocated",
+                "They run code on a background isolate",
+                "They skip garbage collection for all objects",
+                "They compress strings"
+              ],
+              "correctAnswer": "Compile-time canonicalized instances are reused instead of reallocated",
+              "explanation": "Identical `const` objects share a single memory instance and let Flutter skip unnecessary rebuilds.",
+              "hint": "Reuse instead of reallocating.",
+              "difficulty": 2
+            },
+            {
+              "id": "dart_q16_5",
+              "type": "multipleChoice",
+              "questionText": "Which official tool profiles CPU, memory, and frame rendering for Dart and Flutter?",
+              "code": null,
+              "options": [
+                "Dart / Flutter DevTools",
+                "pubspec.lock",
+                "dart format",
+                "dart fix"
+              ],
+              "correctAnswer": "Dart / Flutter DevTools",
+              "explanation": "DevTools provides CPU profiler, memory inspector, and frame timeline views.",
+              "hint": "Official profiling suite.",
+              "difficulty": 2
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "dart_cp6",
+        "name": "Hero Checkpoint",
+        "nameAr": "نقطة تحقق مستوى البطل",
+        "xpReward": 50,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "dart_cp6_1",
+            "type": "multipleChoice",
+            "questionText": "Your app freezes for 500ms while parsing a 20MB JSON file. What is the best fix?",
+            "code": null,
+            "options": [
+              "Move JSON parsing into `Isolate.run()`",
+              "Wrap it in `Future.value()`",
+              "Use `late` on the variable",
+              "Change `final` to `var`"
+            ],
+            "correctAnswer": "Move JSON parsing into `Isolate.run()`",
+            "explanation": "Offloading CPU-bound parsing to a background isolate keeps the main UI thread responsive.",
+            "hint": "Offload CPU work to an Isolate.",
+            "difficulty": 3
+          },
+          {
+            "id": "dart_cp6_2",
+            "type": "trueFalse",
+            "questionText": "In Dart, `extension` methods can add helper methods to types you don't own, like `String` or `DateTime`.",
+            "code": null,
+            "options": [
+              "True",
+              "False"
+            ],
+            "correctAnswer": "True",
+            "explanation": "Extension methods let you add readable helpers without subclassing.",
+            "hint": "Great for `String` and `DateTime` helpers.",
+            "difficulty": 2
+          },
+          {
+            "id": "dart_cp6_3",
+            "type": "multipleChoice",
+            "questionText": "Which matcher checks that a `Stream` emits `10` then `20` in `package:test`?",
+            "code": null,
+            "options": [
+              "emitsInOrder([10, 20])",
+              "throwsA([10, 20])",
+              "isNotNull",
+              "hasLength(2)"
+            ],
+            "correctAnswer": "emitsInOrder([10, 20])",
+            "explanation": "`emitsInOrder` asserts the exact sequence of stream events.",
+            "hint": "Stream sequence matcher.",
+            "difficulty": 2
+          }
+        ]
       }
     }
   ]

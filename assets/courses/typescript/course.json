@@ -6,8 +6,8 @@
   "color": "#3178C6",
   "category": "web",
   "difficulty": "beginner",
-  "totalLessons": 7,
-  "totalXP": 175,
+  "totalLessons": 16,
+  "totalXP": 475,
   "skills": [
     "console.log",
     "const",
@@ -15,7 +15,18 @@
     "conditions",
     "loops",
     "functions",
-    "arrays"
+    "arrays",
+    "unions",
+    "generics",
+    "type narrowing",
+    "utility types",
+    "classes",
+    "async types",
+    "mapped types",
+    "conditional types",
+    "Zod validation",
+    "strict mode",
+    "architecture"
   ],
   "units": [
     {
@@ -830,6 +841,993 @@
         ],
         "xpReward": 30,
         "isCompleted": false
+      }
+    },
+    {
+      "id": "typescript_unit4",
+      "name": "Intermediate: Generics, Unions & Narrowing",
+      "description": "Write reusable, type-safe code with generics, union types, and type narrowing",
+      "nameAr": "المستوى المتوسط: الأنواع العامة والاتحادات وتضييق الأنواع",
+      "descriptionAr": "اكتب كوداً قابلاً لإعادة الاستخدام وآمناً بالأنواع العامة والاتحادات وتضييق الأنواع",
+      "requiredCrowns": 7,
+      "lessons": [
+        {
+          "id": "typescript_l8",
+          "name": "Union, Intersection & Discriminated Unions",
+          "nameAr": "أنواع الاتحاد والتقاطع والاتحادات المميزة",
+          "xpReward": 15,
+          "introduction": "Model complex domain states accurately using union types (`|`), intersections (`&`), and discriminated unions with a shared tag.",
+          "introductionAr": "نمذج حالات التطبيق المعقدة بدقة باستخدام أنواع الاتحاد (|) والتقاطع (&) والاتحادات المميزة.",
+          "exampleCode": "type Result =\n  | { status: \"ok\"; data: string }\n  | { status: \"error\"; message: string };\n\nfunction handle(r: Result) {\n  return r.status === \"ok\" ? r.data : r.message;\n}",
+          "keyTakeaway": "Discriminated unions let TypeScript narrow each branch automatically and check exhaustiveness.",
+          "keyTakeawayAr": "تسمح الاتحادات المميزة لـ TypeScript بتضييق كل فرع تلقائياً والتحقق من شمولية الحالات.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "ts_q8_1",
+              "type": "multipleChoice",
+              "questionText": "Which operator defines a union type in TypeScript?",
+              "code": null,
+              "options": [
+                "|",
+                "&",
+                "||",
+                "+"
+              ],
+              "correctAnswer": "|",
+              "explanation": "`A | B` means a value can be either type `A` or type `B`.",
+              "hint": "Single pipe character.",
+              "difficulty": 2
+            },
+            {
+              "id": "ts_q8_2",
+              "type": "multipleChoice",
+              "questionText": "What makes a union type a *discriminated* union?",
+              "code": null,
+              "options": [
+                "A common literal property (tag) shared by every member",
+                "Using the `any` keyword",
+                "Having at least 5 members",
+                "Extending `Object`"
+              ],
+              "correctAnswer": "A common literal property (tag) shared by every member",
+              "explanation": "Checking the shared tag (e.g. `status` or `kind`) narrows the union cleanly.",
+              "hint": "Think of `status: 'ok' | 'error'`.",
+              "difficulty": 2
+            },
+            {
+              "id": "ts_q8_3",
+              "type": "fillInBlank",
+              "questionText": "Combine two object types `HasId` and `HasName` into an intersection type:",
+              "code": "type User = HasId ____ HasName;",
+              "options": [],
+              "correctAnswer": "&",
+              "explanation": "The `&` operator creates an intersection type containing all properties of both types.",
+              "hint": "Ampersand operator.",
+              "difficulty": 2
+            },
+            {
+              "id": "ts_q8_4",
+              "type": "trueFalse",
+              "questionText": "With a union type `string | number`, you can call `.toUpperCase()` without narrowing first.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "TypeScript only allows operations valid on *all* members of a union until you narrow the type.",
+              "hint": "Does `number` have `.toUpperCase()`?",
+              "difficulty": 2
+            },
+            {
+              "id": "ts_q8_5",
+              "type": "multipleChoice",
+              "questionText": "Which type represents a branch that should never be reached (useful for exhaustiveness checks)?",
+              "code": null,
+              "options": [
+                "never",
+                "void",
+                "unknown",
+                "null"
+              ],
+              "correctAnswer": "never",
+              "explanation": "Assigning an unhandled union case to `never` causes a compile-time error if a new case is added.",
+              "hint": "Literally means 'impossible'.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "typescript_l9",
+          "name": "Generics & Constraints",
+          "nameAr": "الأنواع العامة والقيود",
+          "xpReward": 15,
+          "introduction": "Generics (`<T>`) let functions and data structures work across many types while preserving full type information.",
+          "introductionAr": "تتيح الأنواع العامة (<T>) للدوال وهياكل البيانات العمل مع أنواع متعددة مع الحفاظ على أمان الأنواع.",
+          "exampleCode": "function firstItem<T>(items: T[]): T | undefined {\n  return items[0];\n}\n\nfunction getLength<T extends { length: number }>(x: T): number {\n  return x.length;\n}",
+          "keyTakeaway": "Use `<T>` instead of `any` to keep caller types intact, and `<T extends ...>` to constrain what `T` can be.",
+          "keyTakeawayAr": "استخدم <T> بدلاً من any للحفاظ على الأنواع، و <T extends ...> لتقييد النوع العام.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "ts_q9_1",
+              "type": "multipleChoice",
+              "questionText": "Why is `function identity<T>(x: T): T` better than `function identity(x: any): any`?",
+              "code": null,
+              "options": [
+                "It preserves the exact input type as the return type",
+                "It runs faster at runtime",
+                "It disables type checking",
+                "It only accepts strings"
+              ],
+              "correctAnswer": "It preserves the exact input type as the return type",
+              "explanation": "Generics retain type safety, whereas `any` erases type information.",
+              "hint": "Generics keep the type; `any` loses it.",
+              "difficulty": 2
+            },
+            {
+              "id": "ts_q9_2",
+              "type": "fillInBlank",
+              "questionText": "Constrain generic `T` so it must have an `id: string` property:",
+              "code": "function byId<T ____ { id: string }>(item: T) {\n  return item.id;\n}",
+              "options": [],
+              "correctAnswer": "extends",
+              "explanation": "`extends` constrains a generic type parameter to types assignable to the constraint.",
+              "hint": "Keyword used for generic constraints.",
+              "difficulty": 2
+            },
+            {
+              "id": "ts_q9_3",
+              "type": "outputPrediction",
+              "questionText": "What type does TypeScript infer for `val`?",
+              "code": "function wrap<T>(x: T) { return { value: x }; }\nconst val = wrap(42).value;",
+              "options": [
+                "number",
+                "any",
+                "unknown",
+                "object"
+              ],
+              "correctAnswer": "number",
+              "explanation": "TypeScript infers `T` as `number`, so `wrap(42).value` has type `number`.",
+              "hint": "Trace `T` when `42` is passed.",
+              "difficulty": 2
+            },
+            {
+              "id": "ts_q9_4",
+              "type": "trueFalse",
+              "questionText": "Generic type parameters exist as runtime objects in the compiled JavaScript output.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "TypeScript erases all types and generics during compilation to JavaScript.",
+              "hint": "Type erasure in TypeScript.",
+              "difficulty": 2
+            },
+            {
+              "id": "ts_q9_5",
+              "type": "multipleChoice",
+              "questionText": "Which operator extracts the union of property keys of a type `T`?",
+              "code": null,
+              "options": [
+                "keyof T",
+                "typeof T",
+                "keys(T)",
+                "in T"
+              ],
+              "correctAnswer": "keyof T",
+              "explanation": "`keyof T` produces a union of the known property names of `T`.",
+              "hint": "Combines 'key' and 'of'.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "typescript_l10",
+          "name": "Type Narrowing & Type Guards",
+          "nameAr": "تضييق الأنواع وحراس الأنواع",
+          "xpReward": 15,
+          "introduction": "Narrow `unknown` or union types safely using `typeof`, `instanceof`, `in`, and custom type predicate functions (`x is Type`).",
+          "introductionAr": "ضيّق أنواع unknown أو الاتحادات بأمان باستخدام typeof و instanceof و in ودوال حراسة الأنواع.",
+          "exampleCode": "function isString(val: unknown): val is string {\n  return typeof val === \"string\";\n}\n\nfunction shout(val: unknown) {\n  if (isString(val)) console.log(val.toUpperCase());\n}",
+          "keyTakeaway": "Prefer `unknown` over `any` for untrusted data, then narrow it with type guards before use.",
+          "keyTakeawayAr": "فضّل unknown على any للبيانات غير الموثوقة ثم ضيّقها بحراس الأنواع قبل الاستخدام.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "ts_q10_1",
+              "type": "multipleChoice",
+              "questionText": "Why is `unknown` safer than `any`?",
+              "code": null,
+              "options": [
+                "`unknown` requires narrowing before performing operations on it",
+                "`unknown` is faster at runtime",
+                "`unknown` can only hold strings",
+                "`any` is deprecated"
+              ],
+              "correctAnswer": "`unknown` requires narrowing before performing operations on it",
+              "explanation": "`unknown` is the type-safe counterpart to `any`.",
+              "hint": "Forces you to check the type first.",
+              "difficulty": 2
+            },
+            {
+              "id": "ts_q10_2",
+              "type": "fillInBlank",
+              "questionText": "Complete the custom type guard return type:",
+              "code": "function isUser(x: unknown): x ____ User {\n  return typeof x === \"object\" && x !== null && \"id\" in x;\n}",
+              "options": [],
+              "correctAnswer": "is",
+              "explanation": "Type predicates use the syntax `paramName is Type`.",
+              "hint": "Two-letter keyword.",
+              "difficulty": 2
+            },
+            {
+              "id": "ts_q10_3",
+              "type": "multipleChoice",
+              "questionText": "Which operator checks whether a property exists on an object to narrow a union?",
+              "code": null,
+              "options": [
+                "in",
+                "typeof",
+                "as",
+                "extends"
+              ],
+              "correctAnswer": "in",
+              "explanation": "For example, `if ('swim' in animal)` narrows a union to members that have `swim`.",
+              "hint": "Checks property presence.",
+              "difficulty": 2
+            },
+            {
+              "id": "ts_q10_4",
+              "type": "trueFalse",
+              "questionText": "Using `as SomeType` (type assertion) performs a runtime type conversion.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "False",
+              "explanation": "Type assertions only tell the compiler to trust you; they emit zero runtime checks.",
+              "hint": "Compile-time only.",
+              "difficulty": 2
+            },
+            {
+              "id": "ts_q10_5",
+              "type": "multipleChoice",
+              "questionText": "Which check narrows a value to an instance of a class `ApiError`?",
+              "code": null,
+              "options": [
+                "err instanceof ApiError",
+                "typeof err === 'ApiError'",
+                "err is ApiError",
+                "ApiError.has(err)"
+              ],
+              "correctAnswer": "err instanceof ApiError",
+              "explanation": "`instanceof` checks the prototype chain at runtime and narrows the type in TypeScript.",
+              "hint": "Works for classes.",
+              "difficulty": 2
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "typescript_cp4",
+        "name": "Intermediate Checkpoint",
+        "nameAr": "نقطة تحقق المستوى المتوسط",
+        "xpReward": 30,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "ts_cp4_1",
+            "type": "multipleChoice",
+            "questionText": "Which type should you use for data parsed from `JSON.parse()` before validating it?",
+            "code": null,
+            "options": [
+              "unknown",
+              "never",
+              "void",
+              "symbol"
+            ],
+            "correctAnswer": "unknown",
+            "explanation": "`unknown` forces validation/narrowing before accessing properties.",
+            "hint": "Type-safe top type.",
+            "difficulty": 2
+          },
+          {
+            "id": "ts_cp4_2",
+            "type": "multipleChoice",
+            "questionText": "What does `function get<T, K extends keyof T>(obj: T, key: K): T[K]` guarantee?",
+            "code": null,
+            "options": [
+              "`key` must be a valid property of `obj`, and the return type matches that property",
+              "`key` can be any string",
+              "The function always returns `any`",
+              "`obj` must be an array"
+            ],
+            "correctAnswer": "`key` must be a valid property of `obj`, and the return type matches that property",
+            "explanation": "Combining `keyof T` with indexed access `T[K]` provides full compile-time safety.",
+            "hint": "Indexed access type `T[K]`.",
+            "difficulty": 3
+          },
+          {
+            "id": "ts_cp4_3",
+            "type": "trueFalse",
+            "questionText": "TypeScript's `never` type is useful for verifying that a `switch` over a discriminated union handles every case.",
+            "code": null,
+            "options": [
+              "True",
+              "False"
+            ],
+            "correctAnswer": "True",
+            "explanation": "Assigning the default branch to `const _: never = value` fails to compile if a case is missing.",
+            "hint": "Exhaustiveness checking.",
+            "difficulty": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "typescript_unit5",
+      "name": "Advanced: Utility Types, Classes & Async Types",
+      "description": "Master built-in utility types, interfaces vs types, access modifiers, and typed async code",
+      "nameAr": "المستوى المتقدم: أنواع الأدوات والفئات والكود غير المتزامن",
+      "descriptionAr": "أتقن أنواع الأدوات المدمجة ومعدّلات الوصول وكتابة الكود غير المتزامن بأنواع دقيقة",
+      "requiredCrowns": 10,
+      "lessons": [
+        {
+          "id": "typescript_l11",
+          "name": "Built-in Utility Types",
+          "nameAr": "أنواع الأدوات المدمجة",
+          "xpReward": 20,
+          "introduction": "TypeScript ships with powerful utility types like `Partial<T>`, `Pick<T, K>`, `Omit<T, K>`, `Readonly<T>`, and `Record<K, V>`.",
+          "introductionAr": "توفر TypeScript أنواع أدوات قوية مثل Partial و Pick و Omit و Readonly و Record لتحويل الأنواع.",
+          "exampleCode": "interface User { id: string; name: string; email: string; }\ntype UserPatch = Partial<Omit<User, \"id\">>;\ntype PublicUser = Pick<User, \"id\" | \"name\">;",
+          "keyTakeaway": "Derive new types from existing domain models with utility types instead of duplicating interfaces.",
+          "keyTakeawayAr": "اشتق أنواعاً جديدة من نماذجك الحالية باستخدام أنواع الأدوات بدلاً من تكرار الواجهات.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "ts_q11_1",
+              "type": "multipleChoice",
+              "questionText": "What does `Partial<User>` produce?",
+              "code": null,
+              "options": [
+                "A type with all properties of `User` set to optional",
+                "A type with only the first property of `User`",
+                "A type with all properties required",
+                "A readonly array of `User`"
+              ],
+              "correctAnswer": "A type with all properties of `User` set to optional",
+              "explanation": "`Partial<T>` marks every property in `T` with `?`.",
+              "hint": "Useful for update/patch payloads.",
+              "difficulty": 2
+            },
+            {
+              "id": "ts_q11_2",
+              "type": "fillInBlank",
+              "questionText": "Create a type from `User` without the `password` property:",
+              "code": "type SafeUser = ____<User, \"password\">;",
+              "options": [],
+              "correctAnswer": "Omit",
+              "explanation": "`Omit<T, K>` constructs a type by removing the specified keys `K` from `T`.",
+              "hint": "Opposite of `Pick`.",
+              "difficulty": 2
+            },
+            {
+              "id": "ts_q11_3",
+              "type": "multipleChoice",
+              "questionText": "Which utility type creates an object type with keys of type `string` and values of type `number`?",
+              "code": null,
+              "options": [
+                "Record<string, number>",
+                "Map<string, number>",
+                "Pick<string, number>",
+                "Tuple<string, number>"
+              ],
+              "correctAnswer": "Record<string, number>",
+              "explanation": "`Record<K, V>` maps keys `K` to value type `V`.",
+              "hint": "Starts with 'Record'.",
+              "difficulty": 2
+            },
+            {
+              "id": "ts_q11_4",
+              "type": "trueFalse",
+              "questionText": "`Readonly<T>` prevents reassigning top-level properties of `T` at compile time.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "`Readonly<T>` adds the `readonly` modifier to every top-level property.",
+              "hint": "Compile-time immutability.",
+              "difficulty": 2
+            },
+            {
+              "id": "ts_q11_5",
+              "type": "multipleChoice",
+              "questionText": "Which utility type extracts the return type of a function type `Fn`?",
+              "code": null,
+              "options": [
+                "ReturnType<Fn>",
+                "ResultOf<Fn>",
+                "Output<Fn>",
+                "Awaited<Fn>"
+              ],
+              "correctAnswer": "ReturnType<Fn>",
+              "explanation": "`ReturnType<typeof fn>` infers what `fn` returns.",
+              "hint": "Literally 'ReturnType'.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "typescript_l12",
+          "name": "Classes, Interfaces & Access Modifiers",
+          "nameAr": "الفئات والواجهات ومعدّلات الوصول",
+          "xpReward": 20,
+          "introduction": "TypeScript adds `public`, `private`, `protected`, `readonly`, `abstract` classes, and `implements` for clean OOP architecture.",
+          "introductionAr": "تضيف TypeScript معدّلات الوصول public و private و protected و abstract و implements لبناء معمارية كائنية نظيفة.",
+          "exampleCode": "interface Store { get(key: string): string | null; }\n\nclass MemoryStore implements Store {\n  constructor(private readonly data = new Map<string, string>()) {}\n  get(key: string) { return this.data.get(key) ?? null; }\n}",
+          "keyTakeaway": "Use `implements` to enforce contracts and constructor parameter properties to reduce boilerplate.",
+          "keyTakeawayAr": "استخدم implements لفرض العقود وخصائص معاملات الباني لتقليل الكود المكرر.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "ts_q12_1",
+              "type": "multipleChoice",
+              "questionText": "Which keyword makes a class verify that it fulfills an `interface` contract?",
+              "code": null,
+              "options": [
+                "implements",
+                "extends",
+                "inherits",
+                "uses"
+              ],
+              "correctAnswer": "implements",
+              "explanation": "`class A implements B` checks that `A` provides all members required by `B`.",
+              "hint": "Classes extend classes and ____ interfaces.",
+              "difficulty": 2
+            },
+            {
+              "id": "ts_q12_2",
+              "type": "multipleChoice",
+              "questionText": "What is the difference between `private` and `protected` in TypeScript?",
+              "code": null,
+              "options": [
+                "`protected` is accessible in subclasses; `private` is not",
+                "`private` is accessible in subclasses; `protected` is not",
+                "They are identical",
+                "`protected` is public at compile time"
+              ],
+              "correctAnswer": "`protected` is accessible in subclasses; `private` is not",
+              "explanation": "`protected` allows derived classes to access the member while hiding it from outside callers.",
+              "hint": "Subclasses can see `protected`.",
+              "difficulty": 2
+            },
+            {
+              "id": "ts_q12_3",
+              "type": "fillInBlank",
+              "questionText": "Prevent a class from being instantiated directly (only subclassed):",
+              "code": "____ class BaseService {\n  abstract run(): void;\n}",
+              "options": [],
+              "correctAnswer": "abstract",
+              "explanation": "`abstract` classes serve as base templates and cannot be instantiated with `new`.",
+              "hint": "Keyword for abstract classes.",
+              "difficulty": 2
+            },
+            {
+              "id": "ts_q12_4",
+              "type": "trueFalse",
+              "questionText": "Writing `constructor(public name: string) {}` automatically declares and assigns `this.name`.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "TypeScript parameter properties declare and initialize class fields in one step.",
+              "hint": "Shorthand in TS constructors.",
+              "difficulty": 2
+            },
+            {
+              "id": "ts_q12_5",
+              "type": "multipleChoice",
+              "questionText": "Which feature is unique to `interface` compared to `type` aliases?",
+              "code": null,
+              "options": [
+                "Declaration merging",
+                "Union types",
+                "Tuple types",
+                "Primitive aliases"
+              ],
+              "correctAnswer": "Declaration merging",
+              "explanation": "Two `interface` declarations with the same name automatically merge; `type` aliases cannot.",
+              "hint": "Useful for augmenting library types.",
+              "difficulty": 3
+            }
+          ]
+        },
+        {
+          "id": "typescript_l13",
+          "name": "Typed Async, Promises & Error Patterns",
+          "nameAr": "البرمجة غير المتزامنة بالأنواع وأنماط الأخطاء",
+          "xpReward": 20,
+          "introduction": "Type async functions with `Promise<T>`, unwrap nested promises with `Awaited<T>`, and narrow `unknown` errors in `catch` blocks.",
+          "introductionAr": "حدّد أنواع الدوال غير المتزامنة بـ Promise<T>، وافحص أخطاء unknown في كتل catch بأمان.",
+          "exampleCode": "async function fetchUser(id: string): Promise<{ id: string; name: string }> {\n  const res = await fetch(`/api/users/${id}`);\n  if (!res.ok) throw new Error(`HTTP ${res.status}`);\n  return res.json();\n}",
+          "keyTakeaway": "In strict TypeScript, `catch (err)` types `err` as `unknown`—always check `err instanceof Error` before reading `.message`.",
+          "keyTakeawayAr": "في الوضع الصارم يكون نوع err في catch هو unknown، لذا تحقق دائماً من instanceof Error قبل قراءة message.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "ts_q13_1",
+              "type": "multipleChoice",
+              "questionText": "What is the return type of `async function getCount() { return 5; }`?",
+              "code": null,
+              "options": [
+                "Promise<number>",
+                "number",
+                "Async<number>",
+                "void"
+              ],
+              "correctAnswer": "Promise<number>",
+              "explanation": "Every `async` function returns a `Promise` wrapping its returned value.",
+              "hint": "Async always wraps in Promise.",
+              "difficulty": 2
+            },
+            {
+              "id": "ts_q13_2",
+              "type": "multipleChoice",
+              "questionText": "With `useUnknownInCatchVariables` (enabled in `strict` mode), what is the type of `e` in `catch (e)`?",
+              "code": null,
+              "options": [
+                "unknown",
+                "Error",
+                "any",
+                "string"
+              ],
+              "correctAnswer": "unknown",
+              "explanation": "Because JavaScript allows throwing any value, strict TS types caught errors as `unknown`.",
+              "hint": "You must narrow it first.",
+              "difficulty": 3
+            },
+            {
+              "id": "ts_q13_3",
+              "type": "fillInBlank",
+              "questionText": "Unwrap the resolved value type of `Promise<User>`:",
+              "code": "type Resolved = ____<Promise<User>>;",
+              "options": [],
+              "correctAnswer": "Awaited",
+              "explanation": "`Awaited<T>` recursively unwraps `Promise` types.",
+              "hint": "Utility type mirroring `await`.",
+              "difficulty": 3
+            },
+            {
+              "id": "ts_q13_4",
+              "type": "trueFalse",
+              "questionText": "`Promise<void>` is the proper return type for an `async` function that returns nothing.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "An `async` function with no return value resolves to `undefined`, typed as `Promise<void>`.",
+              "hint": "Async counterpart to `void`.",
+              "difficulty": 2
+            },
+            {
+              "id": "ts_q13_5",
+              "type": "multipleChoice",
+              "questionText": "Why do many TypeScript codebases use a `Result<T, E>` discriminated union for expected failures?",
+              "code": null,
+              "options": [
+                "It makes failure cases explicit in the type signature",
+                "TypeScript does not support `try/catch`",
+                "It avoids creating objects",
+                "It disables strict mode"
+              ],
+              "correctAnswer": "It makes failure cases explicit in the type signature",
+              "explanation": "Thrown exceptions aren't tracked in TypeScript function signatures, whereas `Result<T, E>` is.",
+              "hint": "Explicit error handling in types.",
+              "difficulty": 3
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "typescript_cp5",
+        "name": "Advanced Checkpoint",
+        "nameAr": "نقطة تحقق المستوى المتقدم",
+        "xpReward": 40,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "ts_cp5_1",
+            "type": "multipleChoice",
+            "questionText": "Which utility type selects only `id` and `email` from `User`?",
+            "code": null,
+            "options": [
+              "Pick<User, 'id' | 'email'>",
+              "Omit<User, 'id' | 'email'>",
+              "Partial<User>",
+              "Required<User>"
+            ],
+            "correctAnswer": "Pick<User, 'id' | 'email'>",
+            "explanation": "`Pick<T, K>` keeps only the specified keys.",
+            "hint": "Pick keeps; Omit removes.",
+            "difficulty": 2
+          },
+          {
+            "id": "ts_cp5_2",
+            "type": "multipleChoice",
+            "questionText": "How should you safely read `.message` from `catch (err)` in strict TypeScript?",
+            "code": null,
+            "options": [
+              "Check `if (err instanceof Error)` first",
+              "Access `err.message` directly",
+              "Ignore the error",
+              "Use `typeof err === 'Error'`"
+            ],
+            "correctAnswer": "Check `if (err instanceof Error)` first",
+            "explanation": "Narrowing with `instanceof Error` safely unlocks `err.message`.",
+            "hint": "Narrow `unknown` to `Error`.",
+            "difficulty": 2
+          },
+          {
+            "id": "ts_cp5_3",
+            "type": "trueFalse",
+            "questionText": "An `abstract` class can contain both abstract methods and concrete implemented methods.",
+            "code": null,
+            "options": [
+              "True",
+              "False"
+            ],
+            "correctAnswer": "True",
+            "explanation": "Abstract classes can share concrete helper methods while requiring subclasses to implement abstract ones.",
+            "hint": "Unlike interfaces, abstract classes can have implementations.",
+            "difficulty": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "typescript_unit6",
+      "name": "Hero: Type-Level Programming, Testing & Tooling",
+      "description": "Master conditional/mapped types, strict tsconfig, and runtime schema validation",
+      "nameAr": "مستوى البطل: البرمجة على مستوى الأنواع والاختبار والأدوات",
+      "descriptionAr": "أتقن الأنواع الشرطية والمخططة وإعدادات tsconfig الصارمة والتحقق وقت التشغيل",
+      "requiredCrowns": 13,
+      "lessons": [
+        {
+          "id": "typescript_l14",
+          "name": "Mapped, Conditional & Template Literal Types",
+          "nameAr": "الأنواع المخططة والشرطية والقوالب النصية",
+          "xpReward": 25,
+          "introduction": "Build expressive library-grade types using mapped types (`[K in keyof T]`), conditional types (`T extends U ? X : Y`), and template literals.",
+          "introductionAr": "ابنِ أنواعاً متقدمة بمستوى المكتبات باستخدام الأنواع المخططة والشرطية وأنواع القوالب النصية.",
+          "exampleCode": "type EventName<T extends string> = `on${Capitalize<T>}`;\ntype ClickEvent = EventName<\"click\">; // \"onClick\"\ntype Nullable<T> = { [K in keyof T]: T[K] | null };",
+          "keyTakeaway": "Mapped and template literal types eliminate manual type repetition across large codebases.",
+          "keyTakeawayAr": "تمنع الأنواع المخططة والقوالب النصية تكرار تعريف الأنواع في المشاريع الكبيرة.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "ts_q14_1",
+              "type": "outputPrediction",
+              "questionText": "What type is `EventKey`?",
+              "code": "type EventKey = `on${Capitalize<\"click\" | \"focus\">}`;",
+              "options": [
+                "\"onClick\" | \"onFocus\"",
+                "\"onclick\" | \"onfocus\"",
+                "string",
+                "Error"
+              ],
+              "correctAnswer": "\"onClick\" | \"onFocus\"",
+              "explanation": "Template literal types distribute over unions, producing `'onClick' | 'onFocus'`.",
+              "hint": "Distributes over each union member.",
+              "difficulty": 3
+            },
+            {
+              "id": "ts_q14_2",
+              "type": "fillInBlank",
+              "questionText": "Complete the mapped type that makes every property of `T` nullable:",
+              "code": "type Nullable<T> = { [K ____ keyof T]: T[K] | null };",
+              "options": [],
+              "correctAnswer": "in",
+              "explanation": "Mapped types iterate over keys using `K in keyof T`.",
+              "hint": "Two-letter keyword inside brackets.",
+              "difficulty": 3
+            },
+            {
+              "id": "ts_q14_3",
+              "type": "multipleChoice",
+              "questionText": "What does `infer R` do inside a conditional type like `T extends (...args: any[]) => infer R ? R : never`?",
+              "code": null,
+              "options": [
+                "Captures and extracts a type from within `T`",
+                "Throws a runtime error",
+                "Converts `T` to `any`",
+                "Creates a new class"
+              ],
+              "correctAnswer": "Captures and extracts a type from within `T`",
+              "explanation": "`infer` introduces a type variable matched from the structure of `T`.",
+              "hint": "How `ReturnType<T>` is implemented.",
+              "difficulty": 3
+            },
+            {
+              "id": "ts_q14_4",
+              "type": "trueFalse",
+              "questionText": "The `satisfies` operator validates a value against a type without widening or losing its specific inferred type.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "`satisfies` checks compatibility while preserving literal and key specificity.",
+              "hint": "Introduced in TypeScript 4.9.",
+              "difficulty": 3
+            },
+            {
+              "id": "ts_q14_5",
+              "type": "multipleChoice",
+              "questionText": "What does `as const` do to `{ role: 'admin' }`?",
+              "code": null,
+              "options": [
+                "Makes properties `readonly` and narrows `'admin'` to the literal type `'admin'`",
+                "Converts the object to a class",
+                "Freezes it at runtime with `Object.freeze`",
+                "Widens `'admin'` to `string`"
+              ],
+              "correctAnswer": "Makes properties `readonly` and narrows `'admin'` to the literal type `'admin'`",
+              "explanation": "Const assertions preserve exact literal types at compile time.",
+              "hint": "Deep readonly + literal narrowing.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "typescript_l15",
+          "name": "Runtime Validation & Testing",
+          "nameAr": "التحقق وقت التشغيل والاختبار",
+          "xpReward": 25,
+          "introduction": "Because TypeScript types are erased at runtime, validate external API payloads with schemas (like Zod) and test both behavior and types.",
+          "introductionAr": "لأن أنواع TypeScript تُحذف وقت التشغيل، تحقّق من بيانات API الخارجية بمخططات مثل Zod واختبر السلوك والأنواع.",
+          "exampleCode": "import { z } from \"zod\";\n\nconst UserSchema = z.object({ id: z.string(), age: z.number().int() });\ntype User = z.infer<typeof UserSchema>;",
+          "keyTakeaway": "Validate untrusted boundaries at runtime and infer your static TypeScript types from a single schema source of truth.",
+          "keyTakeawayAr": "تحقّق من البيانات الخارجية وقت التشغيل واستنتج أنواع TypeScript الساكنة من نفس المخطط.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "ts_q15_1",
+              "type": "multipleChoice",
+              "questionText": "Why do TypeScript apps still need runtime validation (e.g. Zod) for API responses?",
+              "code": null,
+              "options": [
+                "TypeScript types are erased at compile time and do not exist at runtime",
+                "TypeScript cannot type JSON",
+                "Browsers block TypeScript interfaces",
+                "Zod replaces the TypeScript compiler"
+              ],
+              "correctAnswer": "TypeScript types are erased at compile time and do not exist at runtime",
+              "explanation": "External data can violate your interfaces unless validated at runtime.",
+              "hint": "Compile-time vs runtime.",
+              "difficulty": 2
+            },
+            {
+              "id": "ts_q15_2",
+              "type": "trueFalse",
+              "questionText": "With Zod, `z.infer<typeof Schema>` derives the static TypeScript type directly from the runtime schema.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "This keeps runtime validation and static types permanently in sync.",
+              "hint": "Single source of truth.",
+              "difficulty": 2
+            },
+            {
+              "id": "ts_q15_3",
+              "type": "multipleChoice",
+              "questionText": "What does `expectTypeOf` (in Vitest) test?",
+              "code": null,
+              "options": [
+                "Static TypeScript types at compile time",
+                "Network latency",
+                "DOM rendering speed",
+                "Bundle size"
+              ],
+              "correctAnswer": "Static TypeScript types at compile time",
+              "explanation": "Type-level tests ensure complex generics and utility types don't regress.",
+              "hint": "Tests types, not just values.",
+              "difficulty": 3
+            },
+            {
+              "id": "ts_q15_4",
+              "type": "fillInBlank",
+              "questionText": "In `tsconfig.json`, enable all core type-safety checks with one flag:",
+              "code": "\"strict\": ____",
+              "options": [],
+              "correctAnswer": "true",
+              "explanation": "Setting `\"strict\": true` enables `strictNullChecks`, `noImplicitAny`, and more.",
+              "hint": "Boolean value.",
+              "difficulty": 2
+            },
+            {
+              "id": "ts_q15_5",
+              "type": "multipleChoice",
+              "questionText": "Which `tsconfig` option catches indexing an array or record that might be `undefined`?",
+              "code": null,
+              "options": [
+                "noUncheckedIndexedAccess",
+                "allowJs",
+                "sourceMap",
+                "declaration"
+              ],
+              "correctAnswer": "noUncheckedIndexedAccess",
+              "explanation": "`noUncheckedIndexedAccess` adds `| undefined` to indexed lookups like `arr[0]`.",
+              "hint": "Protects against out-of-bounds access.",
+              "difficulty": 3
+            }
+          ]
+        },
+        {
+          "id": "typescript_l16",
+          "name": "Architecture, Strictness & Build Performance",
+          "nameAr": "المعمارية والصرامة وأداء البناء",
+          "xpReward": 25,
+          "introduction": "Scale TypeScript across large teams with `import type`, project references, `isolatedModules`, and zero-`any` discipline.",
+          "introductionAr": "وسّع مشاريع TypeScript للفرق الكبيرة باستخدام import type ومراجع المشاريع وisolatedModules.",
+          "exampleCode": "import type { User } from \"./models\";\n\nexport function greet(user: User): string {\n  return `Hello, ${user.name}`;\n}",
+          "keyTakeaway": "Use `import type` for type-only imports so bundlers and transpilers can strip them cleanly without circular runtime issues.",
+          "keyTakeawayAr": "استخدم import type لاستيراد الأنواع فقط حتى تزيلها أدوات البناء بوضوح دون تبعيات دائرية.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "ts_q16_1",
+              "type": "multipleChoice",
+              "questionText": "What is the benefit of `import type { User } from './user'`?",
+              "code": null,
+              "options": [
+                "Guarantees the import is completely erased from JavaScript output",
+                "Makes `User` available at runtime",
+                "Speeds up `JSON.parse`",
+                "Disables type checking for `User`"
+              ],
+              "correctAnswer": "Guarantees the import is completely erased from JavaScript output",
+              "explanation": "Type-only imports prevent accidental runtime side effects and help single-file transpilers.",
+              "hint": "Zero runtime footprint.",
+              "difficulty": 2
+            },
+            {
+              "id": "ts_q16_2",
+              "type": "multipleChoice",
+              "questionText": "Which `tsconfig` feature speeds up monorepo builds by caching `.tsbuildinfo` per package?",
+              "code": null,
+              "options": [
+                "Project references (`composite: true`)",
+                "`allowSyntheticDefaultImports`",
+                "`downlevelIteration`",
+                "`experimentalDecorators`"
+              ],
+              "correctAnswer": "Project references (`composite: true`)",
+              "explanation": "Incremental builds with project references only re-typecheck changed packages.",
+              "hint": "Built for multi-package repos.",
+              "difficulty": 3
+            },
+            {
+              "id": "ts_q16_3",
+              "type": "trueFalse",
+              "questionText": "Using `isolatedModules: true` ensures every file can be safely transpiled independently by tools like esbuild or SWC.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "Single-file transpilers don't do whole-program analysis, so `isolatedModules` flags incompatible constructs.",
+              "hint": "Important for Vite/esbuild/SWC.",
+              "difficulty": 3
+            },
+            {
+              "id": "ts_q16_4",
+              "type": "multipleChoice",
+              "questionText": "When migrating a JavaScript codebase to TypeScript, what is the recommended strategy?",
+              "code": null,
+              "options": [
+                "Enable `allowJs` and migrate files incrementally toward `strict: true`",
+                "Rewrite every file in one commit with `any` everywhere",
+                "Disable all compiler errors permanently",
+                "Delete all unit tests"
+              ],
+              "correctAnswer": "Enable `allowJs` and migrate files incrementally toward `strict: true`",
+              "explanation": "Incremental migration reduces risk while steadily improving type coverage.",
+              "hint": "Step-by-step migration.",
+              "difficulty": 2
+            },
+            {
+              "id": "ts_q16_5",
+              "type": "fillInBlank",
+              "questionText": "Use a type-only import for `Config`:",
+              "code": "import ____ { Config } from \"./config\";",
+              "options": [],
+              "correctAnswer": "type",
+              "explanation": "`import type` explicitly marks an import as compile-time only.",
+              "hint": "Four-letter keyword.",
+              "difficulty": 2
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "typescript_cp6",
+        "name": "Hero Checkpoint",
+        "nameAr": "نقطة تحقق مستوى البطل",
+        "xpReward": 50,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "ts_cp6_1",
+            "type": "multipleChoice",
+            "questionText": "Why does `const cfg = { port: 3000 } satisfies Record<string, number>` beat `: Record<string, number>`?",
+            "code": null,
+            "options": [
+              "`cfg.port` stays known as `number` and `cfg.missing` is a compile error",
+              "It freezes `cfg` at runtime",
+              "It allows strings as values",
+              "It skips type checking"
+            ],
+            "correctAnswer": "`cfg.port` stays known as `number` and `cfg.missing` is a compile error",
+            "explanation": "`satisfies` validates the shape without losing the exact known keys.",
+            "hint": "Validates without widening.",
+            "difficulty": 3
+          },
+          {
+            "id": "ts_cp6_2",
+            "type": "trueFalse",
+            "questionText": "TypeScript interfaces automatically validate incoming HTTP JSON responses at runtime.",
+            "code": null,
+            "options": [
+              "True",
+              "False"
+            ],
+            "correctAnswer": "False",
+            "explanation": "Interfaces are erased at compile time; use a runtime validator like Zod at I/O boundaries.",
+            "hint": "Types are compile-time only.",
+            "difficulty": 2
+          },
+          {
+            "id": "ts_cp6_3",
+            "type": "multipleChoice",
+            "questionText": "Which flag enables `strictNullChecks`, `noImplicitAny`, and `useUnknownInCatchVariables` together?",
+            "code": null,
+            "options": [
+              "\"strict\": true",
+              "\"esModuleInterop\": true",
+              "\"skipLibCheck\": true",
+              "\"noEmit\": true"
+            ],
+            "correctAnswer": "\"strict\": true",
+            "explanation": "`strict: true` turns on the full suite of recommended strict type checks.",
+            "hint": "Master strictness switch.",
+            "difficulty": 2
+          }
+        ]
       }
     }
   ]

@@ -6,8 +6,8 @@
   "color": "#1572B6",
   "category": "web",
   "difficulty": "beginner",
-  "totalLessons": 7,
-  "totalXP": 175,
+  "totalLessons": 16,
+  "totalXP": 475,
   "skills": [
     "selectors",
     "colors",
@@ -15,7 +15,15 @@
     "typography",
     "flexbox",
     "grid",
-    "media queries"
+    "media queries",
+    "specificity",
+    "positioning",
+    "custom properties",
+    "animations",
+    "container queries",
+    "logical properties",
+    "cascade layers",
+    "performance"
   ],
   "units": [
     {
@@ -830,6 +838,993 @@
         ],
         "xpReward": 30,
         "isCompleted": false
+      }
+    },
+    {
+      "id": "css_unit4",
+      "name": "Intermediate — Core Mastery",
+      "nameAr": "المستوى المتوسط — إتقان التخطيط والتحديد",
+      "description": "Master specificity, cascade layers, advanced Flexbox/Grid layouts, and positioning.",
+      "descriptionAr": "أتقن الأولوية (Specificity) وتخطيطات Flexbox و Grid المتقدمة والتموضع.",
+      "requiredCrowns": 7,
+      "lessons": [
+        {
+          "id": "css_l8",
+          "name": "Specificity, Cascade & Inheritance",
+          "nameAr": "الأولوية والتسلسل والوراثة",
+          "xpReward": 15,
+          "introduction": "When multiple CSS rules target the same element, the browser resolves conflicts using origin, specificity (ID > class > element), and source order.",
+          "introductionAr": "عند تعارض قواعد CSS على نفس العنصر، يحسم المتصفح النتيجة عبر الأولوية (ID ثم الفئة ثم العنصر) وترتيب الكود.",
+          "exampleCode": "/* Specificity: (0, 1, 0) beats (0, 0, 1) */\np { color: gray; }\n.highlight { color: #0f766e; }",
+          "keyTakeaway": "Keep selector specificity low and flat (prefer single classes) so styles stay predictable and easy to override.",
+          "keyTakeawayAr": "حافظ على بساطة الأولوية باستخدام الفئات المفردة لتسهيل التعديل والصيانة.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "css_l8_q1",
+              "type": "multipleChoice",
+              "questionText": "Which selector has the highest specificity?",
+              "code": null,
+              "options": [
+                "#header",
+                ".nav-item.active",
+                "ul li a",
+                "header > nav"
+              ],
+              "correctAnswer": "#header",
+              "explanation": "An ID selector (1,0,0) outweighs any number of class (0,2,0) or element selectors (0,0,3).",
+              "hint": "ID > Class > Element.",
+              "difficulty": 2
+            },
+            {
+              "id": "css_l8_q2",
+              "type": "fillInBlank",
+              "questionText": "Match a selector without adding any specificity weight:",
+              "code": "____(.card, .panel) { padding: 1rem; }",
+              "options": [],
+              "correctAnswer": ":where",
+              "explanation": "`:where()` always has 0 specificity, making it ideal for defaults and resets.",
+              "hint": "Starts with a colon, 6 letters after.",
+              "difficulty": 2
+            },
+            {
+              "id": "css_l8_q3",
+              "type": "outputPrediction",
+              "questionText": "What color will `<p class=\"lead\">Hi</p>` be?",
+              "code": "p { color: blue; }\n.lead { color: green; }\np { color: red; }",
+              "options": [
+                "green",
+                "red",
+                "blue",
+                "black"
+              ],
+              "correctAnswer": "green",
+              "explanation": "`.lead` (0,1,0) has higher specificity than `p` (0,0,1), regardless of source order.",
+              "hint": "Compare class specificity vs element specificity.",
+              "difficulty": 2
+            },
+            {
+              "id": "css_l8_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: `color` and `font-family` are inherited by child elements by default, whereas `margin` and `border` are not.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "Text properties generally inherit; box-model properties do not.",
+              "hint": "Think about setting font-family on body.",
+              "difficulty": 2
+            },
+            {
+              "id": "css_l8_q5",
+              "type": "multipleChoice",
+              "questionText": "Why should `!important` be avoided in normal component styles?",
+              "code": null,
+              "options": [
+                "It breaks the natural cascade and makes future overrides difficult",
+                "It is invalid CSS3",
+                "It slows down network requests",
+                "It disables Flexbox"
+              ],
+              "correctAnswer": "It breaks the natural cascade and makes future overrides difficult",
+              "explanation": "Overusing `!important` leads to specificity wars; reserve it for utility overrides if needed.",
+              "hint": "Think about maintainability.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "css_l9",
+          "name": "Advanced Flexbox & Grid Patterns",
+          "nameAr": "أنماط Flexbox و Grid المتقدمة",
+          "xpReward": 15,
+          "introduction": "Build fluid, media-query-free responsive grids with repeat(auto-fit, minmax()) and align items cleanly with gap.",
+          "introductionAr": "أنشئ شبكات متجاوبة مرنة بدون media queries عبر repeat(auto-fit, minmax()) واستخدم gap للمسافات.",
+          "exampleCode": ".cards {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));\n  gap: 1.5rem;\n}",
+          "keyTakeaway": "Use Grid for 2D page/card layouts and Flexbox for 1D component alignment; use `gap` instead of brittle margins.",
+          "keyTakeawayAr": "استخدم Grid للتخطيط ثنائي الأبعاد و Flexbox للأحادي، واستخدم `gap` للمسافات.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "css_l9_q1",
+              "type": "multipleChoice",
+              "questionText": "What does `grid-template-columns: repeat(auto-fit, minmax(240px, 1fr))` do?",
+              "code": null,
+              "options": [
+                "Automatically fits as many 240px+ columns as possible and stretches them to fill the row",
+                "Creates exactly 240 columns",
+                "Fixes every column to 240px with empty space",
+                "Hides overflowing items"
+              ],
+              "correctAnswer": "Automatically fits as many 240px+ columns as possible and stretches them to fill the row",
+              "explanation": "This classic CSS Grid pattern creates responsive card grids without media queries.",
+              "hint": "Trace minmax(240px, 1fr).",
+              "difficulty": 2
+            },
+            {
+              "id": "css_l9_q2",
+              "type": "fillInBlank",
+              "questionText": "Allow flex items to wrap onto multiple lines when space runs out:",
+              "code": ".row {\n  display: flex;\n  flex-____: wrap;\n}",
+              "options": [],
+              "correctAnswer": "wrap",
+              "explanation": "`flex-wrap: wrap` prevents flex items from overflowing or squishing onto a single line.",
+              "hint": "4-letter property suffix.",
+              "difficulty": 2
+            },
+            {
+              "id": "css_l9_q3",
+              "type": "outputPrediction",
+              "questionText": "In a `display: flex; flex-direction: column;` container, which property centers items horizontally?",
+              "code": null,
+              "options": [
+                "align-items: center",
+                "justify-content: center",
+                "text-align: center",
+                "float: center"
+              ],
+              "correctAnswer": "align-items: center",
+              "explanation": "When flex-direction is column, the cross axis is horizontal, controlled by `align-items`.",
+              "hint": "Remember main axis vs cross axis.",
+              "difficulty": 2
+            },
+            {
+              "id": "css_l9_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: The `gap` property works in both CSS Grid and Flexbox containers.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "Modern browsers support `gap` (row-gap / column-gap) in both Grid and Flexbox.",
+              "hint": "No more negative-margin hacks.",
+              "difficulty": 2
+            },
+            {
+              "id": "css_l9_q5",
+              "type": "multipleChoice",
+              "questionText": "What does `flex: 1` shorthand expand to?",
+              "code": null,
+              "options": [
+                "flex-grow: 1; flex-shrink: 1; flex-basis: 0%",
+                "flex-grow: 0; flex-shrink: 1; flex-basis: auto",
+                "width: 100%",
+                "order: 1"
+              ],
+              "correctAnswer": "flex-grow: 1; flex-shrink: 1; flex-basis: 0%",
+              "explanation": "`flex: 1` lets items share remaining space equally regardless of their content width.",
+              "hint": "Check flex-grow, flex-shrink, flex-basis.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "css_l10",
+          "name": "Positioning, Sticky & Stacking Contexts",
+          "nameAr": "التموضع و Sticky وسياقات التكديس",
+          "xpReward": 15,
+          "introduction": "Control layered UIs with relative, absolute, fixed, and sticky positioning, and understand how stacking contexts govern z-index.",
+          "introductionAr": "تحكم في الطبقات باستخدام relative و absolute و fixed و sticky، وافهم كيف تحكم سياقات التكديس خاصية z-index.",
+          "exampleCode": ".navbar {\n  position: sticky;\n  top: 0;\n  z-index: 10;\n}",
+          "keyTakeaway": "An `absolute` element positions relative to its nearest positioned ancestor; `z-index` only compares elements in the same stacking context.",
+          "keyTakeawayAr": "يتموضع العنصر `absolute` نسبة لأقرب أب متموضع، وتعمل `z-index` ضمن نفس سياق التكديس.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "css_l10_q1",
+              "type": "multipleChoice",
+              "questionText": "Relative to what is a `position: absolute` element positioned?",
+              "code": null,
+              "options": [
+                "Its nearest ancestor with position other than static (or the initial containing block)",
+                "Always the viewport",
+                "Its immediate next sibling",
+                "The <body> element only"
+              ],
+              "correctAnswer": "Its nearest ancestor with position other than static (or the initial containing block)",
+              "explanation": "Setting `position: relative` on a parent creates the positioning context for absolute children.",
+              "hint": "Think about positioned ancestors.",
+              "difficulty": 2
+            },
+            {
+              "id": "css_l10_q2",
+              "type": "fillInBlank",
+              "questionText": "Make a header scroll normally until it reaches the top of the viewport, then stick there:",
+              "code": ".header {\n  position: ____;\n  top: 0;\n}",
+              "options": [],
+              "correctAnswer": "sticky",
+              "explanation": "`position: sticky` toggles between relative and fixed behavior based on scroll threshold.",
+              "hint": "6-letter position value.",
+              "difficulty": 2
+            },
+            {
+              "id": "css_l10_q3",
+              "type": "trueFalse",
+              "questionText": "True or False: `z-index` has no effect on an element with `position: static` (outside flex/grid items).",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "`z-index` applies to positioned elements (relative/absolute/fixed/sticky) and flex/grid children.",
+              "hint": "Check default position: static.",
+              "difficulty": 2
+            },
+            {
+              "id": "css_l10_q4",
+              "type": "multipleChoice",
+              "questionText": "Which property can accidentally break `position: sticky` on a descendant?",
+              "code": null,
+              "options": [
+                "overflow: hidden on an ancestor",
+                "color: black on an ancestor",
+                "font-size: 16px on an ancestor",
+                "padding: 8px on an ancestor"
+              ],
+              "correctAnswer": "overflow: hidden on an ancestor",
+              "explanation": "An ancestor with `overflow: hidden` or `auto` traps or disables sticky scrolling relative to the viewport.",
+              "hint": "Think about scroll containers.",
+              "difficulty": 3
+            },
+            {
+              "id": "css_l10_q5",
+              "type": "multipleChoice",
+              "questionText": "Which CSS property creates a new stacking context even without z-index?",
+              "code": null,
+              "options": [
+                "opacity: 0.99 (or transform: translateZ(0))",
+                "color: red",
+                "margin: 10px",
+                "font-weight: bold"
+              ],
+              "correctAnswer": "opacity: 0.99 (or transform: translateZ(0))",
+              "explanation": "Properties like opacity < 1, transform, filter, and isolation: isolate create new stacking contexts.",
+              "hint": "Think about composited properties.",
+              "difficulty": 3
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "css_cp4",
+        "name": "Intermediate CSS Checkpoint",
+        "nameAr": "نقطة تحقق CSS المتوسطة",
+        "xpReward": 30,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "css_cp4_q1",
+            "type": "multipleChoice",
+            "questionText": "Which selector has higher specificity: `#hero` or `.card.featured.large`?",
+            "code": null,
+            "options": [
+              "#hero",
+              ".card.featured.large",
+              "They are equal",
+              "Neither applies"
+            ],
+            "correctAnswer": "#hero",
+            "explanation": "An ID selector (1,0,0) always beats any number of class selectors (0,3,0).",
+            "hint": "ID > Class.",
+            "difficulty": 2
+          },
+          {
+            "id": "css_cp4_q2",
+            "type": "trueFalse",
+            "questionText": "True or False: `gap` can be used in Flexbox containers as well as CSS Grid.",
+            "code": null,
+            "options": [
+              "True",
+              "False"
+            ],
+            "correctAnswer": "True",
+            "explanation": "Modern CSS supports `gap` in both Flexbox and Grid.",
+            "hint": "Cleaner than margin hacks.",
+            "difficulty": 2
+          },
+          {
+            "id": "css_cp4_q3",
+            "type": "multipleChoice",
+            "questionText": "Which `position` value keeps an element in flow until a scroll offset is reached, then pins it?",
+            "code": null,
+            "options": [
+              "sticky",
+              "fixed",
+              "absolute",
+              "static"
+            ],
+            "correctAnswer": "sticky",
+            "explanation": "`position: sticky` combines relative flow with fixed pinning.",
+            "hint": "Used for sticky headers.",
+            "difficulty": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "css_unit5",
+      "name": "Advanced — Deep Techniques",
+      "nameAr": "المستوى المتقدم — تقنيات عميقة",
+      "description": "Use CSS Custom Properties for theming, smooth GPU animations, and modern container queries.",
+      "descriptionAr": "استخدم متغيرات CSS للسمات والتحريك السلس واستعلامات الحاويات الحديثة.",
+      "requiredCrowns": 10,
+      "lessons": [
+        {
+          "id": "css_l11",
+          "name": "CSS Custom Properties (Variables) & Theming",
+          "nameAr": "متغيرات CSS والسمات (Theming)",
+          "xpReward": 20,
+          "introduction": "CSS variables (--brand) cascade and update live at runtime, making dark mode and design tokens effortless.",
+          "introductionAr": "تتوارث متغيرات CSS وتُحدَّث لحظياً في وقت التشغيل، مما يجعل الوضع الداكن ونظام التصميم في غاية السهولة.",
+          "exampleCode": ":root {\n  --bg: #ffffff;\n  --text: #0f172a;\n}\n[data-theme=\"dark\"] {\n  --bg: #0f172a;\n  --text: #f8fafc;\n}\nbody { background: var(--bg); color: var(--text); }",
+          "keyTakeaway": "Define semantic design tokens on :root and override them in theme selectors or media queries.",
+          "keyTakeawayAr": "عرّف متغيرات التصميم في :root وأعد تعيينها للسمات المختلفة مثل الوضع الداكن.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "css_l11_q1",
+              "type": "multipleChoice",
+              "questionText": "How do you read a CSS custom property named `--accent` with a fallback of `blue`?",
+              "code": null,
+              "options": [
+                "var(--accent, blue)",
+                "get(--accent, blue)",
+                "$accent || blue",
+                "env(--accent, blue)"
+              ],
+              "correctAnswer": "var(--accent, blue)",
+              "explanation": "The `var()` function accepts a custom property name and an optional fallback value.",
+              "hint": "Uses the var() function.",
+              "difficulty": 2
+            },
+            {
+              "id": "css_l11_q2",
+              "type": "fillInBlank",
+              "questionText": "Declare global CSS variables on the document root pseudo-class:",
+              "code": "____ {\n  --primary: #2563eb;\n}",
+              "options": [],
+              "correctAnswer": ":root",
+              "explanation": "`:root` matches the `<html>` element with higher specificity than `html`.",
+              "hint": "Starts with a colon, 4 letters.",
+              "difficulty": 2
+            },
+            {
+              "id": "css_l11_q3",
+              "type": "trueFalse",
+              "questionText": "True or False: CSS custom properties are inherited by descendant elements and can be updated dynamically via JavaScript.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "Unlike Sass variables, CSS variables live in the browser DOM and cascade at runtime.",
+              "hint": "Think about runtime dark-mode toggling.",
+              "difficulty": 2
+            },
+            {
+              "id": "css_l11_q4",
+              "type": "multipleChoice",
+              "questionText": "Which media query detects when the user prefers a dark OS color scheme?",
+              "code": null,
+              "options": [
+                "@media (prefers-color-scheme: dark)",
+                "@media (color-mode: night)",
+                "@media (theme: dark)",
+                "@media (dark-mode: true)"
+              ],
+              "correctAnswer": "@media (prefers-color-scheme: dark)",
+              "explanation": "`prefers-color-scheme` lets your site automatically respect the user's OS light/dark preference.",
+              "hint": "Starts with prefers-color-scheme.",
+              "difficulty": 2
+            },
+            {
+              "id": "css_l11_q5",
+              "type": "outputPrediction",
+              "questionText": "What background color does `.box` get?",
+              "code": ":root { --c: teal; }\n.card { --c: coral; }\n.box { background: var(--c); }\n/* <div class=\"card\"><div class=\"box\"></div></div> */",
+              "options": [
+                "coral",
+                "teal",
+                "transparent",
+                "invalid"
+              ],
+              "correctAnswer": "coral",
+              "explanation": "Custom properties inherit from the nearest ancestor, so `.card`'s `--c: coral` wins.",
+              "hint": "Trace inheritance from `.card` to `.box`.",
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "id": "css_l12",
+          "name": "Transitions, Keyframe Animations & Reduced Motion",
+          "nameAr": "الانتقالات والتحريك واحترام تقليل الحركة",
+          "xpReward": 20,
+          "introduction": "Craft 60fps micro-interactions by animating transform and opacity, and always respect prefers-reduced-motion.",
+          "introductionAr": "اصنع تفاعلات سلسة بتحريك transform و opacity، واحترم دائماً تفضيل prefers-reduced-motion.",
+          "exampleCode": ".btn {\n  transition: transform 150ms ease, opacity 150ms ease;\n}\n.btn:hover { transform: translateY(-2px); }\n@media (prefers-reduced-motion: reduce) {\n  .btn { transition: none; }\n}",
+          "keyTakeaway": "Animate `transform` and `opacity` for GPU-composited smoothness, and disable motion for users who request reduced motion.",
+          "keyTakeawayAr": "حرّك `transform` و `opacity` لسلاسة الأداء، وعطّل الحركة عند تفعيل prefers-reduced-motion.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "css_l12_q1",
+              "type": "multipleChoice",
+              "questionText": "Which two CSS properties are cheapest to animate because they avoid layout and paint?",
+              "code": null,
+              "options": [
+                "transform and opacity",
+                "width and height",
+                "top and left",
+                "margin and padding"
+              ],
+              "correctAnswer": "transform and opacity",
+              "explanation": "Animating transform and opacity runs on the compositor thread at 60fps.",
+              "hint": "Avoid properties that trigger layout reflow.",
+              "difficulty": 2
+            },
+            {
+              "id": "css_l12_q2",
+              "type": "fillInBlank",
+              "questionText": "Define a multi-step CSS animation named `fadeIn`:",
+              "code": "@____ fadeIn {\n  from { opacity: 0; }\n  to { opacity: 1; }\n}",
+              "options": [],
+              "correctAnswer": "keyframes",
+              "explanation": "`@keyframes` defines the intermediate steps of a CSS animation.",
+              "hint": "9-letter at-rule name.",
+              "difficulty": 2
+            },
+            {
+              "id": "css_l12_q3",
+              "type": "trueFalse",
+              "questionText": "True or False: `@media (prefers-reduced-motion: reduce)` lets you tone down or disable animations for motion-sensitive users.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "Respecting `prefers-reduced-motion` is an essential accessibility practice.",
+              "hint": "Think about vestibular accessibility.",
+              "difficulty": 2
+            },
+            {
+              "id": "css_l12_q4",
+              "type": "multipleChoice",
+              "questionText": "What does `animation-fill-mode: forwards` do?",
+              "code": null,
+              "options": [
+                "Keeps the styles from the final keyframe after the animation ends",
+                "Reverses the animation",
+                "Loops the animation forever",
+                "Delays the start"
+              ],
+              "correctAnswer": "Keeps the styles from the final keyframe after the animation ends",
+              "explanation": "Without `forwards`, the element snaps back to its pre-animation styles.",
+              "hint": "Retains the end state.",
+              "difficulty": 3
+            },
+            {
+              "id": "css_l12_q5",
+              "type": "multipleChoice",
+              "questionText": "Why is `transition: all 0.3s` generally discouraged?",
+              "code": null,
+              "options": [
+                "It can unintentionally animate expensive layout properties and cause jank",
+                "It is a syntax error",
+                "It only works on colors",
+                "It disables hover states"
+              ],
+              "correctAnswer": "It can unintentionally animate expensive layout properties and cause jank",
+              "explanation": "Explicitly list the properties you intend to transition (e.g., `transform`, `opacity`).",
+              "hint": "Be explicit about transitioned properties.",
+              "difficulty": 3
+            }
+          ]
+        },
+        {
+          "id": "css_l13",
+          "name": "Modern CSS: Container Queries, :has() & clamp()",
+          "nameAr": "CSS الحديثة: استعلامات الحاويات و :has() و clamp()",
+          "xpReward": 20,
+          "introduction": "Adapt components to their parent's size with @container, style parents based on children with :has(), and scale typography fluidly with clamp().",
+          "introductionAr": "كيّف المكونات مع حجم حاويتها عبر @container، ونسّق الأب بناءً على أبنائه بـ :has()، واستخدم clamp() للنصوص المرنة.",
+          "exampleCode": ".card-wrap { container-type: inline-size; }\n@container (min-width: 400px) {\n  .card { display: flex; }\n}\nh1 { font-size: clamp(1.5rem, 3vw, 2.5rem); }",
+          "keyTakeaway": "Use `@container` for truly reusable components and `clamp(min, preferred, max)` for fluid responsive sizing.",
+          "keyTakeawayAr": "استخدم `@container` للمكونات القابلة لإعادة الاستخدام و `clamp()` للأحجام المرنة.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "css_l13_q1",
+              "type": "multipleChoice",
+              "questionText": "How do `@container` queries differ from `@media` queries?",
+              "code": null,
+              "options": [
+                "Container queries respond to a parent container's size rather than the whole viewport",
+                "Container queries only work on images",
+                "Media queries are deprecated",
+                "Container queries require JavaScript"
+              ],
+              "correctAnswer": "Container queries respond to a parent container's size rather than the whole viewport",
+              "explanation": "This lets the same card component adapt whether it sits in a narrow sidebar or a wide main column.",
+              "hint": "Parent size vs viewport size.",
+              "difficulty": 3
+            },
+            {
+              "id": "css_l13_q2",
+              "type": "fillInBlank",
+              "questionText": "Style a `.card` only if it contains an `<img>` child:",
+              "code": ".card:____(img) { padding-top: 0; }",
+              "options": [],
+              "correctAnswer": "has",
+              "explanation": "The `:has()` relational pseudo-class acts as a parent selector in modern CSS.",
+              "hint": "3-letter relational pseudo-class.",
+              "difficulty": 3
+            },
+            {
+              "id": "css_l13_q3",
+              "type": "outputPrediction",
+              "questionText": "What does `font-size: clamp(1rem, 4vw, 2rem)` guarantee?",
+              "code": null,
+              "options": [
+                "The font size stays between 1rem and 2rem, scaling smoothly with 4vw in between",
+                "The font size is always 4vw",
+                "The font size alternates between 1rem and 2rem",
+                "A syntax error"
+              ],
+              "correctAnswer": "The font size stays between 1rem and 2rem, scaling smoothly with 4vw in between",
+              "explanation": "`clamp(min, val, max)` clamps a fluid value between lower and upper bounds.",
+              "hint": "min, preferred, max.",
+              "difficulty": 2
+            },
+            {
+              "id": "css_l13_q4",
+              "type": "trueFalse",
+              "questionText": "True or False: To query a parent with `@container`, you must declare `container-type` (e.g. `inline-size`) on that ancestor.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "Setting `container-type: inline-size` establishes the element as a query container.",
+              "hint": "Check the first line of the example.",
+              "difficulty": 3
+            },
+            {
+              "id": "css_l13_q5",
+              "type": "multipleChoice",
+              "questionText": "Which CSS feature lets you group stylesheets into explicit cascade priority tiers (e.g., reset, base, components, utilities)?",
+              "code": null,
+              "options": [
+                "@layer",
+                "@import",
+                "@scope",
+                "@supports"
+              ],
+              "correctAnswer": "@layer",
+              "explanation": "Cascade Layers (`@layer`) control precedence cleanly without escalating specificity.",
+              "hint": "Named cascade layers.",
+              "difficulty": 3
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "css_cp5",
+        "name": "Advanced CSS Checkpoint",
+        "nameAr": "نقطة تحقق CSS المتقدمة",
+        "xpReward": 40,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "css_cp5_q1",
+            "type": "multipleChoice",
+            "questionText": "Which properties animate smoothly on the GPU without triggering layout?",
+            "code": null,
+            "options": [
+              "transform and opacity",
+              "width and margin",
+              "top and height",
+              "border and padding"
+            ],
+            "correctAnswer": "transform and opacity",
+            "explanation": "Compositor-only properties avoid costly reflows and repaints.",
+            "hint": "60fps animation rule.",
+            "difficulty": 3
+          },
+          {
+            "id": "css_cp5_q2",
+            "type": "trueFalse",
+            "questionText": "True or False: CSS custom properties (`--var`) can be changed at runtime for instant theme switching.",
+            "code": null,
+            "options": [
+              "True",
+              "False"
+            ],
+            "correctAnswer": "True",
+            "explanation": "Updating a custom property on `:root` or a container immediately recalculates dependent styles.",
+            "hint": "Runtime cascade.",
+            "difficulty": 3
+          },
+          {
+            "id": "css_cp5_q3",
+            "type": "multipleChoice",
+            "questionText": "Which pseudo-class lets you style a parent element based on its children?",
+            "code": null,
+            "options": [
+              ":has()",
+              ":where()",
+              ":is()",
+              ":not()"
+            ],
+            "correctAnswer": ":has()",
+            "explanation": "`:has()` matches an element if any of the relative selectors passed to it match.",
+            "hint": "Often called the parent selector.",
+            "difficulty": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "css_unit6",
+      "name": "Hero — Production Architecture & Performance",
+      "nameAr": "المستوى الاحترافي — العمارة والأداء الإنتاجي",
+      "description": "Architect scalable design systems, support RTL/i18n with logical properties, and optimize rendering performance.",
+      "descriptionAr": "صمّم أنظمة تصميم قابلة للتوسع وادعم اللغات العربية (RTL) بالخصائص المنطقية وحسّن أداء العرض.",
+      "requiredCrowns": 13,
+      "lessons": [
+        {
+          "id": "css_l14",
+          "name": "Logical Properties & RTL Internationalization",
+          "nameAr": "الخصائص المنطقية ودعم RTL واللغات",
+          "xpReward": 25,
+          "introduction": "Write layouts that automatically flip for Arabic and Hebrew (RTL) by using logical properties like margin-inline-start instead of margin-left.",
+          "introductionAr": "اكتب تخطيطات تنعكس تلقائياً للغة العربية (RTL) باستخدام الخصائص المنطقية مثل margin-inline-start بدلاً من margin-left.",
+          "exampleCode": ".alert {\n  border-inline-start: 4px solid #0ea5e9;\n  padding-inline: 1rem;\n  margin-block-end: 1rem;\n}",
+          "keyTakeaway": "Replace physical left/right/top/bottom with inline/block logical properties for effortless multilingual support.",
+          "keyTakeawayAr": "استبدل left/right/top/bottom بالخصائص المنطقية inline و block لدعم تعدد اللغات تلقائياً.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "css_l14_q1",
+              "type": "multipleChoice",
+              "questionText": "In an Arabic (`dir=\"rtl\"`) document, which side does `margin-inline-start: 1rem` apply to?",
+              "code": null,
+              "options": [
+                "The right side",
+                "The left side",
+                "The top side",
+                "The bottom side"
+              ],
+              "correctAnswer": "The right side",
+              "explanation": "In RTL, the inline start is on the right; in LTR, it is on the left.",
+              "hint": "Where does Arabic text start?",
+              "difficulty": 3
+            },
+            {
+              "id": "css_l14_q2",
+              "type": "fillInBlank",
+              "questionText": "Set both left and right padding in one logical shorthand:",
+              "code": ".btn { padding-____: 1.25rem; }",
+              "options": [],
+              "correctAnswer": "inline",
+              "explanation": "`padding-inline` sets padding on both inline-start and inline-end edges.",
+              "hint": "6-letter logical axis name.",
+              "difficulty": 3
+            },
+            {
+              "id": "css_l14_q3",
+              "type": "trueFalse",
+              "questionText": "True or False: `margin-block` controls top and bottom margins in horizontal writing modes.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "The block axis runs vertically (top/bottom) in standard horizontal text.",
+              "hint": "Compare inline axis vs block axis.",
+              "difficulty": 3
+            },
+            {
+              "id": "css_l14_q4",
+              "type": "multipleChoice",
+              "questionText": "Which logical property replaces `width` for writing-mode-aware sizing?",
+              "code": null,
+              "options": [
+                "inline-size",
+                "block-size",
+                "max-span",
+                "flow-width"
+              ],
+              "correctAnswer": "inline-size",
+              "explanation": "`inline-size` corresponds to `width` in horizontal writing modes.",
+              "hint": "Inline axis size.",
+              "difficulty": 3
+            },
+            {
+              "id": "css_l14_q5",
+              "type": "multipleChoice",
+              "questionText": "Why are logical properties preferred over maintaining separate `rtl.css` override files?",
+              "code": null,
+              "options": [
+                "One stylesheet works automatically for both LTR and RTL without duplicate overrides",
+                "Logical properties make fonts larger",
+                "Browsers block rtl.css",
+                "Physical properties are removed from CSS"
+              ],
+              "correctAnswer": "One stylesheet works automatically for both LTR and RTL without duplicate overrides",
+              "explanation": "Single-source styling eliminates RTL drift and maintenance overhead.",
+              "hint": "Think about maintainability.",
+              "difficulty": 3
+            }
+          ]
+        },
+        {
+          "id": "css_l15",
+          "name": "Scalable Architecture: Design Tokens & Cascade Layers",
+          "nameAr": "العمارة القابلة للتوسع: رموز التصميم وطبقات التسلسل",
+          "xpReward": 25,
+          "introduction": "Organize large codebases using @layer, semantic design tokens, and predictable naming (BEM/utility/scoped) to prevent style leaks.",
+          "introductionAr": "نظّم المشاريع الكبيرة باستخدام @layer ورموز التصميم والتسمية المنضبطة لمنع تعارض الأنماط.",
+          "exampleCode": "@layer reset, tokens, components, utilities;\n@layer components {\n  .btn { padding: var(--space-2) var(--space-4); }\n}",
+          "keyTakeaway": "Declare your `@layer` order upfront so utilities cleanly override components without `!important`.",
+          "keyTakeawayAr": "حدّد ترتيب `@layer` في البداية حتى تتفوق الأدوات على المكونات بسلاسة دون `!important`.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "css_l15_q1",
+              "type": "multipleChoice",
+              "questionText": "Given `@layer base, components, utilities;`, which layer wins if two rules have equal importance?",
+              "code": null,
+              "options": [
+                "utilities (declared last)",
+                "base (declared first)",
+                "Whichever has more IDs",
+                "It is random"
+              ],
+              "correctAnswer": "utilities (declared last)",
+              "explanation": "Later-declared layers take precedence over earlier layers, even if an earlier layer has higher selector specificity.",
+              "hint": "Last layer wins.",
+              "difficulty": 3
+            },
+            {
+              "id": "css_l15_q2",
+              "type": "fillInBlank",
+              "questionText": "Declare the layer order at the top of your main CSS file:",
+              "code": "@____ reset, base, components, utilities;",
+              "options": [],
+              "correctAnswer": "layer",
+              "explanation": "`@layer` establishes explicit cascade precedence.",
+              "hint": "5-letter at-rule.",
+              "difficulty": 3
+            },
+            {
+              "id": "css_l15_q3",
+              "type": "trueFalse",
+              "questionText": "True or False: Unlayered styles have higher priority than styles inside any `@layer` (for normal non-!important rules).",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "Unlayered CSS sits above all declared layers, which helps incremental adoption.",
+              "hint": "Recall the CSS Cascade Layers spec.",
+              "difficulty": 3
+            },
+            {
+              "id": "css_l15_q4",
+              "type": "multipleChoice",
+              "questionText": "What is the benefit of semantic tokens (e.g. `--color-surface`) over raw palette tokens (`--gray-900`) in components?",
+              "code": null,
+              "options": [
+                "Themes (like dark mode or high-contrast) can remap `--color-surface` without editing every component",
+                "Semantic tokens download faster",
+                "Raw tokens are invalid CSS",
+                "Semantic tokens disable inheritance"
+              ],
+              "correctAnswer": "Themes (like dark mode or high-contrast) can remap `--color-surface` without editing every component",
+              "explanation": "Indirection decouples component intent from specific hex values.",
+              "hint": "Think about theme switching.",
+              "difficulty": 3
+            },
+            {
+              "id": "css_l15_q5",
+              "type": "multipleChoice",
+              "questionText": "In BEM naming (`.card__title--featured`), what does `--featured` represent?",
+              "code": null,
+              "options": [
+                "A Modifier",
+                "A Block",
+                "An Element",
+                "A Media Query"
+              ],
+              "correctAnswer": "A Modifier",
+              "explanation": "BEM stands for Block (`card`), Element (`__title`), Modifier (`--featured`).",
+              "hint": "Double dash = Modifier.",
+              "difficulty": 3
+            }
+          ]
+        },
+        {
+          "id": "css_l16",
+          "name": "Rendering Performance: Containment & content-visibility",
+          "nameAr": "أداء العرض: الاحتواء و content-visibility",
+          "xpReward": 25,
+          "introduction": "Speed up long pages by skipping off-screen rendering work with content-visibility: auto and isolating layout with CSS containment.",
+          "introductionAr": "سرّع الصفحات الطويلة بتخطي رسم العناصر خارج الشاشة عبر content-visibility: auto وعزل التخطيط بـ contain.",
+          "exampleCode": ".article-section {\n  content-visibility: auto;\n  contain-intrinsic-size: 0 500px;\n}",
+          "keyTakeaway": "Use `content-visibility: auto` with `contain-intrinsic-size` on long off-screen sections to dramatically cut initial render time.",
+          "keyTakeawayAr": "استخدم `content-visibility: auto` مع `contain-intrinsic-size` للأقسام الطويلة لتقليل زمن العرض الأولي.",
+          "isCompleted": false,
+          "crownsEarned": 0,
+          "questions": [
+            {
+              "id": "css_l16_q1",
+              "type": "multipleChoice",
+              "questionText": "What does `content-visibility: auto` allow the browser to do?",
+              "code": null,
+              "options": [
+                "Skip layout and paint for off-screen elements until they approach the viewport",
+                "Compress JPEG images",
+                "Remove HTML from the DOM",
+                "Disable JavaScript"
+              ],
+              "correctAnswer": "Skip layout and paint for off-screen elements until they approach the viewport",
+              "explanation": "Skipping off-screen rendering work drastically speeds up initial load on content-heavy pages.",
+              "hint": "Think about off-screen sections.",
+              "difficulty": 3
+            },
+            {
+              "id": "css_l16_q2",
+              "type": "fillInBlank",
+              "questionText": "Provide an estimated placeholder size when using `content-visibility: auto` so the scrollbar stays stable:",
+              "code": "contain-____-size: 0 500px;",
+              "options": [],
+              "correctAnswer": "intrinsic",
+              "explanation": "`contain-intrinsic-size` gives the browser an estimated size for skipped elements.",
+              "hint": "9-letter word meaning built-in/inherent.",
+              "difficulty": 3
+            },
+            {
+              "id": "css_l16_q3",
+              "type": "trueFalse",
+              "questionText": "True or False: Overusing `will-change: transform` on hundreds of elements can waste GPU memory and hurt performance.",
+              "code": null,
+              "options": [
+                "True",
+                "False"
+              ],
+              "correctAnswer": "True",
+              "explanation": "Each `will-change` layer consumes GPU memory; apply it sparingly only to elements actively animating.",
+              "hint": "Think about GPU layer explosion.",
+              "difficulty": 3
+            },
+            {
+              "id": "css_l16_q4",
+              "type": "multipleChoice",
+              "questionText": "Which font-display value shows fallback text immediately and swaps in the web font once loaded?",
+              "code": null,
+              "options": [
+                "font-display: swap",
+                "font-display: block",
+                "font-display: none",
+                "font-display: hidden"
+              ],
+              "correctAnswer": "font-display: swap",
+              "explanation": "`swap` eliminates Flash of Invisible Text (FOIT) so users can read immediately.",
+              "hint": "4-letter keyword.",
+              "difficulty": 3
+            },
+            {
+              "id": "css_l16_q5",
+              "type": "multipleChoice",
+              "questionText": "What does `contain: layout style` tell the browser about an element?",
+              "code": null,
+              "options": [
+                "Changes inside the element won't affect layout or counters outside it",
+                "The element cannot be scrolled",
+                "The element is invisible",
+                "The element ignores CSS variables"
+              ],
+              "correctAnswer": "Changes inside the element won't affect layout or counters outside it",
+              "explanation": "CSS containment lets the browser limit recalculations to an isolated subtree.",
+              "hint": "Isolates rendering work.",
+              "difficulty": 3
+            }
+          ]
+        }
+      ],
+      "checkpoint": {
+        "id": "css_cp6",
+        "name": "CSS Hero Checkpoint",
+        "nameAr": "نقطة تحقق CSS الاحترافية",
+        "xpReward": 50,
+        "isCompleted": false,
+        "questions": [
+          {
+            "id": "css_cp6_q1",
+            "type": "multipleChoice",
+            "questionText": "Which property should replace `padding-left` for automatic LTR and RTL support?",
+            "code": null,
+            "options": [
+              "padding-inline-start",
+              "padding-block-start",
+              "padding-left-rtl",
+              "margin-inline"
+            ],
+            "correctAnswer": "padding-inline-start",
+            "explanation": "`padding-inline-start` maps to left in LTR and right in RTL.",
+            "hint": "Logical inline start.",
+            "difficulty": 3
+          },
+          {
+            "id": "css_cp6_q2",
+            "type": "trueFalse",
+            "questionText": "True or False: `content-visibility: auto` lets the browser skip layout and paint for off-screen sections.",
+            "code": null,
+            "options": [
+              "True",
+              "False"
+            ],
+            "correctAnswer": "True",
+            "explanation": "Pair it with `contain-intrinsic-size` to keep scrollbar height stable.",
+            "hint": "Off-screen rendering optimization.",
+            "difficulty": 3
+          },
+          {
+            "id": "css_cp6_q3",
+            "type": "multipleChoice",
+            "questionText": "In `@layer reset, components, utilities;`, which layer has the highest priority?",
+            "code": null,
+            "options": [
+              "utilities",
+              "reset",
+              "components",
+              "All are equal"
+            ],
+            "correctAnswer": "utilities",
+            "explanation": "Layers declared later have higher cascade priority.",
+            "hint": "Last declared wins.",
+            "difficulty": 3
+          }
+        ]
       }
     }
   ]
