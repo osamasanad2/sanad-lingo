@@ -14156,7 +14156,7 @@
       "lessonId": "rust_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "#[derive(PartialEq, Debug)]\nstruct Point {\n    x: i32,\n    y: i32,\n}\nfn main() {\n    let p = Point { x: 6, y: 11 };\n    println!(\"{}\", p == Point { x: 6, y: 11 });\n}",
+      "code": "#[derive(PartialEq, Debug)]\nstruct Point {\n    x: i32,\n    y: i32,\n}\nfn main() {\n    let p = Point { x: 7, y: 2 };\n    println!(\"{}\", p == Point { x: 7, y: 2 });\n}",
       "options": [
         "false",
         "true",
@@ -14171,18 +14171,18 @@
     {
       "id": "rust_m_l14_003",
       "lessonId": "rust_l14",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "#[derive(PartialEq, Debug)]\nstruct Point {\n    x: i32,\n    y: i32,\n}\nfn main() {\n    let p = Point { x: 7, y: 2 };\n    println!(\"{}\", p == Point { x: 7, y: 2 });\n}",
+      "type": "bugFixing",
+      "questionText": "This fails: T doesn't implement Display. Fix it:",
+      "code": "fn show<T>(x: T) {\n    println!(\"{x}\");\n}\nfn main() {\n    show(\"Omar\");\n}",
       "options": [
-        "compile error",
-        "Point",
-        "true",
-        "false"
+        "Make x a String parameter only",
+        "Add #[derive(Display)]",
+        "Add the bound: fn show<T: std::fmt::Display>(x: T)",
+        "Remove println!"
       ],
-      "correctAnswer": "true",
-      "explanation": "derive(PartialEq) generates field-wise equality.",
-      "hint": "Derived equality.",
+      "correctAnswer": "Add the bound: fn show<T: std::fmt::Display>(x: T)",
+      "explanation": "Generic T has no capabilities until bounded by traits.",
+      "hint": "Bound T by Display.",
       "difficulty": 2
     },
     {
@@ -14190,7 +14190,7 @@
       "lessonId": "rust_l14",
       "type": "bugFixing",
       "questionText": "This fails: T doesn't implement Display. Fix it:",
-      "code": "fn show<T>(x: T) {\n    println!(\"{x}\");\n}\nfn main() {\n    show(\"Omar\");\n}",
+      "code": "fn show<T>(x: T) {\n    println!(\"{x}\");\n}\nfn main() {\n    show(\"Sara\");\n}",
       "options": [
         "Make x a String parameter only",
         "Remove println!",
@@ -14206,34 +14206,34 @@
       "id": "rust_m_l14_005",
       "lessonId": "rust_l14",
       "type": "bugFixing",
-      "questionText": "This fails: T doesn't implement Display. Fix it:",
-      "code": "fn show<T>(x: T) {\n    println!(\"{x}\");\n}\nfn main() {\n    show(\"Sara\");\n}",
+      "questionText": "The generic function cannot print its argument. Fix?",
+      "code": "fn show<T>(value: T) {\n    println!(\"{:?}\", value);\n}",
       "options": [
-        "Add the bound: fn show<T: std::fmt::Display>(x: T)",
-        "Make x a String parameter only",
-        "Remove println!",
-        "Add #[derive(Display)]"
+        "Add the bound: fn show<T: std::fmt::Debug>(value: T)",
+        "Use println! without placeholders",
+        "Cast value to String inside",
+        "Make T a concrete i32"
       ],
-      "correctAnswer": "Add the bound: fn show<T: std::fmt::Display>(x: T)",
-      "explanation": "Generic T has no capabilities until bounded by traits.",
-      "hint": "Bound T by Display.",
+      "correctAnswer": "Add the bound: fn show<T: std::fmt::Debug>(value: T)",
+      "explanation": "Operations inside a generic need trait bounds; Debug enables {:?} formatting.",
+      "hint": "Bound grants the operation.",
       "difficulty": 2
     },
     {
       "id": "rust_m_l14_006",
       "lessonId": "rust_l14",
       "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "fn apply<F: Fn(i32) -> i32>(f: F, x: i32) -> i32 {\n    f(x)\n}\nfn main() {\n    println!(\"{}\", apply(|v| v + 2, 4));\n}",
+      "questionText": "A generic swap works for any pair of types. What is printed?",
+      "code": "fn swap<A, B>(pair: (A, B)) -> (B, A) { (pair.1, pair.0) }\nfn main() {\n    let swapped = swap((1, \"one\"));\n    println!(\"{} {}\", swapped.0, swapped.1);\n}",
       "options": [
-        "6",
-        "16",
-        "7",
-        "5"
+        "one 1",
+        "one one",
+        "1 one",
+        "compile error"
       ],
-      "correctAnswer": "6",
-      "explanation": "Fn closures can be called repeatedly without mutating captures.",
-      "hint": "Apply the closure.",
+      "correctAnswer": "one 1",
+      "explanation": "Two type parameters let the tuple elements trade places with their types tracked statically.",
+      "hint": "Type params track positions.",
       "difficulty": 2
     },
     {
@@ -14241,14 +14241,14 @@
       "lessonId": "rust_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "fn apply<F: Fn(i32) -> i32>(f: F, x: i32) -> i32 {\n    f(x)\n}\nfn main() {\n    println!(\"{}\", apply(|v| v + 5, 10));\n}",
+      "code": "fn apply<F: Fn(i32) -> i32>(f: F, x: i32) -> i32 {\n    f(x)\n}\nfn main() {\n    println!(\"{}\", apply(|v| v + 2, 4));\n}",
       "options": [
+        "7",
+        "6",
         "16",
-        "15",
-        "25",
-        "14"
+        "5"
       ],
-      "correctAnswer": "15",
+      "correctAnswer": "6",
       "explanation": "Fn closures can be called repeatedly without mutating captures.",
       "hint": "Apply the closure.",
       "difficulty": 2
@@ -14273,14 +14273,31 @@
     {
       "id": "rust_m_l14_009",
       "lessonId": "rust_l14",
+      "type": "outputPrediction",
+      "questionText": "fold accumulates with an explicit starting value. What is printed?",
+      "code": "fn main() {\n    let product = [2, 3, 4].iter().fold(1, |acc, n| acc * n);\n    println!(\"{}\", product);\n}",
+      "options": [
+        "12",
+        "compile error",
+        "24",
+        "9"
+      ],
+      "correctAnswer": "24",
+      "explanation": "fold threads the accumulator: 1*2*3*4 = 24.",
+      "hint": "fold threads the accumulator.",
+      "difficulty": 2
+    },
+    {
+      "id": "rust_m_l14_010",
+      "lessonId": "rust_l14",
       "type": "multipleChoice",
       "questionText": "Runtime polymorphism over shapes?",
       "code": null,
       "options": [
-        "Enum always",
+        "Generics only",
         "Function pointers only",
-        "Box<dyn Shape>",
-        "Generics only"
+        "Enum always",
+        "Box<dyn Shape>"
       ],
       "correctAnswer": "Box<dyn Shape>",
       "explanation": "Trait objects dispatch dynamically.",
@@ -14288,7 +14305,24 @@
       "difficulty": 2
     },
     {
-      "id": "rust_m_l14_010",
+      "id": "rust_m_l14_011",
+      "lessonId": "rust_l14",
+      "type": "outputPrediction",
+      "questionText": "Rc tracks how many owners exist. What is printed?",
+      "code": "use std::rc::Rc;\nfn main() {\n    let a = Rc::new(String::from(\"shared\"));\n    let b = Rc::clone(&a);\n    println!(\"{} {}\", Rc::strong_count(&a), b);\n}",
+      "options": [
+        "2",
+        "1 shared",
+        "2 shared",
+        "compile error"
+      ],
+      "correctAnswer": "2 shared",
+      "explanation": "Rc::clone bumps the reference count without copying the String; both owners see the same data.",
+      "hint": "Clone the Rc, not the data.",
+      "difficulty": 2
+    },
+    {
+      "id": "rust_m_l14_012",
       "lessonId": "rust_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
@@ -14296,8 +14330,8 @@
       "options": [
         "hi",
         "bot",
-        "compile error",
-        "hi bot"
+        "hi bot",
+        "compile error"
       ],
       "correctAnswer": "hi bot",
       "explanation": "Supertraits require the parent trait; default methods can use it.",
@@ -14305,15 +14339,49 @@
       "difficulty": 2
     },
     {
-      "id": "rust_m_l14_011",
+      "id": "rust_m_l14_013",
+      "lessonId": "rust_l14",
+      "type": "multipleChoice",
+      "questionText": "An associated type is preferred over a generic parameter when…",
+      "code": null,
+      "options": [
+        "Callers must pick different types per call",
+        "Each implementing type has exactly one natural choice (like Iterator::Item)",
+        "You want runtime dispatch",
+        "The trait has no methods"
+      ],
+      "correctAnswer": "Each implementing type has exactly one natural choice (like Iterator::Item)",
+      "explanation": "Associated types are determined by the impl; generic parameters are chosen by the caller.",
+      "hint": "One natural choice: associated.",
+      "difficulty": 2
+    },
+    {
+      "id": "rust_m_l14_014",
+      "lessonId": "rust_l14",
+      "type": "outputPrediction",
+      "questionText": "A default trait method is overridden by one type. What is printed?",
+      "code": "trait Greet {\n    fn hello(&self) -> &'static str { \"hello\" }\n}\nstruct Formal;\nimpl Greet for Formal {\n    fn hello(&self) -> &'static str { \"good day\" }\n}\nfn main() { println!(\"{}\", Formal.hello()); }",
+      "options": [
+        "good day",
+        "hello",
+        "Formal",
+        "compile error"
+      ],
+      "correctAnswer": "good day",
+      "explanation": "Overriding replaces the default body for Formal; types that do not override keep \"hello\".",
+      "hint": "Override beats default.",
+      "difficulty": 2
+    },
+    {
+      "id": "rust_m_l14_015",
       "lessonId": "rust_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "trait Greet {\n    fn hello(&self) -> String {\n        String::from(\"hello 7\")\n    }\n}\nstruct Bot;\nimpl Greet for Bot {}\nfn main() {\n    println!(\"{}\", Bot.hello());\n}",
       "options": [
-        "hello",
-        "compile error",
         "hello 7",
+        "compile error",
+        "hello",
         "Bot"
       ],
       "correctAnswer": "hello 7",
@@ -14322,14 +14390,14 @@
       "difficulty": 2
     },
     {
-      "id": "rust_m_l14_012",
+      "id": "rust_m_l14_016",
       "lessonId": "rust_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "trait Shape {\n    fn area(&self) -> i32;\n}\nstruct Square(i32);\nimpl Shape for Square {\n    fn area(&self) -> i32 {\n        self.0 * self.0\n    }\n}\nfn main() {\n    let s: Box<dyn Shape> = Box::new(Square(9));\n    println!(\"{}\", s.area());\n}",
       "options": [
-        "82",
         "91",
+        "82",
         "81",
         "80"
       ],
@@ -14339,79 +14407,11 @@
       "difficulty": 2
     },
     {
-      "id": "rust_m_l14_013",
-      "lessonId": "rust_l14",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "trait Summary {\n    fn summarize(&self) -> String;\n}\nstruct Article {\n    title: String,\n}\nimpl Summary for Article {\n    fn summarize(&self) -> String {\n        format!(\"Article: {}\", self.title)\n    }\n}\nfn main() {\n    let a = Article {\n        title: String::from(\"Sara\"),\n    };\n    println!(\"{}\", a.summarize());\n}",
-      "options": [
-        "Sara",
-        "Article: Sara",
-        "compile error",
-        "Summary"
-      ],
-      "correctAnswer": "Article: Sara",
-      "explanation": "impl Trait for Type provides the required methods.",
-      "hint": "Implement the trait.",
-      "difficulty": 2
-    },
-    {
-      "id": "rust_m_l14_014",
-      "lessonId": "rust_l14",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "#[derive(PartialEq, Debug)]\nstruct Point {\n    x: i32,\n    y: i32,\n}\nfn main() {\n    let p = Point { x: 10, y: 3 };\n    println!(\"{}\", p == Point { x: 10, y: 3 });\n}",
-      "options": [
-        "true",
-        "false",
-        "Point",
-        "compile error"
-      ],
-      "correctAnswer": "true",
-      "explanation": "derive(PartialEq) generates field-wise equality.",
-      "hint": "Derived equality.",
-      "difficulty": 3
-    },
-    {
-      "id": "rust_m_l14_015",
-      "lessonId": "rust_l14",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "#[derive(PartialEq, Debug)]\nstruct Point {\n    x: i32,\n    y: i32,\n}\nfn main() {\n    let p = Point { x: 15, y: 6 };\n    println!(\"{}\", p == Point { x: 15, y: 6 });\n}",
-      "options": [
-        "true",
-        "false",
-        "compile error",
-        "Point"
-      ],
-      "correctAnswer": "true",
-      "explanation": "derive(PartialEq) generates field-wise equality.",
-      "hint": "Derived equality.",
-      "difficulty": 3
-    },
-    {
-      "id": "rust_m_l14_016",
-      "lessonId": "rust_l14",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "#[derive(PartialEq, Debug)]\nstruct Point {\n    x: i32,\n    y: i32,\n}\nfn main() {\n    let p = Point { x: 20, y: 7 };\n    println!(\"{}\", p == Point { x: 20, y: 7 });\n}",
-      "options": [
-        "Point",
-        "false",
-        "true",
-        "compile error"
-      ],
-      "correctAnswer": "true",
-      "explanation": "derive(PartialEq) generates field-wise equality.",
-      "hint": "Derived equality.",
-      "difficulty": 3
-    },
-    {
       "id": "rust_m_l14_017",
       "lessonId": "rust_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "#[derive(PartialEq, Debug)]\nstruct Point {\n    x: i32,\n    y: i32,\n}\nfn main() {\n    let p = Point { x: 3, y: 4 };\n    println!(\"{}\", p == Point { x: 3, y: 4 });\n}",
+      "code": "#[derive(PartialEq, Debug)]\nstruct Point {\n    x: i32,\n    y: i32,\n}\nfn main() {\n    let p = Point { x: 10, y: 3 };\n    println!(\"{}\", p == Point { x: 10, y: 3 });\n}",
       "options": [
         "true",
         "compile error",
@@ -14428,7 +14428,7 @@
       "lessonId": "rust_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "#[derive(PartialEq, Debug)]\nstruct Point {\n    x: i32,\n    y: i32,\n}\nfn main() {\n    let p = Point { x: 5, y: 6 };\n    println!(\"{}\", p == Point { x: 5, y: 6 });\n}",
+      "code": "#[derive(PartialEq, Debug)]\nstruct Point {\n    x: i32,\n    y: i32,\n}\nfn main() {\n    let p = Point { x: 3, y: 4 };\n    println!(\"{}\", p == Point { x: 3, y: 4 });\n}",
       "options": [
         "Point",
         "true",
@@ -14445,7 +14445,7 @@
       "lessonId": "rust_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "#[derive(PartialEq, Debug)]\nstruct Point {\n    x: i32,\n    y: i32,\n}\nfn main() {\n    let p = Point { x: 8, y: 3 };\n    println!(\"{}\", p == Point { x: 8, y: 3 });\n}",
+      "code": "#[derive(PartialEq, Debug)]\nstruct Point {\n    x: i32,\n    y: i32,\n}\nfn main() {\n    let p = Point { x: 5, y: 6 };\n    println!(\"{}\", p == Point { x: 5, y: 6 });\n}",
       "options": [
         "false",
         "true",
@@ -14496,7 +14496,7 @@
       "lessonId": "rust_l14",
       "type": "bugFixing",
       "questionText": "This fails: T doesn't implement Display. Fix it:",
-      "code": "fn show<T>(x: T) {\n    println!(\"{x}\");\n}\nfn main() {\n    show(\"Hana\");\n}",
+      "code": "fn show<T>(x: T) {\n    println!(\"{x}\");\n}\nfn main() {\n    show(\"Lina\");\n}",
       "options": [
         "Add #[derive(Display)]",
         "Remove println!",
@@ -14513,7 +14513,7 @@
       "lessonId": "rust_l14",
       "type": "bugFixing",
       "questionText": "This fails: T doesn't implement Display. Fix it:",
-      "code": "fn show<T>(x: T) {\n    println!(\"{x}\");\n}\nfn main() {\n    show(\"Karim\");\n}",
+      "code": "fn show<T>(x: T) {\n    println!(\"{x}\");\n}\nfn main() {\n    show(\"Mina\");\n}",
       "options": [
         "Add #[derive(Display)]",
         "Make x a String parameter only",
@@ -14530,7 +14530,7 @@
       "lessonId": "rust_l14",
       "type": "bugFixing",
       "questionText": "This fails: T doesn't implement Display. Fix it:",
-      "code": "fn show<T>(x: T) {\n    println!(\"{x}\");\n}\nfn main() {\n    show(\"Lina\");\n}",
+      "code": "fn show<T>(x: T) {\n    println!(\"{x}\");\n}\nfn main() {\n    show(\"Nora\");\n}",
       "options": [
         "Add the bound: fn show<T: std::fmt::Display>(x: T)",
         "Add #[derive(Display)]",
@@ -14546,64 +14546,115 @@
       "id": "rust_m_l14_025",
       "lessonId": "rust_l14",
       "type": "bugFixing",
-      "questionText": "This fails: T doesn't implement Display. Fix it:",
-      "code": "fn show<T>(x: T) {\n    println!(\"{x}\");\n}\nfn main() {\n    show(\"Mina\");\n}",
+      "questionText": "This impl violates the orphan rule. Why, and what is the fix?",
+      "code": "impl std::fmt::Display for Vec<i32> {\n    fn fmt(&self, f: &mut std::fmt::Formatter)\n        -> std::fmt::Result { write!(f, \"list\") }\n}",
       "options": [
-        "Make x a String parameter only",
-        "Add the bound: fn show<T: std::fmt::Display>(x: T)",
-        "Remove println!",
-        "Add #[derive(Display)]"
+        "Make the impl pub",
+        "Both trait and type are foreign; wrap Vec in a local newtype and impl Display for that",
+        "Add #[allow(orphan)] to silence it",
+        "Move it into a submodule"
       ],
-      "correctAnswer": "Add the bound: fn show<T: std::fmt::Display>(x: T)",
-      "explanation": "Generic T has no capabilities until bounded by traits.",
-      "hint": "Bound T by Display.",
+      "correctAnswer": "Both trait and type are foreign; wrap Vec in a local newtype and impl Display for that",
+      "explanation": "Coherence requires the trait or the type to be local; a newtype wrapper is the standard workaround.",
+      "hint": "Newtype for foreign types.",
       "difficulty": 3
     },
     {
       "id": "rust_m_l14_026",
       "lessonId": "rust_l14",
       "type": "bugFixing",
-      "questionText": "This fails: T doesn't implement Display. Fix it:",
-      "code": "fn show<T>(x: T) {\n    println!(\"{x}\");\n}\nfn main() {\n    show(\"Nora\");\n}",
+      "questionText": "This trait cannot be used as dyn Trait. Why?",
+      "code": "trait Factory {\n    fn make<T>(&self) -> T;\n}\nlet f: Box<dyn Factory> = todo!();",
       "options": [
-        "Remove println!",
-        "Make x a String parameter only",
-        "Add #[derive(Display)]",
-        "Add the bound: fn show<T: std::fmt::Display>(x: T)"
+        "Box is the wrong pointer; use Rc",
+        "Traits need #[dyn] attribute",
+        "make must return Self",
+        "Generic methods are not object-safe; remove the type parameter or use generics instead of dyn"
       ],
-      "correctAnswer": "Add the bound: fn show<T: std::fmt::Display>(x: T)",
-      "explanation": "Generic T has no capabilities until bounded by traits.",
-      "hint": "Bound T by Display.",
+      "correctAnswer": "Generic methods are not object-safe; remove the type parameter or use generics instead of dyn",
+      "explanation": "Object safety forbids generic methods because the vtable cannot cover every T.",
+      "hint": "Generic methods break dyn.",
       "difficulty": 3
     },
     {
       "id": "rust_m_l14_027",
       "lessonId": "rust_l14",
       "type": "bugFixing",
-      "questionText": "This fails: T doesn't implement Display. Fix it:",
-      "code": "fn show<T>(x: T) {\n    println!(\"{x}\");\n}\nfn main() {\n    show(\"Yusuf\");\n}",
+      "questionText": "Two impls conflict for the same type. What is wrong?",
+      "code": "impl<T> Summary for T { /* blanket */ }\nimpl Summary for Article { /* specific */ }",
       "options": [
-        "Remove println!",
-        "Add the bound: fn show<T: std::fmt::Display>(x: T)",
-        "Make x a String parameter only",
-        "Add #[derive(Display)]"
+        "Order the impls differently",
+        "The blanket impl already covers Article; Rust forbids overlapping impls, so choose one",
+        "Add a where clause to Article",
+        "Make Summary unsafe"
       ],
-      "correctAnswer": "Add the bound: fn show<T: std::fmt::Display>(x: T)",
-      "explanation": "Generic T has no capabilities until bounded by traits.",
-      "hint": "Bound T by Display.",
+      "correctAnswer": "The blanket impl already covers Article; Rust forbids overlapping impls, so choose one",
+      "explanation": "Coherence guarantees one impl per type/trait pair; specialisation is not stable Rust.",
+      "hint": "One impl per pair.",
       "difficulty": 3
     },
     {
       "id": "rust_m_l14_028",
       "lessonId": "rust_l14",
+      "type": "outputPrediction",
+      "questionText": "A generic duplicate clones its argument. What is printed?",
+      "code": "fn duplicated<T: Clone>(value: &T) -> (T, T) {\n    (value.clone(), value.clone())\n}\nfn main() {\n    let pair = duplicated(&String::from(\"go\"));\n    println!(\"{} {}\", pair.0, pair.1);\n}",
+      "options": [
+        "go go",
+        "compile error",
+        "panic",
+        "go"
+      ],
+      "correctAnswer": "go go",
+      "explanation": "The Clone bound permits making two owned copies from a borrowed value.",
+      "hint": "Clone bound, owned copies.",
+      "difficulty": 3
+    },
+    {
+      "id": "rust_m_l14_029",
+      "lessonId": "rust_l14",
+      "type": "outputPrediction",
+      "questionText": "A generic largest function needs ordering and copying. What is printed?",
+      "code": "fn largest<T: PartialOrd + Copy>(list: &[T]) -> T {\n    let mut max = list[0];\n    for &item in list {\n        if item > max { max = item; }\n    }\n    max\n}\nfn main() {\n    println!(\"{}\", largest(&[3, 9, 4]));\n}",
+      "options": [
+        "compile error",
+        "4",
+        "3",
+        "9"
+      ],
+      "correctAnswer": "9",
+      "explanation": "PartialOrd enables > and Copy lets values move out of the slice; the maximum is 9.",
+      "hint": "Bounds grant operations.",
+      "difficulty": 3
+    },
+    {
+      "id": "rust_m_l14_030",
+      "lessonId": "rust_l14",
+      "type": "outputPrediction",
+      "questionText": "Generic contains needs equality. What is printed?",
+      "code": "fn contains<T: PartialEq>(list: &[T], target: &T) -> bool {\n    list.iter().any(|item| item == target)\n}\nfn main() {\n    println!(\"{}\", contains(&[\"a\", \"b\"], &\"b\"));\n}",
+      "options": [
+        "compile error",
+        "false",
+        "true",
+        "b"
+      ],
+      "correctAnswer": "true",
+      "explanation": "PartialEq is the bound that makes == available inside the generic function.",
+      "hint": "PartialEq enables ==.",
+      "difficulty": 3
+    },
+    {
+      "id": "rust_m_l14_031",
+      "lessonId": "rust_l14",
       "type": "multipleChoice",
       "questionText": "A function works for any type that can be displayed. Signature?",
       "code": null,
       "options": [
+        "fn show(x: Display)",
         "fn show<T: Display>(x: T)",
         "fn show<T>(x: T) with no bounds but uses {}",
-        "fn show(x: any)",
-        "fn show(x: Display)"
+        "fn show(x: any)"
       ],
       "correctAnswer": "fn show<T: Display>(x: T)",
       "explanation": "Trait bounds declare required capabilities.",
@@ -14611,16 +14662,16 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l14_029",
+      "id": "rust_m_l14_032",
       "lessonId": "rust_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "fn apply<F: Fn(i32) -> i32>(f: F, x: i32) -> i32 {\n    f(x)\n}\nfn main() {\n    println!(\"{}\", apply(|v| v + 1, 2));\n}",
       "options": [
         "13",
-        "2",
+        "3",
         "4",
-        "3"
+        "2"
       ],
       "correctAnswer": "3",
       "explanation": "Fn closures can be called repeatedly without mutating captures.",
@@ -14628,71 +14679,20 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l14_030",
+      "id": "rust_m_l14_033",
       "lessonId": "rust_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "fn apply<F: Fn(i32) -> i32>(f: F, x: i32) -> i32 {\n    f(x)\n}\nfn main() {\n    println!(\"{}\", apply(|v| v + 3, 6));\n}",
       "options": [
         "8",
-        "10",
-        "9",
-        "19"
-      ],
-      "correctAnswer": "9",
-      "explanation": "Fn closures can be called repeatedly without mutating captures.",
-      "hint": "Apply the closure.",
-      "difficulty": 3
-    },
-    {
-      "id": "rust_m_l14_031",
-      "lessonId": "rust_l14",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "fn apply<F: Fn(i32) -> i32>(f: F, x: i32) -> i32 {\n    f(x)\n}\nfn main() {\n    println!(\"{}\", apply(|v| v + 4, 8));\n}",
-      "options": [
-        "13",
-        "12",
-        "11",
-        "22"
-      ],
-      "correctAnswer": "12",
-      "explanation": "Fn closures can be called repeatedly without mutating captures.",
-      "hint": "Apply the closure.",
-      "difficulty": 3
-    },
-    {
-      "id": "rust_m_l14_032",
-      "lessonId": "rust_l14",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "fn largest<T: PartialOrd + Copy>(list: &[T]) -> T {\n    let mut largest = list[0];\n    for &item in list {\n        if item > largest {\n            largest = item;\n        }\n    }\n    largest\n}\nfn main() {\n    println!(\"{}\", largest(&[3, 9, 5]));\n}",
-      "options": [
         "19",
         "9",
-        "10",
-        "8"
+        "10"
       ],
       "correctAnswer": "9",
-      "explanation": "Generics with trait bounds work for any comparable Copy type.",
-      "hint": "Bound enables comparison.",
-      "difficulty": 3
-    },
-    {
-      "id": "rust_m_l14_033",
-      "lessonId": "rust_l14",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "fn largest<T: PartialOrd + Copy>(list: &[T]) -> T {\n    let mut largest = list[0];\n    for &item in list {\n        if item > largest {\n            largest = item;\n        }\n    }\n    largest\n}\nfn main() {\n    println!(\"{}\", largest(&[5, 11, 7]));\n}",
-      "options": [
-        "10",
-        "21",
-        "11",
-        "12"
-      ],
-      "correctAnswer": "11",
-      "explanation": "Generics with trait bounds work for any comparable Copy type.",
-      "hint": "Bound enables comparison.",
+      "explanation": "Fn closures can be called repeatedly without mutating captures.",
+      "hint": "Apply the closure.",
       "difficulty": 3
     },
     {
@@ -14700,14 +14700,14 @@
       "lessonId": "rust_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "fn largest<T: PartialOrd + Copy>(list: &[T]) -> T {\n    let mut largest = list[0];\n    for &item in list {\n        if item > largest {\n            largest = item;\n        }\n    }\n    largest\n}\nfn main() {\n    println!(\"{}\", largest(&[6, 12, 8]));\n}",
+      "code": "fn largest<T: PartialOrd + Copy>(list: &[T]) -> T {\n    let mut largest = list[0];\n    for &item in list {\n        if item > largest {\n            largest = item;\n        }\n    }\n    largest\n}\nfn main() {\n    println!(\"{}\", largest(&[3, 9, 5]));\n}",
       "options": [
-        "22",
-        "11",
-        "13",
-        "12"
+        "19",
+        "8",
+        "10",
+        "9"
       ],
-      "correctAnswer": "12",
+      "correctAnswer": "9",
       "explanation": "Generics with trait bounds work for any comparable Copy type.",
       "hint": "Bound enables comparison.",
       "difficulty": 3
@@ -14715,13 +14715,81 @@
     {
       "id": "rust_m_l14_035",
       "lessonId": "rust_l14",
+      "type": "outputPrediction",
+      "questionText": "What does this code print?",
+      "code": "fn largest<T: PartialOrd + Copy>(list: &[T]) -> T {\n    let mut largest = list[0];\n    for &item in list {\n        if item > largest {\n            largest = item;\n        }\n    }\n    largest\n}\nfn main() {\n    println!(\"{}\", largest(&[5, 11, 7]));\n}",
+      "options": [
+        "21",
+        "11",
+        "12",
+        "10"
+      ],
+      "correctAnswer": "11",
+      "explanation": "Generics with trait bounds work for any comparable Copy type.",
+      "hint": "Bound enables comparison.",
+      "difficulty": 3
+    },
+    {
+      "id": "rust_m_l14_036",
+      "lessonId": "rust_l14",
+      "type": "outputPrediction",
+      "questionText": "Iterator adapters chain without intermediate vectors. What is printed?",
+      "code": "fn main() {\n    let total: i32 = (1..=5)\n        .filter(|n| n % 2 == 0)\n        .map(|n| n * 10)\n        .sum();\n    println!(\"{}\", total);\n}",
+      "options": [
+        "60",
+        "150",
+        "6",
+        "compile error"
+      ],
+      "correctAnswer": "60",
+      "explanation": "Evens 2 and 4 map to 20 and 40; sum consumes the lazy iterator chain in one pass.",
+      "hint": "Adapters are lazy until consumed.",
+      "difficulty": 3
+    },
+    {
+      "id": "rust_m_l14_037",
+      "lessonId": "rust_l14",
+      "type": "outputPrediction",
+      "questionText": "partition splits into two collections by predicate. What is printed?",
+      "code": "fn main() {\n    let (even, odd): (Vec<_>, Vec<_>) = (1..=4)\n        .partition(|n| n % 2 == 0);\n    println!(\"{:?} {:?}\", even, odd);\n}",
+      "options": [
+        "[2, 4] [1, 3]",
+        "compile error",
+        "[1, 3] [2, 4]",
+        "[2, 4]"
+      ],
+      "correctAnswer": "[2, 4] [1, 3]",
+      "explanation": "partition returns (matching, non-matching) in one pass over the iterator.",
+      "hint": "Matching first, rest second.",
+      "difficulty": 3
+    },
+    {
+      "id": "rust_m_l14_038",
+      "lessonId": "rust_l14",
+      "type": "outputPrediction",
+      "questionText": "zip pairs two iterators element by element. What is printed?",
+      "code": "fn main() {\n    let pairs: Vec<_> = [1, 2].iter()\n        .zip([\"a\", \"b\"].iter())\n        .map(|(n, s)| format!(\"{}{}\", n, s))\n        .collect();\n    println!(\"{:?}\", pairs);\n}",
+      "options": [
+        "[\"1a\", \"2b\"]",
+        "[\"a1\", \"b2\"]",
+        "compile error",
+        "[\"1a\"]"
+      ],
+      "correctAnswer": "[\"1a\", \"2b\"]",
+      "explanation": "zip stops at the shorter iterator and pairs in order; collect builds the Vec printed with Debug.",
+      "hint": "zip pairs in order.",
+      "difficulty": 3
+    },
+    {
+      "id": "rust_m_l14_039",
+      "lessonId": "rust_l14",
       "type": "multipleChoice",
       "questionText": "Default trait behavior overridden optionally?",
       "code": null,
       "options": [
+        "Inheritance",
         "Macros",
         "Default methods in trait definition",
-        "Inheritance",
         "Copy-paste"
       ],
       "correctAnswer": "Default methods in trait definition",
@@ -14730,15 +14798,15 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l14_036",
+      "id": "rust_m_l14_040",
       "lessonId": "rust_l14",
       "type": "multipleChoice",
       "questionText": "Equality derivation for a struct?",
       "code": null,
       "options": [
         "#[derive(PartialEq)]",
-        "Manual always",
         "#[derive(Eq)] alone for floats",
+        "Manual always",
         "impl Display"
       ],
       "correctAnswer": "#[derive(PartialEq)]",
@@ -14747,7 +14815,7 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l14_037",
+      "id": "rust_m_l14_041",
       "lessonId": "rust_l14",
       "type": "multipleChoice",
       "questionText": "Generic function needing Display?",
@@ -14764,16 +14832,67 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l14_038",
+      "id": "rust_m_l14_042",
+      "lessonId": "rust_l14",
+      "type": "outputPrediction",
+      "questionText": "Box dereferences to the heap value. What is printed?",
+      "code": "fn main() {\n    let boxed = Box::new(42);\n    println!(\"{}\", *boxed + 1);\n}",
+      "options": [
+        "42",
+        "43",
+        "compile error",
+        "panic"
+      ],
+      "correctAnswer": "43",
+      "explanation": "Box<T> owns a heap allocation; *boxed reads the i32 so arithmetic works as usual.",
+      "hint": "Deref the Box.",
+      "difficulty": 3
+    },
+    {
+      "id": "rust_m_l14_043",
+      "lessonId": "rust_l14",
+      "type": "outputPrediction",
+      "questionText": "Cow avoids copying when the data is already fine. What is printed?",
+      "code": "use std::borrow::Cow;\nfn label<'a>(name: &'a str) -> Cow<'a, str> {\n    if name.is_empty() {\n        Cow::Owned(String::from(\"unknown\"))\n    } else {\n        Cow::Borrowed(name)\n    }\n}\nfn main() { println!(\"{}\", label(\"\")); }",
+      "options": [
+        "unknown",
+        "panic",
+        "compile error",
+        "(empty)"
+      ],
+      "correctAnswer": "unknown",
+      "explanation": "Cow is Borrowed when no change is needed and Owned when a new String must be allocated.",
+      "hint": "Borrowed if possible, owned if needed.",
+      "difficulty": 3
+    },
+    {
+      "id": "rust_m_l14_044",
+      "lessonId": "rust_l14",
+      "type": "outputPrediction",
+      "questionText": "RefCell allows mutation through a shared reference. What is printed?",
+      "code": "use std::cell::RefCell;\nfn main() {\n    let counter = RefCell::new(0);\n    *counter.borrow_mut() += 5;\n    println!(\"{}\", counter.borrow());\n}",
+      "options": [
+        "panic",
+        "5",
+        "compile error",
+        "0"
+      ],
+      "correctAnswer": "5",
+      "explanation": "Interior mutability checks borrow rules at runtime instead of compile time.",
+      "hint": "borrow_mut to write.",
+      "difficulty": 3
+    },
+    {
+      "id": "rust_m_l14_045",
       "lessonId": "rust_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "fn longest<'a>(x: &'a str, y: &'a str) -> &'a str {\n    if x.len() > y.len() {\n        x\n    } else {\n        y\n    }\n}\nfn main() {\n    println!(\"{}\", longest(\"rust\", \"go\"));\n}",
       "options": [
         "rust",
-        "go",
         "rustgo",
-        "compile error"
+        "compile error",
+        "go"
       ],
       "correctAnswer": "rust",
       "explanation": "Lifetime 'a ties the output reference to both inputs.",
@@ -14781,14 +14900,14 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l14_039",
+      "id": "rust_m_l14_046",
       "lessonId": "rust_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "struct Counter {\n    n: u32,\n}\nimpl Iterator for Counter {\n    type Item = u32;\n    fn next(&mut self) -> Option<u32> {\n        self.n += 1;\n        if self.n <= 3 {\n            Some(self.n)\n        } else {\n            None\n        }\n    }\n}\nfn main() {\n    let v: Vec<u32> = Counter { n: 0 }.collect();\n    println!(\"{:?}\", v);\n}",
       "options": [
-        "[0, 1, 2]",
         "compile error",
+        "[0, 1, 2]",
         "[1, 2, 3]",
         "[1, 2, 3, 4]"
       ],
@@ -14798,16 +14917,16 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l14_040",
+      "id": "rust_m_l14_047",
       "lessonId": "rust_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "trait Summary {\n    fn summarize(&self) -> String;\n}\nstruct Post;\nimpl Summary for Post {\n    fn summarize(&self) -> String {\n        String::from(\"post\")\n    }\n}\nstruct Tweet;\nimpl Summary for Tweet {\n    fn summarize(&self) -> String {\n        String::from(\"tweet\")\n    }\n}\nfn main() {\n    let items: Vec<Box<dyn Summary>> =\n        vec![Box::new(Post), Box::new(Tweet)];\n    for item in &items {\n        print!(\"{} \", item.summarize());\n    }\n}",
       "options": [
-        "post tweet ",
+        "compile error",
         "post tweet",
-        "tweet post ",
-        "compile error"
+        "post tweet ",
+        "tweet post "
       ],
       "correctAnswer": "post tweet ",
       "explanation": "Trait objects let heterogeneous types share one Vec with dynamic dispatch.",
@@ -14815,41 +14934,58 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l14_041",
+      "id": "rust_m_l14_048",
       "lessonId": "rust_l14",
       "type": "multipleChoice",
-      "questionText": "Associated types in traits…",
+      "questionText": "Adding methods to a foreign type is done via…",
       "code": null,
       "options": [
-        "Let implementors choose a related type (e.g. Iterator::Item)",
-        "Replace lifetimes",
-        "Are generic parameters",
-        "Store data"
+        "A macro that edits std",
+        "An extension trait defined locally and implemented for the foreign type",
+        "impl blocks in a build script",
+        "Reopening the type like Ruby"
       ],
-      "correctAnswer": "Let implementors choose a related type (e.g. Iterator::Item)",
-      "explanation": "One impl per type for associated types.",
-      "hint": "Implementor-chosen type.",
+      "correctAnswer": "An extension trait defined locally and implemented for the foreign type",
+      "explanation": "Local extension traits are the orphan-rule-compliant way to add behaviour.",
+      "hint": "Extension trait pattern.",
       "difficulty": 3
     },
     {
-      "id": "rust_m_l14_042",
+      "id": "rust_m_l14_049",
       "lessonId": "rust_l14",
       "type": "multipleChoice",
-      "questionText": "Fn vs FnMut vs FnOnce?",
+      "questionText": "impl Trait in argument position versus a named generic parameter: impl Trait…",
       "code": null,
       "options": [
-        "Speed tiers",
-        "Callable repeatedly / with mutation / only once (consumes captures)",
-        "Sync variants",
-        "Return types"
+        "Removes the need for bounds",
+        "Allows returning different types per branch",
+        "Always uses dynamic dispatch",
+        "Is sugar for an anonymous generic parameter, fine when the type is used once"
       ],
-      "correctAnswer": "Callable repeatedly / with mutation / only once (consumes captures)",
-      "explanation": "Capture usage determines which trait a closure implements.",
-      "hint": "Callability levels.",
+      "correctAnswer": "Is sugar for an anonymous generic parameter, fine when the type is used once",
+      "explanation": "Argument-position impl Trait is generic sugar; dyn Trait is the dynamic-dispatch form.",
+      "hint": "impl Trait is static sugar.",
       "difficulty": 3
     },
     {
-      "id": "rust_m_l14_043",
+      "id": "rust_m_l14_050",
+      "lessonId": "rust_l14",
+      "type": "multipleChoice",
+      "questionText": "trait Greet: Named means…",
+      "code": null,
+      "options": [
+        "Greet can only be implemented in Named's crate",
+        "Implementors of Greet must also implement Named (supertrait bound)",
+        "Greet inherits Named's fields",
+        "Named is a module containing Greet"
+      ],
+      "correctAnswer": "Implementors of Greet must also implement Named (supertrait bound)",
+      "explanation": "Supertraits let Greet methods rely on Named's methods being available.",
+      "hint": "Supertrait is a prerequisite.",
+      "difficulty": 3
+    },
+    {
+      "id": "rust_m_l14_051",
       "lessonId": "rust_l14",
       "type": "multipleChoice",
       "questionText": "Monomorphization means…",
@@ -14866,16 +15002,16 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l14_044",
+      "id": "rust_m_l14_052",
       "lessonId": "rust_l14",
       "type": "multipleChoice",
       "questionText": "The orphan rule says…",
       "code": null,
       "options": [
-        "No default methods",
-        "You can impl a trait for a type only if trait or type is local",
         "Impls must be in main",
-        "Traits cannot be public"
+        "You can impl a trait for a type only if trait or type is local",
+        "Traits cannot be public",
+        "No default methods"
       ],
       "correctAnswer": "You can impl a trait for a type only if trait or type is local",
       "explanation": "Prevents conflicting impls across crates.",
@@ -14883,15 +15019,15 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l14_045",
+      "id": "rust_m_l14_053",
       "lessonId": "rust_l14",
       "type": "multipleChoice",
       "questionText": "Traits define…",
       "code": null,
       "options": [
-        "Shared behavior: method signatures types can implement",
         "Modules",
         "Inheritance hierarchies",
+        "Shared behavior: method signatures types can implement",
         "Data fields"
       ],
       "correctAnswer": "Shared behavior: method signatures types can implement",
@@ -14900,33 +15036,16 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l14_046",
-      "lessonId": "rust_l14",
-      "type": "multipleChoice",
-      "questionText": "derive macros generate…",
-      "code": null,
-      "options": [
-        "Binaries",
-        "Tests",
-        "Trait impls like Debug, Clone, PartialEq automatically",
-        "Documentation"
-      ],
-      "correctAnswer": "Trait impls like Debug, Clone, PartialEq automatically",
-      "explanation": "#[derive(...)] writes boilerplate impls.",
-      "hint": "Generated impls.",
-      "difficulty": 3
-    },
-    {
-      "id": "rust_m_l14_047",
+      "id": "rust_m_l14_054",
       "lessonId": "rust_l14",
       "type": "multipleChoice",
       "questionText": "dyn Trait uses…",
       "code": null,
       "options": [
-        "Macros",
+        "Monomorphization",
         "Compile-time inlining always",
-        "Runtime dispatch through a vtable (fat pointer)",
-        "Monomorphization"
+        "Macros",
+        "Runtime dispatch through a vtable (fat pointer)"
       ],
       "correctAnswer": "Runtime dispatch through a vtable (fat pointer)",
       "explanation": "Trait objects trade a little speed for flexibility.",
@@ -14934,15 +15053,15 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l14_048",
+      "id": "rust_m_l14_055",
       "lessonId": "rust_l14",
       "type": "multipleChoice",
       "questionText": "impl Trait in argument position is…",
       "code": null,
       "options": [
-        "A macro",
         "Sugar for a generic parameter with that bound",
         "Dynamic dispatch",
+        "A macro",
         "A trait object"
       ],
       "correctAnswer": "Sugar for a generic parameter with that bound",
@@ -14951,16 +15070,16 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l14_049",
+      "id": "rust_m_l14_056",
       "lessonId": "rust_l14",
       "type": "multipleChoice",
       "questionText": "where clauses are used to…",
       "code": null,
       "options": [
-        "Add lifetimes only",
+        "Write complex trait bounds readably after the signature",
         "Declare modules",
-        "Filter iterators",
-        "Write complex trait bounds readably after the signature"
+        "Add lifetimes only",
+        "Filter iterators"
       ],
       "correctAnswer": "Write complex trait bounds readably after the signature",
       "explanation": "fn f<T>(x: T) where T: Display + Clone.",
@@ -14968,16 +15087,16 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l14_050",
+      "id": "rust_m_l14_057",
       "lessonId": "rust_l14",
       "type": "multipleChoice",
       "questionText": "Associated constants in traits…",
       "code": null,
       "options": [
-        "Are runtime values",
-        "Provide per-impl constant values: const MAX: u32;",
         "Store mutable state",
-        "Replace generics"
+        "Provide per-impl constant values: const MAX: u32;",
+        "Replace generics",
+        "Are runtime values"
       ],
       "correctAnswer": "Provide per-impl constant values: const MAX: u32;",
       "explanation": "Constants are part of the trait contract.",
@@ -14985,16 +15104,16 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l14_051",
+      "id": "rust_m_l14_058",
       "lessonId": "rust_l14",
       "type": "multipleChoice",
       "questionText": "Blanket impl example in std?",
       "code": null,
       "options": [
-        "impl<T: Display> ToString for T",
+        "impl Clone for String",
         "impl Drop",
-        "derive(Debug)",
-        "impl Clone for String"
+        "impl<T: Display> ToString for T",
+        "derive(Debug)"
       ],
       "correctAnswer": "impl<T: Display> ToString for T",
       "explanation": "One impl covers all types meeting the bound.",
@@ -15002,67 +15121,16 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l14_052",
-      "lessonId": "rust_l14",
-      "type": "multipleChoice",
-      "questionText": "Deref trait enables…",
-      "code": null,
-      "options": [
-        "Async",
-        "Smart pointers to behave like references (deref coercion)",
-        "Operator overloading all",
-        "Serialization"
-      ],
-      "correctAnswer": "Smart pointers to behave like references (deref coercion)",
-      "explanation": "Box<T> derefs to T; &String coerces to &str.",
-      "hint": "Deref coercion.",
-      "difficulty": 3
-    },
-    {
-      "id": "rust_m_l14_053",
-      "lessonId": "rust_l14",
-      "type": "multipleChoice",
-      "questionText": "From/Into conversions: implementing From<T> gives…",
-      "code": null,
-      "options": [
-        "PartialEq",
-        "Clone",
-        "Into automatically via blanket impl",
-        "Display"
-      ],
-      "correctAnswer": "Into automatically via blanket impl",
-      "explanation": "Prefer implementing From; Into comes free.",
-      "hint": "From gives Into.",
-      "difficulty": 3
-    },
-    {
-      "id": "rust_m_l14_054",
-      "lessonId": "rust_l14",
-      "type": "multipleChoice",
-      "questionText": "Marker traits like Send/Sync/ Sized…",
-      "code": null,
-      "options": [
-        "Must be derived",
-        "Contain data",
-        "Are unsafe to use",
-        "Have no methods; they tag type properties"
-      ],
-      "correctAnswer": "Have no methods; they tag type properties",
-      "explanation": "Auto traits are derived from fields.",
-      "hint": "Tagging traits.",
-      "difficulty": 3
-    },
-    {
-      "id": "rust_m_l14_055",
+      "id": "rust_m_l14_059",
       "lessonId": "rust_l14",
       "type": "multipleChoice",
       "questionText": "Object safety: which trait cannot be dyn?",
       "code": null,
       "options": [
-        "One with generic methods or Self-returning methods (by value)",
         "One with associated constants only",
         "One with &self methods",
-        "One with default methods"
+        "One with default methods",
+        "One with generic methods or Self-returning methods (by value)"
       ],
       "correctAnswer": "One with generic methods or Self-returning methods (by value)",
       "explanation": "dyn requires a vtable-compatible method set.",
@@ -15070,15 +15138,15 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l14_056",
+      "id": "rust_m_l14_060",
       "lessonId": "rust_l14",
       "type": "multipleChoice",
       "questionText": "Supertrait syntax trait Greet: Named means…",
       "code": null,
       "options": [
         "Implementors of Greet must also implement Named",
-        "Named is optional",
         "Greet replaces Named",
+        "Named is optional",
         "Greet inherits fields"
       ],
       "correctAnswer": "Implementors of Greet must also implement Named",
@@ -15087,16 +15155,16 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l14_057",
+      "id": "rust_m_l14_061",
       "lessonId": "rust_l14",
       "type": "multipleChoice",
       "questionText": "impl Trait in return position limitation?",
       "code": null,
       "options": [
+        "Only for closures",
         "No methods callable",
-        "All return paths must be the same concrete type",
         "Must be Boxed",
-        "Only for closures"
+        "All return paths must be the same concrete type"
       ],
       "correctAnswer": "All return paths must be the same concrete type",
       "explanation": "Use Box<dyn Trait> for differing concrete types.",
@@ -15104,22 +15172,58 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l14_058",
+      "id": "rust_m_l14_062",
       "lessonId": "rust_l14",
-      "type": "trueFalse",
-      "questionText": "Associated types and generics are interchangeable always.",
-      "code": null,
+      "type": "outputPrediction",
+      "questionText": "A custom trait is implemented for a struct. What is printed?",
+      "code": "trait Summary { fn summary(&self) -> String; }\nstruct Article { title: String }\nimpl Summary for Article {\n    fn summary(&self) -> String {\n        format!(\"Read: {}\", self.title)\n    }\n}\nfn main() {\n    let a = Article { title: String::from(\"Rust\") };\n    println!(\"{}\", a.summary());\n}",
       "options": [
-        "True",
-        "False"
+        "Rust",
+        "Article",
+        "compile error",
+        "Read: Rust"
       ],
-      "correctAnswer": "False",
-      "explanation": "Associated types allow one impl; generics allow many.",
-      "hint": "Different flexibility.",
+      "correctAnswer": "Read: Rust",
+      "explanation": "The impl provides summary for Article, so the method call resolves to that implementation.",
+      "hint": "impl Trait for Type.",
       "difficulty": 3
     },
     {
-      "id": "rust_m_l14_059",
+      "id": "rust_m_l14_063",
+      "lessonId": "rust_l14",
+      "type": "outputPrediction",
+      "questionText": "Display is implemented so {} formatting works. What is printed?",
+      "code": "use std::fmt;\nstruct Temp(i32);\nimpl fmt::Display for Temp {\n    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {\n        write!(f, \"{}C\", self.0)\n    }\n}\nfn main() { println!(\"{}\", Temp(21)); }",
+      "options": [
+        "21C",
+        "compile error",
+        "21",
+        "Temp(21)"
+      ],
+      "correctAnswer": "21C",
+      "explanation": "Implementing Display defines the {} representation; Debug ({:?}) would need its own derive/impl.",
+      "hint": "Display powers {}.",
+      "difficulty": 3
+    },
+    {
+      "id": "rust_m_l14_064",
+      "lessonId": "rust_l14",
+      "type": "outputPrediction",
+      "questionText": "Implementing From gives Into for free. What is printed?",
+      "code": "struct Celsius(f64);\nstruct Fahrenheit(f64);\nimpl From<Celsius> for Fahrenheit {\n    fn from(c: Celsius) -> Self {\n        Fahrenheit(c.0 * 1.8 + 32.0)\n    }\n}\nfn main() {\n    let f: Fahrenheit = Celsius(100.0).into();\n    println!(\"{}\", f.0);\n}",
+      "options": [
+        "180",
+        "100",
+        "212",
+        "compile error"
+      ],
+      "correctAnswer": "212",
+      "explanation": "The blanket Into impl in std converts via your From: 100C is 212F, printed without a decimal point.",
+      "hint": "From implies Into.",
+      "difficulty": 3
+    },
+    {
+      "id": "rust_m_l14_065",
       "lessonId": "rust_l14",
       "type": "trueFalse",
       "questionText": "Closures implement Fn traits automatically.",
@@ -15134,22 +15238,7 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l14_060",
-      "lessonId": "rust_l14",
-      "type": "trueFalse",
-      "questionText": "Drop is a trait for cleanup code.",
-      "code": null,
-      "options": [
-        "True",
-        "False"
-      ],
-      "correctAnswer": "True",
-      "explanation": "impl Drop runs at scope end.",
-      "hint": "Drop trait cleanup.",
-      "difficulty": 3
-    },
-    {
-      "id": "rust_m_l14_061",
+      "id": "rust_m_l14_066",
       "lessonId": "rust_l14",
       "type": "trueFalse",
       "questionText": "Generics are zero-cost via monomorphization.",
@@ -15164,22 +15253,7 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l14_062",
-      "lessonId": "rust_l14",
-      "type": "trueFalse",
-      "questionText": "Trait bounds can combine with +: T: Clone + Debug.",
-      "code": null,
-      "options": [
-        "True",
-        "False"
-      ],
-      "correctAnswer": "True",
-      "explanation": "Multiple bounds compose.",
-      "hint": "Bounds compose.",
-      "difficulty": 3
-    },
-    {
-      "id": "rust_m_l14_063",
+      "id": "rust_m_l14_067",
       "lessonId": "rust_l14",
       "type": "trueFalse",
       "questionText": "Traits can have default method implementations.",
@@ -15194,7 +15268,7 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l14_064",
+      "id": "rust_m_l14_068",
       "lessonId": "rust_l14",
       "type": "trueFalse",
       "questionText": "You can impl foreign traits for foreign types freely.",
@@ -15209,7 +15283,7 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l14_065",
+      "id": "rust_m_l14_069",
       "lessonId": "rust_l14",
       "type": "trueFalse",
       "questionText": "dyn Trait requires Box or another pointer.",
@@ -15224,48 +15298,16 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l14_066",
-      "lessonId": "rust_l14",
-      "type": "trueFalse",
-      "questionText": "impl Trait return type hides the concrete type.",
-      "code": null,
-      "options": [
-        "True",
-        "False"
-      ],
-      "correctAnswer": "True",
-      "explanation": "Callers see only the trait.",
-      "hint": "Opaque return.",
-      "difficulty": 3
-    },
-    {
-      "id": "rust_m_l14_067",
-      "lessonId": "rust_l14",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "trait Greet {\n    fn hello(&self) -> String {\n        String::from(\"hello 10\")\n    }\n}\nstruct Bot;\nimpl Greet for Bot {}\nfn main() {\n    println!(\"{}\", Bot.hello());\n}",
-      "options": [
-        "Bot",
-        "compile error",
-        "hello",
-        "hello 10"
-      ],
-      "correctAnswer": "hello 10",
-      "explanation": "Default trait methods are inherited unless overridden.",
-      "hint": "Default implementation.",
-      "difficulty": 3
-    },
-    {
-      "id": "rust_m_l14_068",
+      "id": "rust_m_l14_070",
       "lessonId": "rust_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "trait Greet {\n    fn hello(&self) -> String {\n        String::from(\"hello 3\")\n    }\n}\nstruct Bot;\nimpl Greet for Bot {}\nfn main() {\n    println!(\"{}\", Bot.hello());\n}",
       "options": [
-        "hello 3",
+        "hello",
         "Bot",
         "compile error",
-        "hello"
+        "hello 3"
       ],
       "correctAnswer": "hello 3",
       "explanation": "Default trait methods are inherited unless overridden.",
@@ -15273,54 +15315,20 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l14_069",
-      "lessonId": "rust_l14",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "trait Shape {\n    fn area(&self) -> i32;\n}\nstruct Square(i32);\nimpl Shape for Square {\n    fn area(&self) -> i32 {\n        self.0 * self.0\n    }\n}\nfn main() {\n    let s: Box<dyn Shape> = Box::new(Square(3));\n    println!(\"{}\", s.area());\n}",
-      "options": [
-        "10",
-        "8",
-        "19",
-        "9"
-      ],
-      "correctAnswer": "9",
-      "explanation": "Box<dyn Trait> gives runtime polymorphism via vtable.",
-      "hint": "Dynamic dispatch.",
-      "difficulty": 3
-    },
-    {
-      "id": "rust_m_l14_070",
+      "id": "rust_m_l14_071",
       "lessonId": "rust_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "trait Shape {\n    fn area(&self) -> i32;\n}\nstruct Square(i32);\nimpl Shape for Square {\n    fn area(&self) -> i32 {\n        self.0 * self.0\n    }\n}\nfn main() {\n    let s: Box<dyn Shape> = Box::new(Square(5));\n    println!(\"{}\", s.area());\n}",
       "options": [
-        "24",
+        "25",
         "35",
-        "26",
-        "25"
+        "24",
+        "26"
       ],
       "correctAnswer": "25",
       "explanation": "Box<dyn Trait> gives runtime polymorphism via vtable.",
       "hint": "Dynamic dispatch.",
-      "difficulty": 3
-    },
-    {
-      "id": "rust_m_l14_071",
-      "lessonId": "rust_l14",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "trait Summary {\n    fn summarize(&self) -> String;\n}\nstruct Article {\n    title: String,\n}\nimpl Summary for Article {\n    fn summarize(&self) -> String {\n        format!(\"Article: {}\", self.title)\n    }\n}\nfn main() {\n    let a = Article {\n        title: String::from(\"Ali\"),\n    };\n    println!(\"{}\", a.summarize());\n}",
-      "options": [
-        "Article: Ali",
-        "compile error",
-        "Summary",
-        "Ali"
-      ],
-      "correctAnswer": "Article: Ali",
-      "explanation": "impl Trait for Type provides the required methods.",
-      "hint": "Implement the trait.",
       "difficulty": 3
     },
     {
@@ -15362,7 +15370,7 @@
       "lessonId": "rust_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "fn main() {\n    let result: Result<i32, String> = Ok(17);\n    assert!(matches!(result, Ok(v) if v == 17));\n    println!(\"test passed\");\n}",
+      "code": "fn main() {\n    let result: Result<i32, String> = Ok(9);\n    assert!(matches!(result, Ok(v) if v == 9));\n    println!(\"test passed\");\n}",
       "options": [
         "test passed",
         "false",
@@ -15378,17 +15386,17 @@
       "id": "rust_m_l15_003",
       "lessonId": "rust_l15",
       "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "fn main() {\n    let result: Result<i32, String> = Ok(9);\n    assert!(matches!(result, Ok(v) if v == 9));\n    println!(\"test passed\");\n}",
+      "questionText": "matches! checks a pattern without binding. What is printed?",
+      "code": "fn main() {\n    let value: Option<i32> = Some(7);\n    println!(\"{}\", matches!(value, Some(n) if n > 5));\n}",
       "options": [
-        "test passed",
+        "true",
+        "Some(7)",
         "false",
-        "panic",
-        "Ok"
+        "compile error"
       ],
-      "correctAnswer": "test passed",
-      "explanation": "matches! with a guard is a common assertion pattern for enum results in tests.",
-      "hint": "Pattern assertion passes.",
+      "correctAnswer": "true",
+      "explanation": "assert!(matches!(...)) is the idiom for 'is this variant with this property' in tests.",
+      "hint": "matches! for variant checks.",
       "difficulty": 2
     },
     {
@@ -15428,18 +15436,18 @@
     {
       "id": "rust_m_l15_006",
       "lessonId": "rust_l15",
-      "type": "multipleChoice",
-      "questionText": "Coverage is 95% but an error branch is untested. Best step?",
-      "code": null,
+      "type": "outputPrediction",
+      "questionText": "unwrap_err extracts the failure for inspection. What is printed?",
+      "code": "fn main() {\n    let result: Result<i32, &str> = Err(\"bad input\");\n    println!(\"{}\", result.unwrap_err());\n}",
       "options": [
-        "Lower the gate",
-        "Add a test forcing that error and asserting the Err handling",
-        "Chase 100%% with trivial tests",
-        "Delete the branch"
+        "compile error",
+        "bad input",
+        "panic",
+        "Err"
       ],
-      "correctAnswer": "Add a test forcing that error and asserting the Err handling",
-      "explanation": "Risk-based testing beats percentage chasing.",
-      "hint": "Test the risky path.",
+      "correctAnswer": "bad input",
+      "explanation": "unwrap_err panics on Ok, so it also asserts the operation really failed.",
+      "hint": "unwrap_err asserts failure.",
       "difficulty": 2
     },
     {
@@ -15479,13 +15487,47 @@
     {
       "id": "rust_m_l15_009",
       "lessonId": "rust_l15",
+      "type": "bugFixing",
+      "questionText": "unwrap in the test hides why setup failed. Better form?",
+      "code": "#[test]\nfn loads() {\n    let config = load_config().unwrap();\n    assert_eq!(config.port, 8080);\n}",
+      "options": [
+        "Panic with a fixed string",
+        "Return Result from the test and use ? so the error is reported, or expect(\"context\")",
+        "Ignore the Result with let _ =",
+        "Retry until it loads"
+      ],
+      "correctAnswer": "Return Result from the test and use ? so the error is reported, or expect(\"context\")",
+      "explanation": "Tests may return Result<(), E>; ? then reports the real error instead of a bare unwrap panic.",
+      "hint": "? in tests reports errors.",
+      "difficulty": 2
+    },
+    {
+      "id": "rust_m_l15_010",
+      "lessonId": "rust_l15",
+      "type": "outputPrediction",
+      "questionText": "Sorting an already sorted list changes nothing. What is printed?",
+      "code": "fn main() {\n    let mut data = vec![3, 1, 2];\n    data.sort();\n    let once = data.clone();\n    data.sort();\n    println!(\"{}\", data == once);\n}",
+      "options": [
+        "compile error",
+        "true",
+        "false",
+        "[3, 1, 2]"
+      ],
+      "correctAnswer": "true",
+      "explanation": "Idempotence (sort∘sort = sort) is a classic property for proptest-style checks.",
+      "hint": "Sorting is idempotent.",
+      "difficulty": 2
+    },
+    {
+      "id": "rust_m_l15_011",
+      "lessonId": "rust_l15",
       "type": "multipleChoice",
       "questionText": "Testing that code panics?",
       "code": null,
       "options": [
-        "#[ignore]",
-        "#[should_panic]",
         "assert!(false)",
+        "#[should_panic]",
+        "#[ignore]",
         "catch_unwind only"
       ],
       "correctAnswer": "#[should_panic]",
@@ -15494,16 +15536,16 @@
       "difficulty": 2
     },
     {
-      "id": "rust_m_l15_010",
+      "id": "rust_m_l15_012",
       "lessonId": "rust_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "fn main() {\n    let s = String::from(\"rust\");\n    assert_eq!(s.len(), 4);\n    println!(\"len ok\");\n}",
       "options": [
-        "compile error",
+        "4",
         "len ok",
-        "panic",
-        "4"
+        "compile error",
+        "panic"
       ],
       "correctAnswer": "len ok",
       "explanation": "assert_eq! compares left and right with Debug diagnostics.",
@@ -15511,16 +15553,16 @@
       "difficulty": 2
     },
     {
-      "id": "rust_m_l15_011",
+      "id": "rust_m_l15_013",
       "lessonId": "rust_l15",
       "type": "multipleChoice",
       "questionText": "Verifying add(12, 4) == 16 in a unit test. Idiomatic?",
       "code": null,
       "options": [
-        "fn main() { println!(add) }",
         "#[test] fn adds() { assert_eq!(add(12, 4), 16); }",
         "#[test] fn adds() { add(12, 4); }",
-        "assert in production code only"
+        "assert in production code only",
+        "fn main() { println!(add) }"
       ],
       "correctAnswer": "#[test] fn adds() { assert_eq!(add(12, 4), 16); }",
       "explanation": "assert_eq! compares and reports both values on failure.",
@@ -15528,16 +15570,16 @@
       "difficulty": 2
     },
     {
-      "id": "rust_m_l15_012",
+      "id": "rust_m_l15_014",
       "lessonId": "rust_l15",
       "type": "multipleChoice",
       "questionText": "Verifying add(7, 2) == 9 in a unit test. Idiomatic?",
       "code": null,
       "options": [
-        "#[test] fn adds() { add(7, 2); }",
         "#[test] fn adds() { assert_eq!(add(7, 2), 9); }",
+        "fn main() { println!(add) }",
         "assert in production code only",
-        "fn main() { println!(add) }"
+        "#[test] fn adds() { add(7, 2); }"
       ],
       "correctAnswer": "#[test] fn adds() { assert_eq!(add(7, 2), 9); }",
       "explanation": "assert_eq! compares and reports both values on failure.",
@@ -15545,79 +15587,45 @@
       "difficulty": 2
     },
     {
-      "id": "rust_m_l15_013",
-      "lessonId": "rust_l15",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "fn main() {\n    let result: Result<i32, String> = Ok(11);\n    assert!(matches!(result, Ok(v) if v == 11));\n    println!(\"test passed\");\n}",
-      "options": [
-        "test passed",
-        "false",
-        "Ok",
-        "panic"
-      ],
-      "correctAnswer": "test passed",
-      "explanation": "matches! with a guard is a common assertion pattern for enum results in tests.",
-      "hint": "Pattern assertion passes.",
-      "difficulty": 3
-    },
-    {
-      "id": "rust_m_l15_014",
-      "lessonId": "rust_l15",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "fn main() {\n    let result: Result<i32, String> = Ok(13);\n    assert!(matches!(result, Ok(v) if v == 13));\n    println!(\"test passed\");\n}",
-      "options": [
-        "test passed",
-        "panic",
-        "Ok",
-        "false"
-      ],
-      "correctAnswer": "test passed",
-      "explanation": "matches! with a guard is a common assertion pattern for enum results in tests.",
-      "hint": "Pattern assertion passes.",
-      "difficulty": 3
-    },
-    {
       "id": "rust_m_l15_015",
       "lessonId": "rust_l15",
       "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "fn main() {\n    let result: Result<i32, String> = Ok(14);\n    assert!(matches!(result, Ok(v) if v == 14));\n    println!(\"test passed\");\n}",
+      "questionText": "A fake clock makes expiry deterministic. What is printed?",
+      "code": "struct FakeClock { now: u64 }\nimpl FakeClock {\n    fn advance(&mut self, secs: u64) { self.now += secs; }\n}\nfn main() {\n    let mut clock = FakeClock { now: 100 };\n    clock.advance(30);\n    println!(\"{}\", clock.now);\n}",
       "options": [
-        "Ok",
-        "false",
-        "test passed",
-        "panic"
+        "compile error",
+        "30",
+        "130",
+        "100"
       ],
-      "correctAnswer": "test passed",
-      "explanation": "matches! with a guard is a common assertion pattern for enum results in tests.",
-      "hint": "Pattern assertion passes.",
-      "difficulty": 3
+      "correctAnswer": "130",
+      "explanation": "Injecting time avoids real sleeps and flaky wall-clock assertions.",
+      "hint": "Fake time advances manually.",
+      "difficulty": 2
     },
     {
       "id": "rust_m_l15_016",
       "lessonId": "rust_l15",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "fn main() {\n    let result: Result<i32, String> = Ok(21);\n    assert!(matches!(result, Ok(v) if v == 21));\n    println!(\"test passed\");\n}",
+      "type": "multipleChoice",
+      "questionText": "Generating hundreds of random inputs for invariants is done with…",
+      "code": null,
       "options": [
-        "Ok",
-        "panic",
-        "false",
-        "test passed"
+        "Benchmarks",
+        "A loop over three hand-picked values",
+        "cargo fuzz only for parsers",
+        "proptest (property-based testing with shrinking)"
       ],
-      "correctAnswer": "test passed",
-      "explanation": "matches! with a guard is a common assertion pattern for enum results in tests.",
-      "hint": "Pattern assertion passes.",
-      "difficulty": 3
+      "correctAnswer": "proptest (property-based testing with shrinking)",
+      "explanation": "proptest generates cases and shrinks failures to minimal counterexamples.",
+      "hint": "proptest generates and shrinks.",
+      "difficulty": 2
     },
     {
       "id": "rust_m_l15_017",
       "lessonId": "rust_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "fn main() {\n    let result: Result<i32, String> = Ok(23);\n    assert!(matches!(result, Ok(v) if v == 23));\n    println!(\"test passed\");\n}",
+      "code": "fn main() {\n    let result: Result<i32, String> = Ok(11);\n    assert!(matches!(result, Ok(v) if v == 11));\n    println!(\"test passed\");\n}",
       "options": [
         "panic",
         "test passed",
@@ -15634,7 +15642,7 @@
       "lessonId": "rust_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "fn main() {\n    let result: Result<i32, String> = Ok(27);\n    assert!(matches!(result, Ok(v) if v == 27));\n    println!(\"test passed\");\n}",
+      "code": "fn main() {\n    let result: Result<i32, String> = Ok(13);\n    assert!(matches!(result, Ok(v) if v == 13));\n    println!(\"test passed\");\n}",
       "options": [
         "Ok",
         "panic",
@@ -15651,7 +15659,7 @@
       "lessonId": "rust_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "fn main() {\n    let result: Result<i32, String> = Ok(7);\n    assert!(matches!(result, Ok(v) if v == 7));\n    println!(\"test passed\");\n}",
+      "code": "fn main() {\n    let result: Result<i32, String> = Ok(14);\n    assert!(matches!(result, Ok(v) if v == 14));\n    println!(\"test passed\");\n}",
       "options": [
         "panic",
         "Ok",
@@ -15666,76 +15674,76 @@
     {
       "id": "rust_m_l15_020",
       "lessonId": "rust_l15",
-      "type": "multipleChoice",
-      "questionText": "Coverage is 50% but an error branch is untested. Best step?",
-      "code": null,
+      "type": "outputPrediction",
+      "questionText": "What does this code print?",
+      "code": "fn main() {\n    let result: Result<i32, String> = Ok(7);\n    assert!(matches!(result, Ok(v) if v == 7));\n    println!(\"test passed\");\n}",
       "options": [
-        "Delete the branch",
-        "Add a test forcing that error and asserting the Err handling",
-        "Lower the gate",
-        "Chase 100%% with trivial tests"
+        "false",
+        "test passed",
+        "Ok",
+        "panic"
       ],
-      "correctAnswer": "Add a test forcing that error and asserting the Err handling",
-      "explanation": "Risk-based testing beats percentage chasing.",
-      "hint": "Test the risky path.",
+      "correctAnswer": "test passed",
+      "explanation": "matches! with a guard is a common assertion pattern for enum results in tests.",
+      "hint": "Pattern assertion passes.",
       "difficulty": 3
     },
     {
       "id": "rust_m_l15_021",
       "lessonId": "rust_l15",
-      "type": "multipleChoice",
-      "questionText": "Coverage is 55% but an error branch is untested. Best step?",
-      "code": null,
+      "type": "outputPrediction",
+      "questionText": "Float results are compared with a tolerance. What is printed?",
+      "code": "fn main() {\n    let got = 0.1 + 0.2;\n    println!(\"{}\", (got - 0.3).abs() < 1e-9);\n}",
       "options": [
-        "Lower the gate",
-        "Add a test forcing that error and asserting the Err handling",
-        "Chase 100%% with trivial tests",
-        "Delete the branch"
+        "panic",
+        "true",
+        "false",
+        "0.30000000000000004"
       ],
-      "correctAnswer": "Add a test forcing that error and asserting the Err handling",
-      "explanation": "Risk-based testing beats percentage chasing.",
-      "hint": "Test the risky path.",
+      "correctAnswer": "true",
+      "explanation": "Exact float equality is brittle; epsilon comparison expresses the real requirement.",
+      "hint": "Epsilon, not equality.",
       "difficulty": 3
     },
     {
       "id": "rust_m_l15_022",
       "lessonId": "rust_l15",
-      "type": "multipleChoice",
-      "questionText": "Coverage is 60% but an error branch is untested. Best step?",
-      "code": null,
+      "type": "outputPrediction",
+      "questionText": "Vector equality is asserted structurally. What is printed?",
+      "code": "fn main() {\n    let actual = vec![1, 2, 3];\n    println!(\"{}\", actual == vec![1, 2, 3]);\n}",
       "options": [
-        "Add a test forcing that error and asserting the Err handling",
-        "Delete the branch",
-        "Chase 100%% with trivial tests",
-        "Lower the gate"
+        "true",
+        "compile error",
+        "false",
+        "panic"
       ],
-      "correctAnswer": "Add a test forcing that error and asserting the Err handling",
-      "explanation": "Risk-based testing beats percentage chasing.",
-      "hint": "Test the risky path.",
+      "correctAnswer": "true",
+      "explanation": "assert_eq! on vectors compares contents and order, printing both sides on failure.",
+      "hint": "Structural vector equality.",
       "difficulty": 3
     },
     {
       "id": "rust_m_l15_023",
       "lessonId": "rust_l15",
-      "type": "multipleChoice",
-      "questionText": "Coverage is 70% but an error branch is untested. Best step?",
-      "code": null,
+      "type": "outputPrediction",
+      "questionText": "assert_ne guards against a regression value. What is printed?",
+      "code": "fn main() {\n    let status = \"ready\";\n    println!(\"{}\", status != \"error\");\n}",
       "options": [
-        "Chase 100%% with trivial tests",
-        "Lower the gate",
-        "Delete the branch",
-        "Add a test forcing that error and asserting the Err handling"
+        "false",
+        "compile error",
+        "ready",
+        "true"
       ],
-      "correctAnswer": "Add a test forcing that error and asserting the Err handling",
-      "explanation": "Risk-based testing beats percentage chasing.",
-      "hint": "Test the risky path.",
+      "correctAnswer": "true",
+      "explanation": "assert_ne! fails if both sides are equal, useful when the exact value may vary but must not be the bad one.",
+      "hint": "Not-equal assertions.",
       "difficulty": 3
     },
     {
       "id": "rust_m_l15_024",
       "lessonId": "rust_l15",
       "type": "multipleChoice",
-      "questionText": "Coverage is 75% but an error branch is untested. Best step?",
+      "questionText": "Coverage is 60% but an error branch is untested. Best step?",
       "code": null,
       "options": [
         "Chase 100%% with trivial tests",
@@ -15752,7 +15760,7 @@
       "id": "rust_m_l15_025",
       "lessonId": "rust_l15",
       "type": "multipleChoice",
-      "questionText": "Coverage is 85% but an error branch is untested. Best step?",
+      "questionText": "Coverage is 70% but an error branch is untested. Best step?",
       "code": null,
       "options": [
         "Add a test forcing that error and asserting the Err handling",
@@ -15769,7 +15777,7 @@
       "id": "rust_m_l15_026",
       "lessonId": "rust_l15",
       "type": "multipleChoice",
-      "questionText": "Coverage is 90% but an error branch is untested. Best step?",
+      "questionText": "Coverage is 75% but an error branch is untested. Best step?",
       "code": null,
       "options": [
         "Add a test forcing that error and asserting the Err handling",
@@ -15785,69 +15793,69 @@
     {
       "id": "rust_m_l15_027",
       "lessonId": "rust_l15",
-      "type": "bugFixing",
-      "questionText": "This test passes even when add is wrong. Fix it:",
-      "code": "#[test]\nfn adds() {\n    let result = add(10, 3);\n    println!(\"{result}\");\n}",
+      "type": "multipleChoice",
+      "questionText": "Coverage is 85% but an error branch is untested. Best step?",
+      "code": null,
       "options": [
-        "Rename the test",
-        "Add #[ignore]",
-        "Print with eprintln!",
-        "Assert: assert_eq!(result, 13);"
+        "Lower the gate",
+        "Delete the branch",
+        "Chase 100%% with trivial tests",
+        "Add a test forcing that error and asserting the Err handling"
       ],
-      "correctAnswer": "Assert: assert_eq!(result, 13);",
-      "explanation": "Printing doesn't fail tests; assertions do.",
-      "hint": "Assert, don't print.",
+      "correctAnswer": "Add a test forcing that error and asserting the Err handling",
+      "explanation": "Risk-based testing beats percentage chasing.",
+      "hint": "Test the risky path.",
       "difficulty": 3
     },
     {
       "id": "rust_m_l15_028",
       "lessonId": "rust_l15",
-      "type": "bugFixing",
-      "questionText": "This test passes even when add is wrong. Fix it:",
-      "code": "#[test]\nfn adds() {\n    let result = add(15, 6);\n    println!(\"{result}\");\n}",
+      "type": "outputPrediction",
+      "questionText": "A custom error enum is matched in the test. What is printed?",
+      "code": "#[derive(Debug)]\nenum LoadError { NotFound, Corrupt }\nfn load() -> Result<String, LoadError> {\n    Err(LoadError::NotFound)\n}\nfn main() {\n    println!(\"{}\", matches!(load(),\n        Err(LoadError::NotFound)));\n}",
       "options": [
-        "Add #[ignore]",
-        "Rename the test",
-        "Assert: assert_eq!(result, 21);",
-        "Print with eprintln!"
+        "NotFound",
+        "compile error",
+        "true",
+        "false"
       ],
-      "correctAnswer": "Assert: assert_eq!(result, 21);",
-      "explanation": "Printing doesn't fail tests; assertions do.",
-      "hint": "Assert, don't print.",
+      "correctAnswer": "true",
+      "explanation": "Matching the exact error variant beats asserting merely is_err() when the kind matters.",
+      "hint": "Match the error variant.",
       "difficulty": 3
     },
     {
       "id": "rust_m_l15_029",
       "lessonId": "rust_l15",
-      "type": "bugFixing",
-      "questionText": "This test passes even when add is wrong. Fix it:",
-      "code": "#[test]\nfn adds() {\n    let result = add(20, 7);\n    println!(\"{result}\");\n}",
+      "type": "outputPrediction",
+      "questionText": "Parsing failure is a value, not a panic. What is printed?",
+      "code": "fn main() {\n    let parsed: Result<i32, _> = \"abc\".parse();\n    println!(\"{}\", parsed.is_err());\n}",
       "options": [
-        "Rename the test",
-        "Assert: assert_eq!(result, 27);",
-        "Add #[ignore]",
-        "Print with eprintln!"
+        "panic",
+        "true",
+        "0",
+        "false"
       ],
-      "correctAnswer": "Assert: assert_eq!(result, 27);",
-      "explanation": "Printing doesn't fail tests; assertions do.",
-      "hint": "Assert, don't print.",
+      "correctAnswer": "true",
+      "explanation": "parse returns Result; tests assert is_err for invalid input instead of expecting a panic.",
+      "hint": "Parse errors are values.",
       "difficulty": 3
     },
     {
       "id": "rust_m_l15_030",
       "lessonId": "rust_l15",
-      "type": "bugFixing",
-      "questionText": "This test passes even when add is wrong. Fix it:",
-      "code": "#[test]\nfn adds() {\n    let result = add(3, 4);\n    println!(\"{result}\");\n}",
+      "type": "outputPrediction",
+      "questionText": "The ? operator propagates errors from a helper. What is printed?",
+      "code": "fn double(text: &str) -> Result<i32, std::num::ParseIntError> {\n    let n: i32 = text.parse()?;\n    Ok(n * 2)\n}\nfn main() {\n    println!(\"{:?}\", double(\"21\"));\n}",
       "options": [
-        "Print with eprintln!",
-        "Assert: assert_eq!(result, 7);",
-        "Rename the test",
-        "Add #[ignore]"
+        "42",
+        "Ok(42)",
+        "compile error",
+        "Err(42)"
       ],
-      "correctAnswer": "Assert: assert_eq!(result, 7);",
-      "explanation": "Printing doesn't fail tests; assertions do.",
-      "hint": "Assert, don't print.",
+      "correctAnswer": "Ok(42)",
+      "explanation": "? unwraps Ok or returns the Err early; Debug prints the Result wrapper.",
+      "hint": "? propagates, Debug shows wrapper.",
       "difficulty": 3
     },
     {
@@ -15855,14 +15863,14 @@
       "lessonId": "rust_l15",
       "type": "bugFixing",
       "questionText": "This test passes even when add is wrong. Fix it:",
-      "code": "#[test]\nfn adds() {\n    let result = add(5, 6);\n    println!(\"{result}\");\n}",
+      "code": "#[test]\nfn adds() {\n    let result = add(10, 3);\n    println!(\"{result}\");\n}",
       "options": [
         "Add #[ignore]",
         "Print with eprintln!",
-        "Assert: assert_eq!(result, 11);",
+        "Assert: assert_eq!(result, 13);",
         "Rename the test"
       ],
-      "correctAnswer": "Assert: assert_eq!(result, 11);",
+      "correctAnswer": "Assert: assert_eq!(result, 13);",
       "explanation": "Printing doesn't fail tests; assertions do.",
       "hint": "Assert, don't print.",
       "difficulty": 3
@@ -15872,14 +15880,14 @@
       "lessonId": "rust_l15",
       "type": "bugFixing",
       "questionText": "This test passes even when add is wrong. Fix it:",
-      "code": "#[test]\nfn adds() {\n    let result = add(8, 3);\n    println!(\"{result}\");\n}",
+      "code": "#[test]\nfn adds() {\n    let result = add(3, 4);\n    println!(\"{result}\");\n}",
       "options": [
         "Rename the test",
-        "Assert: assert_eq!(result, 11);",
+        "Assert: assert_eq!(result, 7);",
         "Add #[ignore]",
         "Print with eprintln!"
       ],
-      "correctAnswer": "Assert: assert_eq!(result, 11);",
+      "correctAnswer": "Assert: assert_eq!(result, 7);",
       "explanation": "Printing doesn't fail tests; assertions do.",
       "hint": "Assert, don't print.",
       "difficulty": 3
@@ -15889,14 +15897,14 @@
       "lessonId": "rust_l15",
       "type": "bugFixing",
       "questionText": "This test passes even when add is wrong. Fix it:",
-      "code": "#[test]\nfn adds() {\n    let result = add(9, 5);\n    println!(\"{result}\");\n}",
+      "code": "#[test]\nfn adds() {\n    let result = add(5, 6);\n    println!(\"{result}\");\n}",
       "options": [
         "Rename the test",
         "Print with eprintln!",
         "Add #[ignore]",
-        "Assert: assert_eq!(result, 14);"
+        "Assert: assert_eq!(result, 11);"
       ],
-      "correctAnswer": "Assert: assert_eq!(result, 14);",
+      "correctAnswer": "Assert: assert_eq!(result, 11);",
       "explanation": "Printing doesn't fail tests; assertions do.",
       "hint": "Assert, don't print.",
       "difficulty": 3
@@ -15904,13 +15912,132 @@
     {
       "id": "rust_m_l15_034",
       "lessonId": "rust_l15",
+      "type": "bugFixing",
+      "questionText": "This test passes even when add is wrong. Fix it:",
+      "code": "#[test]\nfn adds() {\n    let result = add(9, 5);\n    println!(\"{result}\");\n}",
+      "options": [
+        "Print with eprintln!",
+        "Assert: assert_eq!(result, 14);",
+        "Rename the test",
+        "Add #[ignore]"
+      ],
+      "correctAnswer": "Assert: assert_eq!(result, 14);",
+      "explanation": "Printing doesn't fail tests; assertions do.",
+      "hint": "Assert, don't print.",
+      "difficulty": 3
+    },
+    {
+      "id": "rust_m_l15_035",
+      "lessonId": "rust_l15",
+      "type": "bugFixing",
+      "questionText": "Tests share mutable static state and flake in parallel. Best fix?",
+      "code": "static mut COUNT: i32 = 0;\n#[test]\nfn a() { unsafe { COUNT += 1; } }\n#[test]\nfn b() { assert_eq!(unsafe { COUNT }, 0); }",
+      "options": [
+        "Add sleeps between tests",
+        "Rename the tests so a runs after b",
+        "Give each test its own fixture; avoid shared statics (tests run in parallel by default)",
+        "Run with --test-threads=1 forever and keep the static"
+      ],
+      "correctAnswer": "Give each test its own fixture; avoid shared statics (tests run in parallel by default)",
+      "explanation": "Parallel test execution makes shared mutable state a race; isolation is the durable fix.",
+      "hint": "Isolate test state.",
+      "difficulty": 3
+    },
+    {
+      "id": "rust_m_l15_036",
+      "lessonId": "rust_l15",
+      "type": "bugFixing",
+      "questionText": "The assertion message gives no context on failure. Improve it:",
+      "code": "#[test]\nfn totals() {\n    assert!(total(&items) > 0);\n}",
+      "options": [
+        "Print the total unconditionally",
+        "Add a comment above the assert",
+        "assert!(total(&items) > 0, \"total was {}\", total(&items)) or assert_eq! with the expected value",
+        "Split into two asserts with no messages"
+      ],
+      "correctAnswer": "assert!(total(&items) > 0, \"total was {}\", total(&items)) or assert_eq! with the expected value",
+      "explanation": "Failure messages should show actual values so CI logs are diagnosable without rerunning.",
+      "hint": "Messages carry actuals.",
+      "difficulty": 3
+    },
+    {
+      "id": "rust_m_l15_037",
+      "lessonId": "rust_l15",
+      "type": "bugFixing",
+      "questionText": "should_panic passes for the wrong panic. Tighten it how?",
+      "code": "#[test]\n#[should_panic]\nfn rejects() {\n    parse(\"\"); // panics, but maybe from a bug elsewhere\n}",
+      "options": [
+        "Make parse return ()",
+        "Catch the panic manually with no assertion",
+        "Add expected = \"...\" matching the intended panic message",
+        "Remove the attribute and hope"
+      ],
+      "correctAnswer": "Add expected = \"...\" matching the intended panic message",
+      "explanation": "expected substring ensures the panic is the one the test means to verify.",
+      "hint": "Pin the panic message.",
+      "difficulty": 3
+    },
+    {
+      "id": "rust_m_l15_038",
+      "lessonId": "rust_l15",
+      "type": "outputPrediction",
+      "questionText": "Addition commutes for the sampled pairs. What is printed?",
+      "code": "fn main() {\n    let pairs = [(2, 3), (5, 7), (10, 1)];\n    let ok = pairs.iter().all(|(a, b)| a + b == b + a);\n    println!(\"{}\", ok);\n}",
+      "options": [
+        "true",
+        "3",
+        "false",
+        "compile error"
+      ],
+      "correctAnswer": "true",
+      "explanation": "all() checks the property across samples; property frameworks generate the samples for you.",
+      "hint": "all() over samples.",
+      "difficulty": 3
+    },
+    {
+      "id": "rust_m_l15_039",
+      "lessonId": "rust_l15",
+      "type": "outputPrediction",
+      "questionText": "Encode/decode round-trips the original value. What is printed?",
+      "code": "fn main() {\n    let original = 42;\n    let encoded = original.to_string();\n    let decoded: i32 = encoded.parse().unwrap();\n    println!(\"{}\", decoded == original);\n}",
+      "options": [
+        "compile error",
+        "true",
+        "false",
+        "42"
+      ],
+      "correctAnswer": "true",
+      "explanation": "Round-trip properties catch asymmetric serialisation bugs that example tests miss.",
+      "hint": "Round-trip must be identity.",
+      "difficulty": 3
+    },
+    {
+      "id": "rust_m_l15_040",
+      "lessonId": "rust_l15",
+      "type": "outputPrediction",
+      "questionText": "Reversing twice is the identity (a property). What is printed?",
+      "code": "fn main() {\n    let data = vec![1, 2, 3];\n    let twice: Vec<_> = data.iter().rev().rev()\n        .cloned().collect();\n    println!(\"{}\", twice == data);\n}",
+      "options": [
+        "true",
+        "false",
+        "[3, 2, 1]",
+        "compile error"
+      ],
+      "correctAnswer": "true",
+      "explanation": "Property tests assert invariants like reverse∘reverse = identity over many generated inputs.",
+      "hint": "Invariants over examples.",
+      "difficulty": 3
+    },
+    {
+      "id": "rust_m_l15_041",
+      "lessonId": "rust_l15",
       "type": "multipleChoice",
       "questionText": "Flaky parallel tests sharing state?",
       "code": null,
       "options": [
+        "Delete tests",
         "Longer sleeps",
         "Isolate state or serialize with --test-threads=1",
-        "Delete tests",
         "Retry loop"
       ],
       "correctAnswer": "Isolate state or serialize with --test-threads=1",
@@ -15919,16 +16046,16 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l15_035",
+      "id": "rust_m_l15_042",
       "lessonId": "rust_l15",
       "type": "multipleChoice",
       "questionText": "Running a single test?",
       "code": null,
       "options": [
-        "cargo run test",
         "rustc --test",
-        "cargo test name_filter",
-        "cargo test --only"
+        "cargo test --only",
+        "cargo run test",
+        "cargo test name_filter"
       ],
       "correctAnswer": "cargo test name_filter",
       "explanation": "Name filter argument.",
@@ -15936,16 +16063,16 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l15_036",
+      "id": "rust_m_l15_043",
       "lessonId": "rust_l15",
       "type": "multipleChoice",
       "questionText": "Unit tests accessing private helpers?",
       "code": null,
       "options": [
-        "examples/",
+        "benches/",
         "tests/ directory",
         "#[cfg(test)] mod tests in same file",
-        "benches/"
+        "examples/"
       ],
       "correctAnswer": "#[cfg(test)] mod tests in same file",
       "explanation": "Unit tests see privates.",
@@ -15953,16 +16080,16 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l15_037",
+      "id": "rust_m_l15_044",
       "lessonId": "rust_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "#[cfg(test)]\nmod tests {\n    #[test]\n    fn it_works() {\n        assert_eq!(2 + 2, 4);\n    }\n}\nfn main() {\n    println!(\"binary runs\");\n}",
       "options": [
+        "it_works",
         "compile error",
-        "test result: ok",
         "binary runs",
-        "it_works"
+        "test result: ok"
       ],
       "correctAnswer": "binary runs",
       "explanation": "cfg(test) code is excluded from the normal binary build.",
@@ -15970,14 +16097,14 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l15_038",
+      "id": "rust_m_l15_045",
       "lessonId": "rust_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "fn main() {\n    let v = vec![1, 2, 3];\n    assert!(v.contains(&2));\n    println!(\"contains ok\");\n}",
       "options": [
-        "contains ok",
         "false",
+        "contains ok",
         "panic",
         "compile error"
       ],
@@ -15987,16 +16114,16 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l15_039",
+      "id": "rust_m_l15_046",
       "lessonId": "rust_l15",
       "type": "multipleChoice",
       "questionText": "Verifying add(10, 3) == 13 in a unit test. Idiomatic?",
       "code": null,
       "options": [
-        "assert in production code only",
         "#[test] fn adds() { assert_eq!(add(10, 3), 13); }",
         "fn main() { println!(add) }",
-        "#[test] fn adds() { add(10, 3); }"
+        "#[test] fn adds() { add(10, 3); }",
+        "assert in production code only"
       ],
       "correctAnswer": "#[test] fn adds() { assert_eq!(add(10, 3), 13); }",
       "explanation": "assert_eq! compares and reports both values on failure.",
@@ -16004,50 +16131,16 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l15_040",
-      "lessonId": "rust_l15",
-      "type": "multipleChoice",
-      "questionText": "Verifying add(15, 6) == 21 in a unit test. Idiomatic?",
-      "code": null,
-      "options": [
-        "#[test] fn adds() { assert_eq!(add(15, 6), 21); }",
-        "fn main() { println!(add) }",
-        "#[test] fn adds() { add(15, 6); }",
-        "assert in production code only"
-      ],
-      "correctAnswer": "#[test] fn adds() { assert_eq!(add(15, 6), 21); }",
-      "explanation": "assert_eq! compares and reports both values on failure.",
-      "hint": "assert_eq! for equality.",
-      "difficulty": 3
-    },
-    {
-      "id": "rust_m_l15_041",
-      "lessonId": "rust_l15",
-      "type": "multipleChoice",
-      "questionText": "Verifying add(20, 7) == 27 in a unit test. Idiomatic?",
-      "code": null,
-      "options": [
-        "assert in production code only",
-        "fn main() { println!(add) }",
-        "#[test] fn adds() { assert_eq!(add(20, 7), 27); }",
-        "#[test] fn adds() { add(20, 7); }"
-      ],
-      "correctAnswer": "#[test] fn adds() { assert_eq!(add(20, 7), 27); }",
-      "explanation": "assert_eq! compares and reports both values on failure.",
-      "hint": "assert_eq! for equality.",
-      "difficulty": 3
-    },
-    {
-      "id": "rust_m_l15_042",
+      "id": "rust_m_l15_047",
       "lessonId": "rust_l15",
       "type": "multipleChoice",
       "questionText": "Verifying add(3, 4) == 7 in a unit test. Idiomatic?",
       "code": null,
       "options": [
-        "#[test] fn adds() { add(3, 4); }",
         "fn main() { println!(add) }",
-        "assert in production code only",
-        "#[test] fn adds() { assert_eq!(add(3, 4), 7); }"
+        "#[test] fn adds() { add(3, 4); }",
+        "#[test] fn adds() { assert_eq!(add(3, 4), 7); }",
+        "assert in production code only"
       ],
       "correctAnswer": "#[test] fn adds() { assert_eq!(add(3, 4), 7); }",
       "explanation": "assert_eq! compares and reports both values on failure.",
@@ -16055,16 +16148,16 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l15_043",
+      "id": "rust_m_l15_048",
       "lessonId": "rust_l15",
       "type": "multipleChoice",
       "questionText": "Verifying add(5, 6) == 11 in a unit test. Idiomatic?",
       "code": null,
       "options": [
-        "assert in production code only",
         "fn main() { println!(add) }",
+        "#[test] fn adds() { add(5, 6); }",
         "#[test] fn adds() { assert_eq!(add(5, 6), 11); }",
-        "#[test] fn adds() { add(5, 6); }"
+        "assert in production code only"
       ],
       "correctAnswer": "#[test] fn adds() { assert_eq!(add(5, 6), 11); }",
       "explanation": "assert_eq! compares and reports both values on failure.",
@@ -16072,33 +16165,16 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l15_044",
-      "lessonId": "rust_l15",
-      "type": "multipleChoice",
-      "questionText": "Verifying add(8, 3) == 11 in a unit test. Idiomatic?",
-      "code": null,
-      "options": [
-        "fn main() { println!(add) }",
-        "assert in production code only",
-        "#[test] fn adds() { assert_eq!(add(8, 3), 11); }",
-        "#[test] fn adds() { add(8, 3); }"
-      ],
-      "correctAnswer": "#[test] fn adds() { assert_eq!(add(8, 3), 11); }",
-      "explanation": "assert_eq! compares and reports both values on failure.",
-      "hint": "assert_eq! for equality.",
-      "difficulty": 3
-    },
-    {
-      "id": "rust_m_l15_045",
+      "id": "rust_m_l15_049",
       "lessonId": "rust_l15",
       "type": "multipleChoice",
       "questionText": "Verifying add(9, 5) == 14 in a unit test. Idiomatic?",
       "code": null,
       "options": [
-        "#[test] fn adds() { add(9, 5); }",
-        "#[test] fn adds() { assert_eq!(add(9, 5), 14); }",
         "fn main() { println!(add) }",
-        "assert in production code only"
+        "assert in production code only",
+        "#[test] fn adds() { add(9, 5); }",
+        "#[test] fn adds() { assert_eq!(add(9, 5), 14); }"
       ],
       "correctAnswer": "#[test] fn adds() { assert_eq!(add(9, 5), 14); }",
       "explanation": "assert_eq! compares and reports both values on failure.",
@@ -16106,14 +16182,65 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l15_046",
+      "id": "rust_m_l15_050",
+      "lessonId": "rust_l15",
+      "type": "outputPrediction",
+      "questionText": "A builder helper assembles test data tersely. What is printed?",
+      "code": "struct User { name: String, admin: bool }\nfn a_user() -> User {\n    User { name: String::from(\"Mina\"), admin: false }\n}\nfn main() {\n    let mut user = a_user();\n    user.admin = true;\n    println!(\"{} {}\", user.name, user.admin);\n}",
+      "options": [
+        "true Mina",
+        "Mina false",
+        "Mina true",
+        "compile error"
+      ],
+      "correctAnswer": "Mina true",
+      "explanation": "Fixture builders give sensible defaults so each test states only what makes it different.",
+      "hint": "Defaults plus overrides.",
+      "difficulty": 3
+    },
+    {
+      "id": "rust_m_l15_051",
+      "lessonId": "rust_l15",
+      "type": "outputPrediction",
+      "questionText": "A path fixture is built portably. What is printed?",
+      "code": "use std::path::PathBuf;\nfn main() {\n    let path: PathBuf = [\"tests\", \"fixtures\", \"data.txt\"]\n        .iter().collect();\n    println!(\"{}\", path.file_name().unwrap()\n        .to_str().unwrap());\n}",
+      "options": [
+        "tests",
+        "data.txt",
+        "compile error",
+        "fixtures"
+      ],
+      "correctAnswer": "data.txt",
+      "explanation": "PathBuf joins segments with the OS separator; tests should build paths this way, not string-concatenate.",
+      "hint": "PathBuf joins portably.",
+      "difficulty": 3
+    },
+    {
+      "id": "rust_m_l15_052",
+      "lessonId": "rust_l15",
+      "type": "outputPrediction",
+      "questionText": "An in-memory repository stands in for storage. What is printed?",
+      "code": "use std::collections::HashMap;\nfn main() {\n    let mut repo: HashMap<i32, &str> = HashMap::new();\n    repo.insert(7, \"Mina\");\n    println!(\"{}\", repo.get(&7).unwrap());\n}",
+      "options": [
+        "panic",
+        "None",
+        "7",
+        "Mina"
+      ],
+      "correctAnswer": "Mina",
+      "explanation": "HashMap-backed fakes exercise repository logic without disk or database fixtures.",
+      "hint": "In-memory fake repository.",
+      "difficulty": 3
+    },
+    {
+      "id": "rust_m_l15_053",
       "lessonId": "rust_l15",
       "type": "multipleChoice",
       "questionText": "A test fails only when run with the full suite. Likely cause?",
       "code": null,
       "options": [
-        "Shared mutable state + parallel test execution",
         "Cargo caching",
+        "Shared mutable state + parallel test execution",
         "Too many assertions",
         "The test name"
       ],
@@ -16123,14 +16250,14 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l15_047",
+      "id": "rust_m_l15_054",
       "lessonId": "rust_l15",
       "type": "multipleChoice",
       "questionText": "#[should_panic] means…",
       "code": null,
       "options": [
-        "The test is skipped",
         "Panics are caught silently",
+        "The test is skipped",
         "The test passes only if the code panics",
         "It expects an Err"
       ],
@@ -16140,33 +16267,16 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l15_048",
-      "lessonId": "rust_l15",
-      "type": "multipleChoice",
-      "questionText": "A test can return Result to…",
-      "code": null,
-      "options": [
-        "Skip assertions",
-        "Run faster",
-        "Use ? inside tests for concise error propagation",
-        "Avoid panics"
-      ],
-      "correctAnswer": "Use ? inside tests for concise error propagation",
-      "explanation": "fn test() -> Result<(), E> fails on Err.",
-      "hint": "? in tests.",
-      "difficulty": 3
-    },
-    {
-      "id": "rust_m_l15_049",
+      "id": "rust_m_l15_055",
       "lessonId": "rust_l15",
       "type": "multipleChoice",
       "questionText": "Doc tests come from…",
       "code": null,
       "options": [
-        "README files",
-        "Cargo.toml",
         "Test names",
-        "Code blocks in /// documentation comments"
+        "Cargo.toml",
+        "Code blocks in /// documentation comments",
+        "README files"
       ],
       "correctAnswer": "Code blocks in /// documentation comments",
       "explanation": "Examples in docs are compiled and run by cargo test.",
@@ -16174,16 +16284,16 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l15_050",
+      "id": "rust_m_l15_056",
       "lessonId": "rust_l15",
       "type": "multipleChoice",
       "questionText": "Integration tests live…",
       "code": null,
       "options": [
-        "In examples/",
-        "Inside src/",
         "In tests/ directory, using the public API only",
-        "In benches/"
+        "In benches/",
+        "In examples/",
+        "Inside src/"
       ],
       "correctAnswer": "In tests/ directory, using the public API only",
       "explanation": "Each file in tests/ is its own crate using pub API.",
@@ -16191,50 +16301,16 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l15_051",
-      "lessonId": "rust_l15",
-      "type": "multipleChoice",
-      "questionText": "Running one test by name?",
-      "code": null,
-      "options": [
-        "cargo test --only name",
-        "cargo test test_name (substring filter)",
-        "rustc --test name",
-        "cargo run test name"
-      ],
-      "correctAnswer": "cargo test test_name (substring filter)",
-      "explanation": "Filter argument matches test names.",
-      "hint": "Name filter.",
-      "difficulty": 3
-    },
-    {
-      "id": "rust_m_l15_052",
-      "lessonId": "rust_l15",
-      "type": "multipleChoice",
-      "questionText": "Tests run by default…",
-      "code": null,
-      "options": [
-        "Only on CI",
-        "In separate processes",
-        "Sequentially always",
-        "In parallel threads; use --test-threads=1 to serialize"
-      ],
-      "correctAnswer": "In parallel threads; use --test-threads=1 to serialize",
-      "explanation": "Shared state needs care due to parallelism.",
-      "hint": "Parallel by default.",
-      "difficulty": 3
-    },
-    {
-      "id": "rust_m_l15_053",
+      "id": "rust_m_l15_057",
       "lessonId": "rust_l15",
       "type": "multipleChoice",
       "questionText": "Unit tests live…",
       "code": null,
       "options": [
-        "Only in tests/ directory",
         "In #[cfg(test)] mod tests inside the source file",
         "In Cargo.toml",
-        "In main.rs always"
+        "In main.rs always",
+        "Only in tests/ directory"
       ],
       "correctAnswer": "In #[cfg(test)] mod tests inside the source file",
       "explanation": "Unit tests sit beside code and can access private items.",
@@ -16242,16 +16318,16 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l15_054",
+      "id": "rust_m_l15_058",
       "lessonId": "rust_l15",
       "type": "multipleChoice",
       "questionText": "assert! vs assert_eq!?",
       "code": null,
       "options": [
-        "assert_eq! is for floats only",
-        "Identical",
+        "assert! is debug-only",
         "assert! checks a bool; assert_eq! compares two values with better messages",
-        "assert! is debug-only"
+        "assert_eq! is for floats only",
+        "Identical"
       ],
       "correctAnswer": "assert! checks a bool; assert_eq! compares two values with better messages",
       "explanation": "Prefer assert_eq! for equality diagnostics.",
@@ -16259,16 +16335,16 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l15_055",
+      "id": "rust_m_l15_059",
       "lessonId": "rust_l15",
       "type": "multipleChoice",
       "questionText": "cargo test runs…",
       "code": null,
       "options": [
-        "Only tests in main",
-        "Benchmarks too by default",
         "Unit, integration, and doc tests",
-        "Only unit tests"
+        "Only unit tests",
+        "Benchmarks too by default",
+        "Only tests in main"
       ],
       "correctAnswer": "Unit, integration, and doc tests",
       "explanation": "All test kinds in one command.",
@@ -16276,50 +16352,16 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l15_056",
-      "lessonId": "rust_l15",
-      "type": "multipleChoice",
-      "questionText": "#[should_panic(expected = \"...\")] checks…",
-      "code": null,
-      "options": [
-        "Panic message contains the substring",
-        "Exit code",
-        "Error type",
-        "Exact equality only"
-      ],
-      "correctAnswer": "Panic message contains the substring",
-      "explanation": "Substring match on the panic payload.",
-      "hint": "Message substring.",
-      "difficulty": 3
-    },
-    {
-      "id": "rust_m_l15_057",
-      "lessonId": "rust_l15",
-      "type": "multipleChoice",
-      "questionText": "Arrange-Act-Assert structure improves…",
-      "code": null,
-      "options": [
-        "Test readability: setup, exercise, verify phases",
-        "Coverage automatically",
-        "Parallelism",
-        "Compile speed"
-      ],
-      "correctAnswer": "Test readability: setup, exercise, verify phases",
-      "explanation": "Clear phases make failures diagnosable.",
-      "hint": "Readable phases.",
-      "difficulty": 3
-    },
-    {
-      "id": "rust_m_l15_058",
+      "id": "rust_m_l15_060",
       "lessonId": "rust_l15",
       "type": "multipleChoice",
       "questionText": "Doc test with ```compile_fail verifies…",
       "code": null,
       "options": [
-        "It runs twice",
-        "The example intentionally does not compile",
         "It is skipped",
-        "It panics"
+        "It runs twice",
+        "It panics",
+        "The example intentionally does not compile"
       ],
       "correctAnswer": "The example intentionally does not compile",
       "explanation": "For documenting API misuse prevention.",
@@ -16327,16 +16369,16 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l15_059",
+      "id": "rust_m_l15_061",
       "lessonId": "rust_l15",
       "type": "multipleChoice",
       "questionText": "Property-based testing (proptest) checks…",
       "code": null,
       "options": [
-        "Invariants over many generated inputs, shrinking failures",
         "One example only",
-        "UI snapshots",
-        "Performance"
+        "Invariants over many generated inputs, shrinking failures",
+        "Performance",
+        "UI snapshots"
       ],
       "correctAnswer": "Invariants over many generated inputs, shrinking failures",
       "explanation": "Generators explore edge cases beyond hand-written examples.",
@@ -16344,16 +16386,16 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l15_060",
+      "id": "rust_m_l15_062",
       "lessonId": "rust_l15",
       "type": "multipleChoice",
       "questionText": "Snapshot testing (insta) compares output to…",
       "code": null,
       "options": [
-        "Previous run memory",
         "Coverage",
         "Random data",
-        "Stored snapshot files reviewed on change"
+        "Stored snapshot files reviewed on change",
+        "Previous run memory"
       ],
       "correctAnswer": "Stored snapshot files reviewed on change",
       "explanation": "Accept/reject snapshot diffs explicitly.",
@@ -16361,33 +16403,16 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l15_061",
-      "lessonId": "rust_l15",
-      "type": "multipleChoice",
-      "questionText": "Test helpers shared across integration tests go in…",
-      "code": null,
-      "options": [
-        "src/lib.rs pub",
-        "tests/common/mod.rs (not run as its own test crate)",
-        "Cargo.toml",
-        "examples/"
-      ],
-      "correctAnswer": "tests/common/mod.rs (not run as its own test crate)",
-      "explanation": "common/mod.rs avoids being treated as a test file.",
-      "hint": "Shared test helpers.",
-      "difficulty": 3
-    },
-    {
-      "id": "rust_m_l15_062",
+      "id": "rust_m_l15_063",
       "lessonId": "rust_l15",
       "type": "multipleChoice",
       "questionText": "cargo test -- --nocapture does what?",
       "code": null,
       "options": [
-        "Enables benches",
-        "Runs tests serially",
+        "Skips doc tests",
         "Shows println! output from passing tests too",
-        "Skips doc tests"
+        "Enables benches",
+        "Runs tests serially"
       ],
       "correctAnswer": "Shows println! output from passing tests too",
       "explanation": "By default the harness captures test output.",
@@ -16395,16 +16420,16 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l15_063",
+      "id": "rust_m_l15_064",
       "lessonId": "rust_l15",
       "type": "multipleChoice",
       "questionText": "cargo test -- --test-threads=1 is useful to…",
       "code": null,
       "options": [
-        "Run doc tests only",
+        "Speed up tests",
         "Serialize tests sharing state while debugging flakes",
-        "Enable coverage",
-        "Speed up tests"
+        "Run doc tests only",
+        "Enable coverage"
       ],
       "correctAnswer": "Serialize tests sharing state while debugging flakes",
       "explanation": "Parallel by default; serialize to isolate.",
@@ -16412,22 +16437,58 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l15_064",
+      "id": "rust_m_l15_065",
       "lessonId": "rust_l15",
-      "type": "trueFalse",
-      "questionText": "#[should_panic(expected = \"msg\")] checks the message.",
+      "type": "multipleChoice",
+      "questionText": "Measuring test coverage on stable Rust is typically done with…",
       "code": null,
       "options": [
-        "True",
-        "False"
+        "Counting #[test] functions",
+        "rustfmt --check",
+        "The release profile",
+        "cargo llvm-cov using LLVM source-based coverage"
       ],
-      "correctAnswer": "True",
-      "explanation": "Substring match on panic payload.",
-      "hint": "Message checked.",
+      "correctAnswer": "cargo llvm-cov using LLVM source-based coverage",
+      "explanation": "llvm-cov instruments via LLVM and reports line/region coverage for the test run.",
+      "hint": "llvm-cov for coverage.",
       "difficulty": 3
     },
     {
-      "id": "rust_m_l15_065",
+      "id": "rust_m_l15_066",
+      "lessonId": "rust_l15",
+      "type": "multipleChoice",
+      "questionText": "Mocking a trait dependency in unit tests is eased by…",
+      "code": null,
+      "options": [
+        "Sleeping until the real service responds",
+        "mockall's #[automock] generating a mock type",
+        "Global mutable statics",
+        "Editing the trait for tests"
+      ],
+      "correctAnswer": "mockall's #[automock] generating a mock type",
+      "explanation": "mockall generates expectation-based mocks from the trait definition.",
+      "hint": "mockall generates mocks.",
+      "difficulty": 3
+    },
+    {
+      "id": "rust_m_l15_067",
+      "lessonId": "rust_l15",
+      "type": "multipleChoice",
+      "questionText": "Snapshot testing of formatted output is provided by…",
+      "code": null,
+      "options": [
+        "The compiler's --emit flag",
+        "insta, reviewing .snap changes before accepting",
+        "assert_eq! with a thousand-line string literal",
+        "Printing and eyeballing in CI"
+      ],
+      "correctAnswer": "insta, reviewing .snap changes before accepting",
+      "explanation": "insta stores snapshots beside tests and diffs them on change for review.",
+      "hint": "insta snapshots output.",
+      "difficulty": 3
+    },
+    {
+      "id": "rust_m_l15_068",
       "lessonId": "rust_l15",
       "type": "trueFalse",
       "questionText": "#[test] functions take no arguments (or return Result).",
@@ -16442,37 +16503,7 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l15_066",
-      "lessonId": "rust_l15",
-      "type": "trueFalse",
-      "questionText": "Benchmarks use #[bench] on stable Rust.",
-      "code": null,
-      "options": [
-        "True",
-        "False"
-      ],
-      "correctAnswer": "False",
-      "explanation": "Built-in bench is nightly; use criterion on stable.",
-      "hint": "Criterion on stable.",
-      "difficulty": 3
-    },
-    {
-      "id": "rust_m_l15_067",
-      "lessonId": "rust_l15",
-      "type": "trueFalse",
-      "questionText": "Doc examples are tested by cargo test.",
-      "code": null,
-      "options": [
-        "True",
-        "False"
-      ],
-      "correctAnswer": "True",
-      "explanation": "Documentation stays honest.",
-      "hint": "Executable docs.",
-      "difficulty": 3
-    },
-    {
-      "id": "rust_m_l15_068",
+      "id": "rust_m_l15_069",
       "lessonId": "rust_l15",
       "type": "trueFalse",
       "questionText": "Integration tests use only the public API.",
@@ -16484,21 +16515,6 @@
       "correctAnswer": "True",
       "explanation": "They are external crates.",
       "hint": "Public API only.",
-      "difficulty": 3
-    },
-    {
-      "id": "rust_m_l15_069",
-      "lessonId": "rust_l15",
-      "type": "trueFalse",
-      "questionText": "Tests run sequentially by default.",
-      "code": null,
-      "options": [
-        "True",
-        "False"
-      ],
-      "correctAnswer": "False",
-      "explanation": "They run in parallel threads.",
-      "hint": "Parallel default.",
       "difficulty": 3
     },
     {
@@ -16549,18 +16565,18 @@
     {
       "id": "rust_m_l16_001",
       "lessonId": "rust_l16",
-      "type": "bugFixing",
-      "questionText": "This clones a big String just to read its length. Fix it:",
-      "code": "fn report(s: String) -> usize {\n    s.len()\n}\nfn main() {\n    let data = \"x\".repeat(20);\n    println!(\"{}\", report(data.clone()));\n}",
+      "type": "outputPrediction",
+      "questionText": "Slice windows sum without allocating. What is printed?",
+      "code": "fn main() {\n    let data = [1, 2, 3, 4];\n    let sums: Vec<i32> = data.windows(2)\n        .map(|w| w[0] + w[1]).collect();\n    println!(\"{:?}\", sums);\n}",
       "options": [
-        "Take &str: fn report(s: &str) and pass &data",
-        "Clone twice",
-        "Box the String",
-        "Make data static"
+        "[3, 5, 7]",
+        "[3, 7]",
+        "[1, 2, 3, 4]",
+        "compile error"
       ],
-      "correctAnswer": "Take &str: fn report(s: &str) and pass &data",
-      "explanation": "Borrowing avoids the allocation and copy entirely.",
-      "hint": "Borrow instead of clone.",
+      "correctAnswer": "[3, 5, 7]",
+      "explanation": "windows borrows overlapping slices; only the result vector allocates.",
+      "hint": "Windows borrow, results allocate.",
       "difficulty": 2
     },
     {
@@ -16568,7 +16584,7 @@
       "lessonId": "rust_l16",
       "type": "bugFixing",
       "questionText": "This clones a big String just to read its length. Fix it:",
-      "code": "fn report(s: String) -> usize {\n    s.len()\n}\nfn main() {\n    let data = \"x\".repeat(50);\n    println!(\"{}\", report(data.clone()));\n}",
+      "code": "fn report(s: String) -> usize {\n    s.len()\n}\nfn main() {\n    let data = \"x\".repeat(20);\n    println!(\"{}\", report(data.clone()));\n}",
       "options": [
         "Clone twice",
         "Box the String",
@@ -16583,13 +16599,81 @@
     {
       "id": "rust_m_l16_003",
       "lessonId": "rust_l16",
+      "type": "bugFixing",
+      "questionText": "This clones a big String just to read its length. Fix it:",
+      "code": "fn report(s: String) -> usize {\n    s.len()\n}\nfn main() {\n    let data = \"x\".repeat(50);\n    println!(\"{}\", report(data.clone()));\n}",
+      "options": [
+        "Make data static",
+        "Take &str: fn report(s: &str) and pass &data",
+        "Box the String",
+        "Clone twice"
+      ],
+      "correctAnswer": "Take &str: fn report(s: &str) and pass &data",
+      "explanation": "Borrowing avoids the allocation and copy entirely.",
+      "hint": "Borrow instead of clone.",
+      "difficulty": 2
+    },
+    {
+      "id": "rust_m_l16_004",
+      "lessonId": "rust_l16",
+      "type": "bugFixing",
+      "questionText": "format! inside a loop rebuilds the string each time. Fix?",
+      "code": "let mut out = String::new();\nfor row in rows {\n    out = format!(\"{}{}\\n\", out, row);\n}",
+      "options": [
+        "Append with push_str / write! into the same buffer (reserve capacity first)",
+        "Make out a &'static str",
+        "Use format! with more arguments",
+        "Clone out each iteration"
+      ],
+      "correctAnswer": "Append with push_str / write! into the same buffer (reserve capacity first)",
+      "explanation": "Reassigning format! copies the accumulated text every iteration — quadratic behaviour.",
+      "hint": "Append, don't rebuild.",
+      "difficulty": 2
+    },
+    {
+      "id": "rust_m_l16_005",
+      "lessonId": "rust_l16",
+      "type": "outputPrediction",
+      "questionText": "find stops at the first match. How many checks run?",
+      "code": "use std::cell::Cell;\nfn main() {\n    let checks = Cell::new(0);\n    let found = (1..=100).find(|n| {\n        checks.set(checks.get() + 1);\n        *n == 4\n    });\n    println!(\"{:?} {}\", found, checks.get());\n}",
+      "options": [
+        "4 4",
+        "compile error",
+        "Some(4) 4",
+        "Some(4) 100"
+      ],
+      "correctAnswer": "Some(4) 4",
+      "explanation": "find short-circuits: only four elements are inspected, unlike collect-then-search.",
+      "hint": "find exits early.",
+      "difficulty": 2
+    },
+    {
+      "id": "rust_m_l16_006",
+      "lessonId": "rust_l16",
+      "type": "outputPrediction",
+      "questionText": "saturating_add clamps at the maximum. What is printed?",
+      "code": "fn main() {\n    println!(\"{}\", 250u8.saturating_add(10));\n}",
+      "options": [
+        "panic",
+        "4",
+        "255",
+        "260"
+      ],
+      "correctAnswer": "255",
+      "explanation": "Saturating arithmetic pins to u8::MAX, useful for counters and audio-style clamping.",
+      "hint": "Saturate at the limit.",
+      "difficulty": 2
+    },
+    {
+      "id": "rust_m_l16_007",
+      "lessonId": "rust_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "use std::collections::HashMap;\nfn main() {\n    let mut counts: HashMap<&str, u32> = HashMap::new();\n    for w in [\"a\", \"b\", \"a\"] {\n        *counts.entry(w).or_insert(0) += 1;\n    }\n    println!(\"{}\", counts[\"a\"]);\n}",
       "options": [
-        "compile error",
         "2",
         "3",
+        "compile error",
         "1"
       ],
       "correctAnswer": "2",
@@ -16598,16 +16682,16 @@
       "difficulty": 2
     },
     {
-      "id": "rust_m_l16_004",
+      "id": "rust_m_l16_008",
       "lessonId": "rust_l16",
       "type": "multipleChoice",
       "questionText": "Profiling shows 50% of time reallocating a growing Vec. Fix?",
       "code": null,
       "options": [
-        "Vec::with_capacity(expected) before pushing",
-        "Disable bounds checks with unsafe everywhere",
         "Push from multiple threads",
-        "Use a LinkedList"
+        "Use a LinkedList",
+        "Disable bounds checks with unsafe everywhere",
+        "Vec::with_capacity(expected) before pushing"
       ],
       "correctAnswer": "Vec::with_capacity(expected) before pushing",
       "explanation": "Preallocation removes growth copies.",
@@ -16615,16 +16699,16 @@
       "difficulty": 2
     },
     {
-      "id": "rust_m_l16_005",
+      "id": "rust_m_l16_009",
       "lessonId": "rust_l16",
       "type": "multipleChoice",
       "questionText": "Profiling shows 80% of time reallocating a growing Vec. Fix?",
       "code": null,
       "options": [
         "Use a LinkedList",
-        "Disable bounds checks with unsafe everywhere",
         "Vec::with_capacity(expected) before pushing",
-        "Push from multiple threads"
+        "Push from multiple threads",
+        "Disable bounds checks with unsafe everywhere"
       ],
       "correctAnswer": "Vec::with_capacity(expected) before pushing",
       "explanation": "Preallocation removes growth copies.",
@@ -16632,88 +16716,20 @@
       "difficulty": 2
     },
     {
-      "id": "rust_m_l16_006",
-      "lessonId": "rust_l16",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "fn main() {\n    let mut v = Vec::with_capacity(64);\n    for i in 0..64 {\n        v.push(i);\n    }\n    println!(\"{} {}\", v.len(), v.capacity() >= 64);\n}",
-      "options": [
-        "64 0",
-        "64 false",
-        "64 true",
-        "0 true"
-      ],
-      "correctAnswer": "64 true",
-      "explanation": "Filling up to the reserved capacity needs no reallocation; capacity is at least the reserved amount (exact growth capacity is not guaranteed).",
-      "hint": "Reserved room, no regrowth.",
-      "difficulty": 2
-    },
-    {
-      "id": "rust_m_l16_007",
-      "lessonId": "rust_l16",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "fn main() {\n    let mut v = Vec::with_capacity(8);\n    for i in 0..8 {\n        v.push(i);\n    }\n    println!(\"{} {}\", v.len(), v.capacity() >= 8);\n}",
-      "options": [
-        "8 true",
-        "0 true",
-        "8 0",
-        "8 false"
-      ],
-      "correctAnswer": "8 true",
-      "explanation": "Filling up to the reserved capacity needs no reallocation; capacity is at least the reserved amount (exact growth capacity is not guaranteed).",
-      "hint": "Reserved room, no regrowth.",
-      "difficulty": 2
-    },
-    {
-      "id": "rust_m_l16_008",
-      "lessonId": "rust_l16",
-      "type": "multipleChoice",
-      "questionText": "Hot loop cloning Strings to read them?",
-      "code": null,
-      "options": [
-        "Clone earlier",
-        "Box them",
-        "Disable borrow checker",
-        "Borrow &str instead"
-      ],
-      "correctAnswer": "Borrow &str instead",
-      "explanation": "Borrowing avoids copies.",
-      "hint": "Borrow, don't clone.",
-      "difficulty": 2
-    },
-    {
-      "id": "rust_m_l16_009",
-      "lessonId": "rust_l16",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "fn sum_slice(nums: &[i32]) -> i32 {\n    nums.iter().sum()\n}\nfn main() {\n    let v = vec![12, 4, 16];\n    println!(\"{}\", sum_slice(&v));\n}",
-      "options": [
-        "31",
-        "32",
-        "33",
-        "42"
-      ],
-      "correctAnswer": "32",
-      "explanation": "Accepting &[i32] works for Vec, arrays, and sub-slices alike.",
-      "hint": "Slice parameter sums.",
-      "difficulty": 2
-    },
-    {
       "id": "rust_m_l16_010",
       "lessonId": "rust_l16",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "fn sum_slice(nums: &[i32]) -> i32 {\n    nums.iter().sum()\n}\nfn main() {\n    let v = vec![7, 2, 9];\n    println!(\"{}\", sum_slice(&v));\n}",
+      "type": "multipleChoice",
+      "questionText": "A custom global allocator (mimalloc/jemalloc) is chosen when…",
+      "code": null,
       "options": [
-        "19",
-        "28",
-        "17",
-        "18"
+        "The binary must be smaller",
+        "Tests are slow to compile",
+        "Code uses no heap at all",
+        "Profiling shows allocation contention or fragmentation in the default allocator"
       ],
-      "correctAnswer": "18",
-      "explanation": "Accepting &[i32] works for Vec, arrays, and sub-slices alike.",
-      "hint": "Slice parameter sums.",
+      "correctAnswer": "Profiling shows allocation contention or fragmentation in the default allocator",
+      "explanation": "Allocator swaps help allocation-heavy multithreaded workloads; measure before adopting.",
+      "hint": "Profile allocations first.",
       "difficulty": 2
     },
     {
@@ -16721,16 +16737,16 @@
       "lessonId": "rust_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "fn main() {\n    let mut v = Vec::with_capacity(120);\n    v.push(4);\n    println!(\"{} {}\", v.len(), v.capacity() >= 120);\n}",
+      "code": "fn main() {\n    let mut v = Vec::with_capacity(64);\n    for i in 0..64 {\n        v.push(i);\n    }\n    println!(\"{} {}\", v.len(), v.capacity() >= 64);\n}",
       "options": [
-        "1 false",
-        "1 true",
-        "120 true",
-        "0 true"
+        "0 true",
+        "64 true",
+        "64 false",
+        "64 0"
       ],
-      "correctAnswer": "1 true",
-      "explanation": "with_capacity reserves at least the requested capacity (exact capacity may be larger); length starts at 0.",
-      "hint": "Capacity at least reserved.",
+      "correctAnswer": "64 true",
+      "explanation": "Filling up to the reserved capacity needs no reallocation; capacity is at least the reserved amount (exact growth capacity is not guaranteed).",
+      "hint": "Reserved room, no regrowth.",
       "difficulty": 2
     },
     {
@@ -16738,12 +16754,97 @@
       "lessonId": "rust_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "fn main() {\n    let mut v = Vec::with_capacity(70);\n    v.push(2);\n    println!(\"{} {}\", v.len(), v.capacity() >= 70);\n}",
+      "code": "fn main() {\n    let mut v = Vec::with_capacity(8);\n    for i in 0..8 {\n        v.push(i);\n    }\n    println!(\"{} {}\", v.len(), v.capacity() >= 8);\n}",
+      "options": [
+        "8 true",
+        "0 true",
+        "8 false",
+        "8 0"
+      ],
+      "correctAnswer": "8 true",
+      "explanation": "Filling up to the reserved capacity needs no reallocation; capacity is at least the reserved amount (exact growth capacity is not guaranteed).",
+      "hint": "Reserved room, no regrowth.",
+      "difficulty": 2
+    },
+    {
+      "id": "rust_m_l16_013",
+      "lessonId": "rust_l16",
+      "type": "multipleChoice",
+      "questionText": "Hot loop cloning Strings to read them?",
+      "code": null,
+      "options": [
+        "Borrow &str instead",
+        "Disable borrow checker",
+        "Clone earlier",
+        "Box them"
+      ],
+      "correctAnswer": "Borrow &str instead",
+      "explanation": "Borrowing avoids copies.",
+      "hint": "Borrow, don't clone.",
+      "difficulty": 2
+    },
+    {
+      "id": "rust_m_l16_014",
+      "lessonId": "rust_l16",
+      "type": "outputPrediction",
+      "questionText": "What does this code print?",
+      "code": "fn sum_slice(nums: &[i32]) -> i32 {\n    nums.iter().sum()\n}\nfn main() {\n    let v = vec![12, 4, 16];\n    println!(\"{}\", sum_slice(&v));\n}",
+      "options": [
+        "42",
+        "33",
+        "31",
+        "32"
+      ],
+      "correctAnswer": "32",
+      "explanation": "Accepting &[i32] works for Vec, arrays, and sub-slices alike.",
+      "hint": "Slice parameter sums.",
+      "difficulty": 2
+    },
+    {
+      "id": "rust_m_l16_015",
+      "lessonId": "rust_l16",
+      "type": "outputPrediction",
+      "questionText": "What does this code print?",
+      "code": "fn sum_slice(nums: &[i32]) -> i32 {\n    nums.iter().sum()\n}\nfn main() {\n    let v = vec![7, 2, 9];\n    println!(\"{}\", sum_slice(&v));\n}",
+      "options": [
+        "19",
+        "18",
+        "28",
+        "17"
+      ],
+      "correctAnswer": "18",
+      "explanation": "Accepting &[i32] works for Vec, arrays, and sub-slices alike.",
+      "hint": "Slice parameter sums.",
+      "difficulty": 2
+    },
+    {
+      "id": "rust_m_l16_016",
+      "lessonId": "rust_l16",
+      "type": "outputPrediction",
+      "questionText": "join builds one string from parts. What is printed?",
+      "code": "fn main() {\n    let parts = [\"usr\", \"local\", \"bin\"];\n    println!(\"{}\", parts.join(\"/\"));\n}",
+      "options": [
+        "usrlocalbin",
+        "usr/local/bin",
+        "bin/local/usr",
+        "compile error"
+      ],
+      "correctAnswer": "usr/local/bin",
+      "explanation": "join allocates once for the final string instead of concatenating stepwise.",
+      "hint": "join allocates once.",
+      "difficulty": 2
+    },
+    {
+      "id": "rust_m_l16_017",
+      "lessonId": "rust_l16",
+      "type": "outputPrediction",
+      "questionText": "What does this code print?",
+      "code": "fn main() {\n    let mut v = Vec::with_capacity(120);\n    v.push(4);\n    println!(\"{} {}\", v.len(), v.capacity() >= 120);\n}",
       "options": [
         "1 true",
+        "0 true",
         "1 false",
-        "70 true",
-        "0 true"
+        "120 true"
       ],
       "correctAnswer": "1 true",
       "explanation": "with_capacity reserves at least the requested capacity (exact capacity may be larger); length starts at 0.",
@@ -16751,65 +16852,82 @@
       "difficulty": 2
     },
     {
-      "id": "rust_m_l16_013",
+      "id": "rust_m_l16_018",
+      "lessonId": "rust_l16",
+      "type": "outputPrediction",
+      "questionText": "What does this code print?",
+      "code": "fn main() {\n    let mut v = Vec::with_capacity(70);\n    v.push(2);\n    println!(\"{} {}\", v.len(), v.capacity() >= 70);\n}",
+      "options": [
+        "70 true",
+        "1 true",
+        "0 true",
+        "1 false"
+      ],
+      "correctAnswer": "1 true",
+      "explanation": "with_capacity reserves at least the requested capacity (exact capacity may be larger); length starts at 0.",
+      "hint": "Capacity at least reserved.",
+      "difficulty": 2
+    },
+    {
+      "id": "rust_m_l16_019",
+      "lessonId": "rust_l16",
+      "type": "outputPrediction",
+      "questionText": "A fixed-size array lives on the stack. What is printed?",
+      "code": "fn main() {\n    let buffer = [0u8; 4];\n    println!(\"{} {}\", buffer.len(), buffer[0]);\n}",
+      "options": [
+        "panic",
+        "compile error",
+        "0 0",
+        "4 0"
+      ],
+      "correctAnswer": "4 0",
+      "explanation": "Arrays avoid heap allocation when the size is known at compile time.",
+      "hint": "Known size: stack array.",
+      "difficulty": 3
+    },
+    {
+      "id": "rust_m_l16_020",
+      "lessonId": "rust_l16",
+      "type": "outputPrediction",
+      "questionText": "A function borrows a string slice instead of owning. What is printed?",
+      "code": "fn shout_len(text: &str) -> usize { text.len() }\nfn main() {\n    let owned = String::from(\"rust\");\n    println!(\"{}\", shout_len(&owned));\n}",
+      "options": [
+        "compile error",
+        "4",
+        "rust",
+        "panic"
+      ],
+      "correctAnswer": "4",
+      "explanation": "&String coerces to &str, so callers avoid cloning just to let a function read text.",
+      "hint": "&str accepts &String.",
+      "difficulty": 3
+    },
+    {
+      "id": "rust_m_l16_021",
+      "lessonId": "rust_l16",
+      "type": "outputPrediction",
+      "questionText": "Passing a slice avoids copying the vector. What is printed?",
+      "code": "fn total(values: &[i32]) -> i32 { values.iter().sum() }\nfn main() {\n    let data = vec![10, 20, 12];\n    println!(\"{}\", total(&data));\n}",
+      "options": [
+        "panic",
+        "42",
+        "compile error",
+        "3"
+      ],
+      "correctAnswer": "42",
+      "explanation": "&[T] parameters accept Vec, arrays and slices without ownership transfer or copying.",
+      "hint": "Borrow slices, don't move Vecs.",
+      "difficulty": 3
+    },
+    {
+      "id": "rust_m_l16_022",
       "lessonId": "rust_l16",
       "type": "bugFixing",
       "questionText": "This clones a big String just to read its length. Fix it:",
       "code": "fn report(s: String) -> usize {\n    s.len()\n}\nfn main() {\n    let data = \"x\".repeat(10);\n    println!(\"{}\", report(data.clone()));\n}",
       "options": [
         "Take &str: fn report(s: &str) and pass &data",
-        "Make data static",
         "Clone twice",
-        "Box the String"
-      ],
-      "correctAnswer": "Take &str: fn report(s: &str) and pass &data",
-      "explanation": "Borrowing avoids the allocation and copy entirely.",
-      "hint": "Borrow instead of clone.",
-      "difficulty": 3
-    },
-    {
-      "id": "rust_m_l16_014",
-      "lessonId": "rust_l16",
-      "type": "bugFixing",
-      "questionText": "This clones a big String just to read its length. Fix it:",
-      "code": "fn report(s: String) -> usize {\n    s.len()\n}\nfn main() {\n    let data = \"x\".repeat(30);\n    println!(\"{}\", report(data.clone()));\n}",
-      "options": [
-        "Make data static",
-        "Clone twice",
-        "Box the String",
-        "Take &str: fn report(s: &str) and pass &data"
-      ],
-      "correctAnswer": "Take &str: fn report(s: &str) and pass &data",
-      "explanation": "Borrowing avoids the allocation and copy entirely.",
-      "hint": "Borrow instead of clone.",
-      "difficulty": 3
-    },
-    {
-      "id": "rust_m_l16_015",
-      "lessonId": "rust_l16",
-      "type": "bugFixing",
-      "questionText": "This clones a big String just to read its length. Fix it:",
-      "code": "fn report(s: String) -> usize {\n    s.len()\n}\nfn main() {\n    let data = \"x\".repeat(40);\n    println!(\"{}\", report(data.clone()));\n}",
-      "options": [
-        "Clone twice",
-        "Take &str: fn report(s: &str) and pass &data",
-        "Make data static",
-        "Box the String"
-      ],
-      "correctAnswer": "Take &str: fn report(s: &str) and pass &data",
-      "explanation": "Borrowing avoids the allocation and copy entirely.",
-      "hint": "Borrow instead of clone.",
-      "difficulty": 3
-    },
-    {
-      "id": "rust_m_l16_016",
-      "lessonId": "rust_l16",
-      "type": "bugFixing",
-      "questionText": "This clones a big String just to read its length. Fix it:",
-      "code": "fn report(s: String) -> usize {\n    s.len()\n}\nfn main() {\n    let data = \"x\".repeat(60);\n    println!(\"{}\", report(data.clone()));\n}",
-      "options": [
-        "Clone twice",
-        "Take &str: fn report(s: &str) and pass &data",
         "Box the String",
         "Make data static"
       ],
@@ -16819,15 +16937,15 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l16_017",
+      "id": "rust_m_l16_023",
       "lessonId": "rust_l16",
       "type": "bugFixing",
       "questionText": "This clones a big String just to read its length. Fix it:",
-      "code": "fn report(s: String) -> usize {\n    s.len()\n}\nfn main() {\n    let data = \"x\".repeat(70);\n    println!(\"{}\", report(data.clone()));\n}",
+      "code": "fn report(s: String) -> usize {\n    s.len()\n}\nfn main() {\n    let data = \"x\".repeat(30);\n    println!(\"{}\", report(data.clone()));\n}",
       "options": [
         "Take &str: fn report(s: &str) and pass &data",
-        "Make data static",
         "Box the String",
+        "Make data static",
         "Clone twice"
       ],
       "correctAnswer": "Take &str: fn report(s: &str) and pass &data",
@@ -16836,33 +16954,16 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l16_018",
+      "id": "rust_m_l16_024",
       "lessonId": "rust_l16",
       "type": "bugFixing",
       "questionText": "This clones a big String just to read its length. Fix it:",
-      "code": "fn report(s: String) -> usize {\n    s.len()\n}\nfn main() {\n    let data = \"x\".repeat(80);\n    println!(\"{}\", report(data.clone()));\n}",
+      "code": "fn report(s: String) -> usize {\n    s.len()\n}\nfn main() {\n    let data = \"x\".repeat(40);\n    println!(\"{}\", report(data.clone()));\n}",
       "options": [
-        "Clone twice",
-        "Take &str: fn report(s: &str) and pass &data",
-        "Make data static",
-        "Box the String"
-      ],
-      "correctAnswer": "Take &str: fn report(s: &str) and pass &data",
-      "explanation": "Borrowing avoids the allocation and copy entirely.",
-      "hint": "Borrow instead of clone.",
-      "difficulty": 3
-    },
-    {
-      "id": "rust_m_l16_019",
-      "lessonId": "rust_l16",
-      "type": "bugFixing",
-      "questionText": "This clones a big String just to read its length. Fix it:",
-      "code": "fn report(s: String) -> usize {\n    s.len()\n}\nfn main() {\n    let data = \"x\".repeat(90);\n    println!(\"{}\", report(data.clone()));\n}",
-      "options": [
-        "Make data static",
         "Box the String",
+        "Take &str: fn report(s: &str) and pass &data",
         "Clone twice",
-        "Take &str: fn report(s: &str) and pass &data"
+        "Make data static"
       ],
       "correctAnswer": "Take &str: fn report(s: &str) and pass &data",
       "explanation": "Borrowing avoids the allocation and copy entirely.",
@@ -16870,7 +16971,160 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l16_020",
+      "id": "rust_m_l16_025",
+      "lessonId": "rust_l16",
+      "type": "bugFixing",
+      "questionText": "A String is allocated just to compare with a literal. Fix?",
+      "code": "if name == String::from(\"admin\") { grant(); }",
+      "options": [
+        "Compare lengths only",
+        "Cache the String in a lazy static",
+        "Compare with the &str directly: if name == \"admin\"",
+        "Hash both sides"
+      ],
+      "correctAnswer": "Compare with the &str directly: if name == \"admin\"",
+      "explanation": "String == &str works via PartialEq impls; allocating for a comparison is pure waste.",
+      "hint": "Compare against &str.",
+      "difficulty": 3
+    },
+    {
+      "id": "rust_m_l16_026",
+      "lessonId": "rust_l16",
+      "type": "bugFixing",
+      "questionText": "An intermediate collect feeds a single iteration. Fix?",
+      "code": "let doubled: Vec<i32> = data.iter().map(|n| n * 2).collect();\nfor value in &doubled { process(value); }",
+      "options": [
+        "Iterate the adapter directly without collecting: for value in data.iter().map(|n| n * 2)",
+        "Collect twice to be safe",
+        "Clone data first",
+        "Box the iterator"
+      ],
+      "correctAnswer": "Iterate the adapter directly without collecting: for value in data.iter().map(|n| n * 2)",
+      "explanation": "Collecting allocates a Vec that is immediately thrown away; lazy adapters stream instead.",
+      "hint": "Skip the throwaway Vec.",
+      "difficulty": 3
+    },
+    {
+      "id": "rust_m_l16_027",
+      "lessonId": "rust_l16",
+      "type": "bugFixing",
+      "questionText": "Bounds checks dominate a hot indexing loop. Idiomatic fix?",
+      "code": "for i in 0..data.len() {\n    total += data[i]; // checked every access\n}",
+      "options": [
+        "Clone data into a bigger Vec",
+        "Iterate directly: for value in &data { total += value; } so the compiler elides checks",
+        "Index with get().unwrap() instead",
+        "Wrap the loop in unsafe everywhere"
+      ],
+      "correctAnswer": "Iterate directly: for value in &data { total += value; } so the compiler elides checks",
+      "explanation": "Iterator loops let LLVM prove bounds once; manual indexing re-checks per element.",
+      "hint": "Iterators elide bounds checks.",
+      "difficulty": 3
+    },
+    {
+      "id": "rust_m_l16_028",
+      "lessonId": "rust_l16",
+      "type": "outputPrediction",
+      "questionText": "Filter-map-sum runs in one pass, no collect. What is printed?",
+      "code": "fn main() {\n    let total: i32 = (1..=10)\n        .filter(|n| n % 3 == 0)\n        .map(|n| n * 2)\n        .sum();\n    println!(\"{}\", total);\n}",
+      "options": [
+        "36",
+        "compile error",
+        "18",
+        "55"
+      ],
+      "correctAnswer": "36",
+      "explanation": "Multiples of 3 (3,6,9) double to 6+12+18=36, computed lazily without intermediate vectors.",
+      "hint": "One lazy pass.",
+      "difficulty": 3
+    },
+    {
+      "id": "rust_m_l16_029",
+      "lessonId": "rust_l16",
+      "type": "outputPrediction",
+      "questionText": "count consumes without building a collection. What is printed?",
+      "code": "fn main() {\n    let evens = (1..=20).filter(|n| n % 2 == 0).count();\n    println!(\"{}\", evens);\n}",
+      "options": [
+        "10",
+        "compile error",
+        "20",
+        "11"
+      ],
+      "correctAnswer": "10",
+      "explanation": "count tallies matches in place; collecting first would allocate a throwaway Vec.",
+      "hint": "count without collect.",
+      "difficulty": 3
+    },
+    {
+      "id": "rust_m_l16_030",
+      "lessonId": "rust_l16",
+      "type": "outputPrediction",
+      "questionText": "fold builds a string in a single buffer. What is printed?",
+      "code": "fn main() {\n    let joined = [\"a\", \"b\", \"c\"].iter()\n        .fold(String::new(), |mut acc, s| {\n            acc.push_str(s);\n            acc\n        });\n    println!(\"{}\", joined);\n}",
+      "options": [
+        "abc",
+        "compile error",
+        "cba",
+        "a b c"
+      ],
+      "correctAnswer": "abc",
+      "explanation": "Reusing one String buffer avoids the quadratic copying of repeated format!/concat.",
+      "hint": "One buffer, push_str.",
+      "difficulty": 3
+    },
+    {
+      "id": "rust_m_l16_031",
+      "lessonId": "rust_l16",
+      "type": "outputPrediction",
+      "questionText": "checked_add reports overflow as None. What is printed?",
+      "code": "fn main() {\n    println!(\"{:?}\", 250u8.checked_add(10));\n}",
+      "options": [
+        "Some(4)",
+        "260",
+        "panic",
+        "None"
+      ],
+      "correctAnswer": "None",
+      "explanation": "Checked arithmetic returns Option, letting hot code handle overflow without panicking in debug or wrapping in release.",
+      "hint": "checked_ returns Option.",
+      "difficulty": 3
+    },
+    {
+      "id": "rust_m_l16_032",
+      "lessonId": "rust_l16",
+      "type": "outputPrediction",
+      "questionText": "try_from rejects values that do not fit. What is printed?",
+      "code": "fn main() {\n    let small: Result<u8, _> = 300i32.try_into();\n    println!(\"{}\", small.is_err());\n}",
+      "options": [
+        "true",
+        "44",
+        "false",
+        "panic"
+      ],
+      "correctAnswer": "true",
+      "explanation": "Fallible conversions return Result instead of silently truncating with as casts.",
+      "hint": "try_into checks the range.",
+      "difficulty": 3
+    },
+    {
+      "id": "rust_m_l16_033",
+      "lessonId": "rust_l16",
+      "type": "outputPrediction",
+      "questionText": "wrapping_add wraps modulo 256 explicitly. What is printed?",
+      "code": "fn main() {\n    println!(\"{}\", 250u8.wrapping_add(10));\n}",
+      "options": [
+        "panic",
+        "4",
+        "260",
+        "255"
+      ],
+      "correctAnswer": "4",
+      "explanation": "Wrapping is defined behaviour when chosen explicitly, unlike accidental release-mode overflow.",
+      "hint": "Explicit wrap modulo 2^8.",
+      "difficulty": 3
+    },
+    {
+      "id": "rust_m_l16_034",
       "lessonId": "rust_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
@@ -16887,15 +17141,15 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l16_021",
+      "id": "rust_m_l16_035",
       "lessonId": "rust_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "fn main() {\n    let v = vec![1, 2, 3];\n    let total: i32 = v.iter().cloned().sum();\n    println!(\"{total} {}\", v.len());\n}",
       "options": [
         "3 3",
-        "6 3",
         "6 0",
+        "6 3",
         "compile error"
       ],
       "correctAnswer": "6 3",
@@ -16904,16 +17158,16 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l16_022",
+      "id": "rust_m_l16_036",
       "lessonId": "rust_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "use std::borrow::Cow;\nfn label<'a>(s: &'a str) -> Cow<'a, str> {\n    if s.is_empty() {\n        Cow::Owned(String::from(\"none\"))\n    } else {\n        Cow::Borrowed(s)\n    }\n}\nfn main() {\n    println!(\"{}\", label(\"\"));\n}",
       "options": [
-        "none",
-        "",
+        "Borrowed",
         "compile error",
-        "Borrowed"
+        "none",
+        ""
       ],
       "correctAnswer": "none",
       "explanation": "Cow avoids allocation when borrowing suffices, owns when needed.",
@@ -16921,16 +17175,16 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l16_023",
+      "id": "rust_m_l16_037",
       "lessonId": "rust_l16",
       "type": "multipleChoice",
       "questionText": "Accepting &str instead of &String is better because…",
       "code": null,
       "options": [
-        "It accepts literals, String slices, and more (deref coercion)",
         "String is deprecated",
-        "It copies less always",
-        "It is faster to type"
+        "It is faster to type",
+        "It accepts literals, String slices, and more (deref coercion)",
+        "It copies less always"
       ],
       "correctAnswer": "It accepts literals, String slices, and more (deref coercion)",
       "explanation": "Flexible API surface: &str is the general form.",
@@ -16938,16 +17192,16 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l16_024",
+      "id": "rust_m_l16_038",
       "lessonId": "rust_l16",
       "type": "multipleChoice",
       "questionText": "Avoiding clone() in hot paths helps by…",
       "code": null,
       "options": [
         "Enabling parallelism",
+        "Avoiding the borrow checker",
         "Skipping heap allocations and copies; borrow instead",
-        "Reducing binary size only",
-        "Avoiding the borrow checker"
+        "Reducing binary size only"
       ],
       "correctAnswer": "Skipping heap allocations and copies; borrow instead",
       "explanation": "Borrow when you only need to read.",
@@ -16955,33 +17209,16 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l16_025",
-      "lessonId": "rust_l16",
-      "type": "multipleChoice",
-      "questionText": "Box<T> allocates…",
-      "code": null,
-      "options": [
-        "In static memory",
-        "On the stack",
-        "On the heap, with a pointer on the stack",
-        "Nowhere"
-      ],
-      "correctAnswer": "On the heap, with a pointer on the stack",
-      "explanation": "For recursive types and trait objects.",
-      "hint": "Heap allocation.",
-      "difficulty": 3
-    },
-    {
-      "id": "rust_m_l16_026",
+      "id": "rust_m_l16_039",
       "lessonId": "rust_l16",
       "type": "multipleChoice",
       "questionText": "Integer overflow in debug builds…",
       "code": null,
       "options": [
-        "Panics (overflow checks on)",
-        "Wraps silently",
         "Saturates",
-        "Is undefined behavior"
+        "Wraps silently",
+        "Is undefined behavior",
+        "Panics (overflow checks on)"
       ],
       "correctAnswer": "Panics (overflow checks on)",
       "explanation": "Release wraps (two's complement) unless checks enabled.",
@@ -16989,16 +17226,16 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l16_027",
+      "id": "rust_m_l16_040",
       "lessonId": "rust_l16",
       "type": "multipleChoice",
       "questionText": "Iterators vs manual loops performance?",
       "code": null,
       "options": [
-        "Iterators allocate",
         "Equivalent after optimization (zero-cost abstractions)",
-        "Iterators are interpreted",
-        "Loops always faster"
+        "Iterators allocate",
+        "Loops always faster",
+        "Iterators are interpreted"
       ],
       "correctAnswer": "Equivalent after optimization (zero-cost abstractions)",
       "explanation": "LLVM optimizes iterator chains to loop-quality code.",
@@ -17006,67 +17243,16 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l16_028",
-      "lessonId": "rust_l16",
-      "type": "multipleChoice",
-      "questionText": "Profiling before optimizing matters because…",
-      "code": null,
-      "options": [
-        "Intuition about hot spots is usually wrong",
-        "Release builds need profiles",
-        "Profilers fix code",
-        "Optimization is illegal otherwise"
-      ],
-      "correctAnswer": "Intuition about hot spots is usually wrong",
-      "explanation": "Measure, then optimize the measured bottleneck.",
-      "hint": "Measure first.",
-      "difficulty": 3
-    },
-    {
-      "id": "rust_m_l16_029",
-      "lessonId": "rust_l16",
-      "type": "multipleChoice",
-      "questionText": "Small Copy types passed by value…",
-      "code": null,
-      "options": [
-        "Avoid indirection and are cheap",
-        "Are slower than Box",
-        "Always heap allocate",
-        "Need references"
-      ],
-      "correctAnswer": "Avoid indirection and are cheap",
-      "explanation": "Passing i32 by value beats &i32 typically.",
-      "hint": "Copy by value.",
-      "difficulty": 3
-    },
-    {
-      "id": "rust_m_l16_030",
-      "lessonId": "rust_l16",
-      "type": "multipleChoice",
-      "questionText": "[profile.release] lto = true does…",
-      "code": null,
-      "options": [
-        "Link-time optimization across crates for speed/size",
-        "Disables inlining",
-        "Faster builds",
-        "More debug info"
-      ],
-      "correctAnswer": "Link-time optimization across crates for speed/size",
-      "explanation": "LTO trades build time for runtime performance.",
-      "hint": "Cross-crate optimization.",
-      "difficulty": 3
-    },
-    {
-      "id": "rust_m_l16_031",
+      "id": "rust_m_l16_041",
       "lessonId": "rust_l16",
       "type": "multipleChoice",
       "questionText": "cargo build --release differs by…",
       "code": null,
       "options": [
+        "Optimizations on, debug assertions/overflow checks off",
         "Only binary name",
         "Faster compile",
-        "No std library",
-        "Optimizations on, debug assertions/overflow checks off"
+        "No std library"
       ],
       "correctAnswer": "Optimizations on, debug assertions/overflow checks off",
       "explanation": "Release profile optimizes for speed.",
@@ -17074,58 +17260,7 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l16_032",
-      "lessonId": "rust_l16",
-      "type": "multipleChoice",
-      "questionText": "Cow<'a, str> helps by…",
-      "code": null,
-      "options": [
-        "Borrowing when possible, allocating only when modification needed",
-        "Thread safety",
-        "Always cloning",
-        "Sorting"
-      ],
-      "correctAnswer": "Borrowing when possible, allocating only when modification needed",
-      "explanation": "Clone-on-write avoids needless allocation.",
-      "hint": "Borrow or own.",
-      "difficulty": 3
-    },
-    {
-      "id": "rust_m_l16_033",
-      "lessonId": "rust_l16",
-      "type": "multipleChoice",
-      "questionText": "Criterion benchmarks differ from #[bench] by…",
-      "code": null,
-      "options": [
-        "Single run",
-        "Statistical analysis on stable Rust",
-        "No warmup",
-        "Nightly only"
-      ],
-      "correctAnswer": "Statistical analysis on stable Rust",
-      "explanation": "Criterion is the stable benchmarking standard.",
-      "hint": "Statistical benches.",
-      "difficulty": 3
-    },
-    {
-      "id": "rust_m_l16_034",
-      "lessonId": "rust_l16",
-      "type": "multipleChoice",
-      "questionText": "Small-string / small-vec optimizations avoid…",
-      "code": null,
-      "options": [
-        "Bounds checks",
-        "Heap allocation for tiny collections (inline storage)",
-        "Borrow checking",
-        "Hashing"
-      ],
-      "correctAnswer": "Heap allocation for tiny collections (inline storage)",
-      "explanation": "Inline capacity trades stack size for fewer allocations.",
-      "hint": "Inline storage.",
-      "difficulty": 3
-    },
-    {
-      "id": "rust_m_l16_035",
+      "id": "rust_m_l16_042",
       "lessonId": "rust_l16",
       "type": "multipleChoice",
       "questionText": "[profile.release] panic = \"abort\" trades…",
@@ -17133,8 +17268,8 @@
       "options": [
         "Safer panics",
         "Faster tests",
-        "Smaller binary/no unwinding for abort-on-panic behavior",
-        "More debug info"
+        "More debug info",
+        "Smaller binary/no unwinding for abort-on-panic behavior"
       ],
       "correctAnswer": "Smaller binary/no unwinding for abort-on-panic behavior",
       "explanation": "Abort skips stack unwinding machinery.",
@@ -17142,16 +17277,16 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l16_036",
+      "id": "rust_m_l16_043",
       "lessonId": "rust_l16",
       "type": "multipleChoice",
       "questionText": "codegen-units = 1 in release profile…",
       "code": null,
       "options": [
-        "Smaller source",
+        "Faster compile, same speed",
         "Parallel tests",
-        "Better optimization, slower compile",
-        "Faster compile, same speed"
+        "Smaller source",
+        "Better optimization, slower compile"
       ],
       "correctAnswer": "Better optimization, slower compile",
       "explanation": "Single unit enables cross-function optimization.",
@@ -17159,16 +17294,16 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l16_037",
+      "id": "rust_m_l16_044",
       "lessonId": "rust_l16",
       "type": "multipleChoice",
       "questionText": "opt-level = \"z\" optimizes for…",
       "code": null,
       "options": [
-        "Debug info",
         "Maximum speed",
-        "Binary size over speed",
-        "Compile time"
+        "Debug info",
+        "Compile time",
+        "Binary size over speed"
       ],
       "correctAnswer": "Binary size over speed",
       "explanation": "Size-focused optimization level.",
@@ -17176,16 +17311,16 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l16_038",
+      "id": "rust_m_l16_045",
       "lessonId": "rust_l16",
       "type": "multipleChoice",
       "questionText": "strip = true in profile…",
       "code": null,
       "options": [
-        "Disables panics",
         "Speeds compile",
-        "Removes symbols, shrinking the binary",
-        "Removes code"
+        "Removes code",
+        "Disables panics",
+        "Removes symbols, shrinking the binary"
       ],
       "correctAnswer": "Removes symbols, shrinking the binary",
       "explanation": "Smaller artifacts, harder debugging.",
@@ -17193,16 +17328,16 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l16_039",
+      "id": "rust_m_l16_046",
       "lessonId": "rust_l16",
       "type": "multipleChoice",
       "questionText": "target-cpu=native via RUSTFLAGS…",
       "code": null,
       "options": [
-        "Only affects tests",
-        "Portable everywhere",
+        "Uses host CPU features; binary may not run on older CPUs",
         "Disables SIMD",
-        "Uses host CPU features; binary may not run on older CPUs"
+        "Portable everywhere",
+        "Only affects tests"
       ],
       "correctAnswer": "Uses host CPU features; binary may not run on older CPUs",
       "explanation": "Portability trade-off for speed.",
@@ -17210,24 +17345,7 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l16_040",
-      "lessonId": "rust_l16",
-      "type": "multipleChoice",
-      "questionText": "Profiling shows 30% of time reallocating a growing Vec. Fix?",
-      "code": null,
-      "options": [
-        "Vec::with_capacity(expected) before pushing",
-        "Use a LinkedList",
-        "Push from multiple threads",
-        "Disable bounds checks with unsafe everywhere"
-      ],
-      "correctAnswer": "Vec::with_capacity(expected) before pushing",
-      "explanation": "Preallocation removes growth copies.",
-      "hint": "Reserve capacity.",
-      "difficulty": 3
-    },
-    {
-      "id": "rust_m_l16_041",
+      "id": "rust_m_l16_047",
       "lessonId": "rust_l16",
       "type": "multipleChoice",
       "questionText": "Profiling shows 40% of time reallocating a growing Vec. Fix?",
@@ -17244,14 +17362,14 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l16_042",
+      "id": "rust_m_l16_048",
       "lessonId": "rust_l16",
       "type": "multipleChoice",
       "questionText": "Profiling shows 60% of time reallocating a growing Vec. Fix?",
       "code": null,
       "options": [
-        "Disable bounds checks with unsafe everywhere",
         "Push from multiple threads",
+        "Disable bounds checks with unsafe everywhere",
         "Use a LinkedList",
         "Vec::with_capacity(expected) before pushing"
       ],
@@ -17261,16 +17379,16 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l16_043",
+      "id": "rust_m_l16_049",
       "lessonId": "rust_l16",
       "type": "multipleChoice",
       "questionText": "Profiling shows 70% of time reallocating a growing Vec. Fix?",
       "code": null,
       "options": [
+        "Vec::with_capacity(expected) before pushing",
         "Push from multiple threads",
         "Use a LinkedList",
-        "Disable bounds checks with unsafe everywhere",
-        "Vec::with_capacity(expected) before pushing"
+        "Disable bounds checks with unsafe everywhere"
       ],
       "correctAnswer": "Vec::with_capacity(expected) before pushing",
       "explanation": "Preallocation removes growth copies.",
@@ -17278,7 +17396,7 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l16_044",
+      "id": "rust_m_l16_050",
       "lessonId": "rust_l16",
       "type": "trueFalse",
       "questionText": "&[T] parameters accept Vec, arrays, and slices.",
@@ -17293,22 +17411,7 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l16_045",
-      "lessonId": "rust_l16",
-      "type": "trueFalse",
-      "questionText": "Box<dyn Trait> dispatch has a small runtime cost.",
-      "code": null,
-      "options": [
-        "True",
-        "False"
-      ],
-      "correctAnswer": "True",
-      "explanation": "Vtable lookup per call.",
-      "hint": "Vtable cost.",
-      "difficulty": 3
-    },
-    {
-      "id": "rust_m_l16_046",
+      "id": "rust_m_l16_051",
       "lessonId": "rust_l16",
       "type": "trueFalse",
       "questionText": "Debug overflow checks panic on integer overflow.",
@@ -17323,7 +17426,7 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l16_047",
+      "id": "rust_m_l16_052",
       "lessonId": "rust_l16",
       "type": "trueFalse",
       "questionText": "Iterators are zero-cost abstractions.",
@@ -17338,22 +17441,7 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l16_048",
-      "lessonId": "rust_l16",
-      "type": "trueFalse",
-      "questionText": "LTO increases build time.",
-      "code": null,
-      "options": [
-        "True",
-        "False"
-      ],
-      "correctAnswer": "True",
-      "explanation": "Whole-program optimization is slower to compile.",
-      "hint": "Slower build, faster run.",
-      "difficulty": 3
-    },
-    {
-      "id": "rust_m_l16_049",
+      "id": "rust_m_l16_053",
       "lessonId": "rust_l16",
       "type": "trueFalse",
       "questionText": "Release builds enable optimizations by default.",
@@ -17368,22 +17456,7 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l16_050",
-      "lessonId": "rust_l16",
-      "type": "trueFalse",
-      "questionText": "Stack allocation is cheaper than heap allocation.",
-      "code": null,
-      "options": [
-        "True",
-        "False"
-      ],
-      "correctAnswer": "True",
-      "explanation": "Pointer bump vs allocator work.",
-      "hint": "Stack is cheap.",
-      "difficulty": 3
-    },
-    {
-      "id": "rust_m_l16_051",
+      "id": "rust_m_l16_054",
       "lessonId": "rust_l16",
       "type": "trueFalse",
       "questionText": "clone() of a String is O(1).",
@@ -17398,32 +17471,66 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l16_052",
+      "id": "rust_m_l16_055",
       "lessonId": "rust_l16",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "fn main() {\n    let mut v = Vec::with_capacity(128);\n    for i in 0..128 {\n        v.push(i);\n    }\n    println!(\"{} {}\", v.len(), v.capacity() >= 128);\n}",
+      "type": "multipleChoice",
+      "questionText": "Incremental compilation should be off for release because…",
+      "code": null,
       "options": [
-        "0 true",
-        "128 0",
-        "128 true",
-        "128 false"
+        "It doubles binary size always",
+        "Release binaries cannot be incremental by law",
+        "It can inhibit some optimisations and is meant for edit-compile cycles",
+        "It breaks the borrow checker"
       ],
-      "correctAnswer": "128 true",
-      "explanation": "Filling up to the reserved capacity needs no reallocation; capacity is at least the reserved amount (exact growth capacity is not guaranteed).",
-      "hint": "Reserved room, no regrowth.",
+      "correctAnswer": "It can inhibit some optimisations and is meant for edit-compile cycles",
+      "explanation": "Incremental favours rebuild speed over peak code quality; release profiles disable it by default.",
+      "hint": "Incremental is for dev cycles.",
       "difficulty": 3
     },
     {
-      "id": "rust_m_l16_053",
+      "id": "rust_m_l16_056",
+      "lessonId": "rust_l16",
+      "type": "multipleChoice",
+      "questionText": "overflow-checks = true in the release profile trades…",
+      "code": null,
+      "options": [
+        "Binary size for startup time",
+        "A little speed for panics instead of silent wrapping on integer overflow",
+        "Safety for undefined behaviour",
+        "Compile time for nothing"
+      ],
+      "correctAnswer": "A little speed for panics instead of silent wrapping on integer overflow",
+      "explanation": "Release normally wraps on overflow; enabling checks makes overflow a loud failure in production too.",
+      "hint": "Checks make overflow loud.",
+      "difficulty": 3
+    },
+    {
+      "id": "rust_m_l16_057",
+      "lessonId": "rust_l16",
+      "type": "multipleChoice",
+      "questionText": "panic = \"abort\" in release mainly…",
+      "code": null,
+      "options": [
+        "Disables bounds checks",
+        "Speeds up all arithmetic",
+        "Makes panics recoverable",
+        "Shrinks the binary and removes unwinding, at the cost of catch_unwind and destructors on panic"
+      ],
+      "correctAnswer": "Shrinks the binary and removes unwinding, at the cost of catch_unwind and destructors on panic",
+      "explanation": "Abort trades unwind machinery for size; panics then terminate the process immediately.",
+      "hint": "Abort: smaller, no unwind.",
+      "difficulty": 3
+    },
+    {
+      "id": "rust_m_l16_058",
       "lessonId": "rust_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "fn main() {\n    let mut v = Vec::with_capacity(16);\n    for i in 0..16 {\n        v.push(i);\n    }\n    println!(\"{} {}\", v.len(), v.capacity() >= 16);\n}",
       "options": [
-        "0 true",
-        "16 true",
         "16 false",
+        "16 true",
+        "0 true",
         "16 0"
       ],
       "correctAnswer": "16 true",
@@ -17432,33 +17539,16 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l16_054",
-      "lessonId": "rust_l16",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "fn main() {\n    let mut v = Vec::with_capacity(256);\n    for i in 0..256 {\n        v.push(i);\n    }\n    println!(\"{} {}\", v.len(), v.capacity() >= 256);\n}",
-      "options": [
-        "256 false",
-        "256 true",
-        "256 0",
-        "0 true"
-      ],
-      "correctAnswer": "256 true",
-      "explanation": "Filling up to the reserved capacity needs no reallocation; capacity is at least the reserved amount (exact growth capacity is not guaranteed).",
-      "hint": "Reserved room, no regrowth.",
-      "difficulty": 3
-    },
-    {
-      "id": "rust_m_l16_055",
+      "id": "rust_m_l16_059",
       "lessonId": "rust_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "fn main() {\n    let mut v = Vec::with_capacity(32);\n    for i in 0..32 {\n        v.push(i);\n    }\n    println!(\"{} {}\", v.len(), v.capacity() >= 32);\n}",
       "options": [
-        "32 0",
-        "0 true",
         "32 true",
-        "32 false"
+        "32 0",
+        "32 false",
+        "0 true"
       ],
       "correctAnswer": "32 true",
       "explanation": "Filling up to the reserved capacity needs no reallocation; capacity is at least the reserved amount (exact growth capacity is not guaranteed).",
@@ -17466,16 +17556,16 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l16_056",
+      "id": "rust_m_l16_060",
       "lessonId": "rust_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "fn main() {\n    let mut v = Vec::with_capacity(4);\n    for i in 0..4 {\n        v.push(i);\n    }\n    println!(\"{} {}\", v.len(), v.capacity() >= 4);\n}",
       "options": [
         "4 false",
-        "4 true",
+        "4 0",
         "0 true",
-        "4 0"
+        "4 true"
       ],
       "correctAnswer": "4 true",
       "explanation": "Filling up to the reserved capacity needs no reallocation; capacity is at least the reserved amount (exact growth capacity is not guaranteed).",
@@ -17483,31 +17573,14 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l16_057",
-      "lessonId": "rust_l16",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "fn main() {\n    let mut v = Vec::with_capacity(512);\n    for i in 0..512 {\n        v.push(i);\n    }\n    println!(\"{} {}\", v.len(), v.capacity() >= 512);\n}",
-      "options": [
-        "512 0",
-        "0 true",
-        "512 false",
-        "512 true"
-      ],
-      "correctAnswer": "512 true",
-      "explanation": "Filling up to the reserved capacity needs no reallocation; capacity is at least the reserved amount (exact growth capacity is not guaranteed).",
-      "hint": "Reserved room, no regrowth.",
-      "difficulty": 3
-    },
-    {
-      "id": "rust_m_l16_058",
+      "id": "rust_m_l16_061",
       "lessonId": "rust_l16",
       "type": "multipleChoice",
       "questionText": "Optimized production binary?",
       "code": null,
       "options": [
-        "cargo build",
         "cargo build --release",
+        "cargo build",
         "cargo run",
         "rustc -O manually always"
       ],
@@ -17517,16 +17590,16 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l16_059",
+      "id": "rust_m_l16_062",
       "lessonId": "rust_l16",
       "type": "multipleChoice",
       "questionText": "Proving an optimization helped?",
       "code": null,
       "options": [
-        "Benchmark before/after (criterion)",
-        "Trust intuition",
+        "Check binary size",
         "Eyeball one run",
-        "Check binary size"
+        "Benchmark before/after (criterion)",
+        "Trust intuition"
       ],
       "correctAnswer": "Benchmark before/after (criterion)",
       "explanation": "Measure both sides.",
@@ -17534,16 +17607,16 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l16_060",
+      "id": "rust_m_l16_063",
       "lessonId": "rust_l16",
       "type": "multipleChoice",
       "questionText": "Vec growth reallocations dominating?",
       "code": null,
       "options": [
-        "LinkedList",
         "unsafe set_len",
-        "More threads",
-        "with_capacity preallocation"
+        "with_capacity preallocation",
+        "LinkedList",
+        "More threads"
       ],
       "correctAnswer": "with_capacity preallocation",
       "explanation": "Reserve capacity.",
@@ -17551,69 +17624,18 @@
       "difficulty": 3
     },
     {
-      "id": "rust_m_l16_061",
+      "id": "rust_m_l16_064",
       "lessonId": "rust_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "fn sum_slice(nums: &[i32]) -> i32 {\n    nums.iter().sum()\n}\nfn main() {\n    let v = vec![10, 3, 13];\n    println!(\"{}\", sum_slice(&v));\n}",
       "options": [
         "26",
-        "27",
+        "36",
         "25",
-        "36"
+        "27"
       ],
       "correctAnswer": "26",
-      "explanation": "Accepting &[i32] works for Vec, arrays, and sub-slices alike.",
-      "hint": "Slice parameter sums.",
-      "difficulty": 3
-    },
-    {
-      "id": "rust_m_l16_062",
-      "lessonId": "rust_l16",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "fn sum_slice(nums: &[i32]) -> i32 {\n    nums.iter().sum()\n}\nfn main() {\n    let v = vec![15, 6, 21];\n    println!(\"{}\", sum_slice(&v));\n}",
-      "options": [
-        "41",
-        "43",
-        "42",
-        "52"
-      ],
-      "correctAnswer": "42",
-      "explanation": "Accepting &[i32] works for Vec, arrays, and sub-slices alike.",
-      "hint": "Slice parameter sums.",
-      "difficulty": 3
-    },
-    {
-      "id": "rust_m_l16_063",
-      "lessonId": "rust_l16",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "fn sum_slice(nums: &[i32]) -> i32 {\n    nums.iter().sum()\n}\nfn main() {\n    let v = vec![3, 4, 7];\n    println!(\"{}\", sum_slice(&v));\n}",
-      "options": [
-        "24",
-        "14",
-        "15",
-        "13"
-      ],
-      "correctAnswer": "14",
-      "explanation": "Accepting &[i32] works for Vec, arrays, and sub-slices alike.",
-      "hint": "Slice parameter sums.",
-      "difficulty": 3
-    },
-    {
-      "id": "rust_m_l16_064",
-      "lessonId": "rust_l16",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "fn sum_slice(nums: &[i32]) -> i32 {\n    nums.iter().sum()\n}\nfn main() {\n    let v = vec![5, 6, 11];\n    println!(\"{}\", sum_slice(&v));\n}",
-      "options": [
-        "22",
-        "32",
-        "21",
-        "23"
-      ],
-      "correctAnswer": "22",
       "explanation": "Accepting &[i32] works for Vec, arrays, and sub-slices alike.",
       "hint": "Slice parameter sums.",
       "difficulty": 3
@@ -17623,14 +17645,14 @@
       "lessonId": "rust_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "fn sum_slice(nums: &[i32]) -> i32 {\n    nums.iter().sum()\n}\nfn main() {\n    let v = vec![8, 3, 11];\n    println!(\"{}\", sum_slice(&v));\n}",
+      "code": "fn sum_slice(nums: &[i32]) -> i32 {\n    nums.iter().sum()\n}\nfn main() {\n    let v = vec![3, 4, 7];\n    println!(\"{}\", sum_slice(&v));\n}",
       "options": [
-        "23",
-        "22",
-        "32",
-        "21"
+        "15",
+        "14",
+        "24",
+        "13"
       ],
-      "correctAnswer": "22",
+      "correctAnswer": "14",
       "explanation": "Accepting &[i32] works for Vec, arrays, and sub-slices alike.",
       "hint": "Slice parameter sums.",
       "difficulty": 3
@@ -17640,14 +17662,14 @@
       "lessonId": "rust_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "fn sum_slice(nums: &[i32]) -> i32 {\n    nums.iter().sum()\n}\nfn main() {\n    let v = vec![9, 5, 14];\n    println!(\"{}\", sum_slice(&v));\n}",
+      "code": "fn sum_slice(nums: &[i32]) -> i32 {\n    nums.iter().sum()\n}\nfn main() {\n    let v = vec![5, 6, 11];\n    println!(\"{}\", sum_slice(&v));\n}",
       "options": [
-        "38",
-        "28",
-        "27",
-        "29"
+        "32",
+        "22",
+        "21",
+        "23"
       ],
-      "correctAnswer": "28",
+      "correctAnswer": "22",
       "explanation": "Accepting &[i32] works for Vec, arrays, and sub-slices alike.",
       "hint": "Slice parameter sums.",
       "difficulty": 3
@@ -17656,51 +17678,51 @@
       "id": "rust_m_l16_067",
       "lessonId": "rust_l16",
       "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "fn main() {\n    let mut v = Vec::with_capacity(100);\n    v.push(3);\n    println!(\"{} {}\", v.len(), v.capacity() >= 100);\n}",
+      "questionText": "Byte length and char count differ for accents. What is printed?",
+      "code": "fn main() {\n    let word = \"café\";\n    println!(\"{} {}\", word.len(), word.chars().count());\n}",
       "options": [
-        "100 true",
-        "0 true",
-        "1 true",
-        "1 false"
+        "4 4",
+        "compile error",
+        "5 4",
+        "4 5"
       ],
-      "correctAnswer": "1 true",
-      "explanation": "with_capacity reserves at least the requested capacity (exact capacity may be larger); length starts at 0.",
-      "hint": "Capacity at least reserved.",
+      "correctAnswer": "5 4",
+      "explanation": "len() is bytes (é is two UTF-8 bytes); chars().count() walks scalar values — pick per need, it costs a scan.",
+      "hint": "Bytes versus chars.",
       "difficulty": 3
     },
     {
       "id": "rust_m_l16_068",
       "lessonId": "rust_l16",
       "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "fn main() {\n    let mut v = Vec::with_capacity(150);\n    v.push(6);\n    println!(\"{} {}\", v.len(), v.capacity() >= 150);\n}",
+      "questionText": "push_str appends into existing capacity. What is printed?",
+      "code": "fn main() {\n    let mut s = String::with_capacity(16);\n    s.push_str(\"hello\");\n    s.push('!');\n    println!(\"{} {}\", s, s.len());\n}",
       "options": [
-        "1 true",
-        "150 true",
-        "0 true",
-        "1 false"
+        "hello! 6",
+        "hello 5",
+        "panic",
+        "compile error"
       ],
-      "correctAnswer": "1 true",
-      "explanation": "with_capacity reserves at least the requested capacity (exact capacity may be larger); length starts at 0.",
-      "hint": "Capacity at least reserved.",
+      "correctAnswer": "hello! 6",
+      "explanation": "Pre-sized capacity avoids reallocations while building the string.",
+      "hint": "Reserve, then push.",
       "difficulty": 3
     },
     {
       "id": "rust_m_l16_069",
       "lessonId": "rust_l16",
       "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "fn main() {\n    let mut v = Vec::with_capacity(30);\n    v.push(4);\n    println!(\"{} {}\", v.len(), v.capacity() >= 30);\n}",
+      "questionText": "trim borrows a subslice without allocating. What is printed?",
+      "code": "fn main() {\n    let raw = \"  ready  \";\n    println!(\"[{}]\", raw.trim());\n}",
       "options": [
-        "0 true",
-        "30 true",
-        "1 false",
-        "1 true"
+        "compile error",
+        "[  ready  ]",
+        "ready",
+        "[ready]"
       ],
-      "correctAnswer": "1 true",
-      "explanation": "with_capacity reserves at least the requested capacity (exact capacity may be larger); length starts at 0.",
-      "hint": "Capacity at least reserved.",
+      "correctAnswer": "[ready]",
+      "explanation": "trim returns a &str view into the original, so no new String is allocated.",
+      "hint": "trim returns a view.",
       "difficulty": 3
     },
     {
@@ -17708,9 +17730,9 @@
       "lessonId": "rust_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "fn main() {\n    let mut v = Vec::with_capacity(50);\n    v.push(6);\n    println!(\"{} {}\", v.len(), v.capacity() >= 50);\n}",
+      "code": "fn main() {\n    let mut v = Vec::with_capacity(100);\n    v.push(3);\n    println!(\"{} {}\", v.len(), v.capacity() >= 100);\n}",
       "options": [
-        "50 true",
+        "100 true",
         "1 true",
         "1 false",
         "0 true"
@@ -17725,11 +17747,11 @@
       "lessonId": "rust_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "fn main() {\n    let mut v = Vec::with_capacity(80);\n    v.push(3);\n    println!(\"{} {}\", v.len(), v.capacity() >= 80);\n}",
+      "code": "fn main() {\n    let mut v = Vec::with_capacity(30);\n    v.push(4);\n    println!(\"{} {}\", v.len(), v.capacity() >= 30);\n}",
       "options": [
         "1 true",
         "0 true",
-        "80 true",
+        "30 true",
         "1 false"
       ],
       "correctAnswer": "1 true",
@@ -17742,11 +17764,11 @@
       "lessonId": "rust_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "fn main() {\n    let mut v = Vec::with_capacity(90);\n    v.push(5);\n    println!(\"{} {}\", v.len(), v.capacity() >= 90);\n}",
+      "code": "fn main() {\n    let mut v = Vec::with_capacity(50);\n    v.push(6);\n    println!(\"{} {}\", v.len(), v.capacity() >= 50);\n}",
       "options": [
         "1 true",
         "1 false",
-        "90 true",
+        "50 true",
         "0 true"
       ],
       "correctAnswer": "1 true",
