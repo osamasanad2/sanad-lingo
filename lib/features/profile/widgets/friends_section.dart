@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../../config/theme/app_colors.dart';
 import '../../../core/constants/app_constants.dart';
+import '../../../models/public_profile_model.dart';
 import '../../../models/user_model.dart';
 import '../../../services/auth_service.dart';
 import '../../../services/firestore_service.dart';
@@ -24,13 +25,14 @@ class FriendsSection extends StatefulWidget {
 }
 
 class _FriendsSectionState extends State<FriendsSection> {
-  late Stream<List<UserModel>> _friendsStream;
+  late Stream<List<PublicProfile>> _friendsStream;
 
   @override
   void initState() {
     super.initState();
-    _friendsStream = widget.firestoreService
-        .friendsStream(widget.currentUser.friends);
+    _friendsStream = widget.firestoreService.friendsStream(
+      widget.currentUser.friends,
+    );
   }
 
   @override
@@ -56,14 +58,16 @@ class _FriendsSectionState extends State<FriendsSection> {
           ],
         ),
         const SizedBox(height: 8),
-        StreamBuilder<List<UserModel>>(
+        StreamBuilder<List<PublicProfile>>(
           stream: _friendsStream,
           builder: (context, snapshot) {
             if (snapshot.connectionState == ConnectionState.waiting) {
               return const Center(
                 child: Padding(
                   padding: EdgeInsets.all(16),
-                  child: CircularProgressIndicator(color: AppColors.primaryColor),
+                  child: CircularProgressIndicator(
+                    color: AppColors.primaryColor,
+                  ),
                 ),
               );
             }
@@ -95,7 +99,7 @@ class _FriendsSectionState extends State<FriendsSection> {
           Icon(
             Icons.people_outline,
             size: 48,
-            color: AppColors.textSecondary.withOpacity(0.5),
+            color: AppColors.textSecondary.withValues(alpha: 0.5),
           ),
           const SizedBox(height: 12),
           Text(
@@ -126,7 +130,9 @@ class _FriendsSectionState extends State<FriendsSection> {
               backgroundColor: AppColors.primaryColor,
               foregroundColor: Colors.white,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(AppConstants.buttonBorderRadius),
+                borderRadius: BorderRadius.circular(
+                  AppConstants.buttonBorderRadius,
+                ),
               ),
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
             ),
@@ -136,13 +142,13 @@ class _FriendsSectionState extends State<FriendsSection> {
     );
   }
 
-  Widget _buildFriendsList(List<UserModel> friends) {
+  Widget _buildFriendsList(List<PublicProfile> friends) {
     return Column(
       children: friends.map((friend) => _buildFriendTile(friend)).toList(),
     );
   }
 
-  Widget _buildFriendTile(UserModel friend) {
+  Widget _buildFriendTile(PublicProfile friend) {
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(12),
@@ -155,7 +161,7 @@ class _FriendsSectionState extends State<FriendsSection> {
         children: [
           CircleAvatar(
             radius: 24,
-            backgroundColor: AppColors.primaryColor.withOpacity(0.1),
+            backgroundColor: AppColors.primaryColor.withValues(alpha: 0.1),
             backgroundImage: friend.photoURL != null
                 ? NetworkImage(friend.photoURL!)
                 : null,
@@ -206,7 +212,7 @@ class _FriendsSectionState extends State<FriendsSection> {
     );
   }
 
-  void _showFriendOptions(UserModel friend) {
+  void _showFriendOptions(PublicProfile friend) {
     showModalBottomSheet(
       context: context,
       shape: const RoundedRectangleBorder(
@@ -218,10 +224,7 @@ class _FriendsSectionState extends State<FriendsSection> {
           children: [
             ListTile(
               leading: const Icon(Icons.person),
-              title: Text(
-                'View Profile',
-                style: GoogleFonts.poppins(),
-              ),
+              title: Text('View Profile', style: GoogleFonts.poppins()),
               onTap: () {
                 Navigator.pop(context);
               },
@@ -243,7 +246,7 @@ class _FriendsSectionState extends State<FriendsSection> {
     );
   }
 
-  Future<void> _removeFriend(UserModel friend) async {
+  Future<void> _removeFriend(PublicProfile friend) async {
     final currentUserId = widget.authService.currentUser?.id;
     if (currentUserId == null) return;
 
@@ -286,7 +289,7 @@ class _FriendsSectionState extends State<FriendsSection> {
 
   void _showAddFriendDialog() {
     final searchController = TextEditingController();
-    List<UserModel> searchResults = [];
+    List<PublicProfile> searchResults = [];
     bool isSearching = false;
 
     showModalBottomSheet(
@@ -389,14 +392,13 @@ class _FriendsSectionState extends State<FriendsSection> {
                           final user = searchResults[index];
                           final isSelf =
                               user.id == widget.authService.currentUser?.id;
-                          final isAlreadyFriend = widget
-                              .currentUser.friends
+                          final isAlreadyFriend = widget.currentUser.friends
                               .contains(user.id);
 
                           return ListTile(
                             leading: CircleAvatar(
-                              backgroundColor:
-                                  AppColors.primaryColor.withOpacity(0.1),
+                              backgroundColor: AppColors.primaryColor
+                                  .withValues(alpha: 0.1),
                               backgroundImage: user.photoURL != null
                                   ? NetworkImage(user.photoURL!)
                                   : null,
@@ -426,35 +428,36 @@ class _FriendsSectionState extends State<FriendsSection> {
                             trailing: isSelf
                                 ? null
                                 : isAlreadyFriend
-                                    ? TextButton(
-                                        onPressed: null,
-                                        child: Text(
-                                          'Added',
-                                          style: GoogleFonts.poppins(
-                                            color: AppColors.textSecondary,
-                                          ),
-                                        ),
-                                      )
-                                    : TextButton(
-                                        onPressed: () async {
-                                          final currentUserId =
-                                              widget.authService.currentUser?.id;
-                                          if (currentUserId != null) {
-                                            await widget.firestoreService
-                                                .addFriend(
-                                                    currentUserId, user.id);
-                                            setModalState(() {});
-                                            setState(() {});
-                                          }
-                                        },
-                                        child: Text(
-                                          'Add',
-                                          style: GoogleFonts.poppins(
-                                            color: AppColors.primaryColor,
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                        ),
+                                ? TextButton(
+                                    onPressed: null,
+                                    child: Text(
+                                      'Added',
+                                      style: GoogleFonts.poppins(
+                                        color: AppColors.textSecondary,
                                       ),
+                                    ),
+                                  )
+                                : TextButton(
+                                    onPressed: () async {
+                                      final currentUserId =
+                                          widget.authService.currentUser?.id;
+                                      if (currentUserId != null) {
+                                        await widget.firestoreService.addFriend(
+                                          currentUserId,
+                                          user.id,
+                                        );
+                                        setModalState(() {});
+                                        setState(() {});
+                                      }
+                                    },
+                                    child: Text(
+                                      'Add',
+                                      style: GoogleFonts.poppins(
+                                        color: AppColors.primaryColor,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
+                                  ),
                           );
                         },
                       ),

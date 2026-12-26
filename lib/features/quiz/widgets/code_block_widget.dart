@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import '../../../config/theme/app_colors.dart';
 import '../../../core/constants/app_constants.dart';
 
 class CodeBlockWidget extends StatelessWidget {
@@ -112,53 +111,85 @@ class CodeBlockWidget extends StatelessWidget {
     final leadingSpaces = line.length - trimmed.length;
 
     if (leadingSpaces > 0) {
-      spans.add(TextSpan(
-        text: ' ' * leadingSpaces,
-        style: GoogleFonts.ibmPlexMono(
-          fontSize: 14,
-          color: const Color(0xFFCDD6F4),
+      spans.add(
+        TextSpan(
+          text: ' ' * leadingSpaces,
+          style: GoogleFonts.ibmPlexMono(
+            fontSize: 14,
+            color: const Color(0xFFCDD6F4),
+          ),
         ),
-      ));
+      );
     }
 
     final keywords = [
-      'def', 'class', 'return', 'if', 'else', 'elif', 'for', 'while',
-      'import', 'from', 'print', 'function', 'const', 'let', 'var',
-      'int', 'String', 'bool', 'void', 'public', 'private', 'static',
-      'new', 'this', 'true', 'false', 'null', 'None', 'True', 'False',
+      'def',
+      'class',
+      'return',
+      'if',
+      'else',
+      'elif',
+      'for',
+      'while',
+      'import',
+      'from',
+      'print',
+      'function',
+      'const',
+      'let',
+      'var',
+      'int',
+      'String',
+      'bool',
+      'void',
+      'public',
+      'private',
+      'static',
+      'new',
+      'this',
+      'true',
+      'false',
+      'null',
+      'None',
+      'True',
+      'False',
     ];
 
-    final buffer = StringBuffer();
     final words = trimmed.split(RegExp(r'(\s+|[(),;:{}\[\]=+\-*/<>!&|])'));
     final delimiters = trimmed.split(RegExp(r'\w+'));
 
     int wordIndex = 0;
     for (int i = 0; i < delimiters.length; i++) {
       if (delimiters[i].isNotEmpty) {
-        spans.add(TextSpan(
-          text: delimiters[i],
-          style: GoogleFonts.ibmPlexMono(
-            fontSize: 14,
-            color: const Color(0xFF6C7086),
+        spans.add(
+          TextSpan(
+            text: delimiters[i],
+            style: GoogleFonts.ibmPlexMono(
+              fontSize: 14,
+              color: const Color(0xFF6C7086),
+            ),
           ),
-        ));
+        );
       }
 
       if (wordIndex < words.length) {
         final word = words[wordIndex];
         if (word.isNotEmpty) {
           final color = _getColorForWord(word, keywords);
-          spans.add(TextSpan(
-            text: word,
-            style: GoogleFonts.ibmPlexMono(
-              fontSize: 14,
-              fontWeight: color == const Color(0xFFF38BA8) ||
-                      color == const Color(0xFFA6E3A1)
-                  ? FontWeight.w600
-                  : FontWeight.normal,
-              color: color,
+          spans.add(
+            TextSpan(
+              text: word,
+              style: GoogleFonts.ibmPlexMono(
+                fontSize: 14,
+                fontWeight:
+                    color == const Color(0xFFF38BA8) ||
+                        color == const Color(0xFFA6E3A1)
+                    ? FontWeight.w600
+                    : FontWeight.normal,
+                color: color,
+              ),
             ),
-          ));
+          );
         }
         wordIndex++;
       }

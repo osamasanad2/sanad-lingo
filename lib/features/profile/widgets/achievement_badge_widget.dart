@@ -6,10 +6,7 @@ import '../../../models/achievement_data.dart';
 class AchievementBadgeWidget extends StatelessWidget {
   final AchievementData achievement;
 
-  const AchievementBadgeWidget({
-    super.key,
-    required this.achievement,
-  });
+  const AchievementBadgeWidget({super.key, required this.achievement});
 
   @override
   Widget build(BuildContext context) {
@@ -21,8 +18,8 @@ class AchievementBadgeWidget extends StatelessWidget {
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             color: achievement.isUnlocked
-                ? AppColors.primaryColor.withOpacity(0.1)
-                : AppColors.borderColor.withOpacity(0.3),
+                ? AppColors.primaryColor.withValues(alpha: 0.1)
+                : AppColors.borderColor.withValues(alpha: 0.3),
             border: Border.all(
               color: achievement.isUnlocked
                   ? AppColors.primaryColor
@@ -34,7 +31,7 @@ class AchievementBadgeWidget extends StatelessWidget {
             achievement.icon,
             color: achievement.isUnlocked
                 ? AppColors.primaryColor
-                : AppColors.textSecondary.withOpacity(0.5),
+                : AppColors.textSecondary.withValues(alpha: 0.5),
             size: 28,
           ),
         ),
@@ -46,7 +43,7 @@ class AchievementBadgeWidget extends StatelessWidget {
             fontSize: 10,
             color: achievement.isUnlocked
                 ? AppColors.textColor
-                : AppColors.textSecondary.withOpacity(0.5),
+                : AppColors.textSecondary.withValues(alpha: 0.5),
           ),
           maxLines: 2,
           overflow: TextOverflow.ellipsis,

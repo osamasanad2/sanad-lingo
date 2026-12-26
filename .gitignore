@@ -55,6 +55,8 @@ app.*.map.json
 *.keystore
 *.p12
 *.pem
+*.mobileprovision
+*.provisionprofile
 
 # Machine-specific editor settings
 /.vscode/settings.json

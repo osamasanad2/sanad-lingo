@@ -7,14 +7,20 @@ class CertificateScreen extends StatelessWidget {
   final String learnerName;
   final String courseName;
   final String completionDate;
+
+  /// Locally generated completion record code (see
+  /// generateCompletionCode). This is not an accredited or
+  /// server-verified certificate; the UI labels it as such.
   final String certificateId;
+  final String? scoreLabel;
 
   const CertificateScreen({
     super.key,
     this.learnerName = 'SanadLingo Learner',
-    this.courseName = 'Python Fundamentals',
-    this.completionDate = 'December 24, 2026',
-    this.certificateId = 'SL-2026-PY-8492',
+    this.courseName = '',
+    this.completionDate = '',
+    this.certificateId = '',
+    this.scoreLabel,
   });
 
   String _tr(BuildContext context, String key, String fallback) {
@@ -31,10 +37,12 @@ class CertificateScreen extends StatelessWidget {
 
   Future<void> _shareCertificate(BuildContext context) async {
     final shareText =
-        'I earned my verified SanadLingo Certificate in $courseName!\n'
+        'I completed the $courseName track on SanadLingo and passed '
+        'its final exam!\n'
         'Learner: $learnerName\n'
         'Completed: $completionDate\n'
-        'Certificate ID: $certificateId';
+        '${scoreLabel == null ? '' : 'Final exam score: $scoreLabel\n'}'
+        'Completion code: $certificateId';
 
     await Clipboard.setData(ClipboardData(text: shareText));
     if (!context.mounted) return;
@@ -64,14 +72,12 @@ class CertificateScreen extends StatelessWidget {
       'certificate_earned',
       'Certificate Earned!',
     );
-    final shareLabel = _tr(
-      context,
-      'share_certificate',
-      'Share Certificate',
-    );
+    final shareLabel = _tr(context, 'share_certificate', 'Share Certificate');
 
     return Scaffold(
-      backgroundColor: isDark ? const Color(0xFF0F172A) : const Color(0xFFF4F7FB),
+      backgroundColor: isDark
+          ? const Color(0xFF0F172A)
+          : const Color(0xFFF4F7FB),
       appBar: AppBar(
         title: Text(_tr(context, 'certificates', 'Certificates')),
         centerTitle: true,
@@ -92,7 +98,10 @@ class CertificateScreen extends StatelessWidget {
             children: [
               // Celebration pill
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 8,
+                ),
                 decoration: BoxDecoration(
                   color: const Color(0xFF58CC02).withValues(alpha: 0.14),
                   borderRadius: BorderRadius.circular(999),
@@ -128,7 +137,21 @@ class CertificateScreen extends StatelessWidget {
                 courseName: courseName,
                 completionDate: completionDate,
                 certificateId: certificateId,
+                scoreLabel: scoreLabel,
                 isDark: isDark,
+              ),
+              const SizedBox(height: 12),
+              Text(
+                _tr(
+                  context,
+                  'certificate_not_verified',
+                  'In-app completion record. This is not an accredited '
+                      'or server-verified certificate.',
+                ),
+                textAlign: TextAlign.center,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
+                ),
               ),
               const SizedBox(height: 24),
 
@@ -191,6 +214,7 @@ class _CertificateCard extends StatelessWidget {
   final String courseName;
   final String completionDate;
   final String certificateId;
+  final String? scoreLabel;
   final bool isDark;
 
   const _CertificateCard({
@@ -199,6 +223,7 @@ class _CertificateCard extends StatelessWidget {
     required this.courseName,
     required this.completionDate,
     required this.certificateId,
+    this.scoreLabel,
     required this.isDark,
   });
 
@@ -206,7 +231,9 @@ class _CertificateCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final surfaceColor = isDark ? const Color(0xFF1E293B) : Colors.white;
     final primaryText = isDark ? Colors.white : const Color(0xFF0F172A);
-    final secondaryText = isDark ? const Color(0xFF94A3B8) : const Color(0xFF475569);
+    final secondaryText = isDark
+        ? const Color(0xFF94A3B8)
+        : const Color(0xFF475569);
 
     return Container(
       width: double.infinity,
@@ -216,15 +243,13 @@ class _CertificateCard extends StatelessWidget {
         gradient: const LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [
-            Color(0xFF58CC02),
-            Color(0xFF1CB0F6),
-            Color(0xFFFFC800),
-          ],
+          colors: [Color(0xFF58CC02), Color(0xFF1CB0F6), Color(0xFFFFC800)],
         ),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF58CC02).withValues(alpha: isDark ? 0.2 : 0.18),
+            color: const Color(
+              0xFF58CC02,
+            ).withValues(alpha: isDark ? 0.2 : 0.18),
             blurRadius: 24,
             offset: const Offset(0, 12),
           ),
@@ -239,7 +264,7 @@ class _CertificateCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            // Top Verified SanadLingo Header
+            // Top SanadLingo Header
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -332,10 +357,7 @@ class _CertificateCard extends StatelessWidget {
             Text(
               'has successfully completed the coding track',
               textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 13,
-                color: secondaryText,
-              ),
+              style: TextStyle(fontSize: 13, color: secondaryText),
             ),
             const SizedBox(height: 14),
 
@@ -392,9 +414,26 @@ class _CertificateCard extends StatelessWidget {
                         ? Colors.white.withValues(alpha: 0.1)
                         : const Color(0xFFE2E8F0),
                   ),
+                  if (scoreLabel != null) ...[
+                    Expanded(
+                      child: _MetaItem(
+                        label: 'FINAL EXAM',
+                        value: scoreLabel!,
+                        primaryText: primaryText,
+                        secondaryText: secondaryText,
+                      ),
+                    ),
+                    Container(
+                      width: 1,
+                      height: 34,
+                      color: isDark
+                          ? Colors.white.withValues(alpha: 0.1)
+                          : const Color(0xFFE2E8F0),
+                    ),
+                  ],
                   Expanded(
                     child: _MetaItem(
-                      label: 'CERTIFICATE ID',
+                      label: 'COMPLETION CODE',
                       value: certificateId,
                       primaryText: primaryText,
                       secondaryText: secondaryText,
@@ -434,14 +473,10 @@ class _VerifiedBadge extends StatelessWidget {
       child: const Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(
-            Icons.verified_rounded,
-            color: Colors.white,
-            size: 16,
-          ),
+          Icon(Icons.verified_rounded, color: Colors.white, size: 16),
           SizedBox(width: 4),
           Text(
-            'VERIFIED',
+            'COMPLETION',
             style: TextStyle(
               color: Colors.white,
               fontSize: 11,

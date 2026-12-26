@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/auth/screens/login_screen.dart';
+import '../../features/capstone/screens/capstone_project_screen.dart';
 import '../../features/auth/screens/register_screen.dart';
 import '../../features/home/screens/home_screen.dart';
 import '../../features/leaderboard/screens/leaderboard_screen.dart';
@@ -11,11 +12,13 @@ import '../../features/playground/screens/code_playground_screen.dart';
 import '../../features/profile/screens/certificate_screen.dart';
 import '../../features/profile/screens/profile_screen.dart';
 import '../../features/quiz/bloc/quiz_bloc.dart';
+import '../../features/quiz/bloc/quiz_state.dart';
 import '../../features/quiz/screens/lesson_screen.dart';
 import '../../features/quiz/screens/quiz_screen.dart';
 import '../../features/shop/screens/paywall_screen.dart';
 import '../../features/shop/screens/shop_screen.dart';
 import '../../features/splash/screens/splash_screen.dart';
+import '../constants/app_constants.dart';
 import '../theme/app_localizations.dart';
 import '../../services/auth_service.dart';
 import '../../services/course_data_service.dart';
@@ -51,39 +54,37 @@ final appRouter = GoRouter(
       routes: [
         GoRoute(
           path: AppRoutes.home,
-          pageBuilder: (context, state) => const NoTransitionPage(
-            child: HomeScreen(),
-          ),
+          pageBuilder: (context, state) =>
+              const NoTransitionPage(child: HomeScreen()),
         ),
         GoRoute(
           path: AppRoutes.playground,
-          pageBuilder: (context, state) => const NoTransitionPage(
-            child: CodePlaygroundScreen(),
-          ),
+          pageBuilder: (context, state) =>
+              const NoTransitionPage(child: CodePlaygroundScreen()),
         ),
         GoRoute(
           path: AppRoutes.leaderboard,
-          pageBuilder: (context, state) => const NoTransitionPage(
-            child: LeaderboardScreen(),
-          ),
+          pageBuilder: (context, state) =>
+              const NoTransitionPage(child: LeaderboardScreen()),
         ),
         GoRoute(
           path: AppRoutes.shop,
-          pageBuilder: (context, state) => const NoTransitionPage(
-            child: ShopScreen(),
-          ),
+          pageBuilder: (context, state) =>
+              const NoTransitionPage(child: ShopScreen()),
         ),
         GoRoute(
           path: AppRoutes.profile,
-          pageBuilder: (context, state) => const NoTransitionPage(
-            child: ProfileScreen(),
-          ),
+          pageBuilder: (context, state) =>
+              const NoTransitionPage(child: ProfileScreen()),
         ),
       ],
     ),
     GoRoute(
       path: AppRoutes.paywall,
-      builder: (context, state) => const PaywallScreen(),
+      // Free v1 never shows a paywall, even via a stale deep link.
+      builder: (context, state) => AppConstants.monetizationEnabled
+          ? const PaywallScreen()
+          : const _FreeVersionScreen(),
     ),
     GoRoute(
       path: AppRoutes.certificate,
@@ -91,8 +92,10 @@ final appRouter = GoRouter(
         final extra = state.extra as Map<String, String>?;
         return CertificateScreen(
           learnerName: extra?['learnerName'] ?? 'SanadLingo Learner',
-          courseName: extra?['courseName'] ?? 'Python Fundamentals',
-          completionDate: extra?['completionDate'] ?? 'December 24, 2026',
+          courseName: extra?['courseName'] ?? '',
+          completionDate: extra?['completionDate'] ?? '',
+          certificateId: extra?['certificateId'] ?? '',
+          scoreLabel: extra?['scoreLabel'],
         );
       },
     ),
@@ -121,6 +124,70 @@ final appRouter = GoRouter(
           child: QuizScreen(lessonId: lessonId, courseId: courseId),
         );
       },
+    ),
+    GoRoute(
+      path: AppRoutes.review,
+      builder: (context, state) {
+        final courseId = state.pathParameters['courseId'] ?? '';
+        return BlocProvider(
+          create: (_) => QuizBloc(
+            courseDataService: context.read<CourseDataService>(),
+            firestoreService: context.read<FirestoreService>(),
+            authService: context.read<AuthService>(),
+          ),
+          child: QuizScreen(
+            courseId: courseId,
+            lessonId: '',
+            mode: QuizMode.review,
+          ),
+        );
+      },
+    ),
+    GoRoute(
+      path: AppRoutes.checkpoint,
+      builder: (context, state) {
+        final courseId = state.pathParameters['courseId'] ?? '';
+        final unitId = state.pathParameters['unitId'] ?? '';
+        return BlocProvider(
+          create: (_) => QuizBloc(
+            courseDataService: context.read<CourseDataService>(),
+            firestoreService: context.read<FirestoreService>(),
+            authService: context.read<AuthService>(),
+          ),
+          child: QuizScreen(
+            courseId: courseId,
+            lessonId: '',
+            unitId: unitId,
+            mode: QuizMode.checkpoint,
+          ),
+        );
+      },
+    ),
+    GoRoute(
+      path: AppRoutes.finalExam,
+      builder: (context, state) {
+        final courseId = state.pathParameters['courseId'] ?? '';
+        return BlocProvider(
+          create: (_) => QuizBloc(
+            courseDataService: context.read<CourseDataService>(),
+            firestoreService: context.read<FirestoreService>(),
+            authService: context.read<AuthService>(),
+          ),
+          child: QuizScreen(
+            courseId: courseId,
+            lessonId: '',
+            mode: QuizMode.finalExam,
+          ),
+        );
+      },
+    ),
+    GoRoute(
+      path: AppRoutes.capstone,
+      // Free and never hard-locked in v1: recommended after the
+      // final exam, open to every learner at any time.
+      builder: (context, state) => CapstoneProjectScreen(
+        courseId: state.pathParameters['courseId'] ?? '',
+      ),
     ),
   ],
 );
@@ -196,5 +263,41 @@ class ScaffoldWithNavBar extends StatelessWidget {
         context.go(AppRoutes.home);
         break;
     }
+  }
+}
+
+/// Shown instead of the paywall while monetization is disabled
+/// (free v1): everything is already unlocked, nothing to buy.
+class _FreeVersionScreen extends StatelessWidget {
+  const _FreeVersionScreen();
+
+  @override
+  Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context);
+    return Scaffold(
+      appBar: AppBar(),
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.verified_rounded, size: 56),
+              const SizedBox(height: 16),
+              Text(
+                localizations.translate('free_v1_title'),
+                style: Theme.of(context).textTheme.headlineSmall,
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 8),
+              Text(
+                localizations.translate('free_v1_subtitle'),
+                textAlign: TextAlign.center,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }

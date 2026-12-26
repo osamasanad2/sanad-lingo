@@ -1,0 +1,326 @@
+// SanadLingo Firestore security rules.
+//
+// Deploy with:  firebase deploy --only firestore
+// (firebase.json in this repo points at this file and
+// firestore.indexes.json; no composite indexes are needed yet because
+// every query is single-field: displayNameLower prefix range,
+// document-id `in`, totalXP ordering, courses category.)
+//
+// Design summary
+// --------------
+// * The Admin SDK (Cloud Functions / RevenueCat webhook) bypasses these
+//   rules entirely. Anything described below as "server-only" must be
+//   written by the Admin SDK, never by the app.
+// * `users/{uid}` is the profile/progress document written by the app
+//   (UserModel.toJson). Only the owner may create/update/delete it.
+// * Subscription/entitlement state is server-only. The RevenueCat webhook
+//   is expected to merge a `subscription` map into `users/{uid}` (status,
+//   productId, store, expiresAt, willRenew, ...). Clients may not create,
+//   change or delete that map or any of the other server-only field names
+//   listed in serverOnlyFields(). If the backend ever stores entitlement
+//   under a NEW field name, add that name to serverOnlyFields() before
+//   shipping it, or store it in a separate collection/subcollection that
+//   these rules deny to clients by default (e.g.
+//   `users/{uid}/private/entitlement` or a top-level collection only the
+//   Admin SDK touches, like the planned `processedWebhookEvents` and
+//   `processedTransactions`).
+// * Because the app saves the whole user document, AuthService must save
+//   with SetOptions(merge: true). A plain set() would try to DELETE the
+//   server-written `subscription` map, and the "server fields unchanged"
+//   check below correctly rejects such writes. (AuthService already does
+//   the merge; do not regress it.)
+// * Gems are a pragmatic compromise, NOT a secure balance. The app still
+//   writes `gems` as part of the user document: +5 for completing a new
+//   lesson (quiz_bloc), decreases when spending in the shop. So a client
+//   update may raise gems by at most 5 per write and never below 0, and a
+//   newly created account may start with at most the 500-gem starting
+//   balance. This blocks one-shot balance forgery (e.g. setting gems to
+//   1,000,000) but a determined client can still repeat +5 writes, and a
+//   stale client can overwrite a server-granted balance with a lower one.
+//   Before selling gem packs, gem granting must move server-side: the
+//   RevenueCat webhook grants purchased gems in an Admin SDK transaction
+//   keyed by store transaction id, daily-quest rewards (currently
+//   +20/+25/+30 in daily_quest_service, not yet wired into the user
+//   document) are granted/validated by a callable function, the client
+//   stops writing `gems` at all, and this rule then tightens to
+//   "gems unchanged by clients". Until then, client-side gem-pack
+//   purchases that add >5 gems will be rejected by Firestore (the local
+//   balance may briefly show them, but they will not persist) -- that is
+//   intentional: do not enable gem-pack sales before the webhook exists.
+// * Progress fields (totalXP, streaks, enrolledCourses, inventory,
+//   leagueInfo, ...) remain client-writable because the app has no
+//   backend to validate lesson completion yet. They are type/range
+//   checked below, but a modified client can still inflate XP or
+//   inventory. Do not treat them as trustworthy for prizes or paid
+//   rewards; leaderboard documents are therefore server-write-only.
+//
+// Reading other users (friends / search / leaderboard)
+// ------------------------------------------------------------
+// Other users are read ONLY through `publicProfiles/{uid}`, which
+// holds minimal public fields (displayName, displayNameLower,
+// photoURL, totalXP, currentStreak -- no email, gems or progress).
+// Signed-in users may get/list publicProfiles for friend search, the
+// friends list and the XP leaderboard; only the owner may write
+// their own public profile, and the field allow-list below is
+// enforced so a client cannot smuggle private fields into it.
+// The private `users/{uid}` document is owner-only for get and list.
+//
+// Friend writes: the app updates only its OWN users/{uid}.friends
+// list. Mirroring the reciprocal entry into the other user's list
+// requires a callable Cloud Function (Admin SDK); until that lands
+// friendship is one-directional from the adder's perspective.
+
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---- Helpers -----------------------------------------------------
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return signedIn() && request.auth.uid == userId;
+    }
+
+    // Field names on users/{uid} that only the server (Admin SDK) may
+    // write. `subscription` is the map the RevenueCat webhook merges in;
+    // the rest are aliases/variants a client might try to forge, plus
+    // role/admin flags. `subscriptionTier` is included because the legacy
+    // CloudSyncService payload can carry it -- such payloads are now
+    // rejected, which is correct: tier must come from the webhook.
+    function serverOnlyFields() {
+      return [
+        'subscription',
+        'subscriptions',
+        'subscriptionTier',
+        'entitlement',
+        'entitlements',
+        'pro',
+        'isPro',
+        'premium',
+        'isPremium',
+        'plan',
+        'tier',
+        'billing',
+        'purchases',
+        'revenueCat',
+        'revenueCatId',
+        'revenuecat',
+        'rcEntitlements',
+        'gemBalance',
+        'role',
+        'admin',
+        'isAdmin'
+      ];
+    }
+
+    function isBoundedInt(value, maxValue) {
+      return value is int && value >= 0 && value <= maxValue;
+    }
+
+    // PowerUps inventory map from UserModel.toJson.
+    function validInventory(inventory) {
+      return inventory is map
+        && inventory.keys().hasOnly(
+             ['streakFreeze', 'doubleXP', 'hints', 'timeFreeze'])
+        && inventory.keys().hasAll(
+             ['streakFreeze', 'doubleXP', 'hints', 'timeFreeze'])
+        && isBoundedInt(inventory.streakFreeze, 100000)
+        && isBoundedInt(inventory.doubleXP, 100000)
+        && isBoundedInt(inventory.hints, 100000)
+        && isBoundedInt(inventory.timeFreeze, 100000);
+    }
+
+    // LeagueInfo is null until the user joins a league. It stays
+    // client-writable (validated) for now because it is part of
+    // UserModel.toJson; treat it as display-only, never as proof of rank.
+    function validLeagueInfo(leagueInfo) {
+      return leagueInfo == null
+        || (leagueInfo is map
+          && leagueInfo.keys().hasOnly(
+               ['league', 'leagueRank', 'leagueXP', 'promotionDate'])
+          && leagueInfo.keys().hasAll(
+               ['league', 'leagueRank', 'leagueXP', 'promotionDate'])
+          && leagueInfo.league in
+               ['bronze', 'silver', 'gold', 'platinum', 'diamond', 'obsidian']
+          && isBoundedInt(leagueInfo.leagueRank, 1000000)
+          && isBoundedInt(leagueInfo.leagueXP, 100000000)
+          && leagueInfo.promotionDate is string
+          && leagueInfo.promotionDate.size() <= 64);
+    }
+
+    // Shape/type validation for the user document, matching
+    // UserModel.toJson (dates are ISO-8601 strings, enrolledCourses is a
+    // map of courseId -> CourseProgress map, inventory is a PowerUps map).
+    // Nested enrolledCourses/achievements entries cannot be deep-validated
+    // in rules (no iteration); only their container type/size is checked.
+    // Unknown extra fields are tolerated (e.g. legacy CloudSyncService
+    // fields pendingXpDelta/completedLessons/streak/lastSyncedAt) as long
+    // as they are not server-only names; the server must only ever trust
+    // the server-only fields above.
+    function validUserData(data, userId) {
+      return data.keys().hasAll([
+          'id', 'displayName', 'email', 'photoURL', 'createdAt', 'lastLogin',
+          'nativeLanguage', 'totalXP', 'currentStreak', 'longestStreak',
+          'gems', 'hearts', 'lastLessonDate', 'enrolledCourses',
+          'achievements', 'friends', 'inventory', 'leagueInfo'
+        ])
+        && data.id == userId
+        && data.displayName is string
+        && data.displayName.size() >= 1
+        && data.displayName.size() <= 100
+        && data.email is string
+        && data.email.size() >= 3
+        && data.email.size() <= 254
+        && (data.photoURL == null
+          || (data.photoURL is string && data.photoURL.size() <= 2048))
+        && data.createdAt is string
+        && data.createdAt.size() <= 64
+        && data.lastLogin is string
+        && data.lastLogin.size() <= 64
+        && data.nativeLanguage in ['ar', 'en']
+        && isBoundedInt(data.totalXP, 100000000)
+        && isBoundedInt(data.currentStreak, 100000)
+        && isBoundedInt(data.longestStreak, 100000)
+        && data.gems is int
+        && data.gems >= 0
+        && isBoundedInt(data.hearts, 1000)
+        && (data.lastLessonDate == null
+          || (data.lastLessonDate is string
+            && data.lastLessonDate.size() <= 64))
+        && data.enrolledCourses is map
+        && data.enrolledCourses.size() <= 128
+        && data.achievements is list
+        && data.achievements.size() <= 1000
+        && data.friends is list
+        && data.friends.size() <= 1000
+        && validInventory(data.inventory)
+        && validLeagueInfo(data.leagueInfo)
+        // Legacy CloudSyncService fields, if present, must be sane.
+        && (!('pendingXpDelta' in data) || data.pendingXpDelta is int)
+        && (!('streak' in data) || data.streak is int)
+        && (!('completedLessons' in data)
+          || (data.completedLessons is list
+            && data.completedLessons.size() <= 10000))
+        && (!('lastSyncedAt' in data) || data.lastSyncedAt is string);
+    }
+
+    // Minimal public profile shape; must match
+    // PublicProfile.toJson in lib/models/public_profile_model.dart.
+    function validPublicProfile(data, userId) {
+      return data.keys().hasOnly([
+          'id', 'displayName', 'displayNameLower', 'photoURL',
+          'totalXP', 'currentStreak'
+        ])
+        && data.keys().hasAll([
+          'id', 'displayName', 'displayNameLower', 'photoURL',
+          'totalXP', 'currentStreak'
+        ])
+        && data.id == userId
+        && data.displayName is string
+        && data.displayName.size() >= 1
+        && data.displayName.size() <= 100
+        && data.displayNameLower is string
+        && data.displayNameLower.size() <= 100
+        && (data.photoURL == null
+          || (data.photoURL is string && data.photoURL.size() <= 2048))
+        && isBoundedInt(data.totalXP, 100000000)
+        && isBoundedInt(data.currentStreak, 100000);
+    }
+
+    // ---- Public profiles ----------------------------------------------
+    // Readable/listable by signed-in users (friend search, friends,
+    // leaderboard); writable only by the owner with the exact public
+    // field allow-list above.
+
+    match /publicProfiles/{userId} {
+      allow get, list: if signedIn();
+      allow create, update: if isOwner(userId)
+        && validPublicProfile(request.resource.data, userId);
+      allow delete: if isOwner(userId);
+    }
+
+    // ---- Users --------------------------------------------------------
+
+    match /users/{userId} {
+      // Private document: owner-only read. Other users are visible
+      // only through publicProfiles (see above).
+      allow get, list: if isOwner(userId);
+
+      // New account: own doc only, valid profile/progress shape, no
+      // server-only fields, and at most the 500-gem starting balance.
+      allow create: if isOwner(userId)
+        && validUserData(request.resource.data, userId)
+        && !request.resource.data.keys().hasAny(serverOnlyFields())
+        && request.resource.data.gems <= 500;
+
+      // Profile/progress updates: own doc only, identity fields immutable,
+      // server-only fields untouched (not added, changed or deleted --
+      // this is why whole-document saves must use merge), and gems may
+      // rise by at most the +5 new-lesson reward per write (spending,
+      // i.e. decreasing, is always allowed down to 0).
+      allow update: if isOwner(userId)
+        && validUserData(request.resource.data, userId)
+        && request.resource.data.id == resource.data.id
+        && request.resource.data.email == resource.data.email
+        && request.resource.data.createdAt == resource.data.createdAt
+        && !request.resource.data.diff(resource.data)
+             .affectedKeys().hasAny(serverOnlyFields())
+        && request.resource.data.gems <= resource.data.get('gems', 0) + 5;
+
+      // Account deletion deletes the owner's own document.
+      allow delete: if isOwner(userId);
+
+      // Per-course progress written by
+      // FirestoreService.updateUserProgress (server timestamps).
+      match /progress/{courseId} {
+        allow get, list: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && request.resource.data.keys().hasOnly(
+               ['completedLessons', 'crowns', 'startedAt', 'lastAccessed'])
+          && request.resource.data.keys().hasAll(
+               ['completedLessons', 'crowns'])
+          && request.resource.data.completedLessons is list
+          && request.resource.data.completedLessons.size() <= 10000
+          && isBoundedInt(request.resource.data.crowns, 1000000)
+          && (!('startedAt' in request.resource.data)
+            || request.resource.data.startedAt is timestamp)
+          && (!('lastAccessed' in request.resource.data)
+            || request.resource.data.lastAccessed is timestamp);
+        allow delete: if isOwner(userId);
+      }
+
+      // Any other subcollection under a user (e.g. a future
+      // private/entitlement doc) is denied to clients by the catch-all
+      // below; only the Admin SDK may use it.
+    }
+
+    // ---- Courses & leaderboards ---------------------------------------
+    // Readable by signed-in users, writable only by the server.
+    // FirestoreService.updateLeaderboardXP() (client-side leaderboard
+    // writes) will be denied; leaderboards must be computed server-side
+    // from validated progress, otherwise anyone could forge XP/rank.
+
+    match /courses/{courseId} {
+      allow get, list: if signedIn();
+      allow write: if false;
+    }
+
+    match /leaderboards/{leagueId} {
+      allow get, list: if signedIn();
+      allow write: if false;
+    }
+
+    // ---- Default deny ---------------------------------------------------
+    // Everything else (including processedWebhookEvents,
+    // processedTransactions, and any future collection) is
+    // inaccessible to clients. The Admin SDK is unaffected.
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

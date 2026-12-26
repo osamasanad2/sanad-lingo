@@ -20,6 +20,19 @@ _$CourseProgressImpl _$$CourseProgressImplFromJson(Map<String, dynamic> json) =>
             (k, e) => MapEntry(k, (e as num).toInt()),
           ) ??
           const {},
+      bestAccuracyByLesson:
+          (json['bestAccuracyByLesson'] as Map<String, dynamic>?)?.map(
+                (k, e) => MapEntry(k, (e as num).toDouble()),
+              ) ??
+              const {},
+      checkpointPassedUnits: (json['checkpointPassedUnits'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          const [],
+      finalExamBestScore: (json['finalExamBestScore'] as num?)?.toDouble(),
+      finalExamPassedAt: json['finalExamPassedAt'] == null
+          ? null
+          : DateTime.parse(json['finalExamPassedAt'] as String),
       startedAt: DateTime.parse(json['startedAt'] as String),
       lastAccessed: DateTime.parse(json['lastAccessed'] as String),
     );
@@ -32,6 +45,10 @@ Map<String, dynamic> _$$CourseProgressImplToJson(
       'completedLessons': instance.completedLessons,
       'crowns': instance.crowns,
       'crownsByLesson': instance.crownsByLesson,
+      'bestAccuracyByLesson': instance.bestAccuracyByLesson,
+      'checkpointPassedUnits': instance.checkpointPassedUnits,
+      'finalExamBestScore': instance.finalExamBestScore,
+      'finalExamPassedAt': instance.finalExamPassedAt?.toIso8601String(),
       'startedAt': instance.startedAt.toIso8601String(),
       'lastAccessed': instance.lastAccessed.toIso8601String(),
     };

@@ -2,18 +2,27 @@ import 'package:flutter/material.dart';
 import 'package:confetti/confetti.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:go_router/go_router.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../../config/theme/app_colors.dart';
 import '../../../core/constants/app_constants.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/theme/app_localizations.dart';
 import '../../../services/audio_service.dart';
+import '../bloc/quiz_state.dart';
 
 class QuizCompleteScreen extends StatefulWidget {
   final int xpEarned;
   final int crownsEarned;
   final int correctAnswers;
   final int totalQuestions;
+  final QuizMode mode;
+  final bool? passed;
+  final String? courseId;
+  final String? courseName;
+  final String? learnerName;
+  final String? completionCode;
+  final DateTime? completedAt;
 
   const QuizCompleteScreen({
     super.key,
@@ -21,6 +30,13 @@ class QuizCompleteScreen extends StatefulWidget {
     required this.crownsEarned,
     required this.correctAnswers,
     required this.totalQuestions,
+    this.mode = QuizMode.lesson,
+    this.passed,
+    this.courseId,
+    this.courseName,
+    this.learnerName,
+    this.completionCode,
+    this.completedAt,
   });
 
   @override
@@ -37,23 +53,18 @@ class _QuizCompleteScreenState extends State<QuizCompleteScreen>
   @override
   void initState() {
     super.initState();
-    _confettiController =
-        ConfettiController(duration: const Duration(seconds: 3));
+    _confettiController = ConfettiController(
+      duration: const Duration(seconds: 3),
+    );
     _animationController = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 800),
     );
     _scaleAnimation = Tween<double>(begin: 0.5, end: 1.0).animate(
-      CurvedAnimation(
-        parent: _animationController,
-        curve: Curves.elasticOut,
-      ),
+      CurvedAnimation(parent: _animationController, curve: Curves.elasticOut),
     );
     _fadeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(
-        parent: _animationController,
-        curve: Curves.easeIn,
-      ),
+      CurvedAnimation(parent: _animationController, curve: Curves.easeIn),
     );
 
     _animationController.forward();
@@ -128,7 +139,7 @@ class _QuizCompleteScreenState extends State<QuizCompleteScreen>
                           ),
                           const SizedBox(height: AppConstants.largePadding),
                           Text(
-                            localizations.translate('lesson_complete'),
+                            localizations.translate(_titleKey),
                             style: GoogleFonts.nunito(
                               fontSize: 32,
                               fontWeight: FontWeight.w800,
@@ -155,6 +166,63 @@ class _QuizCompleteScreenState extends State<QuizCompleteScreen>
     );
   }
 
+  String get _titleKey {
+    switch (widget.mode) {
+      case QuizMode.lesson:
+        return 'lesson_complete';
+      case QuizMode.review:
+        return 'review_complete';
+      case QuizMode.checkpoint:
+        return widget.passed == true
+            ? 'checkpoint_passed'
+            : 'checkpoint_failed';
+      case QuizMode.finalExam:
+        return widget.passed == true
+            ? 'final_exam_passed'
+            : 'final_exam_failed';
+    }
+  }
+
+  Future<void> _shareResult(BuildContext context) async {
+    final localizations = AppLocalizations.of(context);
+    final accuracy = widget.totalQuestions > 0
+        ? (widget.correctAnswers / widget.totalQuestions * 100).round()
+        : 0;
+    final text = localizations.translate(
+      'share_result_text',
+      params: {
+        'accuracy': accuracy.toString(),
+        'correct': widget.correctAnswers.toString(),
+        'total': widget.totalQuestions.toString(),
+        'xp': widget.xpEarned.toString(),
+      },
+    );
+    try {
+      await SharePlus.instance.share(
+        ShareParams(
+          text: text,
+          subject: localizations.translate('share_result_subject'),
+        ),
+      );
+    } catch (_) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            localizations.translate('share_coming_soon'),
+            style: GoogleFonts.nunito(fontWeight: FontWeight.w600),
+          ),
+          behavior: SnackBarBehavior.floating,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(
+              AppConstants.defaultBorderRadius,
+            ),
+          ),
+        ),
+      );
+    }
+  }
+
   Widget _buildCrownRating() {
     return AnimatedBuilder(
       animation: _animationController,
@@ -163,8 +231,10 @@ class _QuizCompleteScreenState extends State<QuizCompleteScreen>
           mainAxisAlignment: MainAxisAlignment.center,
           children: List.generate(3, (index) {
             final delay = index * 0.2;
-            final opacity =
-                (_animationController.value - delay).clamp(0.0, 1.0);
+            final opacity = (_animationController.value - delay).clamp(
+              0.0,
+              1.0,
+            );
             final isEarned = index < widget.crownsEarned;
 
             return Padding(
@@ -293,8 +363,9 @@ class _QuizCompleteScreenState extends State<QuizCompleteScreen>
               foregroundColor: Colors.white,
               elevation: 0,
               shape: RoundedRectangleBorder(
-                borderRadius:
-                    BorderRadius.circular(AppConstants.buttonBorderRadius),
+                borderRadius: BorderRadius.circular(
+                  AppConstants.buttonBorderRadius,
+                ),
               ),
             ),
             child: Text(
@@ -306,27 +377,56 @@ class _QuizCompleteScreenState extends State<QuizCompleteScreen>
             ),
           ),
         ),
+        if (widget.mode == QuizMode.finalExam &&
+            widget.passed == true &&
+            widget.courseId != null) ...[
+          const SizedBox(height: AppConstants.mediumPadding),
+          SizedBox(
+            width: double.infinity,
+            height: AppConstants.buttonHeight,
+            child: ElevatedButton.icon(
+              onPressed: () {
+                final date = widget.completedAt ?? DateTime.now();
+                context.push(
+                  AppRoutes.certificate,
+                  extra: {
+                    'learnerName': widget.learnerName ?? 'SanadLingo Learner',
+                    'courseName': widget.courseName ?? '',
+                    'completionDate':
+                        '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}',
+                    'certificateId': widget.completionCode ?? '',
+                    'scoreLabel':
+                        '${widget.correctAnswers}/${widget.totalQuestions}',
+                  },
+                );
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppColors.accent,
+                foregroundColor: Colors.white,
+                elevation: 0,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(
+                    AppConstants.buttonBorderRadius,
+                  ),
+                ),
+              ),
+              icon: const Icon(Icons.workspace_premium_rounded),
+              label: Text(
+                AppLocalizations.of(context).translate('view_certificate'),
+                style: GoogleFonts.nunito(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ),
+          ),
+        ],
         const SizedBox(height: AppConstants.mediumPadding),
         SizedBox(
           width: double.infinity,
           height: AppConstants.buttonHeight,
           child: OutlinedButton.icon(
-            onPressed: () {
-              // Share functionality placeholder
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(
-                    AppLocalizations.of(context).translate('share_coming_soon'),
-                    style: GoogleFonts.nunito(fontWeight: FontWeight.w600),
-                  ),
-                  behavior: SnackBarBehavior.floating,
-                  shape: RoundedRectangleBorder(
-                    borderRadius:
-                        BorderRadius.circular(AppConstants.defaultBorderRadius),
-                  ),
-                ),
-              );
-            },
+            onPressed: () => _shareResult(context),
             icon: const Icon(Icons.share_outlined, size: 20),
             label: Text(
               AppLocalizations.of(context).translate('share'),
@@ -339,8 +439,9 @@ class _QuizCompleteScreenState extends State<QuizCompleteScreen>
               foregroundColor: AppColors.secondary,
               side: const BorderSide(color: AppColors.secondary),
               shape: RoundedRectangleBorder(
-                borderRadius:
-                    BorderRadius.circular(AppConstants.buttonBorderRadius),
+                borderRadius: BorderRadius.circular(
+                  AppConstants.buttonBorderRadius,
+                ),
               ),
             ),
           ),

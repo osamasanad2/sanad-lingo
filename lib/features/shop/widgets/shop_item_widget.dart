@@ -22,9 +22,7 @@ class ShopItemWidget extends StatelessWidget {
     final bool isFreeForPro = (item['isFreeForPro'] as bool? ?? false) && isPro;
     final Color iconColor =
         (item['iconColor'] as Color?) ?? AppColors.primaryColor;
-    final String? badge = isFreeForPro
-        ? 'PRO FREE'
-        : item['badge'] as String?;
+    final String? badge = isFreeForPro ? 'PRO FREE' : item['badge'] as String?;
 
     return Stack(
       clipBehavior: Clip.none,
@@ -39,7 +37,7 @@ class ShopItemWidget extends StatelessWidget {
             ),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.03),
+                color: Colors.black.withValues(alpha: 0.03),
                 blurRadius: 8,
                 offset: const Offset(0, 2),
               ),
@@ -53,7 +51,7 @@ class ShopItemWidget extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: iconColor.withOpacity(0.12),
+                    color: iconColor.withValues(alpha: 0.12),
                     shape: BoxShape.circle,
                   ),
                   child: Icon(
@@ -94,8 +92,8 @@ class ShopItemWidget extends StatelessWidget {
                       backgroundColor: isFreeForPro
                           ? AppColors.secondary
                           : isRealMoney
-                              ? AppColors.kotlin
-                              : AppColors.primaryColor,
+                          ? AppColors.kotlin
+                          : AppColors.primaryColor,
                       elevation: 0,
                       padding: const EdgeInsets.symmetric(vertical: 8),
                       shape: RoundedRectangleBorder(
@@ -139,7 +137,7 @@ class ShopItemWidget extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
               decoration: BoxDecoration(
-                color: AppColors.primaryColor.withOpacity(0.14),
+                color: AppColors.primaryColor.withValues(alpha: 0.14),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Text(

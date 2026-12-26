@@ -27,7 +27,7 @@ class TopBarWidget extends StatelessWidget {
         color: AppColors.backgroundLight,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withValues(alpha: 0.05),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
@@ -43,28 +43,28 @@ class TopBarWidget extends StatelessWidget {
               icon: Icons.bolt_rounded,
               iconColor: AppColors.accent,
               value: '$xpToday XP',
-              bgColor: AppColors.accent.withOpacity(0.1),
+              bgColor: AppColors.accent.withValues(alpha: 0.1),
             ),
             const SizedBox(width: 6),
             _buildStat(
               icon: Icons.diamond_rounded,
               iconColor: AppColors.gem,
               value: '$gems',
-              bgColor: AppColors.gem.withOpacity(0.1),
+              bgColor: AppColors.gem.withValues(alpha: 0.1),
             ),
             const SizedBox(width: 6),
             _buildStat(
               icon: Icons.favorite_rounded,
               iconColor: AppColors.heart,
               value: '$hearts',
-              bgColor: AppColors.heart.withOpacity(0.1),
+              bgColor: AppColors.heart.withValues(alpha: 0.1),
             ),
             const SizedBox(width: 6),
             _buildStat(
               icon: Icons.local_fire_department_rounded,
               iconColor: AppColors.streak,
               value: '$streak',
-              bgColor: AppColors.streak.withOpacity(0.1),
+              bgColor: AppColors.streak.withValues(alpha: 0.1),
             ),
           ],
         ),
@@ -78,10 +78,7 @@ class TopBarWidget extends StatelessWidget {
       height: 40,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        border: Border.all(
-          color: AppColors.primary,
-          width: 2.5,
-        ),
+        border: Border.all(color: AppColors.primary, width: 2.5),
         image: avatarUrl.isEmpty
             ? null
             : DecorationImage(

@@ -111,7 +111,8 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     testCourse = _buildTestCourse();
     subscriptionService = SubscriptionService();
-    await subscriptionService.cancelForDemo();
+    subscriptionService.subscriptionNotifier.value =
+        const UserSubscription.free();
     analyticsService = AnalyticsService();
     analyticsService.clearRecentEvents();
     cloudSyncService = CloudSyncService(
@@ -121,12 +122,13 @@ void main() {
   });
 
   tearDown(() async {
-    await subscriptionService.cancelForDemo();
+    subscriptionService.subscriptionNotifier.value =
+        const UserSubscription.free();
     analyticsService.clearRecentEvents();
     await cloudSyncService.clearQueue();
   });
 
-  test('Pro users keep unlimited hearts when answering incorrectly', () async {
+  test('monetized: Pro users keep unlimited hearts', () async {
     subscriptionService.subscriptionNotifier.value = UserSubscription(
       tier: SubscriptionTier.proMonthly,
       isActive: true,
@@ -139,13 +141,11 @@ void main() {
       firestoreService: _FakeFirestoreService(),
       authService: _FakeAuthService(null),
       cloudSyncService: cloudSyncService,
+      monetizationEnabled: true,
     );
 
     bloc.add(const QuizLoadRequested(courseId: 'python', lessonId: 'lesson_1'));
-    await expectLater(
-      bloc.stream,
-      emitsThrough(isA<QuizInProgress>()),
-    );
+    await expectLater(bloc.stream, emitsThrough(isA<QuizInProgress>()));
 
     bloc.add(const QuizAnswerSubmitted('1'));
     await expectLater(
@@ -161,21 +161,21 @@ void main() {
     await bloc.close();
   });
 
-  test('Free users lose a heart when answering incorrectly', () async {
-    expect(subscriptionService.hasUnlimitedHearts, isFalse);
+  test('monetized: free users lose a heart', () async {
+    // Free v1 default: hearts are unlimited for everyone; the
+    // monetized behaviour is exercised via the bloc flag below.
+    expect(subscriptionService.hasUnlimitedHearts, isTrue);
 
     final bloc = QuizBloc(
       courseDataService: _FakeCourseDataService(testCourse),
       firestoreService: _FakeFirestoreService(),
       authService: _FakeAuthService(null),
       cloudSyncService: cloudSyncService,
+      monetizationEnabled: true,
     );
 
     bloc.add(const QuizLoadRequested(courseId: 'python', lessonId: 'lesson_1'));
-    await expectLater(
-      bloc.stream,
-      emitsThrough(isA<QuizInProgress>()),
-    );
+    await expectLater(bloc.stream, emitsThrough(isA<QuizInProgress>()));
 
     bloc.add(const QuizAnswerSubmitted('1'));
     await expectLater(
@@ -190,67 +190,67 @@ void main() {
     await bloc.close();
   });
 
-  test('Logs lesson_started, lesson_completed, and queues CloudSync update',
-      () async {
-    final user = UserModel(
-      id: 'user_123',
-      displayName: 'learner',
-      email: 'learner@example.com',
-      createdAt: DateTime(2026, 1, 1),
-      lastLogin: DateTime(2026, 1, 1),
-      nativeLanguage: NativeLanguage.en,
-      inventory: const PowerUps(),
-    );
+  test(
+    'Logs lesson_started, lesson_completed, and queues CloudSync update',
+    () async {
+      final user = UserModel(
+        id: 'user_123',
+        displayName: 'learner',
+        email: 'learner@example.com',
+        createdAt: DateTime(2026, 1, 1),
+        lastLogin: DateTime(2026, 1, 1),
+        nativeLanguage: NativeLanguage.en,
+        inventory: const PowerUps(),
+      );
 
-    final bloc = QuizBloc(
-      courseDataService: _FakeCourseDataService(testCourse),
-      firestoreService: _FakeFirestoreService(),
-      authService: _FakeAuthService(user),
-      cloudSyncService: cloudSyncService,
-    );
+      final bloc = QuizBloc(
+        courseDataService: _FakeCourseDataService(testCourse),
+        firestoreService: _FakeFirestoreService(),
+        authService: _FakeAuthService(user),
+        cloudSyncService: cloudSyncService,
+      );
 
-    bloc.add(const QuizLoadRequested(courseId: 'python', lessonId: 'lesson_1'));
-    await expectLater(
-      bloc.stream,
-      emitsThrough(isA<QuizInProgress>()),
-    );
+      bloc.add(
+        const QuizLoadRequested(courseId: 'python', lessonId: 'lesson_1'),
+      );
+      await expectLater(bloc.stream, emitsThrough(isA<QuizInProgress>()));
 
-    expect(
-      analyticsService.recentEvents.any(
-        (e) =>
-            e.name == 'lesson_started' &&
-            e.parameters['course_id'] == 'python' &&
-            e.parameters['lesson_id'] == 'lesson_1',
-      ),
-      isTrue,
-    );
+      expect(
+        analyticsService.recentEvents.any(
+          (e) =>
+              e.name == 'lesson_started' &&
+              e.parameters['course_id'] == 'python' &&
+              e.parameters['lesson_id'] == 'lesson_1',
+        ),
+        isTrue,
+      );
 
-    bloc.add(const QuizAnswerSubmitted('2'));
-    await expectLater(
-      bloc.stream,
-      emits(isA<QuizInProgress>().having((s) => s.isCorrect, 'isCorrect', true)),
-    );
+      bloc.add(const QuizAnswerSubmitted('2'));
+      await expectLater(
+        bloc.stream,
+        emits(
+          isA<QuizInProgress>().having((s) => s.isCorrect, 'isCorrect', true),
+        ),
+      );
 
-    bloc.add(const QuizNextQuestion());
-    await expectLater(
-      bloc.stream,
-      emits(isA<QuizCompleted>()),
-    );
+      bloc.add(const QuizNextQuestion());
+      await expectLater(bloc.stream, emits(isA<QuizCompleted>()));
 
-    final completedEvents = analyticsService.recentEvents
-        .where((e) => e.name == 'lesson_completed')
-        .toList();
-    expect(completedEvents, hasLength(1));
-    expect(completedEvents.first.parameters['course_id'], 'python');
-    expect(completedEvents.first.parameters['lesson_id'], 'lesson_1');
-    expect(completedEvents.first.parameters['accuracy'], 1.0);
+      final completedEvents = analyticsService.recentEvents
+          .where((e) => e.name == 'lesson_completed')
+          .toList();
+      expect(completedEvents, hasLength(1));
+      expect(completedEvents.first.parameters['course_id'], 'python');
+      expect(completedEvents.first.parameters['lesson_id'], 'lesson_1');
+      expect(completedEvents.first.parameters['accuracy'], 1.0);
 
-    final pending = await cloudSyncService.getPendingUpdates();
-    expect(pending, hasLength(1));
-    expect(pending.first.userId, 'user_123');
-    expect(pending.first.completedLessonId, 'lesson_1');
-    expect(pending.first.xpDelta, greaterThan(0));
+      final pending = await cloudSyncService.getPendingUpdates();
+      expect(pending, hasLength(1));
+      expect(pending.first.userId, 'user_123');
+      expect(pending.first.completedLessonId, 'lesson_1');
+      expect(pending.first.xpDelta, greaterThan(0));
 
-    await bloc.close();
-  });
+      await bloc.close();
+    },
+  );
 }

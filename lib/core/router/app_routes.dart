@@ -14,9 +14,18 @@ class AppRoutes {
   static const String certificate = '/certificate';
   static const String lesson = '/lesson/:courseId/:lessonId';
   static const String quiz = '/quiz/:courseId/:lessonId';
+  static const String review = '/review/:courseId';
+  static const String checkpoint = '/checkpoint/:courseId/:unitId';
+  static const String finalExam = '/final-exam/:courseId';
+  static const String capstone = '/capstone/:courseId';
 
   static String lessonPath(String courseId, String lessonId) =>
       '/lesson/$courseId/$lessonId';
   static String quizPath(String courseId, String lessonId) =>
       '/quiz/$courseId/$lessonId';
+  static String reviewPath(String courseId) => '/review/$courseId';
+  static String checkpointPath(String courseId, String unitId) =>
+      '/checkpoint/$courseId/$unitId';
+  static String finalExamPath(String courseId) => '/final-exam/$courseId';
+  static String capstonePath(String courseId) => '/capstone/$courseId';
 }

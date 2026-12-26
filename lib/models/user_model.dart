@@ -3,7 +3,6 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'achievement_model.dart';
 import 'course_progress_model.dart';
 import 'enums.dart';
-import 'leaderboard_model.dart';
 
 part 'user_model.freezed.dart';
 part 'user_model.g.dart';

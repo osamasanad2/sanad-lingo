@@ -6,12 +6,13 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import '../../../config/theme/app_colors.dart';
 import '../../../core/constants/app_constants.dart';
 import '../../../core/router/app_routes.dart';
-import '../../../models/enums.dart' hide ThemeMode;
 import '../../../models/user_model.dart';
 import '../../../models/achievement_data.dart';
 import '../../../services/analytics_service.dart';
 import '../../../services/auth_service.dart';
 import '../../../services/audio_service.dart';
+import '../../../core/theme/app_localizations.dart';
+import '../../../services/final_exam_service.dart';
 import '../../../services/firestore_service.dart';
 import '../../../services/settings_service.dart';
 import '../../../services/subscription_service.dart';
@@ -32,6 +33,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   bool _isSoundOn = true;
   bool _isNotificationsOn = true;
   String _selectedLanguage = 'en';
+  bool _isDeletingAccount = false;
 
   @override
   void initState() {
@@ -44,56 +46,56 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   final List<AchievementData> _achievements = [
-    AchievementData(
+    const AchievementData(
       id: 'first_lesson',
       name: 'First Steps',
       description: 'Complete your first lesson',
       icon: Icons.school,
       isUnlocked: true,
     ),
-    AchievementData(
+    const AchievementData(
       id: 'streak_7',
       name: 'Week Warrior',
       description: 'Maintain a 7-day streak',
       icon: Icons.local_fire_department,
       isUnlocked: true,
     ),
-    AchievementData(
+    const AchievementData(
       id: 'xp_1000',
       name: 'XP Hunter',
       description: 'Earn 1,000 XP',
       icon: Icons.star,
       isUnlocked: true,
     ),
-    AchievementData(
+    const AchievementData(
       id: 'perfect_lesson',
       name: 'Perfect Score',
       description: 'Complete a lesson with 100% accuracy',
       icon: Icons.emoji_events,
       isUnlocked: false,
     ),
-    AchievementData(
+    const AchievementData(
       id: 'streak_30',
       name: 'Monthly Master',
       description: 'Maintain a 30-day streak',
       icon: Icons.diamond,
       isUnlocked: false,
     ),
-    AchievementData(
+    const AchievementData(
       id: 'xp_5000',
       name: 'XP Legend',
       description: 'Earn 5,000 XP',
       icon: Icons.military_tech,
       isUnlocked: false,
     ),
-    AchievementData(
+    const AchievementData(
       id: 'friend_5',
       name: 'Social Butterfly',
       description: 'Add 5 friends',
       icon: Icons.people,
       isUnlocked: false,
     ),
-    AchievementData(
+    const AchievementData(
       id: 'leaderboard_1',
       name: 'Top of the League',
       description: 'Reach #1 on the leaderboard',
@@ -172,6 +174,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 _buildSettingsSection(),
                 const SizedBox(height: 24),
                 _buildLogoutButton(authService),
+                const SizedBox(height: 12),
+                _buildDeleteAccountButton(authService),
+                const SizedBox(height: 24),
               ],
             ),
           );
@@ -190,15 +195,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
               height: 120,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                border: Border.all(
-                  color: AppColors.primaryColor,
-                  width: 4,
-                ),
+                border: Border.all(color: AppColors.primaryColor, width: 4),
               ),
               child: CircleAvatar(
                 radius: 56,
-                backgroundImage:
-                    user.photoURL != null ? NetworkImage(user.photoURL!) : null,
+                backgroundImage: user.photoURL != null
+                    ? NetworkImage(user.photoURL!)
+                    : null,
                 backgroundColor: AppColors.textSecondary,
                 child: user.photoURL == null
                     ? Text(
@@ -253,10 +256,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           decoration: BoxDecoration(
-            color: AppColors.primaryColor.withOpacity(0.1),
+            color: AppColors.primaryColor.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(20),
             border: Border.all(
-              color: AppColors.primaryColor.withOpacity(0.3),
+              color: AppColors.primaryColor.withValues(alpha: 0.3),
             ),
           ),
           child: Row(
@@ -335,9 +338,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
           itemCount: _achievements.length,
           itemBuilder: (context, index) {
-            return AchievementBadgeWidget(
-              achievement: _achievements[index],
-            );
+            return AchievementBadgeWidget(achievement: _achievements[index]);
           },
         ),
       ],
@@ -382,7 +383,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               });
               _settingsService.toggleThemeMode();
             },
-            activeColor: AppColors.primaryColor,
+            activeThumbColor: AppColors.primaryColor,
           ),
         ),
         const SizedBox(height: 8),
@@ -396,7 +397,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               });
               AudioService().toggleSound(value);
             },
-            activeColor: AppColors.primaryColor,
+            activeThumbColor: AppColors.primaryColor,
           ),
         ),
         const SizedBox(height: 8),
@@ -410,26 +411,67 @@ class _ProfileScreenState extends State<ProfileScreen> {
               });
               _settingsService.setNotificationsEnabled(value);
             },
-            activeColor: AppColors.primaryColor,
+            activeThumbColor: AppColors.primaryColor,
           ),
         ),
       ],
     );
   }
 
+  Future<void> _openCertificate(BuildContext context, UserModel user) async {
+    // Only a real passed final exam earns a certificate; no fabricated
+    // course/date/code. The code is a local completion record, not a
+    // verified/accredited certificate.
+    final service = FinalExamService();
+    for (final entry in user.enrolledCourses.entries) {
+      final result = await service.bestResult(entry.key, userId: user.id);
+      if (result != null && result.passed) {
+        if (!context.mounted) return;
+        final date = result.takenAt;
+        context.push(
+          AppRoutes.certificate,
+          extra: {
+            'learnerName': user.displayName,
+            'courseName': entry.key,
+            'completionDate':
+                '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}',
+            'certificateId': result.completionCode,
+            'scoreLabel': '${result.correctAnswers}/${result.totalQuestions}',
+          },
+        );
+        return;
+      }
+    }
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          AppLocalizations.of(context).translate('certificate_locked'),
+        ),
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
+  }
+
   Widget _buildProAndCertificatesRow(UserModel user) {
+    // Free v1: never prompt a purchase. The card simply states that
+    // everything is unlocked; Pro returns only in a monetized build.
+    const monetizationEnabled = AppConstants.monetizationEnabled;
     final isPro = SubscriptionService().isPro;
+    final localizations = AppLocalizations.of(context);
     return Row(
       children: [
         Expanded(
           child: InkWell(
-            onTap: () => context.push(AppRoutes.paywall),
+            onTap: monetizationEnabled
+                ? () => context.push(AppRoutes.paywall)
+                : null,
             borderRadius: BorderRadius.circular(14),
             child: Container(
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
                 gradient: LinearGradient(
-                  colors: isPro
+                  colors: !monetizationEnabled || isPro
                       ? [AppColors.primaryColor, AppColors.primaryDark]
                       : [const Color(0xFF6366F1), const Color(0xFF8B5CF6)],
                 ),
@@ -438,7 +480,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
               child: Row(
                 children: [
                   Icon(
-                    isPro ? Icons.verified_rounded : Icons.workspace_premium,
+                    !monetizationEnabled || isPro
+                        ? Icons.verified_rounded
+                        : Icons.workspace_premium,
                     color: Colors.white,
                   ),
                   const SizedBox(width: 10),
@@ -447,7 +491,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          isPro ? 'SanadLingo Pro' : 'Upgrade to Pro',
+                          !monetizationEnabled
+                              ? localizations.translate('free_v1_title')
+                              : isPro
+                              ? 'SanadLingo Pro'
+                              : 'Upgrade to Pro',
                           style: GoogleFonts.poppins(
                             fontSize: 13,
                             fontWeight: FontWeight.bold,
@@ -455,7 +503,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           ),
                         ),
                         Text(
-                          isPro ? 'Active' : 'Unlimited Hearts',
+                          !monetizationEnabled
+                              ? localizations.translate('free_v1_subtitle')
+                              : isPro
+                              ? 'Active'
+                              : 'Unlimited Hearts',
                           style: GoogleFonts.poppins(
                             fontSize: 11,
                             color: Colors.white.withValues(alpha: 0.9),
@@ -472,14 +524,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         const SizedBox(width: 12),
         Expanded(
           child: InkWell(
-            onTap: () => context.push(
-              AppRoutes.certificate,
-              extra: {
-                'learnerName': user.displayName,
-                'courseName': 'Programming Fundamentals',
-                'completionDate': 'December 24, 2026',
-              },
-            ),
+            onTap: () => _openCertificate(context, user),
             borderRadius: BorderRadius.circular(14),
             child: Container(
               padding: const EdgeInsets.all(14),
@@ -609,17 +654,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   onPressed: () => Navigator.pop(context),
                   child: Text(
                     'Cancel',
-                    style: GoogleFonts.poppins(
-                      color: AppColors.textSecondary,
-                    ),
+                    style: GoogleFonts.poppins(color: AppColors.textSecondary),
                   ),
                 ),
                 ElevatedButton(
                   onPressed: () async {
+                    final router = GoRouter.of(context);
                     Navigator.pop(context);
                     await authService.signOut();
                     if (mounted) {
-                      context.go(AppRoutes.login);
+                      router.go(AppRoutes.login);
                     }
                   },
                   style: ElevatedButton.styleFrom(
@@ -655,6 +699,233 @@ class _ProfileScreenState extends State<ProfileScreen> {
             color: Colors.white,
           ),
         ),
+      ),
+    );
+  }
+
+  Widget _buildDeleteAccountButton(AuthService authService) {
+    return SizedBox(
+      width: double.infinity,
+      child: OutlinedButton.icon(
+        onPressed: _isDeletingAccount
+            ? null
+            : () => _confirmDeleteAccount(authService),
+        style: OutlinedButton.styleFrom(
+          foregroundColor: Colors.red,
+          side: const BorderSide(color: Colors.red),
+          padding: const EdgeInsets.symmetric(vertical: 16),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+        ),
+        icon: _isDeletingAccount
+            ? const SizedBox(
+                width: 20,
+                height: 20,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2,
+                  color: Colors.red,
+                ),
+              )
+            : const Icon(Icons.delete_forever),
+        label: Text(
+          _isDeletingAccount ? 'Deleting account...' : 'Delete Account',
+          style: GoogleFonts.poppins(
+            fontSize: 16,
+            fontWeight: FontWeight.bold,
+            color: Colors.red,
+          ),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _confirmDeleteAccount(AuthService authService) async {
+    if (_isDeletingAccount) return;
+
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        title: Text(
+          'Delete Account',
+          style: GoogleFonts.poppins(fontWeight: FontWeight.bold),
+        ),
+        content: Text(
+          AppConstants.monetizationEnabled
+              ? 'This permanently deletes your account, learning '
+                    'progress, gems, streaks and friends. This cannot '
+                    'be undone.\n\n'
+                    'Deleting your account does not cancel a '
+                    'SanadLingo Pro subscription. If you subscribed '
+                    'through the App Store or Google Play, cancel or '
+                    'manage it in your store subscription settings to '
+                    'stop future billing.'
+              : 'This permanently deletes your account, learning '
+                    'progress, gems, streaks and friends. This cannot '
+                    'be undone.',
+          style: GoogleFonts.poppins(),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: Text(
+              'Cancel',
+              style: GoogleFonts.poppins(color: AppColors.textSecondary),
+            ),
+          ),
+          ElevatedButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.red,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+              ),
+            ),
+            child: Text(
+              'Delete Account',
+              style: GoogleFonts.poppins(
+                color: Colors.white,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed != true || !mounted) return;
+    await _performDeleteAccount(authService);
+  }
+
+  Future<void> _performDeleteAccount(
+    AuthService authService, {
+    String? password,
+  }) async {
+    setState(() {
+      _isDeletingAccount = true;
+    });
+
+    try {
+      await authService.deleteAccount(password: password);
+      if (!mounted) return;
+      context.go(AppRoutes.login);
+    } on AccountDeletionException catch (e) {
+      if (!mounted) return;
+      if (e.code == 'requires-password' && password == null) {
+        // First attempt had no password; ask for it and retry once.
+        setState(() {
+          _isDeletingAccount = false;
+        });
+        final enteredPassword = await _promptForPassword();
+        if (enteredPassword == null || enteredPassword.isEmpty || !mounted) {
+          return;
+        }
+        await _performDeleteAccount(authService, password: enteredPassword);
+        return;
+      }
+      _showDeleteAccountError(e.message);
+    } catch (_) {
+      if (!mounted) return;
+      _showDeleteAccountError(
+        'Account deletion failed. Please try again or contact support.',
+      );
+    } finally {
+      if (mounted && _isDeletingAccount) {
+        setState(() {
+          _isDeletingAccount = false;
+        });
+      }
+    }
+  }
+
+  Future<String?> _promptForPassword() async {
+    final passwordController = TextEditingController();
+    try {
+      return await showDialog<String>(
+        context: context,
+        builder: (dialogContext) => AlertDialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+          title: Text(
+            'Confirm Your Password',
+            style: GoogleFonts.poppins(fontWeight: FontWeight.bold),
+          ),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'For security, enter your account password to permanently '
+                'delete your account.',
+                style: GoogleFonts.poppins(),
+              ),
+              const SizedBox(height: 16),
+              TextField(
+                controller: passwordController,
+                obscureText: true,
+                autofocus: true,
+                textInputAction: TextInputAction.done,
+                onSubmitted: (value) {
+                  if (value.isNotEmpty) {
+                    Navigator.pop(dialogContext, value);
+                  }
+                },
+                decoration: InputDecoration(
+                  labelText: 'Password',
+                  labelStyle: GoogleFonts.poppins(),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext),
+              child: Text(
+                'Cancel',
+                style: GoogleFonts.poppins(color: AppColors.textSecondary),
+              ),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                final value = passwordController.text;
+                if (value.isNotEmpty) {
+                  Navigator.pop(dialogContext, value);
+                }
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.red,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
+                ),
+              ),
+              child: Text(
+                'Delete Account',
+                style: GoogleFonts.poppins(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
+    } finally {
+      passwordController.dispose();
+    }
+  }
+
+  void _showDeleteAccountError(String message) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(message, style: GoogleFonts.poppins()),
+        backgroundColor: Colors.red,
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       ),
     );
   }

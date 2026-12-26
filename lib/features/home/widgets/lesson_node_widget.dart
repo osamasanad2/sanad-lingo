@@ -81,10 +81,7 @@ class LessonNodeWidget extends StatelessWidget {
     );
   }
 
-  Widget _buildCircle({
-    required Color color,
-    required Widget child,
-  }) {
+  Widget _buildCircle({required Color color, required Widget child}) {
     return Container(
       width: 60,
       height: 60,
@@ -98,7 +95,7 @@ class LessonNodeWidget extends StatelessWidget {
           if (isCurrent || isCompleted)
             BoxShadow(
               color: (isCurrent ? AppColors.primary : AppColors.primary)
-                  .withOpacity(0.3),
+                  .withValues(alpha: 0.3),
               blurRadius: isCurrent ? 16 : 8,
               offset: Offset(0, isCurrent ? 4 : 2),
             ),
@@ -131,9 +128,10 @@ class _PulsingNodeState extends State<_PulsingNode>
       duration: const Duration(milliseconds: 1200),
     )..repeat(reverse: true);
 
-    _scaleAnimation = Tween<double>(begin: 1.0, end: 1.08).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
-    );
+    _scaleAnimation = Tween<double>(
+      begin: 1.0,
+      end: 1.08,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
   }
 
   @override
@@ -147,10 +145,7 @@ class _PulsingNodeState extends State<_PulsingNode>
     return AnimatedBuilder(
       animation: _scaleAnimation,
       builder: (context, child) {
-        return Transform.scale(
-          scale: _scaleAnimation.value,
-          child: child,
-        );
+        return Transform.scale(scale: _scaleAnimation.value, child: child);
       },
       child: widget.child,
     );

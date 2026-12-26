@@ -24,9 +24,7 @@ class MultipleChoiceWidget extends StatelessWidget {
     final options = question.options;
     final columns = options.length > 4 ? 2 : 1;
 
-    return columns == 2
-        ? _buildGrid(options)
-        : _buildList(options, context);
+    return columns == 2 ? _buildGrid(options) : _buildList(options, context);
   }
 
   Widget _buildGrid(List<String> options) {
@@ -59,12 +57,10 @@ class MultipleChoiceWidget extends StatelessWidget {
 
   Widget _buildOptionButton(String option, BuildContext context) {
     final isSelected = selectedAnswer == option;
-    final isCorrect = option == question.correctAnswer;
 
     Color borderColor;
     Color backgroundColor;
     Color textColor;
-    IconData? trailingIcon;
 
     if (isSelected) {
       borderColor = AppColors.secondary;
@@ -87,10 +83,7 @@ class MultipleChoiceWidget extends StatelessWidget {
         decoration: BoxDecoration(
           color: backgroundColor,
           borderRadius: BorderRadius.circular(AppConstants.defaultBorderRadius),
-          border: Border.all(
-            color: borderColor,
-            width: isSelected ? 2.0 : 1.0,
-          ),
+          border: Border.all(color: borderColor, width: isSelected ? 2.0 : 1.0),
           boxShadow: isSelected
               ? [
                   BoxShadow(
@@ -122,7 +115,9 @@ class MultipleChoiceWidget extends StatelessWidget {
                 child: isSelected
                     ? const Icon(Icons.check, color: Colors.white, size: 16)
                     : Text(
-                        String.fromCharCode(65 + question.options.indexOf(option)),
+                        String.fromCharCode(
+                          65 + question.options.indexOf(option),
+                        ),
                         style: GoogleFonts.nunito(
                           fontSize: 12,
                           fontWeight: FontWeight.w700,
@@ -144,10 +139,6 @@ class MultipleChoiceWidget extends StatelessWidget {
                 maxLines: 2,
               ),
             ),
-            if (trailingIcon != null) ...[
-              const SizedBox(width: AppConstants.smallPadding),
-              Icon(trailingIcon, color: borderColor, size: 20),
-            ],
           ],
         ),
       ),

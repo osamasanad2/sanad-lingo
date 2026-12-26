@@ -7,6 +7,7 @@ import '../../../config/theme/app_colors.dart';
 import '../../../core/constants/app_constants.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/theme/app_localizations.dart';
+import '../../../services/auth_service.dart';
 import '../bloc/auth_bloc.dart';
 
 class RegisterScreen extends StatefulWidget {
@@ -34,18 +35,23 @@ class _RegisterScreenState extends State<RegisterScreen> {
   void _onRegister() {
     if (_formKey.currentState?.validate() ?? false) {
       context.read<AuthBloc>().add(
-            AuthRegisterRequested(
-              email: _emailController.text.trim(),
-              password: _passwordController.text,
-              displayName: _displayNameController.text.trim(),
-            ),
-          );
+        AuthRegisterRequested(
+          email: _emailController.text.trim(),
+          password: _passwordController.text,
+          displayName: _displayNameController.text.trim(),
+        ),
+      );
     }
   }
 
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context);
+    // Release build without Firebase: no demo registration, clear
+    // service-unavailable state instead.
+    final isServiceUnavailable = context
+        .read<AuthService>()
+        .isServiceUnavailable;
 
     return Scaffold(
       backgroundColor: AppColors.backgroundLight,
@@ -102,6 +108,28 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       ),
                     ),
                     const SizedBox(height: 48),
+                    if (isServiceUnavailable) ...[
+                      Container(
+                        padding: const EdgeInsets.all(
+                          AppConstants.defaultPadding,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColors.error.withValues(alpha: 0.08),
+                          borderRadius: BorderRadius.circular(
+                            AppConstants.defaultBorderRadius,
+                          ),
+                        ),
+                        child: Text(
+                          localizations.translate('service_unavailable_body'),
+                          textAlign: TextAlign.center,
+                          style: GoogleFonts.nunito(
+                            color: AppColors.textPrimaryLight,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: AppConstants.defaultPadding),
+                    ],
                     TextFormField(
                       controller: _displayNameController,
                       textInputAction: TextInputAction.next,
@@ -140,9 +168,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           borderRadius: BorderRadius.circular(
                             AppConstants.defaultBorderRadius,
                           ),
-                          borderSide: const BorderSide(
-                            color: AppColors.error,
-                          ),
+                          borderSide: const BorderSide(color: AppColors.error),
                         ),
                         focusedErrorBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(
@@ -204,9 +230,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           borderRadius: BorderRadius.circular(
                             AppConstants.defaultBorderRadius,
                           ),
-                          borderSide: const BorderSide(
-                            color: AppColors.error,
-                          ),
+                          borderSide: const BorderSide(color: AppColors.error),
                         ),
                         focusedErrorBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(
@@ -222,8 +246,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         if (value == null || value.trim().isEmpty) {
                           return 'Please enter your email';
                         }
-                        if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$')
-                            .hasMatch(value.trim())) {
+                        if (!RegExp(
+                          r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$',
+                        ).hasMatch(value.trim())) {
                           return 'Please enter a valid email';
                         }
                         return null;
@@ -282,9 +307,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           borderRadius: BorderRadius.circular(
                             AppConstants.defaultBorderRadius,
                           ),
-                          borderSide: const BorderSide(
-                            color: AppColors.error,
-                          ),
+                          borderSide: const BorderSide(color: AppColors.error),
                         ),
                         focusedErrorBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(
@@ -313,7 +336,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         return SizedBox(
                           height: AppConstants.buttonHeight,
                           child: ElevatedButton(
-                            onPressed: isLoading ? null : _onRegister,
+                            onPressed: isLoading || isServiceUnavailable
+                                ? null
+                                : _onRegister,
                             style: ElevatedButton.styleFrom(
                               backgroundColor: AppColors.primary,
                               foregroundColor: Colors.white,

@@ -5,13 +5,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:go_router/go_router.dart';
 import '../../../config/theme/app_colors.dart';
-import '../../../core/constants/app_constants.dart';
-import '../../../core/router/app_routes.dart';
 import '../../../core/theme/app_localizations.dart';
-import '../../../core/utils/helpers.dart';
+import '../../../core/utils/demo_mode.dart';
 import '../../../models/enums.dart';
+import '../../../models/public_profile_model.dart';
 import '../../../models/user_model.dart';
-import '../../../models/leaderboard_model.dart';
 import '../../../services/auth_service.dart';
 import '../../../services/firestore_service.dart';
 import '../widgets/leaderboard_entry_widget.dart';
@@ -27,14 +25,17 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
   late Timer _timer;
-  Duration _leagueTimeRemaining =
-      const Duration(days: 3, hours: 12, minutes: 45);
-  League _currentLeague = League.bronze;
+  Duration _leagueTimeRemaining = const Duration(
+    days: 3,
+    hours: 12,
+    minutes: 45,
+  );
+  final League _currentLeague = League.bronze;
 
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 3, vsync: this);
+    _tabController = TabController(length: 2, vsync: this);
     _startTimer();
     _loadLeaderboardData();
   }
@@ -108,12 +109,21 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
     final leagueColor = _getLeagueColor(_currentLeague);
     final leagueName = _getLeagueName(_currentLeague);
     final currentUser = context.read<AuthService>().currentUser;
-    final isDemo = !context.read<FirestoreService>().isAvailable;
+    final firestoreService = context.read<FirestoreService>();
+    // Fake sample rankings exist only in debug/profile builds
+    // without Firebase. Release + Firebase shows real publicProfiles
+    // data; release without Firebase shows service-unavailable.
+    final isDemo = DemoMode.allowed(
+      firebaseAvailable: firestoreService.isAvailable,
+    );
+    final isServiceUnavailable = DemoMode.serviceUnavailable(
+      firebaseAvailable: firestoreService.isAvailable,
+    );
 
     return Scaffold(
       backgroundColor: AppColors.backgroundColor,
       appBar: AppBar(
-        backgroundColor: leagueColor.withOpacity(0.1),
+        backgroundColor: leagueColor.withValues(alpha: 0.1),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios, color: AppColors.textColor),
           onPressed: () => context.pop(),
@@ -135,7 +145,6 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
           tabs: const [
             Tab(text: 'Global'),
             Tab(text: 'Friends'),
-            Tab(text: 'Country'),
           ],
         ),
       ),
@@ -145,7 +154,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
             Container(
               width: double.infinity,
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              color: AppColors.secondary.withOpacity(0.08),
+              color: AppColors.secondary.withValues(alpha: 0.08),
               child: Text(
                 AppLocalizations.of(context).translate('demo_ranking'),
                 textAlign: TextAlign.center,
@@ -161,8 +170,8 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 colors: [
-                  leagueColor.withOpacity(0.3),
-                  leagueColor.withOpacity(0.1),
+                  leagueColor.withValues(alpha: 0.3),
+                  leagueColor.withValues(alpha: 0.1),
                 ],
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
@@ -189,8 +198,11 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Icon(Icons.timer_outlined,
-                        color: AppColors.textSecondary, size: 18),
+                    const Icon(
+                      Icons.timer_outlined,
+                      color: AppColors.textSecondary,
+                      size: 18,
+                    ),
                     const SizedBox(width: 4),
                     Text(
                       'League ends in: ${_formatTimeRemaining(_leagueTimeRemaining)}',
@@ -205,17 +217,133 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
             ),
           ),
           Expanded(
-            child: TabBarView(
-              controller: _tabController,
-              children: [
-                _buildLeaderboardList(currentUser),
-                _buildLeaderboardList(currentUser),
-                _buildLeaderboardList(currentUser),
-              ],
-            ),
+            child: isServiceUnavailable
+                ? _buildUnavailable(context)
+                : isDemo
+                ? TabBarView(
+                    controller: _tabController,
+                    children: [
+                      _buildLeaderboardList(currentUser),
+                      _buildLeaderboardList(currentUser),
+                    ],
+                  )
+                : _buildRealLeaderboard(context, currentUser),
           ),
         ],
       ),
+    );
+  }
+
+  Widget _buildUnavailable(BuildContext context) {
+    final localizations = AppLocalizations.of(context);
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(
+              Icons.cloud_off_rounded,
+              size: 48,
+              color: AppColors.textSecondary,
+            ),
+            const SizedBox(height: 16),
+            Text(
+              localizations.translate('service_unavailable_title'),
+              style: GoogleFonts.poppins(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+                color: AppColors.textColor,
+              ),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 8),
+            Text(
+              localizations.translate('service_unavailable_body'),
+              style: GoogleFonts.poppins(
+                fontSize: 14,
+                color: AppColors.textSecondary,
+              ),
+              textAlign: TextAlign.center,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// Real rankings from publicProfiles (top by XP). Friends tab
+  /// filters the same stream to the user's friends plus themselves.
+  Widget _buildRealLeaderboard(BuildContext context, UserModel? currentUser) {
+    final firestoreService = context.read<FirestoreService>();
+    return StreamBuilder<List<PublicProfile>>(
+      stream: firestoreService.leaderboardStream(),
+      builder: (context, snapshot) {
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return const Center(child: CircularProgressIndicator());
+        }
+        final profiles = snapshot.data ?? const <PublicProfile>[];
+        if (profiles.isEmpty) {
+          return Center(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Text(
+                AppLocalizations.of(context).translate('leaderboard_empty'),
+                style: GoogleFonts.poppins(
+                  fontSize: 14,
+                  color: AppColors.textSecondary,
+                ),
+                textAlign: TextAlign.center,
+              ),
+            ),
+          );
+        }
+        final friendIds = <String>{
+          ...?currentUser?.friends,
+          if (currentUser != null) currentUser.id,
+        };
+        final friendsOnly = profiles
+            .where((profile) => friendIds.contains(profile.id))
+            .toList();
+        return TabBarView(
+          controller: _tabController,
+          children: [
+            _buildRealList(profiles, currentUser),
+            _buildRealList(friendsOnly, currentUser),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _buildRealList(List<PublicProfile> profiles, UserModel? currentUser) {
+    if (profiles.isEmpty) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Text(
+            AppLocalizations.of(context).translate('leaderboard_empty'),
+            style: GoogleFonts.poppins(
+              fontSize: 14,
+              color: AppColors.textSecondary,
+            ),
+            textAlign: TextAlign.center,
+          ),
+        ),
+      );
+    }
+    return ListView.builder(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      itemCount: profiles.length,
+      itemBuilder: (context, index) {
+        final profile = profiles[index];
+        return LeaderboardEntryWidget(
+          rank: index + 1,
+          name: profile.displayName,
+          xp: profile.totalXP,
+          isCurrentUser: profile.id == currentUser?.id,
+        );
+      },
     );
   }
 
@@ -281,10 +409,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
 
     return Column(
       children: [
-        Text(
-          medal,
-          style: TextStyle(fontSize: isCenter ? 32 : 24),
-        ),
+        Text(medal, style: TextStyle(fontSize: isCenter ? 32 : 24)),
         const SizedBox(height: 8),
         Stack(
           alignment: Alignment.center,
@@ -301,7 +426,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
               ),
               child: CircleAvatar(
                 radius: size / 2 - 2,
-                backgroundColor: AppColors.primaryColor.withOpacity(0.12),
+                backgroundColor: AppColors.primaryColor.withValues(alpha: 0.12),
                 child: Text(
                   name.trim().isEmpty ? '?' : name.trim()[0].toUpperCase(),
                   style: GoogleFonts.poppins(
@@ -328,7 +453,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
         ),
         const SizedBox(height: 4),
         Text(
-          '${xp} XP',
+          '$xp XP',
           style: GoogleFonts.poppins(
             fontSize: 12,
             color: AppColors.textSecondary,
@@ -351,7 +476,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
           rank: rank,
           name: isCurrentUser
               ? currentUser?.displayName ??
-                  AppLocalizations.of(context).translate('you')
+                    AppLocalizations.of(context).translate('you')
               : 'Coder $rank',
           xp: isCurrentUser ? currentUser?.totalXP ?? 0 : 8000 - (index * 500),
           isCurrentUser: isCurrentUser,
@@ -406,8 +531,9 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
           LinearProgressIndicator(
             value: 0.5,
             backgroundColor: AppColors.borderColor,
-            valueColor:
-                AlwaysStoppedAnimation<Color>(_getLeagueColor(_currentLeague)),
+            valueColor: AlwaysStoppedAnimation<Color>(
+              _getLeagueColor(_currentLeague),
+            ),
             minHeight: 8,
             borderRadius: BorderRadius.circular(4),
           ),

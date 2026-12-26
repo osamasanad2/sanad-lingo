@@ -1,17 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../config/theme/app_colors.dart';
-import '../core/constants/app_constants.dart';
 
 class LanguageIconWidget extends StatelessWidget {
   final String language;
   final double size;
 
-  const LanguageIconWidget({
-    super.key,
-    required this.language,
-    this.size = 40,
-  });
+  const LanguageIconWidget({super.key, required this.language, this.size = 40});
 
   @override
   Widget build(BuildContext context) {

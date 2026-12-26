@@ -33,18 +33,23 @@ class _LoginScreenState extends State<LoginScreen> {
   void _onLogin() {
     if (_formKey.currentState?.validate() ?? false) {
       context.read<AuthBloc>().add(
-            AuthLoginRequested(
-              email: _emailController.text.trim(),
-              password: _passwordController.text,
-            ),
-          );
+        AuthLoginRequested(
+          email: _emailController.text.trim(),
+          password: _passwordController.text,
+        ),
+      );
     }
   }
 
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context);
-    final isLocalDemo = !context.read<AuthService>().isFirebaseAvailable;
+    final authService = context.read<AuthService>();
+    // Demo sign-in exists only in debug/profile builds without
+    // Firebase. A release build without Firebase shows a clear
+    // service-unavailable state and offers no sign-in at all.
+    final isLocalDemo = authService.isLocalDemoAllowed;
+    final isServiceUnavailable = authService.isServiceUnavailable;
 
     return Scaffold(
       backgroundColor: AppColors.backgroundLight,
@@ -62,8 +67,9 @@ class _LoginScreenState extends State<LoginScreen> {
                 backgroundColor: AppColors.error,
                 behavior: SnackBarBehavior.floating,
                 shape: RoundedRectangleBorder(
-                  borderRadius:
-                      BorderRadius.circular(AppConstants.defaultBorderRadius),
+                  borderRadius: BorderRadius.circular(
+                    AppConstants.defaultBorderRadius,
+                  ),
                 ),
               ),
             );
@@ -99,6 +105,46 @@ class _LoginScreenState extends State<LoginScreen> {
                         color: AppColors.textSecondaryLight,
                       ),
                     ),
+                    if (isServiceUnavailable) ...[
+                      const SizedBox(height: AppConstants.defaultPadding),
+                      Container(
+                        padding: const EdgeInsets.all(
+                          AppConstants.defaultPadding,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColors.error.withValues(alpha: 0.08),
+                          borderRadius: BorderRadius.circular(
+                            AppConstants.defaultBorderRadius,
+                          ),
+                        ),
+                        child: Column(
+                          children: [
+                            Text(
+                              localizations.translate(
+                                'service_unavailable_title',
+                              ),
+                              textAlign: TextAlign.center,
+                              style: GoogleFonts.nunito(
+                                color: AppColors.error,
+                                fontWeight: FontWeight.w800,
+                                fontSize: 16,
+                              ),
+                            ),
+                            const SizedBox(height: AppConstants.smallPadding),
+                            Text(
+                              localizations.translate(
+                                'service_unavailable_body',
+                              ),
+                              textAlign: TextAlign.center,
+                              style: GoogleFonts.nunito(
+                                color: AppColors.textPrimaryLight,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
                     if (isLocalDemo) ...[
                       const SizedBox(height: AppConstants.defaultPadding),
                       Container(
@@ -127,11 +173,11 @@ class _LoginScreenState extends State<LoginScreen> {
                               child: OutlinedButton.icon(
                                 onPressed: () {
                                   context.read<AuthBloc>().add(
-                                        AuthLoginRequested(
-                                          email: 'demo@sanadlingo.app',
-                                          password: 'local-demo',
-                                        ),
-                                      );
+                                    AuthLoginRequested(
+                                      email: 'demo@sanadlingo.app',
+                                      password: 'local-demo',
+                                    ),
+                                  );
                                 },
                                 icon: const Icon(Icons.play_arrow_rounded),
                                 label: Text(
@@ -185,9 +231,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           borderRadius: BorderRadius.circular(
                             AppConstants.defaultBorderRadius,
                           ),
-                          borderSide: const BorderSide(
-                            color: AppColors.error,
-                          ),
+                          borderSide: const BorderSide(color: AppColors.error),
                         ),
                         focusedErrorBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(
@@ -203,8 +247,9 @@ class _LoginScreenState extends State<LoginScreen> {
                         if (value == null || value.trim().isEmpty) {
                           return 'Please enter your email';
                         }
-                        if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$')
-                            .hasMatch(value.trim())) {
+                        if (!RegExp(
+                          r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$',
+                        ).hasMatch(value.trim())) {
                           return 'Please enter a valid email';
                         }
                         return null;
@@ -263,9 +308,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           borderRadius: BorderRadius.circular(
                             AppConstants.defaultBorderRadius,
                           ),
-                          borderSide: const BorderSide(
-                            color: AppColors.error,
-                          ),
+                          borderSide: const BorderSide(color: AppColors.error),
                         ),
                         focusedErrorBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(
@@ -310,7 +353,9 @@ class _LoginScreenState extends State<LoginScreen> {
                         return SizedBox(
                           height: AppConstants.buttonHeight,
                           child: ElevatedButton(
-                            onPressed: isLoading ? null : _onLogin,
+                            onPressed: isLoading || isServiceUnavailable
+                                ? null
+                                : _onLogin,
                             style: ElevatedButton.styleFrom(
                               backgroundColor: AppColors.primary,
                               foregroundColor: Colors.white,
@@ -394,14 +439,10 @@ class _LoginScreenState extends State<LoginScreen> {
         content: TextField(
           controller: resetEmailController,
           keyboardType: TextInputType.emailAddress,
-          style: GoogleFonts.nunito(
-            color: AppColors.textPrimaryLight,
-          ),
+          style: GoogleFonts.nunito(color: AppColors.textPrimaryLight),
           decoration: InputDecoration(
             hintText: 'Enter your email',
-            hintStyle: GoogleFonts.nunito(
-              color: AppColors.textSecondaryLight,
-            ),
+            hintStyle: GoogleFonts.nunito(color: AppColors.textSecondaryLight),
             prefixIcon: const Icon(
               Icons.email_outlined,
               color: AppColors.textSecondaryLight,
@@ -432,8 +473,8 @@ class _LoginScreenState extends State<LoginScreen> {
               final email = resetEmailController.text.trim();
               if (email.isNotEmpty) {
                 context.read<AuthBloc>().add(
-                      AuthPasswordResetRequested(email: email),
-                    );
+                  AuthPasswordResetRequested(email: email),
+                );
               }
               Navigator.of(context).pop();
             },
@@ -448,9 +489,7 @@ class _LoginScreenState extends State<LoginScreen> {
             ),
             child: Text(
               'Send Link',
-              style: GoogleFonts.nunito(
-                fontWeight: FontWeight.w700,
-              ),
+              style: GoogleFonts.nunito(fontWeight: FontWeight.w700),
             ),
           ),
         ],

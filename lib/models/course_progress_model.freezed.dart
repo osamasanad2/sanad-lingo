@@ -25,6 +25,21 @@ mixin _$CourseProgress {
   List<String> get completedLessons => throw _privateConstructorUsedError;
   int get crowns => throw _privateConstructorUsedError;
   Map<String, int> get crownsByLesson => throw _privateConstructorUsedError;
+
+  /// Best session accuracy (0.0-1.0) per lesson id; drives unit
+  /// mastery gating. Empty for progress recorded before Phase 5,
+  /// where crowns are the fallback proxy (see UnitMastery).
+  Map<String, double> get bestAccuracyByLesson =>
+      throw _privateConstructorUsedError;
+
+  /// Unit ids whose checkpoint quiz was passed (>= 2 of 3).
+  List<String> get checkpointPassedUnits => throw _privateConstructorUsedError;
+
+  /// Best final-exam score (0.0-1.0) for this track, if attempted.
+  double? get finalExamBestScore => throw _privateConstructorUsedError;
+
+  /// When the final exam was first passed, if ever.
+  DateTime? get finalExamPassedAt => throw _privateConstructorUsedError;
   DateTime get startedAt => throw _privateConstructorUsedError;
   DateTime get lastAccessed => throw _privateConstructorUsedError;
 
@@ -46,6 +61,10 @@ abstract class $CourseProgressCopyWith<$Res> {
       List<String> completedLessons,
       int crowns,
       Map<String, int> crownsByLesson,
+      Map<String, double> bestAccuracyByLesson,
+      List<String> checkpointPassedUnits,
+      double? finalExamBestScore,
+      DateTime? finalExamPassedAt,
       DateTime startedAt,
       DateTime lastAccessed});
 }
@@ -68,6 +87,10 @@ class _$CourseProgressCopyWithImpl<$Res, $Val extends CourseProgress>
     Object? completedLessons = null,
     Object? crowns = null,
     Object? crownsByLesson = null,
+    Object? bestAccuracyByLesson = null,
+    Object? checkpointPassedUnits = null,
+    Object? finalExamBestScore = freezed,
+    Object? finalExamPassedAt = freezed,
     Object? startedAt = null,
     Object? lastAccessed = null,
   }) {
@@ -92,6 +115,22 @@ class _$CourseProgressCopyWithImpl<$Res, $Val extends CourseProgress>
           ? _value.crownsByLesson
           : crownsByLesson // ignore: cast_nullable_to_non_nullable
               as Map<String, int>,
+      bestAccuracyByLesson: null == bestAccuracyByLesson
+          ? _value.bestAccuracyByLesson
+          : bestAccuracyByLesson // ignore: cast_nullable_to_non_nullable
+              as Map<String, double>,
+      checkpointPassedUnits: null == checkpointPassedUnits
+          ? _value.checkpointPassedUnits
+          : checkpointPassedUnits // ignore: cast_nullable_to_non_nullable
+              as List<String>,
+      finalExamBestScore: freezed == finalExamBestScore
+          ? _value.finalExamBestScore
+          : finalExamBestScore // ignore: cast_nullable_to_non_nullable
+              as double?,
+      finalExamPassedAt: freezed == finalExamPassedAt
+          ? _value.finalExamPassedAt
+          : finalExamPassedAt // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
       startedAt: null == startedAt
           ? _value.startedAt
           : startedAt // ignore: cast_nullable_to_non_nullable
@@ -118,6 +157,10 @@ abstract class _$$CourseProgressImplCopyWith<$Res>
       List<String> completedLessons,
       int crowns,
       Map<String, int> crownsByLesson,
+      Map<String, double> bestAccuracyByLesson,
+      List<String> checkpointPassedUnits,
+      double? finalExamBestScore,
+      DateTime? finalExamPassedAt,
       DateTime startedAt,
       DateTime lastAccessed});
 }
@@ -138,6 +181,10 @@ class __$$CourseProgressImplCopyWithImpl<$Res>
     Object? completedLessons = null,
     Object? crowns = null,
     Object? crownsByLesson = null,
+    Object? bestAccuracyByLesson = null,
+    Object? checkpointPassedUnits = null,
+    Object? finalExamBestScore = freezed,
+    Object? finalExamPassedAt = freezed,
     Object? startedAt = null,
     Object? lastAccessed = null,
   }) {
@@ -162,6 +209,22 @@ class __$$CourseProgressImplCopyWithImpl<$Res>
           ? _value._crownsByLesson
           : crownsByLesson // ignore: cast_nullable_to_non_nullable
               as Map<String, int>,
+      bestAccuracyByLesson: null == bestAccuracyByLesson
+          ? _value._bestAccuracyByLesson
+          : bestAccuracyByLesson // ignore: cast_nullable_to_non_nullable
+              as Map<String, double>,
+      checkpointPassedUnits: null == checkpointPassedUnits
+          ? _value._checkpointPassedUnits
+          : checkpointPassedUnits // ignore: cast_nullable_to_non_nullable
+              as List<String>,
+      finalExamBestScore: freezed == finalExamBestScore
+          ? _value.finalExamBestScore
+          : finalExamBestScore // ignore: cast_nullable_to_non_nullable
+              as double?,
+      finalExamPassedAt: freezed == finalExamPassedAt
+          ? _value.finalExamPassedAt
+          : finalExamPassedAt // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
       startedAt: null == startedAt
           ? _value.startedAt
           : startedAt // ignore: cast_nullable_to_non_nullable
@@ -183,11 +246,17 @@ class _$CourseProgressImpl implements _CourseProgress {
       required final List<String> completedLessons,
       this.crowns = 0,
       final Map<String, int> crownsByLesson = const {},
+      final Map<String, double> bestAccuracyByLesson = const {},
+      final List<String> checkpointPassedUnits = const [],
+      this.finalExamBestScore,
+      this.finalExamPassedAt,
       required this.startedAt,
       required this.lastAccessed})
       : _unlockedUnits = unlockedUnits,
         _completedLessons = completedLessons,
-        _crownsByLesson = crownsByLesson;
+        _crownsByLesson = crownsByLesson,
+        _bestAccuracyByLesson = bestAccuracyByLesson,
+        _checkpointPassedUnits = checkpointPassedUnits;
 
   factory _$CourseProgressImpl.fromJson(Map<String, dynamic> json) =>
       _$$CourseProgressImplFromJson(json);
@@ -223,6 +292,43 @@ class _$CourseProgressImpl implements _CourseProgress {
     return EqualUnmodifiableMapView(_crownsByLesson);
   }
 
+  /// Best session accuracy (0.0-1.0) per lesson id; drives unit
+  /// mastery gating. Empty for progress recorded before Phase 5,
+  /// where crowns are the fallback proxy (see UnitMastery).
+  final Map<String, double> _bestAccuracyByLesson;
+
+  /// Best session accuracy (0.0-1.0) per lesson id; drives unit
+  /// mastery gating. Empty for progress recorded before Phase 5,
+  /// where crowns are the fallback proxy (see UnitMastery).
+  @override
+  @JsonKey()
+  Map<String, double> get bestAccuracyByLesson {
+    if (_bestAccuracyByLesson is EqualUnmodifiableMapView)
+      return _bestAccuracyByLesson;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableMapView(_bestAccuracyByLesson);
+  }
+
+  /// Unit ids whose checkpoint quiz was passed (>= 2 of 3).
+  final List<String> _checkpointPassedUnits;
+
+  /// Unit ids whose checkpoint quiz was passed (>= 2 of 3).
+  @override
+  @JsonKey()
+  List<String> get checkpointPassedUnits {
+    if (_checkpointPassedUnits is EqualUnmodifiableListView)
+      return _checkpointPassedUnits;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_checkpointPassedUnits);
+  }
+
+  /// Best final-exam score (0.0-1.0) for this track, if attempted.
+  @override
+  final double? finalExamBestScore;
+
+  /// When the final exam was first passed, if ever.
+  @override
+  final DateTime? finalExamPassedAt;
   @override
   final DateTime startedAt;
   @override
@@ -230,7 +336,7 @@ class _$CourseProgressImpl implements _CourseProgress {
 
   @override
   String toString() {
-    return 'CourseProgress(progress: $progress, unlockedUnits: $unlockedUnits, completedLessons: $completedLessons, crowns: $crowns, crownsByLesson: $crownsByLesson, startedAt: $startedAt, lastAccessed: $lastAccessed)';
+    return 'CourseProgress(progress: $progress, unlockedUnits: $unlockedUnits, completedLessons: $completedLessons, crowns: $crowns, crownsByLesson: $crownsByLesson, bestAccuracyByLesson: $bestAccuracyByLesson, checkpointPassedUnits: $checkpointPassedUnits, finalExamBestScore: $finalExamBestScore, finalExamPassedAt: $finalExamPassedAt, startedAt: $startedAt, lastAccessed: $lastAccessed)';
   }
 
   @override
@@ -247,6 +353,14 @@ class _$CourseProgressImpl implements _CourseProgress {
             (identical(other.crowns, crowns) || other.crowns == crowns) &&
             const DeepCollectionEquality()
                 .equals(other._crownsByLesson, _crownsByLesson) &&
+            const DeepCollectionEquality()
+                .equals(other._bestAccuracyByLesson, _bestAccuracyByLesson) &&
+            const DeepCollectionEquality()
+                .equals(other._checkpointPassedUnits, _checkpointPassedUnits) &&
+            (identical(other.finalExamBestScore, finalExamBestScore) ||
+                other.finalExamBestScore == finalExamBestScore) &&
+            (identical(other.finalExamPassedAt, finalExamPassedAt) ||
+                other.finalExamPassedAt == finalExamPassedAt) &&
             (identical(other.startedAt, startedAt) ||
                 other.startedAt == startedAt) &&
             (identical(other.lastAccessed, lastAccessed) ||
@@ -262,6 +376,10 @@ class _$CourseProgressImpl implements _CourseProgress {
       const DeepCollectionEquality().hash(_completedLessons),
       crowns,
       const DeepCollectionEquality().hash(_crownsByLesson),
+      const DeepCollectionEquality().hash(_bestAccuracyByLesson),
+      const DeepCollectionEquality().hash(_checkpointPassedUnits),
+      finalExamBestScore,
+      finalExamPassedAt,
       startedAt,
       lastAccessed);
 
@@ -287,6 +405,10 @@ abstract class _CourseProgress implements CourseProgress {
       required final List<String> completedLessons,
       final int crowns,
       final Map<String, int> crownsByLesson,
+      final Map<String, double> bestAccuracyByLesson,
+      final List<String> checkpointPassedUnits,
+      final double? finalExamBestScore,
+      final DateTime? finalExamPassedAt,
       required final DateTime startedAt,
       required final DateTime lastAccessed}) = _$CourseProgressImpl;
 
@@ -303,6 +425,24 @@ abstract class _CourseProgress implements CourseProgress {
   int get crowns;
   @override
   Map<String, int> get crownsByLesson;
+  @override
+
+  /// Best session accuracy (0.0-1.0) per lesson id; drives unit
+  /// mastery gating. Empty for progress recorded before Phase 5,
+  /// where crowns are the fallback proxy (see UnitMastery).
+  Map<String, double> get bestAccuracyByLesson;
+  @override
+
+  /// Unit ids whose checkpoint quiz was passed (>= 2 of 3).
+  List<String> get checkpointPassedUnits;
+  @override
+
+  /// Best final-exam score (0.0-1.0) for this track, if attempted.
+  double? get finalExamBestScore;
+  @override
+
+  /// When the final exam was first passed, if ever.
+  DateTime? get finalExamPassedAt;
   @override
   DateTime get startedAt;
   @override

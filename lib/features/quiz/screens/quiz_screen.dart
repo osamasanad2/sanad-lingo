@@ -8,9 +8,6 @@ import '../../../core/constants/app_constants.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/theme/app_localizations.dart';
 import '../../../models/enums.dart';
-import '../../../services/auth_service.dart';
-import '../../../services/course_data_service.dart';
-import '../../../services/firestore_service.dart';
 import '../bloc/quiz_bloc.dart';
 import '../bloc/quiz_event.dart';
 import '../bloc/quiz_state.dart';
@@ -19,6 +16,7 @@ import '../widgets/fill_in_blank_widget.dart';
 import '../widgets/multiple_choice_widget.dart';
 import '../widgets/output_prediction_widget.dart';
 import '../widgets/question_header_widget.dart';
+import '../widgets/question_scaffold_widget.dart';
 import '../widgets/true_false_widget.dart';
 import 'quiz_complete_screen.dart';
 import '../../../services/audio_service.dart';
@@ -26,11 +24,15 @@ import '../../../services/audio_service.dart';
 class QuizScreen extends StatefulWidget {
   final String courseId;
   final String lessonId;
+  final String? unitId;
+  final QuizMode mode;
 
   const QuizScreen({
     super.key,
     required this.courseId,
     required this.lessonId,
+    this.unitId,
+    this.mode = QuizMode.lesson,
   });
 
   @override
@@ -54,10 +56,27 @@ class _QuizScreenState extends State<QuizScreen>
     );
     // Load quiz after frame renders
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      context.read<QuizBloc>().add(QuizLoadRequested(
-            courseId: widget.courseId,
-            lessonId: widget.lessonId,
-          ));
+      final bloc = context.read<QuizBloc>();
+      switch (widget.mode) {
+        case QuizMode.lesson:
+          bloc.add(
+            QuizLoadRequested(
+              courseId: widget.courseId,
+              lessonId: widget.lessonId,
+            ),
+          );
+        case QuizMode.review:
+          bloc.add(QuizReviewRequested(courseId: widget.courseId));
+        case QuizMode.checkpoint:
+          bloc.add(
+            QuizCheckpointRequested(
+              courseId: widget.courseId,
+              unitId: widget.unitId ?? '',
+            ),
+          );
+        case QuizMode.finalExam:
+          bloc.add(QuizFinalExamRequested(courseId: widget.courseId));
+      }
     });
   }
 
@@ -79,6 +98,13 @@ class _QuizScreenState extends State<QuizScreen>
                 crownsEarned: state.crownsEarned,
                 correctAnswers: state.correctAnswers,
                 totalQuestions: state.totalQuestions,
+                mode: state.mode,
+                passed: state.passed,
+                courseId: state.courseId,
+                courseName: state.courseName,
+                learnerName: state.learnerName,
+                completionCode: state.completionCode,
+                completedAt: state.completedAt,
               ),
             ),
           );
@@ -105,9 +131,9 @@ class _QuizScreenState extends State<QuizScreen>
       },
       builder: (context, state) {
         if (state is QuizLoading) {
-          return Scaffold(
+          return const Scaffold(
             backgroundColor: AppColors.backgroundLight,
-            body: const Center(
+            body: Center(
               child: CircularProgressIndicator(color: AppColors.primary),
             ),
           );
@@ -132,8 +158,8 @@ class _QuizScreenState extends State<QuizScreen>
                   child: state.isAnswerChecked && state.isCorrect == true
                       ? _buildCorrectFlash(state)
                       : state.isAnswerChecked && state.isCorrect == false
-                          ? _buildWrongFlash(state)
-                          : _buildQuestionContent(state),
+                      ? _buildWrongFlash(state)
+                      : _buildQuestionContent(state),
                 ),
                 _buildBottomBar(state),
               ],
@@ -172,6 +198,15 @@ class _QuizScreenState extends State<QuizScreen>
                     ),
                   ),
                   const SizedBox(height: AppConstants.defaultPadding),
+                  Text(
+                    localizations.translate('explanation_title'),
+                    style: GoogleFonts.nunito(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w800,
+                      color: AppColors.textPrimaryLight,
+                    ),
+                  ),
+                  const SizedBox(height: AppConstants.smallPadding),
                   Text(
                     state.question.explanation,
                     style: GoogleFonts.nunito(
@@ -229,17 +264,22 @@ class _QuizScreenState extends State<QuizScreen>
                         ),
                         const SizedBox(height: AppConstants.smallPadding),
                         Container(
-                          padding:
-                              const EdgeInsets.all(AppConstants.mediumPadding),
+                          padding: const EdgeInsets.all(
+                            AppConstants.mediumPadding,
+                          ),
                           decoration: BoxDecoration(
                             color: AppColors.error.withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(
-                                AppConstants.defaultBorderRadius),
+                              AppConstants.defaultBorderRadius,
+                            ),
                           ),
                           child: Row(
                             children: [
-                              const Icon(Icons.info_outline,
-                                  color: AppColors.error, size: 20),
+                              const Icon(
+                                Icons.info_outline,
+                                color: AppColors.error,
+                                size: 20,
+                              ),
                               const SizedBox(width: AppConstants.smallPadding),
                               Expanded(
                                 child: Text(
@@ -260,6 +300,15 @@ class _QuizScreenState extends State<QuizScreen>
                           ),
                         ),
                         const SizedBox(height: AppConstants.defaultPadding),
+                        Text(
+                          localizations.translate('explanation_title'),
+                          style: GoogleFonts.nunito(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w800,
+                            color: AppColors.textPrimaryLight,
+                          ),
+                        ),
+                        const SizedBox(height: AppConstants.smallPadding),
                         Text(
                           state.question.explanation,
                           style: GoogleFonts.nunito(
@@ -287,6 +336,10 @@ class _QuizScreenState extends State<QuizScreen>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          // Arabic (and es/fr) scaffolding: localized instruction +
+          // approach tip above the English question. Hidden for the
+          // English locale; see QuestionScaffoldWidget.
+          QuestionScaffoldWidget(type: state.question.type),
           Text(
             state.question.questionText,
             style: GoogleFonts.nunito(
@@ -450,13 +503,15 @@ class _QuizScreenState extends State<QuizScreen>
               context.read<QuizBloc>().add(const QuizNextQuestion());
             },
             style: ElevatedButton.styleFrom(
-              backgroundColor:
-                  state.isCorrect == true ? AppColors.success : AppColors.error,
+              backgroundColor: state.isCorrect == true
+                  ? AppColors.success
+                  : AppColors.error,
               foregroundColor: Colors.white,
               elevation: 0,
               shape: RoundedRectangleBorder(
-                borderRadius:
-                    BorderRadius.circular(AppConstants.buttonBorderRadius),
+                borderRadius: BorderRadius.circular(
+                  AppConstants.buttonBorderRadius,
+                ),
               ),
             ),
             child: Text(
@@ -513,7 +568,8 @@ class _QuizScreenState extends State<QuizScreen>
                     side: const BorderSide(color: AppColors.accent),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(
-                          AppConstants.buttonBorderRadius),
+                        AppConstants.buttonBorderRadius,
+                      ),
                     ),
                   ),
                 ),
@@ -526,9 +582,9 @@ class _QuizScreenState extends State<QuizScreen>
               onPressed: hasSelectedAnswer
                   ? () {
                       if (state.selectedAnswer != null) {
-                        context
-                            .read<QuizBloc>()
-                            .add(QuizAnswerSubmitted(state.selectedAnswer!));
+                        context.read<QuizBloc>().add(
+                          QuizAnswerSubmitted(state.selectedAnswer!),
+                        );
                       }
                     }
                   : null,
@@ -541,8 +597,9 @@ class _QuizScreenState extends State<QuizScreen>
                 disabledForegroundColor: Colors.grey.shade500,
                 elevation: 0,
                 shape: RoundedRectangleBorder(
-                  borderRadius:
-                      BorderRadius.circular(AppConstants.buttonBorderRadius),
+                  borderRadius: BorderRadius.circular(
+                    AppConstants.buttonBorderRadius,
+                  ),
                 ),
               ),
               child: Text(
@@ -568,7 +625,8 @@ class _QuizScreenState extends State<QuizScreen>
             const SizedBox(width: 8),
             Expanded(
               child: Text(
-                hint,
+                // Localized framing around the English hint text.
+                '${AppLocalizations.of(context).translate('hint')}: $hint',
                 style: GoogleFonts.nunito(fontWeight: FontWeight.w600),
               ),
             ),
@@ -671,10 +729,9 @@ class _CodeOrderingWidgetState extends State<CodeOrderingWidget> {
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
           itemCount: _orderedLines.length,
-          onReorder: widget.isEnabled
+          onReorderItem: widget.isEnabled
               ? (oldIndex, newIndex) {
                   setState(() {
-                    if (newIndex > oldIndex) newIndex--;
                     final item = _orderedLines.removeAt(oldIndex);
                     _orderedLines.insert(newIndex, item);
                   });
@@ -779,7 +836,8 @@ class _MatchingWidgetState extends State<MatchingWidget> {
                       color: AppColors.secondary.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
-                          color: AppColors.secondary.withValues(alpha: 0.3)),
+                        color: AppColors.secondary.withValues(alpha: 0.3),
+                      ),
                     ),
                     child: Text(
                       leftItem,
@@ -793,8 +851,11 @@ class _MatchingWidgetState extends State<MatchingWidget> {
                 ),
                 const Padding(
                   padding: EdgeInsets.symmetric(horizontal: 8),
-                  child:
-                      Icon(Icons.arrow_forward, color: Colors.grey, size: 20),
+                  child: Icon(
+                    Icons.arrow_forward,
+                    color: Colors.grey,
+                    size: 20,
+                  ),
                 ),
                 Expanded(
                   child: GestureDetector(
@@ -837,8 +898,9 @@ class _MatchingWidgetState extends State<MatchingWidget> {
 
   void _showMatchDialog(String leftItem) {
     final usedValues = _selectedMatches.values.whereType<String>().toSet();
-    final available =
-        _rightItems.where((r) => !usedValues.contains(r)).toList();
+    final available = _rightItems
+        .where((r) => !usedValues.contains(r))
+        .toList();
 
     showModalBottomSheet(
       context: context,
@@ -931,8 +993,9 @@ class _CodeWritingWidgetState extends State<CodeWritingWidget> {
           padding: const EdgeInsets.all(AppConstants.mediumPadding),
           decoration: BoxDecoration(
             color: const Color(0xFF1E1E2E),
-            borderRadius:
-                BorderRadius.circular(AppConstants.defaultBorderRadius),
+            borderRadius: BorderRadius.circular(
+              AppConstants.defaultBorderRadius,
+            ),
           ),
           child: TextField(
             controller: _controller,

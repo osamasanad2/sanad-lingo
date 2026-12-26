@@ -1,6 +1,4 @@
-import 'dart:convert';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../models/course_model.dart';
 import '../../../models/course_progress_model.dart';
@@ -19,9 +17,9 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   HomeBloc({
     required CourseDataService courseDataService,
     required AuthService authService,
-  })  : _courseDataService = courseDataService,
-        _authService = authService,
-        super(HomeInitial()) {
+  }) : _courseDataService = courseDataService,
+       _authService = authService,
+       super(HomeInitial()) {
     on<HomeLoadRequested>(_onLoadRequested);
     on<HomeCourseEnrolled>(_onCourseEnrolled);
     on<HomeCourseSelectedEvent>(_onCourseSelected);
@@ -53,11 +51,13 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
         _selectedLanguage = user.enrolledCourses.keys.first;
       }
 
-      emit(HomeLoaded(
-        courses: _courses,
-        user: user,
-        selectedLanguage: _selectedLanguage,
-      ));
+      emit(
+        HomeLoaded(
+          courses: _courses,
+          user: user,
+          selectedLanguage: _selectedLanguage,
+        ),
+      );
     } catch (e) {
       emit(HomeError(e.toString()));
     }
@@ -74,7 +74,9 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
       final user = _authService.currentUser;
       if (user == null) return;
 
-      final newEnrolled = Map<String, CourseProgress>.from(user.enrolledCourses);
+      final newEnrolled = Map<String, CourseProgress>.from(
+        user.enrolledCourses,
+      );
       newEnrolled[event.courseId] = CourseProgress(
         progress: 0.0,
         unlockedUnits: [],
@@ -89,11 +91,13 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
 
       _selectedLanguage = event.courseId;
 
-      emit(HomeLoaded(
-        courses: currentState.courses,
-        user: updatedUser,
-        selectedLanguage: _selectedLanguage,
-      ));
+      emit(
+        HomeLoaded(
+          courses: currentState.courses,
+          user: updatedUser,
+          selectedLanguage: _selectedLanguage,
+        ),
+      );
     } catch (e) {
       emit(HomeError(e.toString()));
     }
@@ -106,11 +110,13 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     _selectedLanguage = event.courseId;
     if (state is HomeLoaded) {
       final currentState = state as HomeLoaded;
-      emit(HomeLoaded(
-        courses: currentState.courses,
-        user: currentState.user,
-        selectedLanguage: _selectedLanguage,
-      ));
+      emit(
+        HomeLoaded(
+          courses: currentState.courses,
+          user: currentState.user,
+          selectedLanguage: _selectedLanguage,
+        ),
+      );
     }
   }
 
@@ -121,11 +127,13 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     _selectedLanguage = event.languageCode;
     if (state is HomeLoaded) {
       final currentState = state as HomeLoaded;
-      emit(HomeLoaded(
-        courses: currentState.courses,
-        user: currentState.user,
-        selectedLanguage: _selectedLanguage,
-      ));
+      emit(
+        HomeLoaded(
+          courses: currentState.courses,
+          user: currentState.user,
+          selectedLanguage: _selectedLanguage,
+        ),
+      );
     }
   }
 

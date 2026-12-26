@@ -3,6 +3,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 import 'config/theme/app_theme.dart';
 import 'core/router/app_router.dart';
@@ -19,10 +20,13 @@ import 'services/subscription_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // Fonts (Nunito, IBM Plex Mono) are bundled assets. Never fetch
+  // fonts over the network: the learning path must work offline.
+  GoogleFonts.config.allowRuntimeFetching = false;
   try {
     await Firebase.initializeApp();
   } catch (_) {
-    debugPrint('Firebase is not configured; running in local demo mode.');
+    debugPrint('Firebase is not configured; local demo is debug-only.');
   }
   await Hive.initFlutter();
   await AudioService().init();
@@ -30,24 +34,57 @@ void main() async {
   final settingsService = SettingsService();
   await settingsService.init();
 
-  final subscriptionService = SubscriptionService();
-  await subscriptionService.init();
-
   final analyticsService = AnalyticsService();
+  if (FirebaseAnalyticsBackend.isAvailable) {
+    // Real funnel measurement (paywall/purchase/gate/lesson events).
+    // In local demo mode no backend is attached and events stay in
+    // the in-memory debug buffer.
+    analyticsService.setBackend(FirebaseAnalyticsBackend());
+  }
   final authService = AuthService();
+  if (authService.isFirebaseAvailable) {
+    authService.userStream.listen((user) {
+      analyticsService.setUserId(user?.id);
+    });
+  }
+
+  // Free v1 (AppConstants.monetizationEnabled=false): RevenueCat
+  // stays dormant and nothing is sold. In a later monetized build,
+  // real store billing runs via RevenueCat; without --dart-define
+  // API keys it resolves to billing-unavailable and Pro is never
+  // granted locally (see docs/MONETIZATION_SETUP.md).
+  final subscriptionService = SubscriptionService();
+  await subscriptionService.init(
+    appUserId: authService.isFirebaseAvailable
+        ? authService.currentUser?.id
+        : null,
+  );
+  if (authService.isFirebaseAvailable) {
+    // Keep the RevenueCat customer linked to the Firebase account so
+    // the entitlement follows the user across devices.
+    authService.userStream.listen((user) {
+      if (user != null) {
+        subscriptionService.logIn(user.id);
+      } else {
+        subscriptionService.logOut();
+      }
+    });
+  }
   final firestoreService = FirestoreService();
   final cloudSyncService = CloudSyncService(firestoreService: firestoreService);
   final courseDataService = CourseDataService();
 
-  runApp(SanadLingoApp(
-    settingsService: settingsService,
-    authService: authService,
-    firestoreService: firestoreService,
-    courseDataService: courseDataService,
-    subscriptionService: subscriptionService,
-    analyticsService: analyticsService,
-    cloudSyncService: cloudSyncService,
-  ));
+  runApp(
+    SanadLingoApp(
+      settingsService: settingsService,
+      authService: authService,
+      firestoreService: firestoreService,
+      courseDataService: courseDataService,
+      subscriptionService: subscriptionService,
+      analyticsService: analyticsService,
+      cloudSyncService: cloudSyncService,
+    ),
+  );
 }
 
 class SanadLingoApp extends StatelessWidget {
@@ -83,9 +120,7 @@ class SanadLingoApp extends StatelessWidget {
         RepositoryProvider.value(value: cloudSyncService),
       ],
       child: BlocProvider(
-        create: (_) => AuthBloc(
-          authService: authService,
-        )..add(AuthStarted()),
+        create: (_) => AuthBloc(authService: authService)..add(AuthStarted()),
         child: ValueListenableBuilder<ThemeMode>(
           valueListenable: settingsService.themeMode,
           builder: (context, themeMode, _) {

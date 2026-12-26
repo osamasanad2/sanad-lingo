@@ -8,15 +8,18 @@ import '../../../config/theme/app_colors.dart';
 import '../../../core/constants/app_constants.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/theme/app_localizations.dart';
-import '../../../core/utils/helpers.dart';
 import '../../../models/course_model.dart';
-import '../../../models/enums.dart';
+import '../../../models/course_progress_model.dart';
+import '../../../models/unit_model.dart';
 import '../../../services/auth_service.dart';
 import '../../../services/course_data_service.dart';
+import '../../../services/entitlement_gate.dart';
+import '../../../services/spaced_repetition_service.dart';
+import '../../../services/subscription_service.dart';
+import '../../../services/unit_mastery.dart';
 import '../bloc/home_bloc.dart';
 import '../bloc/home_event.dart';
 import '../bloc/home_state.dart';
-import '../widgets/course_card_widget.dart';
 import '../widgets/course_selection_grid.dart';
 import '../widgets/lesson_node_widget.dart';
 import '../widgets/top_bar_widget.dart';
@@ -61,8 +64,11 @@ class HomeView extends StatelessWidget {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Icon(Icons.error_outline,
-                      size: 48, color: AppColors.error),
+                  const Icon(
+                    Icons.error_outline,
+                    size: 48,
+                    color: AppColors.error,
+                  ),
                   const SizedBox(height: 16),
                   Text(
                     state.message,
@@ -80,7 +86,8 @@ class HomeView extends StatelessWidget {
                       backgroundColor: AppColors.primary,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(
-                            AppConstants.buttonBorderRadius),
+                          AppConstants.buttonBorderRadius,
+                        ),
                       ),
                     ),
                     child: Text(
@@ -128,8 +135,9 @@ class HomeView extends StatelessWidget {
           ),
         ],
       ),
-      floatingActionButton:
-          hasEnrolledCourses ? _buildPracticeFab(context) : null,
+      floatingActionButton: hasEnrolledCourses
+          ? _buildPracticeFab(context)
+          : null,
     );
   }
 
@@ -163,7 +171,9 @@ class HomeView extends StatelessWidget {
             availableCourses: state.courses,
             onCourseSelected: (courseId) {
               _showEnrollDialog(
-                  context, state.courses.firstWhere((c) => c.id == courseId));
+                context,
+                state.courses.firstWhere((c) => c.id == courseId),
+              );
             },
           ),
         ],
@@ -183,8 +193,9 @@ class HomeView extends StatelessWidget {
     if (selectedCourse.units.isEmpty) {
       return Center(
         child: Padding(
-          padding:
-              const EdgeInsets.symmetric(horizontal: AppConstants.largePadding),
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppConstants.largePadding,
+          ),
           child: Text(
             'This course is not available yet. Please choose another language or check back later.',
             style: GoogleFonts.nunito(
@@ -200,6 +211,12 @@ class HomeView extends StatelessWidget {
     return Column(
       children: [
         _buildCourseTabs(context, state),
+        _buildReviewExamAndCapstoneCards(
+          context,
+          state,
+          selectedCourse,
+          progress,
+        ),
         Expanded(
           child: CustomScrollView(
             slivers: [
@@ -208,37 +225,105 @@ class HomeView extends StatelessWidget {
                   horizontal: AppConstants.defaultPadding,
                 ),
                 sliver: SliverList(
-                  delegate: SliverChildBuilderDelegate(
-                    (context, index) {
-                      if (index >= selectedCourse.units.length) return null;
-                      final unit = selectedCourse.units[index];
-                      final isFirst = index == 0;
-                      final isLast = index == selectedCourse.units.length - 1;
+                  delegate: SliverChildBuilderDelegate((context, index) {
+                    if (index >= selectedCourse.units.length) return null;
+                    final unit = selectedCourse.units[index];
+                    final isFirst = index == 0;
 
-                      return _buildUnitSection(
-                        context: context,
-                        unit: unit,
-                        courseId: selectedCourse.id,
-                        completedLessons: completedLessons,
-                        isUnlocked: isFirst ||
-                            (progress?.crowns ?? 0) >= unit.requiredCrowns,
-                        earnedCrowns: progress?.crowns ?? 0,
-                        isArabic:
-                            Localizations.localeOf(context).languageCode ==
-                                'ar',
-                      );
-                    },
-                    childCount: selectedCourse.units.length,
-                  ),
+                    return _buildUnitSection(
+                      context: context,
+                      course: selectedCourse,
+                      unit: unit,
+                      unitIndex: index,
+                      progress: progress,
+                      courseId: selectedCourse.id,
+                      completedLessons: completedLessons,
+                      isUnlocked:
+                          isFirst ||
+                          UnitMastery.isUnitUnlocked(
+                            course: selectedCourse,
+                            unitIndex: index,
+                            progress: progress,
+                          ),
+                      isArabic:
+                          Localizations.localeOf(context).languageCode == 'ar',
+                    );
+                  }, childCount: selectedCourse.units.length),
                 ),
               ),
-              const SliverToBoxAdapter(
-                child: SizedBox(height: 100),
-              ),
+              const SliverToBoxAdapter(child: SizedBox(height: 100)),
             ],
           ),
         ),
       ],
+    );
+  }
+
+  Widget _buildReviewExamAndCapstoneCards(
+    BuildContext context,
+    HomeLoaded state,
+    CourseModel course,
+    CourseProgress? progress,
+  ) {
+    final localizations = AppLocalizations.of(context);
+    final courseCompleted = UnitMastery.isCourseCompleted(course, progress);
+    final examPassed = progress?.finalExamPassedAt != null;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        AppConstants.defaultPadding,
+        12,
+        AppConstants.defaultPadding,
+        0,
+      ),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: _ReviewDueCard(
+                  courseId: course.id,
+                  userId: state.user.id,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: OutlinedButton.icon(
+                  onPressed: courseCompleted
+                      ? () => context.push(AppRoutes.finalExamPath(course.id))
+                      : null,
+                  icon: Icon(
+                    examPassed
+                        ? Icons.workspace_premium_rounded
+                        : Icons.school_rounded,
+                  ),
+                  label: Text(
+                    localizations.translate(
+                      examPassed ? 'final_exam_passed' : 'final_exam',
+                    ),
+                    style: GoogleFonts.nunito(fontWeight: FontWeight.w800),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          // Capstone brief: free in v1 and deliberately not
+          // hard-locked. It is recommended after the final exam
+          // (the brief itself says so), but any learner may open
+          // it at any time, unlike the final exam above.
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton.icon(
+              onPressed: () => context.push(AppRoutes.capstonePath(course.id)),
+              icon: const Icon(Icons.rocket_launch_rounded),
+              label: Text(
+                localizations.translate('capstone_project'),
+                style: GoogleFonts.nunito(fontWeight: FontWeight.w800),
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -249,7 +334,7 @@ class HomeView extends StatelessWidget {
         color: AppColors.backgroundLight,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withValues(alpha: 0.05),
             blurRadius: 4,
             offset: const Offset(0, 2),
           ),
@@ -269,9 +354,9 @@ class HomeView extends StatelessWidget {
             child: GestureDetector(
               onTap: () {
                 if (isEnrolled) {
-                  context
-                      .read<HomeBloc>()
-                      .add(HomeCourseSelectedEvent(course.id));
+                  context.read<HomeBloc>().add(
+                    HomeCourseSelectedEvent(course.id),
+                  );
                 } else {
                   _showEnrollDialog(context, course);
                 }
@@ -282,15 +367,15 @@ class HomeView extends StatelessWidget {
                   color: isSelected
                       ? AppColors.primary
                       : isEnrolled
-                          ? AppColors.primary.withOpacity(0.1)
-                          : AppColors.surfaceLight,
+                      ? AppColors.primary.withValues(alpha: 0.1)
+                      : AppColors.surfaceLight,
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(
                     color: isSelected
                         ? AppColors.primary
                         : isEnrolled
-                            ? AppColors.primary.withOpacity(0.3)
-                            : AppColors.dividerLight,
+                        ? AppColors.primary.withValues(alpha: 0.3)
+                        : AppColors.dividerLight,
                   ),
                 ),
                 child: Row(
@@ -310,8 +395,8 @@ class HomeView extends StatelessWidget {
                         color: isSelected
                             ? Colors.white
                             : isEnrolled
-                                ? AppColors.primary
-                                : AppColors.textSecondaryLight,
+                            ? AppColors.primary
+                            : AppColors.textSecondaryLight,
                       ),
                     ),
                   ],
@@ -326,50 +411,92 @@ class HomeView extends StatelessWidget {
 
   Widget _buildUnitSection({
     required BuildContext context,
-    required dynamic unit,
+    required CourseModel course,
+    required UnitModel unit,
+    required int unitIndex,
+    required CourseProgress? progress,
     required String courseId,
     required List<String> completedLessons,
     required bool isUnlocked,
-    required int earnedCrowns,
     required bool isArabic,
   }) {
+    final localizations = AppLocalizations.of(context);
+    final previousUnit = unitIndex > 0 ? course.units[unitIndex - 1] : null;
+    final remaining = previousUnit == null
+        ? 0
+        : UnitMastery.lessonsRemainingInUnit(previousUnit, progress);
+    final accuracy = previousUnit == null
+        ? 0
+        : (UnitMastery.unitAccuracy(previousUnit, progress) * 100).round();
+    final lockMessage = remaining > 0
+        ? localizations.translate(
+            'unit_locked_lessons',
+            params: {'count': remaining.toString()},
+          )
+        : localizations.translate(
+            'unit_locked_mastery',
+            params: {'accuracy': accuracy.toString()},
+          );
+    final checkpointPassed =
+        progress?.checkpointPassedUnits.contains(unit.id) ?? false;
+    final unitCompleted = UnitMastery.isUnitCompleted(unit, progress);
+
     return Column(
       children: [
         _buildUnitHeader(unit, isArabic: isArabic),
         const SizedBox(height: 16),
-        if (isUnlocked)
+        if (isUnlocked) ...[
           ..._buildLessonNodes(
             context: context,
             unit: unit,
             courseId: courseId,
             completedLessons: completedLessons,
-          )
-        else
+          ),
+          const SizedBox(height: 8),
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton.icon(
+              onPressed: unitCompleted || checkpointPassed
+                  ? () => context.push(
+                      AppRoutes.checkpointPath(courseId, unit.id),
+                    )
+                  : null,
+              icon: Icon(
+                checkpointPassed
+                    ? Icons.check_circle_rounded
+                    : Icons.flag_rounded,
+              ),
+              label: Text(
+                localizations.translate(
+                  checkpointPassed ? 'checkpoint_passed' : 'take_checkpoint',
+                ),
+                style: GoogleFonts.nunito(fontWeight: FontWeight.w800),
+              ),
+            ),
+          ),
+          const SizedBox(height: 24),
+        ] else
           Container(
             width: double.infinity,
             margin: const EdgeInsets.only(bottom: 24),
             padding: const EdgeInsets.all(AppConstants.defaultPadding),
             decoration: BoxDecoration(
               color: AppColors.surfaceLight,
-              borderRadius:
-                  BorderRadius.circular(AppConstants.defaultBorderRadius),
+              borderRadius: BorderRadius.circular(
+                AppConstants.defaultBorderRadius,
+              ),
               border: Border.all(color: AppColors.borderLight),
             ),
             child: Row(
               children: [
-                const Icon(Icons.lock_outline_rounded,
-                    color: AppColors.textSecondaryLight),
+                const Icon(
+                  Icons.lock_outline_rounded,
+                  color: AppColors.textSecondaryLight,
+                ),
                 const SizedBox(width: AppConstants.mediumPadding),
                 Expanded(
                   child: Text(
-                    AppLocalizations.of(context).translate(
-                      'more_crowns_to_unlock',
-                      params: {
-                        'count': (unit.requiredCrowns - earnedCrowns)
-                            .clamp(0, unit.requiredCrowns)
-                            .toString(),
-                      },
-                    ),
+                    lockMessage,
                     style: GoogleFonts.nunito(
                       fontWeight: FontWeight.w700,
                       color: AppColors.textSecondaryLight,
@@ -392,7 +519,7 @@ class HomeView extends StatelessWidget {
         vertical: 12,
       ),
       decoration: BoxDecoration(
-        color: AppColors.primary.withOpacity(0.1),
+        color: AppColors.primary.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Row(
@@ -453,7 +580,8 @@ class HomeView extends StatelessWidget {
     for (int i = 0; i < lessons.length; i++) {
       final lesson = lessons[i];
       final isCompleted = completedLessons.contains(lesson.id);
-      final isCurrent = !isCompleted &&
+      final isCurrent =
+          !isCompleted &&
           _isLessonAvailable(
             lessons: lessons,
             index: i,
@@ -477,10 +605,7 @@ class HomeView extends StatelessWidget {
 
       if (i < lessons.length - 1) {
         nodes.add(
-          CustomPaint(
-            size: const Size(4, 32),
-            painter: _DashedLinePainter(),
-          ),
+          CustomPaint(size: const Size(4, 32), painter: _DashedLinePainter()),
         );
       }
     }
@@ -512,8 +637,11 @@ class HomeView extends StatelessWidget {
         final lessons = course.units.expand((unit) => unit.lessons).toList();
         if (lessons.isEmpty) return;
 
-        final completedLessons = state.user
-                .enrolledCourses[state.selectedLanguage]?.completedLessons ??
+        final completedLessons =
+            state
+                .user
+                .enrolledCourses[state.selectedLanguage]
+                ?.completedLessons ??
             [];
         final lesson = lessons.firstWhere(
           (item) => !completedLessons.contains(item.id),
@@ -586,8 +714,9 @@ class HomeView extends StatelessWidget {
             style: ElevatedButton.styleFrom(
               backgroundColor: AppColors.primary,
               shape: RoundedRectangleBorder(
-                borderRadius:
-                    BorderRadius.circular(AppConstants.buttonBorderRadius),
+                borderRadius: BorderRadius.circular(
+                  AppConstants.buttonBorderRadius,
+                ),
               ),
             ),
             child: Text(
@@ -628,4 +757,77 @@ class _DashedLinePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+/// Spaced-repetition entry point showing how many questions are due
+/// for the selected course. Review is free in v1; only in a later
+/// monetized build are non-Pro users routed to the paywall.
+class _ReviewDueCard extends StatefulWidget {
+  final String courseId;
+  final String userId;
+
+  const _ReviewDueCard({required this.courseId, required this.userId});
+
+  @override
+  State<_ReviewDueCard> createState() => _ReviewDueCardState();
+}
+
+class _ReviewDueCardState extends State<_ReviewDueCard> {
+  int? _dueCount;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  @override
+  void didUpdateWidget(_ReviewDueCard oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.courseId != widget.courseId ||
+        oldWidget.userId != widget.userId) {
+      _load();
+    }
+  }
+
+  Future<void> _load() async {
+    try {
+      final count = await SpacedRepetitionService().dueCount(
+        widget.courseId,
+        userId: widget.userId,
+      );
+      if (mounted) setState(() => _dueCount = count);
+    } catch (_) {
+      if (mounted) setState(() => _dueCount = 0);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context);
+    final isPro = context.read<SubscriptionService>().isPro;
+    final due = _dueCount ?? 0;
+    return OutlinedButton.icon(
+      onPressed: () async {
+        if (!EntitlementGate.canAccessReview(isPro: isPro)) {
+          await context.push(AppRoutes.paywall);
+        } else {
+          await context.push(AppRoutes.reviewPath(widget.courseId));
+        }
+        await _load();
+      },
+      icon: Badge(
+        isLabelVisible: due > 0,
+        label: Text('$due'),
+        child: const Icon(Icons.replay_rounded),
+      ),
+      label: Text(
+        localizations.translate(
+          due > 0 ? 'review_due' : 'review',
+          params: {'count': due.toString()},
+        ),
+        style: GoogleFonts.nunito(fontWeight: FontWeight.w800),
+      ),
+    );
+  }
 }

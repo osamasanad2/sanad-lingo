@@ -1,12 +1,27 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:url_launcher/url_launcher.dart';
 
+import '../../../config/legal_config.dart';
 import '../../../config/theme/app_colors.dart';
+import '../../../core/theme/app_localizations.dart';
 import '../../../models/subscription_model.dart';
+import '../../../services/analytics_service.dart';
 import '../../../services/subscription_service.dart';
 
+/// SanadLingo Pro paywall.
+///
+/// Prices and trial offers come from the store via RevenueCat; fallback
+/// USD prices show only until offerings load. When billing is
+/// unavailable in this build (no RevenueCat API key), the paywall says
+/// so plainly and purchase is disabled — Pro is never granted locally.
+/// Only implemented benefits are advertised.
 class PaywallScreen extends StatefulWidget {
-  const PaywallScreen({super.key});
+  /// Where the user came from, for funnel analytics
+  /// (e.g. `shop`, `profile`, `gate_daily_session_cap`).
+  final String source;
+
+  const PaywallScreen({super.key, this.source = 'paywall'});
 
   @override
   State<PaywallScreen> createState() => _PaywallScreenState();
@@ -14,347 +29,356 @@ class PaywallScreen extends StatefulWidget {
 
 class _PaywallScreenState extends State<PaywallScreen> {
   final SubscriptionService _subscriptionService = SubscriptionService();
+  final AnalyticsService _analytics = AnalyticsService();
   SubscriptionTier _selectedTier = SubscriptionTier.proYearly;
   bool _isLoading = false;
-
-  static const List<_ProBenefit> _benefits = [
-    _ProBenefit(
-      icon: Icons.favorite_rounded,
-      color: AppColors.heart,
-      title: 'Unlimited Hearts',
-      subtitle: 'Make mistakes without ever running out of lives',
-    ),
-    _ProBenefit(
-      icon: Icons.block_rounded,
-      color: AppColors.secondary,
-      title: 'Ad-Free Learning',
-      subtitle: 'Stay focused with zero interruptions between lessons',
-    ),
-    _ProBenefit(
-      icon: Icons.code_rounded,
-      color: AppColors.kotlin,
-      title: 'Intermediate & Advanced Tracks',
-      subtitle: 'Unlock deep-dive modules, algorithms, and real projects',
-    ),
-    _ProBenefit(
-      icon: Icons.verified_rounded,
-      color: AppColors.accent,
-      title: 'Verified Certificates',
-      subtitle: 'Earn shareable certificates for completed courses',
-    ),
-    _ProBenefit(
-      icon: Icons.cloud_download_rounded,
-      color: AppColors.primary,
-      title: 'Offline Mode',
-      subtitle: 'Download lessons and practice coding anywhere',
-    ),
-  ];
 
   @override
   void initState() {
     super.initState();
-    _subscriptionService.init();
+    _subscriptionService.init().then((_) {
+      _subscriptionService.loadOfferings();
+    });
+    _analytics.logPaywallViewed(
+      source: widget.source,
+      currentTier: _subscriptionService.subscriptionNotifier.value.tier.name,
+    );
   }
+
+  String _t(String key, {Map<String, String>? params}) =>
+      AppLocalizations.of(context).translate(key, params: params);
 
   Future<void> _handlePurchase() async {
     if (_isLoading) return;
     setState(() => _isLoading = true);
-
     try {
-      final success = await _subscriptionService.purchasePlan(_selectedTier);
-      if (!mounted) return;
-      if (success) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              'Welcome to SanadLingo Pro! Your 7-day free trial is active.',
-              style: GoogleFonts.poppins(fontWeight: FontWeight.w500),
-            ),
-            backgroundColor: AppColors.success,
-            behavior: SnackBarBehavior.floating,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
-            ),
-          ),
-        );
+      final outcome = await _subscriptionService.purchasePlan(
+        _selectedTier,
+        source: widget.source,
+      );
+      if (!mounted || outcome.cancelled) return;
+      if (outcome.success) {
+        _showSnackBar(_t('welcome_to_pro'), AppColors.success);
         Navigator.of(context).pop(true);
+      } else {
+        _showSnackBar(
+          outcome.errorMessage ?? 'Purchase failed. Please try again.',
+          AppColors.error,
+        );
       }
     } finally {
-      if (mounted) {
-        setState(() => _isLoading = false);
-      }
+      if (mounted) setState(() => _isLoading = false);
     }
   }
 
   Future<void> _handleRestore() async {
     if (_isLoading) return;
     setState(() => _isLoading = true);
-
     try {
-      final restored = await _subscriptionService.restorePurchases();
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            restored
-                ? 'Your SanadLingo Pro subscription has been restored!'
-                : 'No previous active purchases were found.',
-            style: GoogleFonts.poppins(),
-          ),
-          backgroundColor: restored ? AppColors.success : AppColors.info,
-          behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
-        ),
-      );
-      if (restored) {
+      final outcome = await _subscriptionService.restorePurchases();
+      if (!mounted || outcome.cancelled) return;
+      if (outcome.success) {
+        _showSnackBar(_t('pro_restored'), AppColors.success);
         Navigator.of(context).pop(true);
+      } else {
+        _showSnackBar(
+          outcome.errorMessage ?? 'No previous active purchases were found.',
+          AppColors.info,
+        );
       }
     } finally {
-      if (mounted) {
-        setState(() => _isLoading = false);
-      }
+      if (mounted) setState(() => _isLoading = false);
     }
   }
 
-  Future<void> _handleCancelDemo() async {
-    if (_isLoading) return;
-    setState(() => _isLoading = true);
-    try {
-      await _subscriptionService.cancelForDemo();
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            'Demo Pro subscription cancelled.',
-            style: GoogleFonts.poppins(),
-          ),
-          backgroundColor: AppColors.warning,
-          behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
-        ),
-      );
-    } finally {
-      if (mounted) {
-        setState(() => _isLoading = false);
-      }
+  Future<void> _openUrl(String url) async {
+    final uri = Uri.tryParse(url);
+    if (uri == null) return;
+    final launched = await launchUrl(uri, mode: LaunchMode.externalApplication);
+    if (!launched && mounted) {
+      _showSnackBar(url, AppColors.info);
     }
+  }
+
+  void _showSnackBar(String message, Color background) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          message,
+          style: GoogleFonts.poppins(fontWeight: FontWeight.w500),
+        ),
+        backgroundColor: background,
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
-    final plans = _subscriptionService.availablePlans;
+    return ValueListenableBuilder<BillingAvailability>(
+      valueListenable: _subscriptionService.billingAvailabilityNotifier,
+      builder: (context, availability, _) {
+        return ValueListenableBuilder<UserSubscription>(
+          valueListenable: _subscriptionService.subscriptionNotifier,
+          builder: (context, subscription, _) {
+            return ValueListenableBuilder<List<SubscriptionPlan>>(
+              valueListenable: _subscriptionService.plansNotifier,
+              builder: (context, plans, _) {
+                return _buildScaffold(
+                  availability: availability,
+                  subscription: subscription,
+                  plans: plans,
+                );
+              },
+            );
+          },
+        );
+      },
+    );
+  }
 
-    return ValueListenableBuilder<UserSubscription>(
-      valueListenable: _subscriptionService.subscriptionNotifier,
-      builder: (context, subscription, _) {
-        final isPro = subscription.isPro;
+  Widget _buildScaffold({
+    required BillingAvailability availability,
+    required UserSubscription subscription,
+    required List<SubscriptionPlan> plans,
+  }) {
+    final isPro = subscription.isPro;
+    final billingAvailable = availability == BillingAvailability.available;
+    final selectedPlan = plans.firstWhere(
+      (p) => p.tier == _selectedTier,
+      orElse: () => plans.first,
+    );
 
-        return Scaffold(
-          backgroundColor: AppColors.backgroundDark,
-          body: SafeArea(
-            child: Column(
-              children: [
-                // Top bar with close button
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 8,
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 12,
-                          vertical: 6,
-                        ),
-                        decoration: BoxDecoration(
-                          gradient: const LinearGradient(
-                            colors: [AppColors.secondary, AppColors.kotlin],
-                          ),
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            const Icon(
-                              Icons.auto_awesome,
-                              color: Colors.white,
-                              size: 16,
-                            ),
-                            const SizedBox(width: 6),
-                            Text(
-                              'PRO',
-                              style: GoogleFonts.poppins(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w800,
-                                color: Colors.white,
-                                letterSpacing: 1.2,
-                              ),
-                            ),
-                          ],
-                        ),
+    return Scaffold(
+      backgroundColor: AppColors.backgroundDark,
+      body: SafeArea(
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 6,
+                    ),
+                    decoration: BoxDecoration(
+                      gradient: const LinearGradient(
+                        colors: [AppColors.secondary, AppColors.kotlin],
                       ),
-                      IconButton(
-                        onPressed: () => Navigator.of(context).pop(),
-                        icon: const Icon(
-                          Icons.close_rounded,
-                          color: Colors.white70,
-                          size: 28,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-
-                // Scrollable content
-                Expanded(
-                  child: SingleChildScrollView(
-                    padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
                       children: [
-                        _buildHeroHeader(isPro),
-                        const SizedBox(height: 24),
-                        if (isPro) ...[
-                          _buildActiveProCard(subscription),
-                          const SizedBox(height: 24),
-                        ],
-                        _buildBenefitsCard(),
-                        const SizedBox(height: 24),
-                        if (!isPro) ...[
-                          Text(
-                            'Choose Your Plan',
-                            style: GoogleFonts.poppins(
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.white,
-                            ),
+                        const Icon(
+                          Icons.auto_awesome,
+                          color: Colors.white,
+                          size: 16,
+                        ),
+                        const SizedBox(width: 6),
+                        Text(
+                          'PRO',
+                          style: GoogleFonts.poppins(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w800,
+                            color: Colors.white,
+                            letterSpacing: 1.2,
                           ),
-                          const SizedBox(height: 12),
-                          Row(
-                            children: plans.map((plan) {
-                              final isSelected = _selectedTier == plan.tier;
-                              return Expanded(
-                                child: Padding(
-                                  padding: EdgeInsets.only(
-                                    right: plan == plans.first ? 6 : 0,
-                                    left: plan == plans.last ? 6 : 0,
-                                  ),
-                                  child: _buildPlanCard(plan, isSelected),
-                                ),
-                              );
-                            }).toList(),
-                          ),
-                          const SizedBox(height: 20),
-                        ],
+                        ),
                       ],
                     ),
                   ),
-                ),
-
-                // Sticky bottom CTA & legal section
-                Container(
-                  padding: const EdgeInsets.fromLTRB(20, 14, 20, 16),
-                  decoration: const BoxDecoration(
-                    color: AppColors.surfaceDark,
-                    border: Border(
-                      top: BorderSide(color: AppColors.dividerDark),
+                  IconButton(
+                    onPressed: () => Navigator.of(context).pop(),
+                    icon: const Icon(
+                      Icons.close_rounded,
+                      color: Colors.white70,
+                      size: 28,
                     ),
                   ),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      if (!isPro)
-                        SizedBox(
-                          height: 54,
-                          child: ElevatedButton(
-                            onPressed: _isLoading ? null : _handlePurchase,
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: AppColors.primary,
-                              disabledBackgroundColor:
-                                  AppColors.primary.withOpacity(0.5),
-                              elevation: 0,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(16),
+                ],
+              ),
+            ),
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    _buildHeroHeader(isPro),
+                    const SizedBox(height: 24),
+                    if (isPro) ...[
+                      _buildActiveProCard(subscription),
+                      const SizedBox(height: 24),
+                    ],
+                    if (!billingAvailable && !isPro) ...[
+                      _buildUnavailableCard(),
+                      const SizedBox(height: 24),
+                    ],
+                    _buildBenefitsCard(),
+                    const SizedBox(height: 24),
+                    if (!isPro) ...[
+                      Text(
+                        _t('choose_your_plan'),
+                        style: GoogleFonts.poppins(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white,
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      Row(
+                        children: plans.map((plan) {
+                          final isSelected = _selectedTier == plan.tier;
+                          return Expanded(
+                            child: Padding(
+                              padding: EdgeInsets.only(
+                                right: plan == plans.first ? 6 : 0,
+                                left: plan == plans.last ? 6 : 0,
                               ),
+                              child: _buildPlanCard(plan, isSelected),
                             ),
-                            child: _isLoading
-                                ? const SizedBox(
-                                    height: 22,
-                                    width: 22,
-                                    child: CircularProgressIndicator(
-                                      strokeWidth: 2.5,
-                                      color: Colors.white,
-                                    ),
-                                  )
-                                : Text(
-                                    _selectedTier == SubscriptionTier.proYearly
-                                        ? 'Start 7-Day Free Trial'
-                                        : 'Upgrade to Pro',
-                                    style: GoogleFonts.poppins(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.bold,
-                                      color: Colors.white,
-                                    ),
-                                  ),
+                          );
+                        }).toList(),
+                      ),
+                      const SizedBox(height: 20),
+                    ],
+                  ],
+                ),
+              ),
+            ),
+            Container(
+              padding: const EdgeInsets.fromLTRB(20, 14, 20, 16),
+              decoration: const BoxDecoration(
+                color: AppColors.surfaceDark,
+                border: Border(top: BorderSide(color: AppColors.dividerDark)),
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (!isPro)
+                    SizedBox(
+                      height: 54,
+                      child: ElevatedButton(
+                        onPressed: (_isLoading || !billingAvailable)
+                            ? null
+                            : _handlePurchase,
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: AppColors.primary,
+                          disabledBackgroundColor: AppColors.primary.withValues(
+                            alpha: 0.5,
                           ),
-                        )
-                      else
-                        SizedBox(
-                          height: 48,
-                          child: OutlinedButton(
-                            onPressed: _isLoading ? null : _handleCancelDemo,
-                            style: OutlinedButton.styleFrom(
-                              side: const BorderSide(color: AppColors.error),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(14),
-                              ),
-                            ),
-                            child: Text(
-                              'Cancel Subscription (Demo)',
-                              style: GoogleFonts.poppins(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w600,
-                                color: AppColors.errorLight,
-                              ),
-                            ),
+                          elevation: 0,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(16),
                           ),
                         ),
-                      const SizedBox(height: 8),
-                      TextButton(
-                        onPressed: _isLoading ? null : _handleRestore,
+                        child: _isLoading
+                            ? const SizedBox(
+                                height: 22,
+                                width: 22,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2.5,
+                                  color: Colors.white,
+                                ),
+                              )
+                            : Text(
+                                // Promise a trial only when the store
+                                // product actually carries one.
+                                selectedPlan.hasFreeTrial
+                                    ? _t(
+                                        'start_trial',
+                                        params: {
+                                          'length':
+                                              selectedPlan.trialLengthLabel ??
+                                              '',
+                                        },
+                                      )
+                                    : _t('upgrade_to_pro'),
+                                style: GoogleFonts.poppins(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.white,
+                                ),
+                              ),
+                      ),
+                    )
+                  else if (subscription.managementUrl != null)
+                    SizedBox(
+                      height: 48,
+                      child: OutlinedButton(
+                        onPressed: _isLoading
+                            ? null
+                            : () => _openUrl(subscription.managementUrl!),
+                        style: OutlinedButton.styleFrom(
+                          side: const BorderSide(color: AppColors.secondary),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                        ),
                         child: Text(
-                          'Restore Purchases',
+                          _t('manage_subscription'),
                           style: GoogleFonts.poppins(
-                            fontSize: 13,
+                            fontSize: 14,
                             fontWeight: FontWeight.w600,
                             color: AppColors.secondaryLight,
                           ),
                         ),
                       ),
-                      Text(
-                        'Cancel anytime. Subscription renews automatically unless cancelled at least 24 hours before the end of the current period. By continuing, you agree to our Terms of Service & Privacy Policy.',
-                        textAlign: TextAlign.center,
-                        style: GoogleFonts.poppins(
-                          fontSize: 10,
-                          color: AppColors.textSecondaryDark,
-                          height: 1.4,
+                    ),
+                  const SizedBox(height: 8),
+                  TextButton(
+                    onPressed: (_isLoading || !billingAvailable)
+                        ? null
+                        : _handleRestore,
+                    child: Text(
+                      _t('restore_purchases'),
+                      style: GoogleFonts.poppins(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.secondaryLight,
+                      ),
+                    ),
+                  ),
+                  Text(
+                    _t('subscription_legal'),
+                    textAlign: TextAlign.center,
+                    style: GoogleFonts.poppins(
+                      fontSize: 10,
+                      color: AppColors.textSecondaryDark,
+                      height: 1.4,
+                    ),
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      TextButton(
+                        onPressed: () => _openUrl(LegalConfig.termsUrl),
+                        child: Text(
+                          _t('terms_of_service'),
+                          style: GoogleFonts.poppins(fontSize: 11),
+                        ),
+                      ),
+                      TextButton(
+                        onPressed: () => _openUrl(LegalConfig.privacyPolicyUrl),
+                        child: Text(
+                          _t('privacy_policy'),
+                          style: GoogleFonts.poppins(fontSize: 11),
                         ),
                       ),
                     ],
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-        );
-      },
+          ],
+        ),
+      ),
     );
   }
 
@@ -365,15 +389,12 @@ class _PaywallScreenState extends State<PaywallScreen> {
         gradient: const LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [
-            Color(0xFF1CB0F6),
-            Color(0xFF7F52FF),
-          ],
+          colors: [Color(0xFF1CB0F6), Color(0xFF7F52FF)],
         ),
         borderRadius: BorderRadius.circular(24),
         boxShadow: [
           BoxShadow(
-            color: AppColors.kotlin.withOpacity(0.35),
+            color: AppColors.kotlin.withValues(alpha: 0.35),
             blurRadius: 20,
             offset: const Offset(0, 8),
           ),
@@ -384,7 +405,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.2),
+              color: Colors.white.withValues(alpha: 0.2),
               shape: BoxShape.circle,
             ),
             child: const Icon(
@@ -395,7 +416,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
           ),
           const SizedBox(height: 14),
           Text(
-            'SanadLingo Pro',
+            _t('pro_title'),
             textAlign: TextAlign.center,
             style: GoogleFonts.poppins(
               fontSize: 26,
@@ -405,13 +426,11 @@ class _PaywallScreenState extends State<PaywallScreen> {
           ),
           const SizedBox(height: 6),
           Text(
-            isPro
-                ? 'You have full access to every Pro feature!'
-                : 'Supercharge your coding journey and master languages 2x faster.',
+            _t('pro_subtitle'),
             textAlign: TextAlign.center,
             style: GoogleFonts.poppins(
               fontSize: 13,
-              color: Colors.white.withOpacity(0.9),
+              color: Colors.white.withValues(alpha: 0.9),
               height: 1.4,
             ),
           ),
@@ -421,13 +440,28 @@ class _PaywallScreenState extends State<PaywallScreen> {
   }
 
   Widget _buildActiveProCard(UserSubscription subscription) {
-    final planName = subscription.tier == SubscriptionTier.proYearly
-        ? 'Yearly Pro Plan'
-        : 'Monthly Pro Plan';
+    final expiresAt = subscription.expiresAt;
+    final dateLabel = expiresAt == null
+        ? null
+        : '${expiresAt.year}-${expiresAt.month.toString().padLeft(2, '0')}-'
+              '${expiresAt.day.toString().padLeft(2, '0')}';
+    final String subtitle;
+    if (subscription.status == SubscriptionStatus.gracePeriod) {
+      subtitle = _t('pro_grace_period');
+    } else if (subscription.isTrial) {
+      subtitle = _t('pro_trial_active');
+    } else if (dateLabel != null && subscription.willRenew) {
+      subtitle = _t('pro_renews_on', params: {'date': dateLabel});
+    } else if (dateLabel != null) {
+      subtitle = _t('pro_ends_on', params: {'date': dateLabel});
+    } else {
+      subtitle = _t('pro_active');
+    }
+
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.primary.withOpacity(0.15),
+        color: AppColors.primary.withValues(alpha: 0.15),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: AppColors.primary),
       ),
@@ -444,7 +478,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '$planName Active',
+                  _t('pro_active'),
                   style: GoogleFonts.poppins(
                     fontSize: 15,
                     fontWeight: FontWeight.bold,
@@ -452,9 +486,50 @@ class _PaywallScreenState extends State<PaywallScreen> {
                   ),
                 ),
                 Text(
-                  subscription.isTrial
-                      ? '7-day free trial in progress'
-                      : 'Active subscription',
+                  subtitle,
+                  style: GoogleFonts.poppins(
+                    fontSize: 12,
+                    color: AppColors.textSecondaryDark,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildUnavailableCard() {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: AppColors.warning.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.warning),
+      ),
+      child: Row(
+        children: [
+          const Icon(
+            Icons.info_outline_rounded,
+            color: AppColors.warning,
+            size: 28,
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  _t('billing_unavailable_title'),
+                  style: GoogleFonts.poppins(
+                    fontSize: 15,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                  ),
+                ),
+                Text(
+                  _t('billing_unavailable_body'),
                   style: GoogleFonts.poppins(
                     fontSize: 12,
                     color: AppColors.textSecondaryDark,
@@ -469,6 +544,33 @@ class _PaywallScreenState extends State<PaywallScreen> {
   }
 
   Widget _buildBenefitsCard() {
+    final benefits = <_ProBenefit>[
+      _ProBenefit(
+        icon: Icons.favorite_rounded,
+        color: AppColors.heart,
+        title: _t('pro_benefit_hearts'),
+        subtitle: _t('pro_benefit_hearts_sub'),
+      ),
+      _ProBenefit(
+        icon: Icons.quiz_rounded,
+        color: AppColors.secondary,
+        title: _t('pro_benefit_bank'),
+        subtitle: _t('pro_benefit_bank_sub'),
+      ),
+      _ProBenefit(
+        icon: Icons.all_inclusive_rounded,
+        color: AppColors.accent,
+        title: _t('pro_benefit_sessions'),
+        subtitle: _t('pro_benefit_sessions_sub'),
+      ),
+      _ProBenefit(
+        icon: Icons.code_rounded,
+        color: AppColors.kotlin,
+        title: _t('pro_benefit_units'),
+        subtitle: _t('pro_benefit_units_sub'),
+      ),
+    ];
+
     return Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
@@ -479,16 +581,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            'Everything Included in Pro',
-            style: GoogleFonts.poppins(
-              fontSize: 15,
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
-            ),
-          ),
-          const SizedBox(height: 14),
-          ..._benefits.map((benefit) {
+          ...benefits.map((benefit) {
             return Padding(
               padding: const EdgeInsets.only(bottom: 14),
               child: Row(
@@ -497,14 +590,10 @@ class _PaywallScreenState extends State<PaywallScreen> {
                   Container(
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
-                      color: benefit.color.withOpacity(0.15),
+                      color: benefit.color.withValues(alpha: 0.15),
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    child: Icon(
-                      benefit.icon,
-                      color: benefit.color,
-                      size: 20,
-                    ),
+                    child: Icon(benefit.icon, color: benefit.color, size: 20),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
@@ -540,8 +629,15 @@ class _PaywallScreenState extends State<PaywallScreen> {
 
   Widget _buildPlanCard(SubscriptionPlan plan, bool isSelected) {
     final isYearly = plan.tier == SubscriptionTier.proYearly;
-    final monthlyEquivalent =
-        isYearly ? '\$${(plan.priceUsd / 12).toStringAsFixed(2)}/mo' : null;
+    final String subLabel;
+    if (isYearly && plan.storePricePerMonthString != null) {
+      subLabel = '${plan.storePricePerMonthString}/mo ${_t('billed_yearly')}';
+    } else if (isYearly) {
+      subLabel =
+          '\$${(plan.priceUsd / 12).toStringAsFixed(2)}/mo ${_t('billed_yearly')}';
+    } else {
+      subLabel = _t('billed_monthly');
+    }
 
     return GestureDetector(
       onTap: () => setState(() => _selectedTier = plan.tier),
@@ -553,7 +649,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
             padding: const EdgeInsets.fromLTRB(14, 22, 14, 16),
             decoration: BoxDecoration(
               color: isSelected
-                  ? AppColors.secondary.withOpacity(0.14)
+                  ? AppColors.secondary.withValues(alpha: 0.14)
                   : AppColors.cardDark,
               borderRadius: BorderRadius.circular(18),
               border: Border.all(
@@ -568,7 +664,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      isYearly ? 'Yearly' : 'Monthly',
+                      isYearly ? _t('yearly') : _t('monthly'),
                       style: GoogleFonts.poppins(
                         fontSize: 15,
                         fontWeight: FontWeight.bold,
@@ -597,14 +693,26 @@ class _PaywallScreenState extends State<PaywallScreen> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  monthlyEquivalent != null
-                      ? '$monthlyEquivalent billed yearly'
-                      : 'Billed monthly',
+                  subLabel,
                   style: GoogleFonts.poppins(
                     fontSize: 11,
                     color: AppColors.textSecondaryDark,
                   ),
                 ),
+                if (plan.hasFreeTrial) ...[
+                  const SizedBox(height: 6),
+                  Text(
+                    _t(
+                      'start_trial',
+                      params: {'length': plan.trialLengthLabel ?? ''},
+                    ),
+                    style: GoogleFonts.poppins(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.primary,
+                    ),
+                  ),
+                ],
               ],
             ),
           ),
@@ -622,7 +730,10 @@ class _PaywallScreenState extends State<PaywallScreen> {
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Text(
-                  'SAVE ${plan.savingsPercent}%',
+                  _t(
+                    'save_percent',
+                    params: {'percent': '${plan.savingsPercent}'},
+                  ),
                   style: GoogleFonts.poppins(
                     fontSize: 10,
                     fontWeight: FontWeight.w800,

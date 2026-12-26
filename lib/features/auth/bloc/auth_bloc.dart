@@ -1,7 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:firebase_auth/firebase_auth.dart' as fb;
 
-import '../../../models/user_model.dart';
 import '../../../services/auth_service.dart';
 import 'auth_event.dart';
 import 'auth_state.dart';
@@ -12,10 +11,9 @@ export 'auth_state.dart';
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
   final AuthService _authService;
 
-  AuthBloc({
-    required AuthService authService,
-  })  : _authService = authService,
-        super(AuthInitial()) {
+  AuthBloc({required AuthService authService})
+    : _authService = authService,
+      super(AuthInitial()) {
     on<AuthStarted>(_onAuthStarted);
     on<AuthLoginRequested>(_onAuthLoginRequested);
     on<AuthRegisterRequested>(_onAuthRegisterRequested);

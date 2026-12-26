@@ -76,10 +76,11 @@ class _LessonScreenState extends State<LessonScreen> {
       body: SafeArea(
         child: _isLoading
             ? const Center(
-                child: CircularProgressIndicator(color: AppColors.primary))
+                child: CircularProgressIndicator(color: AppColors.primary),
+              )
             : _error != null
-                ? _buildError()
-                : _buildContent(),
+            ? _buildError()
+            : _buildContent(),
       ),
     );
   }
@@ -109,11 +110,14 @@ class _LessonScreenState extends State<LessonScreen> {
                 backgroundColor: AppColors.primary,
                 foregroundColor: Colors.white,
                 shape: RoundedRectangleBorder(
-                  borderRadius:
-                      BorderRadius.circular(AppConstants.buttonBorderRadius),
+                  borderRadius: BorderRadius.circular(
+                    AppConstants.buttonBorderRadius,
+                  ),
                 ),
-                minimumSize:
-                    const Size(double.infinity, AppConstants.buttonHeight),
+                minimumSize: const Size(
+                  double.infinity,
+                  AppConstants.buttonHeight,
+                ),
               ),
               child: Text(
                 'Go Back',
@@ -140,7 +144,13 @@ class _LessonScreenState extends State<LessonScreen> {
     final keyTakeaway = isArabic
         ? lesson.keyTakeawayAr ?? lesson.keyTakeaway
         : lesson.keyTakeaway;
-    final estimatedMinutes = ((lesson.questions.length + 2) ~/ 3).clamp(2, 8);
+    // The chip below shows the full practice pool; a single session
+    // samples at most AppConstants.masterySessionSize of those questions.
+    final sessionQuestions =
+        lesson.questions.length < AppConstants.masterySessionSize
+        ? lesson.questions.length
+        : AppConstants.masterySessionSize;
+    final estimatedMinutes = ((sessionQuestions + 2) ~/ 3).clamp(2, 8);
 
     return Padding(
       padding: const EdgeInsets.all(AppConstants.largePadding),
@@ -207,8 +217,9 @@ class _LessonScreenState extends State<LessonScreen> {
                   if (introduction != null)
                     Container(
                       width: double.infinity,
-                      padding:
-                          const EdgeInsets.all(AppConstants.defaultPadding),
+                      padding: const EdgeInsets.all(
+                        AppConstants.defaultPadding,
+                      ),
                       decoration: BoxDecoration(
                         color: AppColors.secondary.withValues(alpha: 0.08),
                         borderRadius: BorderRadius.circular(
@@ -237,8 +248,9 @@ class _LessonScreenState extends State<LessonScreen> {
                               height: 1.45,
                               color: AppColors.textPrimaryLight,
                             ),
-                            textAlign:
-                                isArabic ? TextAlign.right : TextAlign.left,
+                            textAlign: isArabic
+                                ? TextAlign.right
+                                : TextAlign.left,
                           ),
                         ],
                       ),
@@ -247,8 +259,9 @@ class _LessonScreenState extends State<LessonScreen> {
                     const SizedBox(height: AppConstants.mediumPadding),
                     Container(
                       width: double.infinity,
-                      padding:
-                          const EdgeInsets.all(AppConstants.defaultPadding),
+                      padding: const EdgeInsets.all(
+                        AppConstants.defaultPadding,
+                      ),
                       decoration: BoxDecoration(
                         color: const Color(0xFF131F24),
                         borderRadius: BorderRadius.circular(
@@ -284,8 +297,9 @@ class _LessonScreenState extends State<LessonScreen> {
                     const SizedBox(height: AppConstants.mediumPadding),
                     Container(
                       width: double.infinity,
-                      padding:
-                          const EdgeInsets.all(AppConstants.defaultPadding),
+                      padding: const EdgeInsets.all(
+                        AppConstants.defaultPadding,
+                      ),
                       decoration: BoxDecoration(
                         color: AppColors.accent.withValues(alpha: 0.12),
                         borderRadius: BorderRadius.circular(
@@ -376,8 +390,9 @@ class _LessonScreenState extends State<LessonScreen> {
                 foregroundColor: Colors.white,
                 elevation: 0,
                 shape: RoundedRectangleBorder(
-                  borderRadius:
-                      BorderRadius.circular(AppConstants.buttonBorderRadius),
+                  borderRadius: BorderRadius.circular(
+                    AppConstants.buttonBorderRadius,
+                  ),
                 ),
               ),
               child: Text(

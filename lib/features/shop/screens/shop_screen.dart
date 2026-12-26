@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -23,7 +24,20 @@ class ShopScreen extends StatefulWidget {
 class _ShopScreenState extends State<ShopScreen> {
   final SubscriptionService _subscriptionService = SubscriptionService();
   String _selectedCategory = 'Power-ups';
-  final List<String> _categories = ['Power-ups', 'Hearts', 'Gems', 'Themes'];
+  // Gem packs are hidden entirely in release builds until
+  // server-side granting of verified store transactions exists
+  // (RevenueCat webhook). Showing purchasable-looking "Coming soon"
+  // packs in a store build risks review rejection and user
+  // complaints; debug builds keep the category for development.
+  // Free v1 sells nothing for real money: no Pro banner, no gem
+  // packs, and no heart refills (hearts are unlimited). The shop
+  // remains only for power-ups/themes bought with earned gems.
+  List<String> get _categories => [
+    'Power-ups',
+    if (AppConstants.monetizationEnabled) 'Hearts',
+    if (AppConstants.monetizationEnabled && !kReleaseMode) 'Gems',
+    'Themes',
+  ];
 
   final List<Map<String, dynamic>> _powerUps = [
     {
@@ -78,7 +92,7 @@ class _ShopScreenState extends State<ShopScreen> {
       'name': '500 Gems',
       'description': 'Starter gem pouch for power-ups',
       'price': 1.99,
-      'priceLabel': '\$1.99',
+      'priceLabel': 'Coming soon',
       'gemAmount': 500,
       'icon': Icons.diamond_outlined,
       'iconColor': AppColors.gem,
@@ -89,7 +103,7 @@ class _ShopScreenState extends State<ShopScreen> {
       'name': '1,200 Gems',
       'description': 'Popular pack with 20% bonus gems',
       'price': 4.99,
-      'priceLabel': '\$4.99',
+      'priceLabel': 'Coming soon',
       'gemAmount': 1200,
       'icon': Icons.diamond,
       'iconColor': AppColors.secondary,
@@ -101,7 +115,7 @@ class _ShopScreenState extends State<ShopScreen> {
       'name': '3,000 Gems',
       'description': 'Best value chest for power learners',
       'price': 9.99,
-      'priceLabel': '\$9.99',
+      'priceLabel': 'Coming soon',
       'gemAmount': 3000,
       'icon': Icons.auto_awesome,
       'iconColor': AppColors.kotlin,
@@ -177,102 +191,35 @@ class _ShopScreenState extends State<ShopScreen> {
   void _openPaywall() {
     Navigator.of(context).push(
       MaterialPageRoute<bool>(
-        builder: (_) => const PaywallScreen(),
+        builder: (_) => const PaywallScreen(source: 'shop'),
       ),
     );
   }
 
+  /// Real-money gem packs are disabled until server-side granting of
+  /// verified store transactions exists (see SubscriptionService).
+  /// This must never grant gems locally.
   Future<void> _buyGemPack(Map<String, dynamic> item, UserModel user) async {
-    final int gemAmount = item['gemAmount'] as int;
-    final String packId = item['id'] as String;
-
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-        ),
-        title: Text(
-          'Purchase Gem Pack',
-          style: GoogleFonts.poppins(fontWeight: FontWeight.bold),
-        ),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              item['icon'] as IconData,
-              size: 48,
-              color: AppColors.gem,
-            ),
-            const SizedBox(height: 14),
-            Text(
-              item['name'] as String,
-              style: GoogleFonts.poppins(
-                fontSize: 18,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            const SizedBox(height: 6),
-            Text(
-              'Demo store purchase for ${item['priceLabel']}',
-              textAlign: TextAlign.center,
-              style: GoogleFonts.poppins(
-                fontSize: 13,
-                color: AppColors.textSecondary,
-              ),
-            ),
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext, false),
-            child: Text(
-              'Cancel',
-              style: GoogleFonts.poppins(color: AppColors.textSecondary),
-            ),
-          ),
-          ElevatedButton(
-            onPressed: () => Navigator.pop(dialogContext, true),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.kotlin,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10),
-              ),
-            ),
-            child: Text(
-              'Buy ${item['priceLabel']}',
-              style: GoogleFonts.poppins(
-                color: Colors.white,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ),
-        ],
-      ),
+    final outcome = await _subscriptionService.purchaseGemPack(
+      packId: item['id'] as String,
+      gemAmount: item['gemAmount'] as int,
     );
-
-    if (confirmed != true || !mounted) return;
-
-    final granted = await _subscriptionService.purchaseGemPack(
-      packId: packId,
-      gemAmount: gemAmount,
-    );
-    if (!mounted || granted <= 0) return;
-
-    final updatedUser = user.copyWith(gems: user.gems + granted);
-    context.read<AuthBloc>().add(AuthUpdateUserRequested(user: updatedUser));
-
+    if (!mounted) return;
+    if (outcome.success) {
+      final updatedUser = user.copyWith(gems: user.gems + outcome.gemsGranted);
+      context.read<AuthBloc>().add(AuthUpdateUserRequested(user: updatedUser));
+    }
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
-          '+$granted gems added to your balance!',
+          outcome.success
+              ? '+${outcome.gemsGranted} gems added to your balance!'
+              : outcome.errorMessage ?? 'Gem packs are not available yet.',
           style: GoogleFonts.poppins(),
         ),
-        backgroundColor: AppColors.success,
+        backgroundColor: outcome.success ? AppColors.success : AppColors.info,
         behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(10),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       ),
     );
   }
@@ -314,14 +261,10 @@ class _ShopScreenState extends State<ShopScreen> {
     showDialog(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: Text(
           'Confirm Purchase',
-          style: GoogleFonts.poppins(
-            fontWeight: FontWeight.bold,
-          ),
+          style: GoogleFonts.poppins(fontWeight: FontWeight.bold),
         ),
         content: Column(
           mainAxisSize: MainAxisSize.min,
@@ -371,9 +314,7 @@ class _ShopScreenState extends State<ShopScreen> {
             onPressed: () => Navigator.pop(dialogContext),
             child: Text(
               'Cancel',
-              style: GoogleFonts.poppins(
-                color: AppColors.textSecondary,
-              ),
+              style: GoogleFonts.poppins(color: AppColors.textSecondary),
             ),
           ),
           ElevatedButton(
@@ -414,8 +355,9 @@ class _ShopScreenState extends State<ShopScreen> {
       PowerUps inventory = user.inventory;
       switch (item['id']) {
         case 'streakFreeze':
-          inventory =
-              inventory.copyWith(streakFreeze: inventory.streakFreeze + 1);
+          inventory = inventory.copyWith(
+            streakFreeze: inventory.streakFreeze + 1,
+          );
           break;
         case 'doubleXP':
           inventory = inventory.copyWith(doubleXP: inventory.doubleXP + 1);
@@ -438,15 +380,10 @@ class _ShopScreenState extends State<ShopScreen> {
 
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(
-          message,
-          style: GoogleFonts.poppins(),
-        ),
+        content: Text(message, style: GoogleFonts.poppins()),
         backgroundColor: AppColors.success,
         behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(10),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       ),
     );
   }
@@ -468,8 +405,9 @@ class _ShopScreenState extends State<ShopScreen> {
           borderRadius: BorderRadius.circular(18),
           boxShadow: [
             BoxShadow(
-              color: (isPro ? AppColors.primary : AppColors.kotlin)
-                  .withOpacity(0.28),
+              color: (isPro ? AppColors.primary : AppColors.kotlin).withValues(
+                alpha: 0.28,
+              ),
               blurRadius: 14,
               offset: const Offset(0, 6),
             ),
@@ -480,7 +418,7 @@ class _ShopScreenState extends State<ShopScreen> {
             Container(
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.2),
+                color: Colors.white.withValues(alpha: 0.2),
                 borderRadius: BorderRadius.circular(14),
               ),
               child: Icon(
@@ -532,11 +470,11 @@ class _ShopScreenState extends State<ShopScreen> {
                   const SizedBox(height: 2),
                   Text(
                     isPro
-                        ? 'Unlimited hearts, ad-free & offline mode unlocked'
-                        : 'Unlimited hearts, no ads, certificates & offline mode',
+                        ? 'Unlimited hearts & full question bank unlocked'
+                        : 'Unlimited hearts, full question bank & all units',
                     style: GoogleFonts.poppins(
                       fontSize: 12,
-                      color: Colors.white.withOpacity(0.9),
+                      color: Colors.white.withValues(alpha: 0.9),
                     ),
                   ),
                 ],
@@ -563,7 +501,8 @@ class _ShopScreenState extends State<ShopScreen> {
 
         return BlocBuilder<AuthBloc, AuthState>(
           builder: (context, state) {
-            final currentUser = context.read<AuthService>().currentUser ??
+            final currentUser =
+                context.read<AuthService>().currentUser ??
                 (state is AuthAuthenticated ? state.user : null);
 
             return Scaffold(
@@ -594,7 +533,7 @@ class _ShopScreenState extends State<ShopScreen> {
                       vertical: 6,
                     ),
                     decoration: BoxDecoration(
-                      color: AppColors.gem.withOpacity(0.12),
+                      color: AppColors.gem.withValues(alpha: 0.12),
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Row(
@@ -621,7 +560,7 @@ class _ShopScreenState extends State<ShopScreen> {
               ),
               body: Column(
                 children: [
-                  _buildProBanner(isPro),
+                  if (AppConstants.monetizationEnabled) _buildProBanner(isPro),
                   Container(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 16,
@@ -673,17 +612,17 @@ class _ShopScreenState extends State<ShopScreen> {
                       padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
                       gridDelegate:
                           const SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 2,
-                        crossAxisSpacing: 12,
-                        mainAxisSpacing: 12,
-                        childAspectRatio: 0.78,
-                      ),
+                            crossAxisCount: 2,
+                            crossAxisSpacing: 12,
+                            mainAxisSpacing: 12,
+                            childAspectRatio: 0.78,
+                          ),
                       itemCount: _currentItems.length,
                       itemBuilder: (context, index) {
                         final item = _currentItems[index];
                         return ShopItemWidget(
                           item: item,
-                          isPro: isPro,
+                          isPro: !AppConstants.monetizationEnabled || isPro,
                           ownedCount: _getOwnedCount(
                             item['id'] as String,
                             currentUser,

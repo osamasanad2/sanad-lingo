@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 
 import '../models/course_model.dart';
 import '../models/leaderboard_model.dart';
+import '../models/public_profile_model.dart';
 import '../models/user_model.dart';
 
 class FirestoreService {
@@ -40,21 +41,42 @@ class FirestoreService {
     }
   }
 
-  // ─── Friends Operations ─────────────────────────────────────────
+  // ─── Public profiles & friends ──────────────────────────────────
+  // Friend search/list and the leaderboard read `publicProfiles`
+  // (minimal public fields only). The private `users` collection is
+  // owner-only under firestore.rules and must never be listed.
 
-  Future<List<UserModel>> searchUsers(String query) async {
+  /// Creates/updates the caller's own public profile. Called on
+  /// sign-in/sign-up and whenever the user document is saved, so XP
+  /// and streak shown to friends/leaderboard stay current.
+  Future<void> syncPublicProfile(UserModel user) async {
+    if (!isAvailable) return;
+    try {
+      await _firestore
+          .collection('publicProfiles')
+          .doc(user.id)
+          .set(PublicProfile.fromUser(user).toJson());
+    } catch (e) {
+      debugPrint('Error syncing public profile: $e');
+    }
+  }
+
+  Future<List<PublicProfile>> searchUsers(String query) async {
     if (!isAvailable) return [];
+
+    final normalized = query.trim().toLowerCase();
+    if (normalized.isEmpty) return [];
 
     try {
       final snapshot = await _firestore
-          .collection('users')
-          .where('displayName', isGreaterThanOrEqualTo: query)
-          .where('displayName', isLessThanOrEqualTo: '$query\uf8ff')
+          .collection('publicProfiles')
+          .where('displayNameLower', isGreaterThanOrEqualTo: normalized)
+          .where('displayNameLower', isLessThanOrEqualTo: '$normalized\uf8ff')
           .limit(20)
           .get();
 
       return snapshot.docs
-          .map((doc) => UserModel.fromJson(doc.data()))
+          .map((doc) => PublicProfile.fromJson(doc.data()))
           .toList();
     } catch (e) {
       debugPrint('Error searching users: $e');
@@ -62,22 +84,22 @@ class FirestoreService {
     }
   }
 
-  Future<List<UserModel>> getFriends(List<String> friendIds) async {
+  Future<List<PublicProfile>> getFriends(List<String> friendIds) async {
     if (friendIds.isEmpty || !isAvailable) return [];
 
     try {
-      final friends = <UserModel>[];
+      final friends = <PublicProfile>[];
       // Firestore 'in' query supports max 30 items
       final chunks = _chunkList(friendIds, 30);
 
       for (final chunk in chunks) {
         final snapshot = await _firestore
-            .collection('users')
+            .collection('publicProfiles')
             .where(FieldPath.documentId, whereIn: chunk)
             .get();
 
         friends.addAll(
-          snapshot.docs.map((doc) => UserModel.fromJson(doc.data())),
+          snapshot.docs.map((doc) => PublicProfile.fromJson(doc.data())),
         );
       }
 
@@ -88,43 +110,59 @@ class FirestoreService {
     }
   }
 
-  Stream<List<UserModel>> friendsStream(List<String> friendIds) {
+  Stream<List<PublicProfile>> friendsStream(List<String> friendIds) {
     if (friendIds.isEmpty || !isAvailable) return Stream.value([]);
 
     return _firestore
-        .collection('users')
+        .collection('publicProfiles')
         .where(FieldPath.documentId, whereIn: friendIds.take(30).toList())
         .snapshots()
-        .map((snapshot) => snapshot.docs
-            .map((doc) => UserModel.fromJson(doc.data()))
-            .toList());
+        .map(
+          (snapshot) => snapshot.docs
+              .map((doc) => PublicProfile.fromJson(doc.data()))
+              .toList(),
+        );
   }
 
+  /// Top public profiles by XP for the leaderboard. Single-field
+  /// ordering, so no composite index is required.
+  Stream<List<PublicProfile>> leaderboardStream({int limit = 50}) {
+    if (!isAvailable) return Stream.value([]);
+
+    return _firestore
+        .collection('publicProfiles')
+        .orderBy('totalXP', descending: true)
+        .limit(limit)
+        .snapshots()
+        .map(
+          (snapshot) => snapshot.docs
+              .map((doc) => PublicProfile.fromJson(doc.data()))
+              .toList(),
+        );
+  }
+
+  // Friend writes touch ONLY the caller's own `users/{uid}.friends`
+  // list, which is all firestore.rules allows a client to write. The
+  // reciprocal entry in the other user's list cannot be written by
+  // this client; mirroring it requires a callable Cloud Function
+  // (Admin SDK) — tracked in AGENT.md Phase 2. Until then friendship
+  // is one-directional from the adder's perspective, which is safe
+  // and matches how the UI reads it (own list -> publicProfiles).
   Future<void> addFriend(String userId, String friendId) async {
-    if (!isAvailable) return;
+    if (!isAvailable || userId == friendId) return;
 
     try {
       final userRef = _firestore.collection('users').doc(userId);
-      final friendRef = _firestore.collection('users').doc(friendId);
-
       await _firestore.runTransaction((transaction) async {
         final userDoc = await transaction.get(userRef);
-        final friendDoc = await transaction.get(friendRef);
+        if (!userDoc.exists) return;
 
-        if (!userDoc.exists || !friendDoc.exists) return;
-
-        final currentFriends =
-            List<String>.from(userDoc.data()!['friends'] ?? []);
+        final currentFriends = List<String>.from(
+          userDoc.data()!['friends'] ?? [],
+        );
         if (!currentFriends.contains(friendId)) {
           currentFriends.add(friendId);
           transaction.update(userRef, {'friends': currentFriends});
-        }
-
-        final friendFriends =
-            List<String>.from(friendDoc.data()!['friends'] ?? []);
-        if (!friendFriends.contains(userId)) {
-          friendFriends.add(userId);
-          transaction.update(friendRef, {'friends': friendFriends});
         }
       });
     } catch (e) {
@@ -137,24 +175,15 @@ class FirestoreService {
 
     try {
       final userRef = _firestore.collection('users').doc(userId);
-      final friendRef = _firestore.collection('users').doc(friendId);
-
       await _firestore.runTransaction((transaction) async {
         final userDoc = await transaction.get(userRef);
-        final friendDoc = await transaction.get(friendRef);
+        if (!userDoc.exists) return;
 
-        if (userDoc.exists) {
-          final currentFriends =
-              List<String>.from(userDoc.data()!['friends'] ?? []);
-          currentFriends.remove(friendId);
+        final currentFriends = List<String>.from(
+          userDoc.data()!['friends'] ?? [],
+        );
+        if (currentFriends.remove(friendId)) {
           transaction.update(userRef, {'friends': currentFriends});
-        }
-
-        if (friendDoc.exists) {
-          final friendFriends =
-              List<String>.from(friendDoc.data()!['friends'] ?? []);
-          friendFriends.remove(userId);
-          transaction.update(friendRef, {'friends': friendFriends});
         }
       });
     } catch (e) {
@@ -178,10 +207,12 @@ class FirestoreService {
   List<List<T>> _chunkList<T>(List<T> list, int chunkSize) {
     final chunks = <List<T>>[];
     for (var i = 0; i < list.length; i += chunkSize) {
-      chunks.add(list.sublist(
-        i,
-        i + chunkSize > list.length ? list.length : i + chunkSize,
-      ));
+      chunks.add(
+        list.sublist(
+          i,
+          i + chunkSize > list.length ? list.length : i + chunkSize,
+        ),
+      );
     }
     return chunks;
   }
@@ -253,8 +284,9 @@ class FirestoreService {
 
         if (progressDoc.exists) {
           final data = progressDoc.data()!;
-          final completedLessons =
-              List<String>.from(data['completedLessons'] ?? []);
+          final completedLessons = List<String>.from(
+            data['completedLessons'] ?? [],
+          );
           if (!completedLessons.contains(lessonId)) {
             completedLessons.add(lessonId);
           }
@@ -284,8 +316,10 @@ class FirestoreService {
     if (!isAvailable) return null;
 
     try {
-      final doc =
-          await _firestore.collection('leaderboards').doc(leagueId).get();
+      final doc = await _firestore
+          .collection('leaderboards')
+          .doc(leagueId)
+          .get();
       if (!doc.exists) return null;
       return LeaderboardModel.fromJson(doc.data()!);
     } catch (e) {

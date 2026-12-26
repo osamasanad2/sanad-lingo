@@ -6,12 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'firestore_service.dart';
 
 /// Represents the current synchronization state of [CloudSyncService].
-enum SyncStatus {
-  idle,
-  syncing,
-  synced,
-  offline,
-}
+enum SyncStatus { idle, syncing, synced, offline }
 
 /// A single queued progress update waiting to be flushed to Firestore.
 @immutable
@@ -35,14 +30,14 @@ class PendingSyncUpdate {
   });
 
   Map<String, dynamic> toJson() => {
-        'userId': userId,
-        if (xpDelta != null) 'xpDelta': xpDelta,
-        if (completedLessonId != null) 'completedLessonId': completedLessonId,
-        if (streakCount != null) 'streakCount': streakCount,
-        if (subscriptionTier != null) 'subscriptionTier': subscriptionTier,
-        if (extra != null) 'extra': extra,
-        'queuedAt': queuedAt.toUtc().toIso8601String(),
-      };
+    'userId': userId,
+    if (xpDelta != null) 'xpDelta': xpDelta,
+    if (completedLessonId != null) 'completedLessonId': completedLessonId,
+    if (streakCount != null) 'streakCount': streakCount,
+    if (subscriptionTier != null) 'subscriptionTier': subscriptionTier,
+    if (extra != null) 'extra': extra,
+    'queuedAt': queuedAt.toUtc().toIso8601String(),
+  };
 
   factory PendingSyncUpdate.fromJson(Map<String, dynamic> json) {
     return PendingSyncUpdate(
@@ -60,7 +55,7 @@ class PendingSyncUpdate {
 }
 
 /// Offline-first synchronization manager that queues user progress updates
-/// (XP, completed lessons, streaks, subscription tier) in [SharedPreferences]
+/// (XP, completed lessons, streaks) in [SharedPreferences]
 /// and flushes them to [FirestoreService] whenever Firebase is available and
 /// the device is online.
 class CloudSyncService {
@@ -69,14 +64,15 @@ class CloudSyncService {
   final FirestoreService _firestoreService;
   final Future<bool> Function()? _connectivityChecker;
 
-  final ValueNotifier<SyncStatus> statusNotifier =
-      ValueNotifier<SyncStatus>(SyncStatus.idle);
+  final ValueNotifier<SyncStatus> statusNotifier = ValueNotifier<SyncStatus>(
+    SyncStatus.idle,
+  );
 
   CloudSyncService({
     FirestoreService? firestoreService,
     Future<bool> Function()? connectivityChecker,
-  })  : _firestoreService = firestoreService ?? FirestoreService(),
-        _connectivityChecker = connectivityChecker;
+  }) : _firestoreService = firestoreService ?? FirestoreService(),
+       _connectivityChecker = connectivityChecker;
 
   SyncStatus get status => statusNotifier.value;
 
@@ -97,8 +93,11 @@ class CloudSyncService {
     try {
       final decoded = jsonDecode(raw) as List<dynamic>;
       return decoded
-          .map((item) =>
-              PendingSyncUpdate.fromJson(Map<String, dynamic>.from(item as Map)))
+          .map(
+            (item) => PendingSyncUpdate.fromJson(
+              Map<String, dynamic>.from(item as Map),
+            ),
+          )
           .toList();
     } catch (e) {
       debugPrint('[CloudSyncService] Failed to decode pending queue: $e');
@@ -207,7 +206,6 @@ class CloudSyncService {
     var hasXpDelta = false;
     final completedLessons = <String>{};
     int? latestStreak;
-    String? latestTier;
     final mergedExtra = <String, dynamic>{};
 
     for (final update in updates) {
@@ -221,9 +219,9 @@ class CloudSyncService {
       if (update.streakCount != null) {
         latestStreak = update.streakCount;
       }
-      if (update.subscriptionTier != null) {
-        latestTier = update.subscriptionTier;
-      }
+      // subscriptionTier is intentionally NOT synced: entitlement state
+      // is server-only (RevenueCat webhook) and firestore.rules rejects
+      // client writes to it.
       if (update.extra != null) {
         mergedExtra.addAll(update.extra!);
       }
@@ -234,7 +232,6 @@ class CloudSyncService {
       if (completedLessons.isNotEmpty)
         'completedLessons': completedLessons.toList(),
       if (latestStreak != null) 'streak': latestStreak,
-      if (latestTier != null) 'subscriptionTier': latestTier,
       ...mergedExtra,
       'lastSyncedAt': DateTime.now().toUtc().toIso8601String(),
     };

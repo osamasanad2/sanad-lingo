@@ -42,7 +42,7 @@ class LeaderboardEntryWidget extends StatelessWidget {
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: isCurrentUser
-            ? AppColors.primaryColor.withOpacity(0.1)
+            ? AppColors.primaryColor.withValues(alpha: 0.1)
             : AppColors.cardColor,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
@@ -73,7 +73,7 @@ class LeaderboardEntryWidget extends StatelessWidget {
           const SizedBox(width: 12),
           CircleAvatar(
             radius: 20,
-            backgroundColor: AppColors.primaryColor.withOpacity(0.12),
+            backgroundColor: AppColors.primaryColor.withValues(alpha: 0.12),
             child: Text(
               _initials,
               style: GoogleFonts.poppins(
@@ -99,11 +99,11 @@ class LeaderboardEntryWidget extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
             decoration: BoxDecoration(
-              color: AppColors.primaryColor.withOpacity(0.1),
+              color: AppColors.primaryColor.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(20),
             ),
             child: Text(
-              '${xp} XP',
+              '$xp XP',
               style: GoogleFonts.poppins(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
