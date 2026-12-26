@@ -14217,29 +14217,12 @@
       "lessonId": "php_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "<?php class UserRepository {\n    public function findRole(string $name): string {\n        return 'reviewer'; // row fetched via PDO prepared statement\n    }\n}\nclass UserService {\n    public function __construct(private UserRepository $repo) {}\n    public function describe(string $name): string {\n        return $name . ' is ' . $this->repo->findRole($name);\n    }\n}\n$service = new UserService(new UserRepository());\necho $service->describe('Emma');",
-      "options": [
-        "reviewer is Emma",
-        "Emma",
-        "Error",
-        "Emma is reviewer"
-      ],
-      "correctAnswer": "Emma is reviewer",
-      "explanation": "Constructor injection: service depends on repository abstraction, so tests can substitute a fake instead of a real PDO connection.",
-      "hint": "Inject the repository.",
-      "difficulty": 2
-    },
-    {
-      "id": "php_m_l14_002",
-      "lessonId": "php_l14",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
       "code": "<?php class UserRepository {\n    public function findRole(string $name): string {\n        return 'viewer'; // row fetched via PDO prepared statement\n    }\n}\nclass UserService {\n    public function __construct(private UserRepository $repo) {}\n    public function describe(string $name): string {\n        return $name . ' is ' . $this->repo->findRole($name);\n    }\n}\n$service = new UserService(new UserRepository());\necho $service->describe('Sara');",
       "options": [
+        "viewer is Sara",
         "Sara",
-        "Sara is viewer",
         "Error",
-        "viewer is Sara"
+        "Sara is viewer"
       ],
       "correctAnswer": "Sara is viewer",
       "explanation": "Constructor injection: service depends on repository abstraction, so tests can substitute a fake instead of a real PDO connection.",
@@ -14247,18 +14230,35 @@
       "difficulty": 2
     },
     {
+      "id": "php_m_l14_002",
+      "lessonId": "php_l14",
+      "type": "bugFixing",
+      "questionText": "Login attempts are unlimited. The missing defence is…",
+      "code": "<?php if (password_verify($pw, $user['hash'])) {\n    login($user);\n} // no attempt tracking at all",
+      "options": [
+        "Hashing the password twice",
+        "Rate-limit / lock out after repeated failures (plus logging), so online guessing is throttled",
+        "Hiding the login URL",
+        "Longer session cookies"
+      ],
+      "correctAnswer": "Rate-limit / lock out after repeated failures (plus logging), so online guessing is throttled",
+      "explanation": "Strong hashing slows offline attacks; throttling is what stops online credential guessing.",
+      "hint": "Throttle repeated failures.",
+      "difficulty": 2
+    },
+    {
       "id": "php_m_l14_003",
       "lessonId": "php_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "<?php echo htmlspecialchars(\"<a href='#'>x</a>\", ENT_QUOTES, 'UTF-8');",
+      "code": "<?php echo htmlspecialchars('a & b', ENT_QUOTES, 'UTF-8');",
       "options": [
-        "<a href='#'>x</a>",
-        "&lt;a href='#'&gt;x&lt;/a&gt;",
+        "a & b",
         "Error",
-        "&lt;a href=&#039;#&#039;&gt;x&lt;/a&gt;"
+        "Nothing is printed",
+        "a &amp; b"
       ],
-      "correctAnswer": "&lt;a href=&#039;#&#039;&gt;x&lt;/a&gt;",
+      "correctAnswer": "a &amp; b",
       "explanation": "htmlspecialchars encodes <, >, &, and quotes (ENT_QUOTES) so user text cannot break out as HTML/JS.",
       "hint": "Escape for HTML context.",
       "difficulty": 2
@@ -14267,17 +14267,17 @@
       "id": "php_m_l14_004",
       "lessonId": "php_l14",
       "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "<?php echo htmlspecialchars('a & b', ENT_QUOTES, 'UTF-8');",
+      "questionText": "A PIN must contain digits only. What is echoed?",
+      "code": "<?php $pin = '4820';\necho ctype_digit($pin) ? 'digits' : 'mixed';",
       "options": [
-        "Nothing is printed",
-        "a &amp; b",
-        "a & b",
-        "Error"
+        "Error",
+        "digits",
+        "mixed",
+        "4820"
       ],
-      "correctAnswer": "a &amp; b",
-      "explanation": "htmlspecialchars encodes <, >, &, and quotes (ENT_QUOTES) so user text cannot break out as HTML/JS.",
-      "hint": "Escape for HTML context.",
+      "correctAnswer": "digits",
+      "explanation": "ctype_digit checks every character is a decimal digit, a cheap allow-list validation for numeric strings.",
+      "hint": "Allow-list the character set.",
       "difficulty": 2
     },
     {
@@ -14285,12 +14285,12 @@
       "lessonId": "php_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "<?php $hash = password_hash('emma123', PASSWORD_DEFAULT);\necho password_verify('emma123', $hash) ? 'match' : 'no';",
+      "code": "<?php $hash = password_hash('sara123', PASSWORD_DEFAULT);\necho password_verify('sara123', $hash) ? 'match' : 'no';",
       "options": [
         "no",
         "Error",
         "match",
-        "emma123"
+        "sara123"
       ],
       "correctAnswer": "match",
       "explanation": "password_hash salts and stretches; password_verify checks without ever storing plaintext.",
@@ -14300,30 +14300,13 @@
     {
       "id": "php_m_l14_006",
       "lessonId": "php_l14",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "<?php $hash = password_hash('sara123', PASSWORD_DEFAULT);\necho password_verify('sara123', $hash) ? 'match' : 'no';",
-      "options": [
-        "match",
-        "sara123",
-        "Error",
-        "no"
-      ],
-      "correctAnswer": "match",
-      "explanation": "password_hash salts and stretches; password_verify checks without ever storing plaintext.",
-      "hint": "Hash and verify.",
-      "difficulty": 2
-    },
-    {
-      "id": "php_m_l14_007",
-      "lessonId": "php_l14",
       "type": "multipleChoice",
       "questionText": "PDO error mode best practice?",
       "code": null,
       "options": [
+        "PDO::ERRMODE_EXCEPTION so failures throw PDOException",
         "Warning mode in production shown to users",
         "No error handling",
-        "PDO::ERRMODE_EXCEPTION so failures throw PDOException",
         "Silent mode and check every return manually everywhere"
       ],
       "correctAnswer": "PDO::ERRMODE_EXCEPTION so failures throw PDOException",
@@ -14332,33 +14315,16 @@
       "difficulty": 2
     },
     {
-      "id": "php_m_l14_008",
-      "lessonId": "php_l14",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "<?php // $stmt executed; fetch returns one row:\n$user = ['name' => 'Emma', 'role' => 'reviewer']; // PDO::FETCH_ASSOC shape\necho $user['name'] . '/' . $user['role'];",
-      "options": [
-        "Emma",
-        "Emma/reviewer",
-        "Array",
-        "reviewer/Emma"
-      ],
-      "correctAnswer": "Emma/reviewer",
-      "explanation": "FETCH_ASSOC returns column names as keys.",
-      "hint": "Associative row.",
-      "difficulty": 2
-    },
-    {
-      "id": "php_m_l14_009",
+      "id": "php_m_l14_007",
       "lessonId": "php_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "<?php // $stmt executed; fetch returns one row:\n$user = ['name' => 'Sara', 'role' => 'viewer']; // PDO::FETCH_ASSOC shape\necho $user['name'] . '/' . $user['role'];",
       "options": [
         "Sara",
+        "Array",
         "Sara/viewer",
-        "viewer/Sara",
-        "Array"
+        "viewer/Sara"
       ],
       "correctAnswer": "Sara/viewer",
       "explanation": "FETCH_ASSOC returns column names as keys.",
@@ -14366,33 +14332,16 @@
       "difficulty": 2
     },
     {
-      "id": "php_m_l14_010",
-      "lessonId": "php_l14",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "<?php $stmt = $pdo->prepare('INSERT INTO logs (message) VALUES (:message)');\n$stmt->execute(['message' => $value]);\necho 'ok'; // every placeholder bound; no HY093 error",
-      "options": [
-        "fail",
-        "INSERT INTO logs (message) VALUES (:message)",
-        "PDOException (HY093)",
-        "ok"
-      ],
-      "correctAnswer": "ok",
-      "explanation": "Prepared statement separates SQL structure from data, preventing injection. Every placeholder must be bound: a missing binding throws PDOException HY093 under ERRMODE_EXCEPTION.",
-      "hint": "Bind every placeholder; never interpolate.",
-      "difficulty": 2
-    },
-    {
-      "id": "php_m_l14_011",
+      "id": "php_m_l14_008",
       "lessonId": "php_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "<?php $stmt = $pdo->prepare('SELECT name FROM products WHERE sku = :sku');\n$stmt->execute(['sku' => $value]);\necho 'ok'; // every placeholder bound; no HY093 error",
       "options": [
         "SELECT name FROM products WHERE sku = :sku",
-        "fail",
+        "ok",
         "PDOException (HY093)",
-        "ok"
+        "fail"
       ],
       "correctAnswer": "ok",
       "explanation": "Prepared statement separates SQL structure from data, preventing injection. Every placeholder must be bound: a missing binding throws PDOException HY093 under ERRMODE_EXCEPTION.",
@@ -14400,14 +14349,14 @@
       "difficulty": 2
     },
     {
-      "id": "php_m_l14_012",
+      "id": "php_m_l14_009",
       "lessonId": "php_l14",
       "type": "multipleChoice",
       "questionText": "Which is the safe way to run: SELECT name FROM products WHERE sku = :sku with user input?",
       "code": null,
       "options": [
-        "$stmt = $pdo->prepare('SELECT name FROM products WHERE sku = :sku'); $stmt->execute(['sku' => $input]);",
         "$pdo->exec(\"SELECT name FROM products WHERE sku = :sku\" . $input);",
+        "$stmt = $pdo->prepare('SELECT name FROM products WHERE sku = :sku'); $stmt->execute(['sku' => $input]);",
         "$pdo->query(str_replace(':sku', $input, 'SELECT name FROM products WHERE sku = :sku'));",
         "$stmt = $pdo->prepare('SELECT name FROM products WHERE sku = :sku'); $stmt->execute(); // bind nothing"
       ],
@@ -14417,33 +14366,16 @@
       "difficulty": 2
     },
     {
-      "id": "php_m_l14_013",
-      "lessonId": "php_l14",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "<?php $pdo->beginTransaction();\ntry { /* move stock between warehouses */ $pdo->rollBack(); echo 'undone'; } catch (Throwable $e) { $pdo->rollBack(); echo 'undone'; }",
-      "options": [
-        "undone",
-        "saved",
-        "Nothing is printed",
-        "Error"
-      ],
-      "correctAnswer": "undone",
-      "explanation": "Transactions commit all changes or roll back all, preserving atomicity.",
-      "hint": "All or nothing.",
-      "difficulty": 2
-    },
-    {
-      "id": "php_m_l14_014",
+      "id": "php_m_l14_010",
       "lessonId": "php_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "<?php $pdo->beginTransaction();\ntry { /* update inventory */ $pdo->commit(); echo 'saved'; } catch (Throwable $e) { $pdo->rollBack(); echo 'undone'; }",
       "options": [
-        "saved",
         "undone",
+        "Error",
         "Nothing is printed",
-        "Error"
+        "saved"
       ],
       "correctAnswer": "saved",
       "explanation": "Transactions commit all changes or roll back all, preserving atomicity.",
@@ -14451,16 +14383,16 @@
       "difficulty": 2
     },
     {
-      "id": "php_m_l14_015",
+      "id": "php_m_l14_011",
       "lessonId": "php_l14",
       "type": "bugFixing",
       "questionText": "What is the best fix for this code?",
       "code": "<?php $user->password = md5($_POST['password']);",
       "options": [
-        "Encrypt with base64",
-        "Use password_hash($_POST['password'], PASSWORD_DEFAULT)",
         "Salt MD5 with username",
-        "Use sha1"
+        "Use sha1",
+        "Encrypt with base64",
+        "Use password_hash($_POST['password'], PASSWORD_DEFAULT)"
       ],
       "correctAnswer": "Use password_hash($_POST['password'], PASSWORD_DEFAULT)",
       "explanation": "MD5 is fast and broken for passwords.",
@@ -14468,16 +14400,33 @@
       "difficulty": 2
     },
     {
-      "id": "php_m_l14_016",
+      "id": "php_m_l14_012",
+      "lessonId": "php_l14",
+      "type": "multipleChoice",
+      "questionText": "Session cookies for a logged-in area should be set with…",
+      "code": null,
+      "options": [
+        "HttpOnly, Secure and SameSite attributes",
+        "A ten-year expiry",
+        "No attributes so JavaScript can read them",
+        "The password stored inside for convenience"
+      ],
+      "correctAnswer": "HttpOnly, Secure and SameSite attributes",
+      "explanation": "HttpOnly blocks script access, Secure requires HTTPS and SameSite blunts CSRF.",
+      "hint": "HttpOnly + Secure + SameSite.",
+      "difficulty": 2
+    },
+    {
+      "id": "php_m_l14_013",
       "lessonId": "php_l14",
       "type": "multipleChoice",
       "questionText": "Displaying a user comment containing <script>. Defence?",
       "code": null,
       "options": [
-        "Trim the comment",
-        "password_hash",
+        "htmlspecialchars on output (context-appropriate escaping)",
         "Prepared statements",
-        "htmlspecialchars on output (context-appropriate escaping)"
+        "Trim the comment",
+        "password_hash"
       ],
       "correctAnswer": "htmlspecialchars on output (context-appropriate escaping)",
       "explanation": "XSS defence is output encoding.",
@@ -14485,7 +14434,7 @@
       "difficulty": 2
     },
     {
-      "id": "php_m_l14_017",
+      "id": "php_m_l14_014",
       "lessonId": "php_l14",
       "type": "trueFalse",
       "questionText": "Placeholders can bind table/column names.",
@@ -14497,6 +14446,55 @@
       "correctAnswer": "False",
       "explanation": "Only values; identifiers need whitelists.",
       "hint": "Values only.",
+      "difficulty": 2
+    },
+    {
+      "id": "php_m_l14_015",
+      "lessonId": "php_l14",
+      "type": "trueFalse",
+      "questionText": "password_verify compares hashes in a timing-safe way.",
+      "code": null,
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctAnswer": "True",
+      "explanation": "It is designed for password verification, unlike a plain == comparison.",
+      "hint": "Built for safe comparison.",
+      "difficulty": 2
+    },
+    {
+      "id": "php_m_l14_016",
+      "lessonId": "php_l14",
+      "type": "outputPrediction",
+      "questionText": "Cart items accumulate in the session. What is echoed?",
+      "code": "<?php $_SESSION['cart'] = ['book'];\n$_SESSION['cart'][] = 'pen';\necho count($_SESSION['cart']);",
+      "options": [
+        "book",
+        "3",
+        "1",
+        "2"
+      ],
+      "correctAnswer": "2",
+      "explanation": "Appending with [] grows the session array; count reports both items.",
+      "hint": "Session arrays append like normal arrays.",
+      "difficulty": 2
+    },
+    {
+      "id": "php_m_l14_017",
+      "lessonId": "php_l14",
+      "type": "outputPrediction",
+      "questionText": "A digest length is checked before storage. What is echoed?",
+      "code": "<?php echo strlen(hash('sha256', 'secret'));",
+      "options": [
+        "16",
+        "256",
+        "32",
+        "64"
+      ],
+      "correctAnswer": "64",
+      "explanation": "SHA-256 produces 256 bits, rendered as 64 hex characters regardless of input length.",
+      "hint": "256 bits = 64 hex chars.",
       "difficulty": 2
     },
     {
@@ -14538,29 +14536,12 @@
       "lessonId": "php_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "<?php class UserRepository {\n    public function findRole(string $name): string {\n        return 'guest'; // row fetched via PDO prepared statement\n    }\n}\nclass UserService {\n    public function __construct(private UserRepository $repo) {}\n    public function describe(string $name): string {\n        return $name . ' is ' . $this->repo->findRole($name);\n    }\n}\n$service = new UserService(new UserRepository());\necho $service->describe('Nour');",
-      "options": [
-        "Nour is guest",
-        "guest is Nour",
-        "Nour",
-        "Error"
-      ],
-      "correctAnswer": "Nour is guest",
-      "explanation": "Constructor injection: service depends on repository abstraction, so tests can substitute a fake instead of a real PDO connection.",
-      "hint": "Inject the repository.",
-      "difficulty": 3
-    },
-    {
-      "id": "php_m_l14_021",
-      "lessonId": "php_l14",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
       "code": "<?php class UserRepository {\n    public function findRole(string $name): string {\n        return 'member'; // row fetched via PDO prepared statement\n    }\n}\nclass UserService {\n    public function __construct(private UserRepository $repo) {}\n    public function describe(string $name): string {\n        return $name . ' is ' . $this->repo->findRole($name);\n    }\n}\n$service = new UserService(new UserRepository());\necho $service->describe('Liam');",
       "options": [
         "Liam is member",
         "member is Liam",
-        "Error",
-        "Liam"
+        "Liam",
+        "Error"
       ],
       "correctAnswer": "Liam is member",
       "explanation": "Constructor injection: service depends on repository abstraction, so tests can substitute a fake instead of a real PDO connection.",
@@ -14568,37 +14549,54 @@
       "difficulty": 3
     },
     {
+      "id": "php_m_l14_021",
+      "lessonId": "php_l14",
+      "type": "bugFixing",
+      "questionText": "Any website can call this credentialed API. What is wrong?",
+      "code": "<?php header('Access-Control-Allow-Origin: *');\nheader('Access-Control-Allow-Credentials: true');",
+      "options": [
+        "Wildcard origin with credentials is unsafe (and rejected by browsers); echo back an allow-listed origin instead",
+        "Nothing; CORS headers are cosmetic",
+        "Remove the credentials header and keep * for private data",
+        "Add more wildcard headers"
+      ],
+      "correctAnswer": "Wildcard origin with credentials is unsafe (and rejected by browsers); echo back an allow-listed origin instead",
+      "explanation": "Credentialed CORS must name specific trusted origins, or any site could read authenticated responses.",
+      "hint": "Allow-list origins for credentials.",
+      "difficulty": 3
+    },
+    {
       "id": "php_m_l14_022",
       "lessonId": "php_l14",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "<?php class UserRepository {\n    public function findRole(string $name): string {\n        return 'owner'; // row fetched via PDO prepared statement\n    }\n}\nclass UserService {\n    public function __construct(private UserRepository $repo) {}\n    public function describe(string $name): string {\n        return $name . ' is ' . $this->repo->findRole($name);\n    }\n}\n$service = new UserService(new UserRepository());\necho $service->describe('Yusuf');",
+      "type": "bugFixing",
+      "questionText": "Secrets live in the repository. Best fix?",
+      "code": "<?php // config.php committed to git\n$dbPass = 'correct-horse-battery';\n$apiKey = 'sk-live-123456';",
       "options": [
-        "Yusuf",
-        "owner is Yusuf",
-        "Error",
-        "Yusuf is owner"
+        "Base64-encode the secrets in the file",
+        "Rename the variables so they look innocent",
+        "Make the repository private and forget it",
+        "Move secrets to environment variables / a secrets manager and rotate the leaked ones"
       ],
-      "correctAnswer": "Yusuf is owner",
-      "explanation": "Constructor injection: service depends on repository abstraction, so tests can substitute a fake instead of a real PDO connection.",
-      "hint": "Inject the repository.",
+      "correctAnswer": "Move secrets to environment variables / a secrets manager and rotate the leaked ones",
+      "explanation": "Committed secrets must be treated as compromised: rotate them and inject new ones at deploy time.",
+      "hint": "Env vars, and rotate leaks.",
       "difficulty": 3
     },
     {
       "id": "php_m_l14_023",
       "lessonId": "php_l14",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "<?php echo htmlspecialchars('\"quoted\"', ENT_QUOTES, 'UTF-8');",
+      "type": "bugFixing",
+      "questionText": "The uploaded file's type is trusted from the request. Best fix?",
+      "code": "<?php // $_FILES['doc']['type'] comes from the client\nif ($_FILES['doc']['type'] === 'application/pdf') {\n    move_uploaded_file($_FILES['doc']['tmp_name'],\n        'uploads/' . $_FILES['doc']['name']);\n}",
       "options": [
-        "\"quoted\"",
-        "Nothing is printed",
-        "Error",
-        "&quot;quoted&quot;"
+        "Trust the extension in the file name instead",
+        "Check the file size only",
+        "Rename the upload folder to something obscure",
+        "Verify the real MIME type server-side (finfo), whitelist extensions and store under a random generated name"
       ],
-      "correctAnswer": "&quot;quoted&quot;",
-      "explanation": "htmlspecialchars encodes <, >, &, and quotes (ENT_QUOTES) so user text cannot break out as HTML/JS.",
-      "hint": "Escape for HTML context.",
+      "correctAnswer": "Verify the real MIME type server-side (finfo), whitelist extensions and store under a random generated name",
+      "explanation": "Client-supplied type and name are attacker-controlled; server-side MIME checks plus random names prevent web-shell uploads.",
+      "hint": "Never trust client file metadata.",
       "difficulty": 3
     },
     {
@@ -14606,14 +14604,14 @@
       "lessonId": "php_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "<?php echo htmlspecialchars('5 > 3 & 2 < 4', ENT_QUOTES, 'UTF-8');",
+      "code": "<?php echo htmlspecialchars('\"quoted\"', ENT_QUOTES, 'UTF-8');",
       "options": [
-        "5 &gt; 3 &amp; 2 &lt; 4",
-        "5 > 3 & 2 < 4",
+        "&quot;quoted&quot;",
+        "\"quoted\"",
         "Nothing is printed",
         "Error"
       ],
-      "correctAnswer": "5 &gt; 3 &amp; 2 &lt; 4",
+      "correctAnswer": "&quot;quoted&quot;",
       "explanation": "htmlspecialchars encodes <, >, &, and quotes (ENT_QUOTES) so user text cannot break out as HTML/JS.",
       "hint": "Escape for HTML context.",
       "difficulty": 3
@@ -14640,14 +14638,14 @@
       "lessonId": "php_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "<?php echo htmlspecialchars('<img src=x>', ENT_QUOTES, 'UTF-8');",
+      "code": "<?php echo htmlspecialchars('<script>alert(1)</script>', ENT_QUOTES, 'UTF-8');",
       "options": [
         "Nothing is printed",
         "Error",
-        "&lt;img src=x&gt;",
-        "<img src=x>"
+        "&lt;script&gt;alert(1)&lt;/script&gt;",
+        "<script>alert(1)</script>"
       ],
-      "correctAnswer": "&lt;img src=x&gt;",
+      "correctAnswer": "&lt;script&gt;alert(1)&lt;/script&gt;",
       "explanation": "htmlspecialchars encodes <, >, &, and quotes (ENT_QUOTES) so user text cannot break out as HTML/JS.",
       "hint": "Escape for HTML context.",
       "difficulty": 3
@@ -14656,51 +14654,51 @@
       "id": "php_m_l14_027",
       "lessonId": "php_l14",
       "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "<?php echo htmlspecialchars('<script>alert(1)</script>', ENT_QUOTES, 'UTF-8');",
+      "questionText": "An email is validated before it is trusted. What is echoed?",
+      "code": "<?php $email = 'mina@example.com';\necho filter_var($email, FILTER_VALIDATE_EMAIL) !== false\n    ? 'valid' : 'invalid';",
       "options": [
-        "<script>alert(1)</script>",
-        "Nothing is printed",
+        "invalid",
         "Error",
-        "&lt;script&gt;alert(1)&lt;/script&gt;"
+        "mina@example.com",
+        "valid"
       ],
-      "correctAnswer": "&lt;script&gt;alert(1)&lt;/script&gt;",
-      "explanation": "htmlspecialchars encodes <, >, &, and quotes (ENT_QUOTES) so user text cannot break out as HTML/JS.",
-      "hint": "Escape for HTML context.",
+      "correctAnswer": "valid",
+      "explanation": "filter_var with FILTER_VALIDATE_EMAIL returns the address when valid and false otherwise; validation precedes use.",
+      "hint": "Validate, then trust.",
       "difficulty": 3
     },
     {
       "id": "php_m_l14_028",
       "lessonId": "php_l14",
       "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "<?php $hash = password_hash('liam123', PASSWORD_DEFAULT);\necho password_verify('liam123', $hash) ? 'match' : 'no';",
+      "questionText": "Byte length and character length differ for accented text. What is echoed?",
+      "code": "<?php $word = 'café';\necho strlen($word) . '/' . mb_strlen($word, 'UTF-8');",
       "options": [
-        "no",
-        "match",
-        "liam123",
-        "Error"
+        "4/4",
+        "5/4",
+        "4/5",
+        "5/5"
       ],
-      "correctAnswer": "match",
-      "explanation": "password_hash salts and stretches; password_verify checks without ever storing plaintext.",
-      "hint": "Hash and verify.",
+      "correctAnswer": "5/4",
+      "explanation": "strlen counts bytes (é is two UTF-8 bytes) while mb_strlen counts characters, which matters for limits.",
+      "hint": "Bytes versus characters.",
       "difficulty": 3
     },
     {
       "id": "php_m_l14_029",
       "lessonId": "php_l14",
       "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "<?php $hash = password_hash('mina123', PASSWORD_DEFAULT);\necho password_verify('mina123', $hash) ? 'match' : 'no';",
+      "questionText": "User input is normalised before a lookup. What is echoed?",
+      "code": "<?php $name = '  Mina  ';\necho strtolower(trim($name));",
       "options": [
-        "Error",
-        "match",
-        "no",
-        "mina123"
+        "Mina",
+        "mina",
+        "  Mina  ",
+        "MINA"
       ],
-      "correctAnswer": "match",
-      "explanation": "password_hash salts and stretches; password_verify checks without ever storing plaintext.",
-      "hint": "Hash and verify.",
+      "correctAnswer": "mina",
+      "explanation": "trim removes surrounding whitespace and strtolower folds case, so lookups match regardless of typing style.",
+      "hint": "Trim, then fold case.",
       "difficulty": 3
     },
     {
@@ -14708,12 +14706,12 @@
       "lessonId": "php_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "<?php $hash = password_hash('nour123', PASSWORD_DEFAULT);\necho password_verify('nour123', $hash) ? 'match' : 'no';",
+      "code": "<?php $hash = password_hash('liam123', PASSWORD_DEFAULT);\necho password_verify('liam123', $hash) ? 'match' : 'no';",
       "options": [
         "no",
         "match",
         "Error",
-        "nour123"
+        "liam123"
       ],
       "correctAnswer": "match",
       "explanation": "password_hash salts and stretches; password_verify checks without ever storing plaintext.",
@@ -14725,10 +14723,10 @@
       "lessonId": "php_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "<?php $hash = password_hash('omar123', PASSWORD_DEFAULT);\necho password_verify('omar123', $hash) ? 'match' : 'no';",
+      "code": "<?php $hash = password_hash('mina123', PASSWORD_DEFAULT);\necho password_verify('mina123', $hash) ? 'match' : 'no';",
       "options": [
         "no",
-        "omar123",
+        "mina123",
         "Error",
         "match"
       ],
@@ -14742,9 +14740,9 @@
       "lessonId": "php_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "<?php $hash = password_hash('yusuf123', PASSWORD_DEFAULT);\necho password_verify('yusuf123', $hash) ? 'match' : 'no';",
+      "code": "<?php $hash = password_hash('nour123', PASSWORD_DEFAULT);\necho password_verify('nour123', $hash) ? 'match' : 'no';",
       "options": [
-        "yusuf123",
+        "nour123",
         "match",
         "Error",
         "no"
@@ -14757,48 +14755,31 @@
     {
       "id": "php_m_l14_033",
       "lessonId": "php_l14",
-      "type": "multipleChoice",
-      "questionText": "Emulated prepares (PDO::ATTR_EMULATE_PREPARES)?",
-      "code": null,
+      "type": "outputPrediction",
+      "questionText": "What does this code print?",
+      "code": "<?php $hash = password_hash('omar123', PASSWORD_DEFAULT);\necho password_verify('omar123', $hash) ? 'match' : 'no';",
       "options": [
-        "Disable emulation to use real server-side prepares where supported",
-        "It encrypts queries",
-        "Emulation is more secure",
-        "It disables placeholders"
+        "match",
+        "Error",
+        "no",
+        "omar123"
       ],
-      "correctAnswer": "Disable emulation to use real server-side prepares where supported",
-      "explanation": "Real prepares give stronger separation, especially with charsets.",
-      "hint": "Real prepares.",
+      "correctAnswer": "match",
+      "explanation": "password_hash salts and stretches; password_verify checks without ever storing plaintext.",
+      "hint": "Hash and verify.",
       "difficulty": 3
     },
     {
       "id": "php_m_l14_034",
       "lessonId": "php_l14",
       "type": "multipleChoice",
-      "questionText": "Storing passwords correctly?",
-      "code": null,
-      "options": [
-        "MD5 hash",
-        "SHA256 unsalted",
-        "Plaintext with encryption key in code",
-        "password_hash() with PASSWORD_DEFAULT/Argon2id; verify with password_verify()"
-      ],
-      "correctAnswer": "password_hash() with PASSWORD_DEFAULT/Argon2id; verify with password_verify()",
-      "explanation": "Slow salted hashing resists brute force.",
-      "hint": "Slow salted hash.",
-      "difficulty": 3
-    },
-    {
-      "id": "php_m_l14_035",
-      "lessonId": "php_l14",
-      "type": "multipleChoice",
       "questionText": "Why do prepared statements prevent SQL injection?",
       "code": null,
       "options": [
-        "SQL structure is parsed separately; bound values are treated as data, never SQL",
-        "They hide the query",
         "They escape quotes by doubling",
-        "They encrypt input"
+        "They encrypt input",
+        "They hide the query",
+        "SQL structure is parsed separately; bound values are treated as data, never SQL"
       ],
       "correctAnswer": "SQL structure is parsed separately; bound values are treated as data, never SQL",
       "explanation": "Separation of code and data is the protection.",
@@ -14806,7 +14787,7 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l14_036",
+      "id": "php_m_l14_035",
       "lessonId": "php_l14",
       "type": "multipleChoice",
       "questionText": "bindValue versus bindParam?",
@@ -14814,8 +14795,8 @@
       "options": [
         "bindValue copies the value now; bindParam binds by reference, evaluated at execute",
         "bindParam copies now",
-        "bindValue only for strings",
-        "They are identical"
+        "They are identical",
+        "bindValue only for strings"
       ],
       "correctAnswer": "bindValue copies the value now; bindParam binds by reference, evaluated at execute",
       "explanation": "Reference binding matters in loops reusing a variable.",
@@ -14823,15 +14804,15 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l14_037",
+      "id": "php_m_l14_036",
       "lessonId": "php_l14",
       "type": "multipleChoice",
       "questionText": "fetch() versus fetchAll()?",
       "code": null,
       "options": [
-        "Both return counts",
-        "fetch returns all rows",
         "fetch returns next row (or false); fetchAll returns all remaining rows as array",
+        "fetch returns all rows",
+        "Both return counts",
         "fetchAll returns one row"
       ],
       "correctAnswer": "fetch returns next row (or false); fetchAll returns all remaining rows as array",
@@ -14840,18 +14821,35 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l14_038",
+      "id": "php_m_l14_037",
       "lessonId": "php_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "<?php // $stmt executed; fetch returns one row:\n$user = ['name' => 'Liam', 'role' => 'member']; // PDO::FETCH_ASSOC shape\necho $user['name'] . '/' . $user['role'];",
       "options": [
         "Array",
-        "member/Liam",
+        "Liam",
         "Liam/member",
-        "Liam"
+        "member/Liam"
       ],
       "correctAnswer": "Liam/member",
+      "explanation": "FETCH_ASSOC returns column names as keys.",
+      "hint": "Associative row.",
+      "difficulty": 3
+    },
+    {
+      "id": "php_m_l14_038",
+      "lessonId": "php_l14",
+      "type": "outputPrediction",
+      "questionText": "What does this code print?",
+      "code": "<?php // $stmt executed; fetch returns one row:\n$user = ['name' => 'Mina', 'role' => 'admin']; // PDO::FETCH_ASSOC shape\necho $user['name'] . '/' . $user['role'];",
+      "options": [
+        "Array",
+        "admin/Mina",
+        "Mina/admin",
+        "Mina"
+      ],
+      "correctAnswer": "Mina/admin",
       "explanation": "FETCH_ASSOC returns column names as keys.",
       "hint": "Associative row.",
       "difficulty": 3
@@ -14861,14 +14859,14 @@
       "lessonId": "php_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "<?php // $stmt executed; fetch returns one row:\n$user = ['name' => 'Mina', 'role' => 'admin']; // PDO::FETCH_ASSOC shape\necho $user['name'] . '/' . $user['role'];",
+      "code": "<?php // $stmt executed; fetch returns one row:\n$user = ['name' => 'Nour', 'role' => 'guest']; // PDO::FETCH_ASSOC shape\necho $user['name'] . '/' . $user['role'];",
       "options": [
-        "Mina",
+        "Nour",
         "Array",
-        "admin/Mina",
-        "Mina/admin"
+        "guest/Nour",
+        "Nour/guest"
       ],
-      "correctAnswer": "Mina/admin",
+      "correctAnswer": "Nour/guest",
       "explanation": "FETCH_ASSOC returns column names as keys.",
       "hint": "Associative row.",
       "difficulty": 3
@@ -14878,14 +14876,14 @@
       "lessonId": "php_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "<?php // $stmt executed; fetch returns one row:\n$user = ['name' => 'Nour', 'role' => 'guest']; // PDO::FETCH_ASSOC shape\necho $user['name'] . '/' . $user['role'];",
+      "code": "<?php // $stmt executed; fetch returns one row:\n$user = ['name' => 'Omar', 'role' => 'editor']; // PDO::FETCH_ASSOC shape\necho $user['name'] . '/' . $user['role'];",
       "options": [
         "Array",
-        "guest/Nour",
-        "Nour/guest",
-        "Nour"
+        "editor/Omar",
+        "Omar/editor",
+        "Omar"
       ],
-      "correctAnswer": "Nour/guest",
+      "correctAnswer": "Omar/editor",
       "explanation": "FETCH_ASSOC returns column names as keys.",
       "hint": "Associative row.",
       "difficulty": 3
@@ -14895,44 +14893,10 @@
       "lessonId": "php_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "<?php // $stmt executed; fetch returns one row:\n$user = ['name' => 'Omar', 'role' => 'editor']; // PDO::FETCH_ASSOC shape\necho $user['name'] . '/' . $user['role'];",
-      "options": [
-        "editor/Omar",
-        "Array",
-        "Omar",
-        "Omar/editor"
-      ],
-      "correctAnswer": "Omar/editor",
-      "explanation": "FETCH_ASSOC returns column names as keys.",
-      "hint": "Associative row.",
-      "difficulty": 3
-    },
-    {
-      "id": "php_m_l14_042",
-      "lessonId": "php_l14",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "<?php // $stmt executed; fetch returns one row:\n$user = ['name' => 'Yusuf', 'role' => 'owner']; // PDO::FETCH_ASSOC shape\necho $user['name'] . '/' . $user['role'];",
-      "options": [
-        "Array",
-        "Yusuf",
-        "Yusuf/owner",
-        "owner/Yusuf"
-      ],
-      "correctAnswer": "Yusuf/owner",
-      "explanation": "FETCH_ASSOC returns column names as keys.",
-      "hint": "Associative row.",
-      "difficulty": 3
-    },
-    {
-      "id": "php_m_l14_043",
-      "lessonId": "php_l14",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
       "code": "<?php $stmt = $pdo->prepare('DELETE FROM sessions WHERE token = :token');\n$stmt->execute(['token' => $value]);\necho 'ok'; // every placeholder bound; no HY093 error",
       "options": [
-        "PDOException (HY093)",
         "fail",
+        "PDOException (HY093)",
         "DELETE FROM sessions WHERE token = :token",
         "ok"
       ],
@@ -14942,33 +14906,16 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l14_044",
+      "id": "php_m_l14_042",
       "lessonId": "php_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "<?php $stmt = $pdo->prepare('SELECT * FROM orders WHERE id = :id');\n$stmt->execute(['id' => $value]);\necho 'ok'; // every placeholder bound; no HY093 error",
       "options": [
-        "SELECT * FROM orders WHERE id = :id",
-        "fail",
-        "ok",
-        "PDOException (HY093)"
-      ],
-      "correctAnswer": "ok",
-      "explanation": "Prepared statement separates SQL structure from data, preventing injection. Every placeholder must be bound: a missing binding throws PDOException HY093 under ERRMODE_EXCEPTION.",
-      "hint": "Bind every placeholder; never interpolate.",
-      "difficulty": 3
-    },
-    {
-      "id": "php_m_l14_045",
-      "lessonId": "php_l14",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "<?php $stmt = $pdo->prepare('SELECT * FROM posts WHERE slug = :slug');\n$stmt->execute(['slug' => $value]);\necho 'ok'; // every placeholder bound; no HY093 error",
-      "options": [
-        "fail",
         "PDOException (HY093)",
+        "SELECT * FROM orders WHERE id = :id",
         "ok",
-        "SELECT * FROM posts WHERE slug = :slug"
+        "fail"
       ],
       "correctAnswer": "ok",
       "explanation": "Prepared statement separates SQL structure from data, preventing injection. Every placeholder must be bound: a missing binding throws PDOException HY093 under ERRMODE_EXCEPTION.",
@@ -14976,15 +14923,15 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l14_046",
+      "id": "php_m_l14_043",
       "lessonId": "php_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "<?php $stmt = $pdo->prepare('SELECT * FROM users WHERE email = :email');\n$stmt->execute(['email' => $value]);\necho 'ok'; // every placeholder bound; no HY093 error",
       "options": [
-        "SELECT * FROM users WHERE email = :email",
         "PDOException (HY093)",
         "fail",
+        "SELECT * FROM users WHERE email = :email",
         "ok"
       ],
       "correctAnswer": "ok",
@@ -14993,7 +14940,7 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l14_047",
+      "id": "php_m_l14_044",
       "lessonId": "php_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
@@ -15010,16 +14957,16 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l14_048",
+      "id": "php_m_l14_045",
       "lessonId": "php_l14",
       "type": "multipleChoice",
       "questionText": "Which is the safe way to run: DELETE FROM sessions WHERE token = :token with user input?",
       "code": null,
       "options": [
-        "$stmt = $pdo->prepare('DELETE FROM sessions WHERE token = :token'); $stmt->execute(['token' => $input]);",
         "$pdo->query(str_replace(':token', $input, 'DELETE FROM sessions WHERE token = :token'));",
-        "$pdo->exec(\"DELETE FROM sessions WHERE token = :token\" . $input);",
-        "$stmt = $pdo->prepare('DELETE FROM sessions WHERE token = :token'); $stmt->execute(); // bind nothing"
+        "$stmt = $pdo->prepare('DELETE FROM sessions WHERE token = :token'); $stmt->execute(); // bind nothing",
+        "$stmt = $pdo->prepare('DELETE FROM sessions WHERE token = :token'); $stmt->execute(['token' => $input]);",
+        "$pdo->exec(\"DELETE FROM sessions WHERE token = :token\" . $input);"
       ],
       "correctAnswer": "$stmt = $pdo->prepare('DELETE FROM sessions WHERE token = :token'); $stmt->execute(['token' => $input]);",
       "explanation": "Prepare and bind every placeholder; never interpolate input into SQL. Missing bindings throw HY093 under ERRMODE_EXCEPTION.",
@@ -15027,16 +14974,16 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l14_049",
+      "id": "php_m_l14_046",
       "lessonId": "php_l14",
       "type": "multipleChoice",
       "questionText": "Which is the safe way to run: SELECT * FROM orders WHERE id = :id with user input?",
       "code": null,
       "options": [
-        "$stmt = $pdo->prepare('SELECT * FROM orders WHERE id = :id'); $stmt->execute(); // bind nothing",
-        "$stmt = $pdo->prepare('SELECT * FROM orders WHERE id = :id'); $stmt->execute(['id' => $input]);",
         "$pdo->exec(\"SELECT * FROM orders WHERE id = :id\" . $input);",
-        "$pdo->query(str_replace(':id', $input, 'SELECT * FROM orders WHERE id = :id'));"
+        "$stmt = $pdo->prepare('SELECT * FROM orders WHERE id = :id'); $stmt->execute(); // bind nothing",
+        "$pdo->query(str_replace(':id', $input, 'SELECT * FROM orders WHERE id = :id'));",
+        "$stmt = $pdo->prepare('SELECT * FROM orders WHERE id = :id'); $stmt->execute(['id' => $input]);"
       ],
       "correctAnswer": "$stmt = $pdo->prepare('SELECT * FROM orders WHERE id = :id'); $stmt->execute(['id' => $input]);",
       "explanation": "Prepare and bind every placeholder; never interpolate input into SQL. Missing bindings throw HY093 under ERRMODE_EXCEPTION.",
@@ -15044,33 +14991,16 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l14_050",
-      "lessonId": "php_l14",
-      "type": "multipleChoice",
-      "questionText": "Which is the safe way to run: SELECT * FROM posts WHERE slug = :slug with user input?",
-      "code": null,
-      "options": [
-        "$stmt = $pdo->prepare('SELECT * FROM posts WHERE slug = :slug'); $stmt->execute(['slug' => $input]);",
-        "$stmt = $pdo->prepare('SELECT * FROM posts WHERE slug = :slug'); $stmt->execute(); // bind nothing",
-        "$pdo->query(str_replace(':slug', $input, 'SELECT * FROM posts WHERE slug = :slug'));",
-        "$pdo->exec(\"SELECT * FROM posts WHERE slug = :slug\" . $input);"
-      ],
-      "correctAnswer": "$stmt = $pdo->prepare('SELECT * FROM posts WHERE slug = :slug'); $stmt->execute(['slug' => $input]);",
-      "explanation": "Prepare and bind every placeholder; never interpolate input into SQL. Missing bindings throw HY093 under ERRMODE_EXCEPTION.",
-      "hint": "Bind every placeholder.",
-      "difficulty": 3
-    },
-    {
-      "id": "php_m_l14_051",
+      "id": "php_m_l14_047",
       "lessonId": "php_l14",
       "type": "multipleChoice",
       "questionText": "Which is the safe way to run: SELECT * FROM users WHERE email = :email with user input?",
       "code": null,
       "options": [
-        "$pdo->query(str_replace(':email', $input, 'SELECT * FROM users WHERE email = :email'));",
         "$pdo->exec(\"SELECT * FROM users WHERE email = :email\" . $input);",
-        "$stmt = $pdo->prepare('SELECT * FROM users WHERE email = :email'); $stmt->execute(); // bind nothing",
-        "$stmt = $pdo->prepare('SELECT * FROM users WHERE email = :email'); $stmt->execute(['email' => $input]);"
+        "$pdo->query(str_replace(':email', $input, 'SELECT * FROM users WHERE email = :email'));",
+        "$stmt = $pdo->prepare('SELECT * FROM users WHERE email = :email'); $stmt->execute(['email' => $input]);",
+        "$stmt = $pdo->prepare('SELECT * FROM users WHERE email = :email'); $stmt->execute(); // bind nothing"
       ],
       "correctAnswer": "$stmt = $pdo->prepare('SELECT * FROM users WHERE email = :email'); $stmt->execute(['email' => $input]);",
       "explanation": "Prepare and bind every placeholder; never interpolate input into SQL. Missing bindings throw HY093 under ERRMODE_EXCEPTION.",
@@ -15078,33 +15008,16 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l14_052",
-      "lessonId": "php_l14",
-      "type": "multipleChoice",
-      "questionText": "Which is the safe way to run: UPDATE users SET name = :name WHERE id = :id with user input?",
-      "code": null,
-      "options": [
-        "$stmt = $pdo->prepare('UPDATE users SET name = :name WHERE id = :id'); $stmt->execute(['name' => $input, 'id' => $input]);",
-        "$pdo->query(str_replace(':name', $input, 'UPDATE users SET name = :name WHERE id = :id'));",
-        "$stmt = $pdo->prepare('UPDATE users SET name = :name WHERE id = :id'); $stmt->execute(); // bind nothing",
-        "$pdo->exec(\"UPDATE users SET name = :name WHERE id = :id\" . $input);"
-      ],
-      "correctAnswer": "$stmt = $pdo->prepare('UPDATE users SET name = :name WHERE id = :id'); $stmt->execute(['name' => $input, 'id' => $input]);",
-      "explanation": "Prepare and bind every placeholder; never interpolate input into SQL. Missing bindings throw HY093 under ERRMODE_EXCEPTION.",
-      "hint": "Bind every placeholder.",
-      "difficulty": 3
-    },
-    {
-      "id": "php_m_l14_053",
+      "id": "php_m_l14_048",
       "lessonId": "php_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "<?php $pdo->beginTransaction();\ntry { /* apply coupon + charge */ $pdo->commit(); echo 'saved'; } catch (Throwable $e) { $pdo->rollBack(); echo 'undone'; }",
       "options": [
-        "Nothing is printed",
-        "undone",
         "saved",
-        "Error"
+        "undone",
+        "Error",
+        "Nothing is printed"
       ],
       "correctAnswer": "saved",
       "explanation": "Transactions commit all changes or roll back all, preserving atomicity.",
@@ -15112,7 +15025,7 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l14_054",
+      "id": "php_m_l14_049",
       "lessonId": "php_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
@@ -15129,33 +15042,16 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l14_055",
-      "lessonId": "php_l14",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "<?php $pdo->beginTransaction();\ntry { /* import batch rows */ $pdo->commit(); echo 'saved'; } catch (Throwable $e) { $pdo->rollBack(); echo 'undone'; }",
-      "options": [
-        "undone",
-        "saved",
-        "Nothing is printed",
-        "Error"
-      ],
-      "correctAnswer": "saved",
-      "explanation": "Transactions commit all changes or roll back all, preserving atomicity.",
-      "hint": "All or nothing.",
-      "difficulty": 3
-    },
-    {
-      "id": "php_m_l14_056",
+      "id": "php_m_l14_050",
       "lessonId": "php_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "<?php $pdo->beginTransaction();\ntry { /* register user + profile */ $pdo->rollBack(); echo 'undone'; } catch (Throwable $e) { $pdo->rollBack(); echo 'undone'; }",
       "options": [
         "undone",
-        "Error",
+        "Nothing is printed",
         "saved",
-        "Nothing is printed"
+        "Error"
       ],
       "correctAnswer": "undone",
       "explanation": "Transactions commit all changes or roll back all, preserving atomicity.",
@@ -15163,15 +15059,15 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l14_057",
+      "id": "php_m_l14_051",
       "lessonId": "php_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "<?php $pdo->beginTransaction();\ntry { /* transfer funds */ $pdo->commit(); echo 'saved'; } catch (Throwable $e) { $pdo->rollBack(); echo 'undone'; }",
       "options": [
-        "Nothing is printed",
         "undone",
         "Error",
+        "Nothing is printed",
         "saved"
       ],
       "correctAnswer": "saved",
@@ -15180,32 +15076,15 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l14_058",
-      "lessonId": "php_l14",
-      "type": "bugFixing",
-      "questionText": "What is the best fix for this code?",
-      "code": "<?php $order = $_GET['sort']; $sql = \"SELECT * FROM t ORDER BY $order\";",
-      "options": [
-        "addslashes($order)",
-        "Whitelist allowed sort columns/directions before interpolating identifier",
-        "Bind :sort placeholder for column",
-        "Echo $order"
-      ],
-      "correctAnswer": "Whitelist allowed sort columns/directions before interpolating identifier",
-      "explanation": "Identifier injection; placeholders cannot bind columns.",
-      "hint": "Identifier whitelist.",
-      "difficulty": 3
-    },
-    {
-      "id": "php_m_l14_059",
+      "id": "php_m_l14_052",
       "lessonId": "php_l14",
       "type": "bugFixing",
       "questionText": "What is the best fix for this code?",
       "code": "<?php $pdo->beginTransaction(); debit(); creditThrows(); $pdo->commit(); // no catch",
       "options": [
         "Wrap in try/catch and rollBack on Throwable",
-        "Remove transaction",
         "Commit anyway",
+        "Remove transaction",
         "Echo error and commit"
       ],
       "correctAnswer": "Wrap in try/catch and rollBack on Throwable",
@@ -15214,16 +15093,16 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l14_060",
+      "id": "php_m_l14_053",
       "lessonId": "php_l14",
       "type": "bugFixing",
       "questionText": "What is the best fix for this code?",
       "code": "<?php $sql = \"SELECT * FROM users WHERE email = '$email'\"; $pdo->query($sql);",
       "options": [
-        "Use prepare with :email placeholder and bind the value",
+        "Echo $sql for debugging in prod",
         "addslashes($email) and keep interpolation",
-        "strtolower($email)",
-        "Echo $sql for debugging in prod"
+        "Use prepare with :email placeholder and bind the value",
+        "strtolower($email)"
       ],
       "correctAnswer": "Use prepare with :email placeholder and bind the value",
       "explanation": "Direct interpolation is classic SQL injection.",
@@ -15231,33 +15110,16 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l14_061",
-      "lessonId": "php_l14",
-      "type": "bugFixing",
-      "questionText": "What is the best fix for this code?",
-      "code": "<?php $stmt->bindParam(':id', $id); $id = 5; $stmt->execute(); // expected original id 1",
-      "options": [
-        "Execute twice",
-        "Echo $id",
-        "Rename placeholder",
-        "bindParam is by reference; use bindValue to capture value at bind time"
-      ],
-      "correctAnswer": "bindParam is by reference; use bindValue to capture value at bind time",
-      "explanation": "Reference binding sees later assignment.",
-      "hint": "Reference binding.",
-      "difficulty": 3
-    },
-    {
-      "id": "php_m_l14_062",
+      "id": "php_m_l14_054",
       "lessonId": "php_l14",
       "type": "bugFixing",
       "questionText": "What is the best fix for this code?",
       "code": "<?php echo $_GET['name']; // reflected in page",
       "options": [
-        "Use prepared statement",
-        "Trim only",
         "strtoupper",
-        "Escape: echo htmlspecialchars($_GET['name'] ?? '', ENT_QUOTES, 'UTF-8');"
+        "Escape: echo htmlspecialchars($_GET['name'] ?? '', ENT_QUOTES, 'UTF-8');",
+        "Trim only",
+        "Use prepared statement"
       ],
       "correctAnswer": "Escape: echo htmlspecialchars($_GET['name'] ?? '', ENT_QUOTES, 'UTF-8');",
       "explanation": "Unescaped reflection enables XSS.",
@@ -15265,33 +15127,67 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l14_063",
+      "id": "php_m_l14_055",
       "lessonId": "php_l14",
       "type": "multipleChoice",
-      "questionText": "LIKE search with user term containing % and _. Handling?",
+      "questionText": "After login succeeds, the session handling should…",
       "code": null,
       "options": [
-        "Remove prepared statement",
-        "Use == comparison",
-        "Bind parameter and escape LIKE wildcards if literal match intended",
-        "Interpolate term"
+        "Keep the pre-login ID forever",
+        "Regenerate the session ID to prevent session fixation",
+        "Store the password in the session",
+        "Email the session ID to the user"
       ],
-      "correctAnswer": "Bind parameter and escape LIKE wildcards if literal match intended",
-      "explanation": "Binding stops injection; wildcard escaping stops pattern abuse.",
-      "hint": "Escape wildcards.",
+      "correctAnswer": "Regenerate the session ID to prevent session fixation",
+      "explanation": "A fresh ID after privilege change stops an attacker fixating a known ID before login.",
+      "hint": "New ID after login.",
       "difficulty": 3
     },
     {
-      "id": "php_m_l14_064",
+      "id": "php_m_l14_056",
+      "lessonId": "php_l14",
+      "type": "multipleChoice",
+      "questionText": "State-changing forms need CSRF protection. The standard approach is…",
+      "code": null,
+      "options": [
+        "A per-session random token in a hidden field, verified with hash_equals on submit",
+        "Using GET for all actions",
+        "Checking the Referer header only",
+        "Hiding the form URL"
+      ],
+      "correctAnswer": "A per-session random token in a hidden field, verified with hash_equals on submit",
+      "explanation": "An unpredictable token the attacker cannot read proves the request came from your own form.",
+      "hint": "Unpredictable token per session.",
+      "difficulty": 3
+    },
+    {
+      "id": "php_m_l14_057",
+      "lessonId": "php_l14",
+      "type": "multipleChoice",
+      "questionText": "The database account used by the web app should have…",
+      "code": null,
+      "options": [
+        "No password on localhost",
+        "Root access for convenience",
+        "Access to every database on the server",
+        "Least privilege: only the tables and operations the app needs, no DROP/GRANT"
+      ],
+      "correctAnswer": "Least privilege: only the tables and operations the app needs, no DROP/GRANT",
+      "explanation": "Least privilege limits the blast radius if the app is compromised.",
+      "hint": "Least privilege for the app user.",
+      "difficulty": 3
+    },
+    {
+      "id": "php_m_l14_058",
       "lessonId": "php_l14",
       "type": "multipleChoice",
       "questionText": "Login query built as \"... WHERE email = '$email'\" with user input. Fix?",
       "code": null,
       "options": [
-        "Hide login form",
-        "Addslashes on email",
         "strtolower email",
-        "Prepared statement with :email placeholder and bound value"
+        "Prepared statement with :email placeholder and bound value",
+        "Addslashes on email",
+        "Hide login form"
       ],
       "correctAnswer": "Prepared statement with :email placeholder and bound value",
       "explanation": "Interpolation enables injection (' OR '1'='1).",
@@ -15299,33 +15195,16 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l14_065",
-      "lessonId": "php_l14",
-      "type": "multipleChoice",
-      "questionText": "Service class creates its own PDO connection internally with hard-coded credentials. Refactor?",
-      "code": null,
-      "options": [
-        "Hard-code in more places",
-        "Inject PDO/config via constructor; credentials from environment",
-        "Echo credentials for debugging",
-        "Global $pdo everywhere"
-      ],
-      "correctAnswer": "Inject PDO/config via constructor; credentials from environment",
-      "explanation": "DI plus env config improves testability and security.",
-      "hint": "Inject dependencies.",
-      "difficulty": 3
-    },
-    {
-      "id": "php_m_l14_066",
+      "id": "php_m_l14_059",
       "lessonId": "php_l14",
       "type": "multipleChoice",
       "questionText": "Sorting by user-chosen column. Safe approach?",
       "code": null,
       "options": [
-        "Bind column name as placeholder",
+        "Map input through a whitelist of allowed columns/directions",
         "Escape quotes only",
-        "Interpolate raw input",
-        "Map input through a whitelist of allowed columns/directions"
+        "Bind column name as placeholder",
+        "Interpolate raw input"
       ],
       "correctAnswer": "Map input through a whitelist of allowed columns/directions",
       "explanation": "Identifiers cannot be bound; whitelist them.",
@@ -15333,16 +15212,16 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l14_067",
+      "id": "php_m_l14_060",
       "lessonId": "php_l14",
       "type": "multipleChoice",
       "questionText": "Transferring money between accounts: debit then credit. Requirement?",
       "code": null,
       "options": [
-        "Use prepared statements only, no transaction",
         "Wrap both updates in a transaction; roll back on any failure",
+        "Two separate autocommit updates",
         "Echo balances between",
-        "Two separate autocommit updates"
+        "Use prepared statements only, no transaction"
       ],
       "correctAnswer": "Wrap both updates in a transaction; roll back on any failure",
       "explanation": "Atomicity prevents money vanishing between steps.",
@@ -15350,7 +15229,7 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l14_068",
+      "id": "php_m_l14_061",
       "lessonId": "php_l14",
       "type": "trueFalse",
       "questionText": "Escaping input with addslashes is equivalent to prepared statements.",
@@ -15365,7 +15244,7 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l14_069",
+      "id": "php_m_l14_062",
       "lessonId": "php_l14",
       "type": "trueFalse",
       "questionText": "Prepared statements with bound parameters prevent SQL injection for values.",
@@ -15380,37 +15259,7 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l14_070",
-      "lessonId": "php_l14",
-      "type": "trueFalse",
-      "questionText": "Transactions guarantee all-or-nothing updates.",
-      "code": null,
-      "options": [
-        "True",
-        "False"
-      ],
-      "correctAnswer": "True",
-      "explanation": "Atomicity property.",
-      "hint": "Atomicity.",
-      "difficulty": 3
-    },
-    {
-      "id": "php_m_l14_071",
-      "lessonId": "php_l14",
-      "type": "trueFalse",
-      "questionText": "htmlspecialchars prevents SQL injection.",
-      "code": null,
-      "options": [
-        "True",
-        "False"
-      ],
-      "correctAnswer": "False",
-      "explanation": "It prevents XSS; prepared statements prevent SQLi.",
-      "hint": "Right defence.",
-      "difficulty": 3
-    },
-    {
-      "id": "php_m_l14_072",
+      "id": "php_m_l14_063",
       "lessonId": "php_l14",
       "type": "trueFalse",
       "questionText": "password_hash output includes the salt.",
@@ -15425,54 +15274,201 @@
       "difficulty": 3
     },
     {
+      "id": "php_m_l14_064",
+      "lessonId": "php_l14",
+      "type": "trueFalse",
+      "questionText": "An HttpOnly cookie cannot be read by JavaScript via document.cookie.",
+      "code": null,
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctAnswer": "True",
+      "explanation": "HttpOnly hides the cookie from scripts, limiting XSS session theft.",
+      "hint": "HttpOnly hides from scripts.",
+      "difficulty": 3
+    },
+    {
+      "id": "php_m_l14_065",
+      "lessonId": "php_l14",
+      "type": "trueFalse",
+      "questionText": "Putting the session ID in the URL is as safe as a cookie.",
+      "code": null,
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctAnswer": "False",
+      "explanation": "URLs leak via logs, history and Referer headers; cookies with proper flags are the safe carrier.",
+      "hint": "URLs leak; use cookies.",
+      "difficulty": 3
+    },
+    {
+      "id": "php_m_l14_066",
+      "lessonId": "php_l14",
+      "type": "trueFalse",
+      "questionText": "htmlspecialchars on output also prevents SQL injection.",
+      "code": null,
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctAnswer": "False",
+      "explanation": "Escaping is context-specific: HTML escaping for pages, prepared statements for SQL.",
+      "hint": "Different contexts, different defences.",
+      "difficulty": 3
+    },
+    {
+      "id": "php_m_l14_067",
+      "lessonId": "php_l14",
+      "type": "outputPrediction",
+      "questionText": "A flash message is read once and cleared. What is echoed?",
+      "code": "<?php $_SESSION['flash'] = 'Saved';\n$msg = $_SESSION['flash'];\nunset($_SESSION['flash']);\necho $msg . ':' . ($_SESSION['flash'] ?? 'none');",
+      "options": [
+        "Saved:",
+        "Saved:none",
+        "none:Saved",
+        "Saved:Saved"
+      ],
+      "correctAnswer": "Saved:none",
+      "explanation": "Flash data pattern: copy the message out, delete it, so it shows exactly once after the redirect.",
+      "hint": "Read, then clear the flash.",
+      "difficulty": 3
+    },
+    {
+      "id": "php_m_l14_068",
+      "lessonId": "php_l14",
+      "type": "outputPrediction",
+      "questionText": "A login flag is stored in the session. What is echoed?",
+      "code": "<?php $_SESSION['user'] = 'Mina';\necho isset($_SESSION['user']) ? $_SESSION['user'] : 'guest';",
+      "options": [
+        "guest",
+        "Error",
+        "user",
+        "Mina"
+      ],
+      "correctAnswer": "Mina",
+      "explanation": "isset guards the read; the stored username is echoed for the logged-in visitor.",
+      "hint": "isset before reading session data.",
+      "difficulty": 3
+    },
+    {
+      "id": "php_m_l14_069",
+      "lessonId": "php_l14",
+      "type": "outputPrediction",
+      "questionText": "Logout removes the user from the session. What is echoed?",
+      "code": "<?php $_SESSION['user'] = 'Mina';\nunset($_SESSION['user']);\necho $_SESSION['user'] ?? 'guest';",
+      "options": [
+        "Error",
+        "(empty)",
+        "guest",
+        "Mina"
+      ],
+      "correctAnswer": "guest",
+      "explanation": "unset deletes the key, so the null-coalescing fallback 'guest' is used instead of a notice.",
+      "hint": "unset plus ?? fallback.",
+      "difficulty": 3
+    },
+    {
+      "id": "php_m_l14_070",
+      "lessonId": "php_l14",
+      "type": "outputPrediction",
+      "questionText": "A CSRF token is compared in constant time. What is echoed?",
+      "code": "<?php $stored = 'a1b2c3';\necho hash_equals($stored, 'a1b2c3') ? 'ok' : 'reject';",
+      "options": [
+        "ok",
+        "Error",
+        "reject",
+        "a1b2c3"
+      ],
+      "correctAnswer": "ok",
+      "explanation": "hash_equals compares without leaking how many leading characters matched, unlike ==.",
+      "hint": "hash_equals for secrets.",
+      "difficulty": 3
+    },
+    {
+      "id": "php_m_l14_071",
+      "lessonId": "php_l14",
+      "type": "outputPrediction",
+      "questionText": "A random token is generated for a form. How long is the hex string echoed?",
+      "code": "<?php $token = bin2hex(random_bytes(16));\necho strlen($token);",
+      "options": [
+        "16",
+        "8",
+        "64",
+        "32"
+      ],
+      "correctAnswer": "32",
+      "explanation": "16 random bytes become 32 hexadecimal characters (two per byte) — the length is fixed even though the value is not.",
+      "hint": "Hex doubles the byte count.",
+      "difficulty": 3
+    },
+    {
+      "id": "php_m_l14_072",
+      "lessonId": "php_l14",
+      "type": "outputPrediction",
+      "questionText": "A tampered token fails the comparison. What is echoed?",
+      "code": "<?php echo hash_equals('expected-token', 'attacker-token')\n    ? 'ok' : 'reject';",
+      "options": [
+        "reject",
+        "expected-token",
+        "ok",
+        "Error"
+      ],
+      "correctAnswer": "reject",
+      "explanation": "Mismatched tokens are rejected; the state-changing request must not proceed.",
+      "hint": "Mismatch means reject.",
+      "difficulty": 3
+    },
+    {
       "id": "php_m_l15_001",
       "lessonId": "php_l15",
       "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "<?php final class CalculatorTest extends TestCase {\npublic function testAdds(): void {\n$this->assertSame(15, Calculator::add(7, 8)); } }\n// Calculator::add returns 7 + 8. Test result?",
+      "questionText": "A collection size is asserted. What is echoed?",
+      "code": "<?php $items = ['a', 'b', 'c'];\necho count($items) === 3 ? 'pass' : 'fail'; // assertCount(3, $items)",
       "options": [
-        "Fail",
-        "Pass",
-        "Error",
-        "Skipped"
+        "fail",
+        "pass",
+        "3",
+        "Error"
       ],
-      "correctAnswer": "Pass",
-      "explanation": "assertSame checks value and type; 7+8=15 as int passes.",
-      "hint": "Same value and type.",
+      "correctAnswer": "pass",
+      "explanation": "assertCount checks countable size directly, clearer than asserting count() equality by hand.",
+      "hint": "assertCount for sizes.",
       "difficulty": 2
     },
     {
       "id": "php_m_l15_002",
       "lessonId": "php_l15",
       "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "<?php final class CalculatorTest extends TestCase {\npublic function testAdds(): void {\n$this->assertSame(19, Calculator::add(15, 4)); } }\n// Calculator::add returns 15 + 4. Test result?",
+      "questionText": "A provider is a generator yielding rows lazily. What is echoed?",
+      "code": "<?php function rows() { yield 1; yield 2; yield 3; }\n$sum = 0;\nforeach (rows() as $n) { $sum += $n; }\necho $sum;",
       "options": [
-        "Pass",
-        "Skipped",
-        "Fail",
-        "Error"
+        "6",
+        "Error",
+        "3",
+        "123"
       ],
-      "correctAnswer": "Pass",
-      "explanation": "assertSame checks value and type; 15+4=19 as int passes.",
-      "hint": "Same value and type.",
+      "correctAnswer": "6",
+      "explanation": "Generators can back data providers, yielding datasets one at a time without building a big array.",
+      "hint": "Yield datasets lazily.",
       "difficulty": 2
     },
     {
       "id": "php_m_l15_003",
       "lessonId": "php_l15",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "<?php // In a PHPUnit test:\n$this->assertSame([1,2], [2,1]);\n// Test result?",
+      "type": "bugFixing",
+      "questionText": "The test mocks the very class it should verify. Problem?",
+      "code": "<?php $calc = $this->createMock(Calculator::class);\n$calc->method('add')->willReturn(5);\n$this->assertSame(5, $calc->add(2, 3));",
       "options": [
-        "Skipped",
-        "Fail",
-        "Pass",
-        "Error"
+        "Make Calculator final",
+        "It only tests the mock; instantiate the real Calculator and mock its dependencies instead",
+        "Nothing; mocks verify themselves",
+        "Add more willReturn calls"
       ],
-      "correctAnswer": "Fail",
-      "explanation": "assertSame is strict (type+value/order for arrays); assertEquals is loose comparison.",
-      "hint": "Strict versus loose assertions.",
+      "correctAnswer": "It only tests the mock; instantiate the real Calculator and mock its dependencies instead",
+      "explanation": "Mocking the subject under test proves nothing about the real implementation.",
+      "hint": "Never mock the subject.",
       "difficulty": 2
     },
     {
@@ -15480,7 +15476,7 @@
       "lessonId": "php_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "<?php // In a PHPUnit test:\n$this->assertTrue(1 === 1);\n// Test result?",
+      "code": "<?php final class CalculatorTest extends TestCase {\npublic function testAdds(): void {\n$this->assertSame(15, Calculator::add(7, 8)); } }\n// Calculator::add returns 7 + 8. Test result?",
       "options": [
         "Error",
         "Pass",
@@ -15488,21 +15484,38 @@
         "Fail"
       ],
       "correctAnswer": "Pass",
-      "explanation": "assertSame is strict (type+value/order for arrays); assertEquals is loose comparison.",
-      "hint": "Strict versus loose assertions.",
+      "explanation": "assertSame checks value and type; 7+8=15 as int passes.",
+      "hint": "Same value and type.",
       "difficulty": 2
     },
     {
       "id": "php_m_l15_005",
       "lessonId": "php_l15",
+      "type": "outputPrediction",
+      "questionText": "What does this code print?",
+      "code": "<?php // In a PHPUnit test:\n$this->assertTrue(1 === 1);\n// Test result?",
+      "options": [
+        "Fail",
+        "Pass",
+        "Skipped",
+        "Error"
+      ],
+      "correctAnswer": "Pass",
+      "explanation": "assertSame is strict (type+value/order for arrays); assertEquals is loose comparison.",
+      "hint": "Strict versus loose assertions.",
+      "difficulty": 2
+    },
+    {
+      "id": "php_m_l15_006",
+      "lessonId": "php_l15",
       "type": "bugFixing",
       "questionText": "What is the best fix (or verdict) for this code?",
       "code": "<?php $this->expectException(InvalidArgumentException::class); // placed after throwing call",
       "options": [
-        "Add echo",
+        "Catch exception manually and assert true",
         "Move expectException before the code that throws",
         "Remove expectation",
-        "Catch exception manually and assert true"
+        "Add echo"
       ],
       "correctAnswer": "Move expectException before the code that throws",
       "explanation": "Expectation must be registered before the throw.",
@@ -15510,16 +15523,16 @@
       "difficulty": 2
     },
     {
-      "id": "php_m_l15_006",
+      "id": "php_m_l15_007",
       "lessonId": "php_l15",
       "type": "multipleChoice",
       "questionText": "Which assertion strictly verifies Calculator::add(7, 8) returns int 15?",
       "code": null,
       "options": [
+        "$this->assertEquals('15', Calculator::add(7, 8));",
         "echo Calculator::add(7, 8) === 15;",
-        "$this->assertSame(15, Calculator::add(7, 8));",
         "$this->assertTrue(Calculator::add(7, 8));",
-        "$this->assertEquals('15', Calculator::add(7, 8));"
+        "$this->assertSame(15, Calculator::add(7, 8));"
       ],
       "correctAnswer": "$this->assertSame(15, Calculator::add(7, 8));",
       "explanation": "assertSame with int expected checks type and value.",
@@ -15527,16 +15540,16 @@
       "difficulty": 2
     },
     {
-      "id": "php_m_l15_007",
+      "id": "php_m_l15_008",
       "lessonId": "php_l15",
       "type": "multipleChoice",
       "questionText": "What is a test double / mock?",
       "code": null,
       "options": [
+        "A fake collaborator with configured behaviour to isolate the unit under test",
         "A copy of production database",
-        "A second test run",
         "A duplicated assertion",
-        "A fake collaborator with configured behaviour to isolate the unit under test"
+        "A second test run"
       ],
       "correctAnswer": "A fake collaborator with configured behaviour to isolate the unit under test",
       "explanation": "Mocks/stubs replace slow or external dependencies.",
@@ -15544,15 +15557,15 @@
       "difficulty": 2
     },
     {
-      "id": "php_m_l15_008",
+      "id": "php_m_l15_009",
       "lessonId": "php_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "<?php #[DataProvider('cases')]\npublic function testAdd(int $a, int $b, int $exp): void {\n$this->assertSame($exp, Calculator::add($a, $b)); }\n// One case: a=10, b=10, expected=20. Result?",
       "options": [
-        "Pass",
-        "Fail",
         "Skipped",
+        "Fail",
+        "Pass",
         "Error"
       ],
       "correctAnswer": "Pass",
@@ -15561,28 +15574,11 @@
       "difficulty": 2
     },
     {
-      "id": "php_m_l15_009",
-      "lessonId": "php_l15",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "<?php #[DataProvider('cases')]\npublic function testAdd(int $a, int $b, int $exp): void {\n$this->assertSame($exp, Calculator::add($a, $b)); }\n// One case: a=7, b=8, expected=14. Result?",
-      "options": [
-        "Skipped",
-        "Pass",
-        "Fail",
-        "Error"
-      ],
-      "correctAnswer": "Fail",
-      "explanation": "Data provider feeds cases; 7+8=15 versus expected 14.",
-      "hint": "Check the case arithmetic.",
-      "difficulty": 2
-    },
-    {
       "id": "php_m_l15_010",
       "lessonId": "php_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "<?php public function testRejects(): void {\n$this->expectException(OverflowException::class);\nthrow new OverflowException('bad'); }\n// Test result?",
+      "code": "<?php public function testRejects(): void {\n$this->expectException(RuntimeException::class);\nthrow new RuntimeException('bad'); }\n// Test result?",
       "options": [
         "Fail",
         "Error",
@@ -15599,54 +15595,20 @@
       "lessonId": "php_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "<?php public function testRejects(): void {\n$this->expectException(RuntimeException::class);\nthrow new RuntimeException('bad'); }\n// Test result?",
+      "code": "<?php class Notifier { public function __construct(private $mailer) {} public function notify($n) { return $this->mailer->send($n); } }\n$mailer = $this->createMock(Mailer::class);\n$mailer->method('send')->willReturn(true);\n$service = new Notifier($mailer);\necho $service->notify('Sara') ? 'sent' : 'failed';",
       "options": [
-        "Fail",
-        "Pass",
-        "Skipped",
+        "failed",
+        "sent",
+        "Sara",
         "Error"
       ],
-      "correctAnswer": "Pass",
-      "explanation": "expectException declares the expected throw; matching exception passes.",
-      "hint": "Expected exception.",
+      "correctAnswer": "sent",
+      "explanation": "Mock returns configured true, so notifier reports sent without real email.",
+      "hint": "Stubbed return value.",
       "difficulty": 2
     },
     {
       "id": "php_m_l15_012",
-      "lessonId": "php_l15",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "<?php class Notifier { public function __construct(private $mailer) {} public function notify($n) { return $this->mailer->send($n); } }\n$mailer = $this->createMock(Mailer::class);\n$mailer->method('send')->willReturn(true);\n$service = new Notifier($mailer);\necho $service->notify('Emma') ? 'sent' : 'failed';",
-      "options": [
-        "sent",
-        "failed",
-        "Emma",
-        "Error"
-      ],
-      "correctAnswer": "sent",
-      "explanation": "Mock returns configured true, so notifier reports sent without real email.",
-      "hint": "Stubbed return value.",
-      "difficulty": 2
-    },
-    {
-      "id": "php_m_l15_013",
-      "lessonId": "php_l15",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "<?php class Notifier { public function __construct(private $mailer) {} public function notify($n) { return $this->mailer->send($n); } }\n$mailer = $this->createMock(Mailer::class);\n$mailer->method('send')->willReturn(true);\n$service = new Notifier($mailer);\necho $service->notify('Sara') ? 'sent' : 'failed';",
-      "options": [
-        "Sara",
-        "failed",
-        "sent",
-        "Error"
-      ],
-      "correctAnswer": "sent",
-      "explanation": "Mock returns configured true, so notifier reports sent without real email.",
-      "hint": "Stubbed return value.",
-      "difficulty": 2
-    },
-    {
-      "id": "php_m_l15_014",
       "lessonId": "php_l15",
       "type": "multipleChoice",
       "questionText": "Tests pass alone but fail together. Likely cause?",
@@ -15663,32 +15625,15 @@
       "difficulty": 2
     },
     {
-      "id": "php_m_l15_015",
-      "lessonId": "php_l15",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "<?php class CounterTest extends TestCase {\nprivate Counter $c;\nprotected function setUp(): void { $this->c = new Counter(0); }\npublic function testInc(): void { $this->c->inc();\n$this->assertSame(1, $this->c->value()); } }\n// Result?",
-      "options": [
-        "Skipped",
-        "Error",
-        "Fail",
-        "Pass"
-      ],
-      "correctAnswer": "Pass",
-      "explanation": "setUp runs before each test, creating a fresh fixture.",
-      "hint": "Fresh fixture per test.",
-      "difficulty": 2
-    },
-    {
-      "id": "php_m_l15_016",
+      "id": "php_m_l15_013",
       "lessonId": "php_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "<?php class CounterTest extends TestCase {\nprivate Counter $c;\nprotected function setUp(): void { $this->c = new Counter(3); }\npublic function testInc(): void { $this->c->inc();\n$this->assertSame(4, $this->c->value()); } }\n// Result?",
       "options": [
-        "Pass",
         "Skipped",
         "Fail",
+        "Pass",
         "Error"
       ],
       "correctAnswer": "Pass",
@@ -15697,7 +15642,24 @@
       "difficulty": 2
     },
     {
-      "id": "php_m_l15_017",
+      "id": "php_m_l15_014",
+      "lessonId": "php_l15",
+      "type": "multipleChoice",
+      "questionText": "A test double that only returns canned values, with no expectations, is best created as…",
+      "code": null,
+      "options": [
+        "A stub (createStub), reserving mocks for verified interactions",
+        "A mock with expects($this->any()) everywhere",
+        "A subclass overriding everything",
+        "A real production service"
+      ],
+      "correctAnswer": "A stub (createStub), reserving mocks for verified interactions",
+      "explanation": "Stubs express 'given this answer'; mocks additionally verify calls, which not every test needs.",
+      "hint": "Stub for answers, mock for verification.",
+      "difficulty": 2
+    },
+    {
+      "id": "php_m_l15_015",
       "lessonId": "php_l15",
       "type": "trueFalse",
       "questionText": "Mocks can verify a method was called with specific arguments.",
@@ -15712,156 +15674,188 @@
       "difficulty": 2
     },
     {
+      "id": "php_m_l15_016",
+      "lessonId": "php_l15",
+      "type": "trueFalse",
+      "questionText": "assertSame checks both value and type.",
+      "code": null,
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctAnswer": "True",
+      "explanation": "It uses === identity, catching int/string mix-ups that assertEquals misses.",
+      "hint": "Same value, same type.",
+      "difficulty": 2
+    },
+    {
+      "id": "php_m_l15_017",
+      "lessonId": "php_l15",
+      "type": "outputPrediction",
+      "questionText": "A spy remembers the last argument. What is echoed?",
+      "code": "<?php class Spy {\n    public string $last = '';\n    public function notify(string $m): void {\n        $this->last = $m;\n    }\n}\n$spy = new Spy();\n$spy->notify('hi');\n$spy->notify('bye');\necho $spy->last;",
+      "options": [
+        "Error",
+        "hi",
+        "hibye",
+        "bye"
+      ],
+      "correctAnswer": "bye",
+      "explanation": "Each call overwrites the recorded argument, so the spy reports the most recent notification.",
+      "hint": "Spy keeps the latest call.",
+      "difficulty": 2
+    },
+    {
       "id": "php_m_l15_018",
       "lessonId": "php_l15",
       "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "<?php final class CalculatorTest extends TestCase {\npublic function testAdds(): void {\n$this->assertSame(0, Calculator::add(0, 0)); } }\n// Calculator::add returns 0 + 0. Test result?",
+      "questionText": "A loose assertion compares int with string. What is echoed?",
+      "code": "<?php $actual = '5';\necho (5 == $actual) ? 'pass' : 'fail'; // assertEquals(5, $actual)",
       "options": [
-        "Error",
-        "Fail",
-        "Pass",
-        "Skipped"
+        "5",
+        "fail",
+        "pass",
+        "Error"
       ],
-      "correctAnswer": "Pass",
-      "explanation": "assertSame checks value and type; 0+0=0 as int passes.",
-      "hint": "Same value and type.",
+      "correctAnswer": "pass",
+      "explanation": "assertEquals uses loose comparison, so '5' equals 5; use it only when type truly does not matter.",
+      "hint": "Equals is loose.",
       "difficulty": 3
     },
     {
       "id": "php_m_l15_019",
       "lessonId": "php_l15",
       "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "<?php final class CalculatorTest extends TestCase {\npublic function testAdds(): void {\n$this->assertSame(12, Calculator::add(6, 6)); } }\n// Calculator::add returns 6 + 6. Test result?",
+      "questionText": "A strict assertion compares int with string. What is echoed?",
+      "code": "<?php $actual = '5';\necho (5 === $actual) ? 'pass' : 'fail'; // assertSame(5, $actual)",
       "options": [
-        "Error",
-        "Pass",
-        "Fail",
-        "Skipped"
+        "5",
+        "fail",
+        "pass",
+        "Error"
       ],
-      "correctAnswer": "Pass",
-      "explanation": "assertSame checks value and type; 6+6=12 as int passes.",
-      "hint": "Same value and type.",
+      "correctAnswer": "fail",
+      "explanation": "assertSame uses ===, so int 5 and string '5' differ; the type bug is caught.",
+      "hint": "Same means same type too.",
       "difficulty": 3
     },
     {
       "id": "php_m_l15_020",
       "lessonId": "php_l15",
       "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "<?php final class CalculatorTest extends TestCase {\npublic function testAdds(): void {\n$this->assertSame(123, Calculator::add(100, 23)); } }\n// Calculator::add returns 100 + 23. Test result?",
+      "questionText": "A substring assertion checks an error message. What is echoed?",
+      "code": "<?php $msg = 'User not found';\necho str_contains($msg, 'not found') ? 'pass' : 'fail';",
       "options": [
-        "Fail",
-        "Pass",
-        "Skipped",
-        "Error"
+        "fail",
+        "pass",
+        "Error",
+        "not found"
       ],
-      "correctAnswer": "Pass",
-      "explanation": "assertSame checks value and type; 100+23=123 as int passes.",
-      "hint": "Same value and type.",
+      "correctAnswer": "pass",
+      "explanation": "assertStringContainsString (modelled by str_contains) verifies the key phrase without brittle full-string matching.",
+      "hint": "Contains, not exact match.",
       "difficulty": 3
     },
     {
       "id": "php_m_l15_021",
       "lessonId": "php_l15",
       "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "<?php final class CalculatorTest extends TestCase {\npublic function testAdds(): void {\n$this->assertSame(15, Calculator::add(10, 5)); } }\n// Calculator::add returns 10 + 5. Test result?",
+      "questionText": "A provider feeds rows into one test; passes are counted. What is echoed?",
+      "code": "<?php $rows = [[2, 3, 5], [4, 4, 9], [1, 1, 2]];\n$pass = 0;\nforeach ($rows as [$a, $b, $want]) {\n    if ($a + $b === $want) { $pass++; }\n}\necho $pass;",
       "options": [
-        "Error",
-        "Fail",
-        "Pass",
-        "Skipped"
+        "3",
+        "1",
+        "2",
+        "0"
       ],
-      "correctAnswer": "Pass",
-      "explanation": "assertSame checks value and type; 10+5=15 as int passes.",
-      "hint": "Same value and type.",
+      "correctAnswer": "2",
+      "explanation": "Each dataset runs the test separately: 2+3 and 1+1 pass, 4+4=8 fails against 9.",
+      "hint": "One run per dataset.",
       "difficulty": 3
     },
     {
       "id": "php_m_l15_022",
       "lessonId": "php_l15",
       "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "<?php final class CalculatorTest extends TestCase {\npublic function testAdds(): void {\n$this->assertSame(5, Calculator::add(2, 3)); } }\n// Calculator::add returns 2 + 3. Test result?",
+      "questionText": "Named datasets make failures readable. What is echoed?",
+      "code": "<?php $cases = ['empty' => '', 'space' => ' '];\necho implode(',', array_keys($cases));",
       "options": [
-        "Error",
-        "Pass",
-        "Skipped",
-        "Fail"
+        "space,empty",
+        "empty,space",
+        "2",
+        "empty"
       ],
-      "correctAnswer": "Pass",
-      "explanation": "assertSame checks value and type; 2+3=5 as int passes.",
-      "hint": "Same value and type.",
+      "correctAnswer": "empty,space",
+      "explanation": "String keys name each dataset, so PHPUnit reports 'empty' instead of an anonymous index.",
+      "hint": "Name your datasets.",
       "difficulty": 3
     },
     {
       "id": "php_m_l15_023",
       "lessonId": "php_l15",
       "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "<?php // In a PHPUnit test:\n$this->assertContains('b', ['a','b']);\n// Test result?",
+      "questionText": "The provider size decides how many test runs happen. What is echoed?",
+      "code": "<?php $provider = [[1], [2], [3], [4]];\necho count($provider) . ' runs';",
       "options": [
-        "Fail",
+        "1 runs",
+        "4",
         "Error",
-        "Skipped",
-        "Pass"
+        "4 runs"
       ],
-      "correctAnswer": "Pass",
-      "explanation": "assertSame is strict (type+value/order for arrays); assertEquals is loose comparison.",
-      "hint": "Strict versus loose assertions.",
+      "correctAnswer": "4 runs",
+      "explanation": "PHPUnit invokes the test method once per dataset, so four rows mean four runs.",
+      "hint": "Rows equal runs.",
       "difficulty": 3
     },
     {
       "id": "php_m_l15_024",
       "lessonId": "php_l15",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "<?php // In a PHPUnit test:\n$this->assertCount(3, [1,2,3]);\n// Test result?",
+      "type": "bugFixing",
+      "questionText": "A test depends on another test having run first. Best fix?",
+      "code": "<?php public function testCreate(): void {\n    self::$id = $this->repo->create();\n}\npublic function testFetch(): void {\n    // fails unless testCreate ran before\n}",
       "options": [
-        "Fail",
-        "Skipped",
-        "Error",
-        "Pass"
+        "Rename tests so alphabetical order saves you",
+        "Disable random order forever",
+        "Merge everything into one giant test",
+        "Make each test arrange its own fixture in setUp so it passes alone and in any order"
       ],
-      "correctAnswer": "Pass",
-      "explanation": "assertSame is strict (type+value/order for arrays); assertEquals is loose comparison.",
-      "hint": "Strict versus loose assertions.",
+      "correctAnswer": "Make each test arrange its own fixture in setUp so it passes alone and in any order",
+      "explanation": "Independent tests can run filtered, shuffled or in parallel; hidden coupling makes suites brittle.",
+      "hint": "Each test stands alone.",
       "difficulty": 3
     },
     {
       "id": "php_m_l15_025",
       "lessonId": "php_l15",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "<?php // In a PHPUnit test:\n$this->assertEquals(5, '5');\n// Test result?",
+      "type": "bugFixing",
+      "questionText": "The expected/actual order is swapped, garbling failure messages. Fix?",
+      "code": "<?php $this->assertSame($result, 42); // failure reads 'expected result...'",
       "options": [
-        "Error",
-        "Pass",
-        "Skipped",
-        "Fail"
+        "Swap the variable name instead",
+        "Put expected first: assertSame(42, $result)",
+        "Order never matters in assertions",
+        "Use assertTrue($result === 42) and lose the diff"
       ],
-      "correctAnswer": "Pass",
-      "explanation": "assertSame is strict (type+value/order for arrays); assertEquals is loose comparison.",
-      "hint": "Strict versus loose assertions.",
+      "correctAnswer": "Put expected first: assertSame(42, $result)",
+      "explanation": "PHPUnit assertions take expected first; correct order makes failure diffs read sensibly.",
+      "hint": "Expected first, actual second.",
       "difficulty": 3
     },
     {
       "id": "php_m_l15_026",
       "lessonId": "php_l15",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "<?php // In a PHPUnit test:\n$this->assertFalse(2 < 1);\n// Test result?",
+      "type": "bugFixing",
+      "questionText": "This data provider breaks on modern PHPUnit. Why?",
+      "code": "<?php #[DataProvider('cases')]\npublic function testAdd(int $a, int $b): void { /*...*/ }\npublic function cases(): array { return [[1, 2]]; }",
       "options": [
-        "Fail",
-        "Pass",
-        "Error",
-        "Skipped"
+        "Providers must return void",
+        "Providers must be public static in PHPUnit 10+: public static function cases(): array",
+        "The attribute needs the class name too",
+        "Datasets must be objects"
       ],
-      "correctAnswer": "Pass",
-      "explanation": "assertSame is strict (type+value/order for arrays); assertEquals is loose comparison.",
-      "hint": "Strict versus loose assertions.",
+      "correctAnswer": "Providers must be public static in PHPUnit 10+: public static function cases(): array",
+      "explanation": "Static providers let PHPUnit enumerate datasets without instantiating the test class first.",
+      "hint": "Providers are static now.",
       "difficulty": 3
     },
     {
@@ -15869,11 +15863,130 @@
       "lessonId": "php_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "<?php // In a PHPUnit test:\n$this->assertSame(5, '5');\n// Test result?",
+      "code": "<?php final class CalculatorTest extends TestCase {\npublic function testAdds(): void {\n$this->assertSame(0, Calculator::add(0, 0)); } }\n// Calculator::add returns 0 + 0. Test result?",
+      "options": [
+        "Fail",
+        "Skipped",
+        "Pass",
+        "Error"
+      ],
+      "correctAnswer": "Pass",
+      "explanation": "assertSame checks value and type; 0+0=0 as int passes.",
+      "hint": "Same value and type.",
+      "difficulty": 3
+    },
+    {
+      "id": "php_m_l15_028",
+      "lessonId": "php_l15",
+      "type": "outputPrediction",
+      "questionText": "What does this code print?",
+      "code": "<?php final class CalculatorTest extends TestCase {\npublic function testAdds(): void {\n$this->assertSame(123, Calculator::add(100, 23)); } }\n// Calculator::add returns 100 + 23. Test result?",
       "options": [
         "Pass",
         "Skipped",
+        "Error",
+        "Fail"
+      ],
+      "correctAnswer": "Pass",
+      "explanation": "assertSame checks value and type; 100+23=123 as int passes.",
+      "hint": "Same value and type.",
+      "difficulty": 3
+    },
+    {
+      "id": "php_m_l15_029",
+      "lessonId": "php_l15",
+      "type": "outputPrediction",
+      "questionText": "What does this code print?",
+      "code": "<?php final class CalculatorTest extends TestCase {\npublic function testAdds(): void {\n$this->assertSame(15, Calculator::add(10, 5)); } }\n// Calculator::add returns 10 + 5. Test result?",
+      "options": [
+        "Pass",
+        "Skipped",
+        "Error",
+        "Fail"
+      ],
+      "correctAnswer": "Pass",
+      "explanation": "assertSame checks value and type; 10+5=15 as int passes.",
+      "hint": "Same value and type.",
+      "difficulty": 3
+    },
+    {
+      "id": "php_m_l15_030",
+      "lessonId": "php_l15",
+      "type": "outputPrediction",
+      "questionText": "What does this code print?",
+      "code": "<?php final class CalculatorTest extends TestCase {\npublic function testAdds(): void {\n$this->assertSame(5, Calculator::add(2, 3)); } }\n// Calculator::add returns 2 + 3. Test result?",
+      "options": [
         "Fail",
+        "Skipped",
+        "Error",
+        "Pass"
+      ],
+      "correctAnswer": "Pass",
+      "explanation": "assertSame checks value and type; 2+3=5 as int passes.",
+      "hint": "Same value and type.",
+      "difficulty": 3
+    },
+    {
+      "id": "php_m_l15_031",
+      "lessonId": "php_l15",
+      "type": "outputPrediction",
+      "questionText": "What does this code print?",
+      "code": "<?php // In a PHPUnit test:\n$this->assertCount(3, [1,2,3]);\n// Test result?",
+      "options": [
+        "Error",
+        "Pass",
+        "Fail",
+        "Skipped"
+      ],
+      "correctAnswer": "Pass",
+      "explanation": "assertSame is strict (type+value/order for arrays); assertEquals is loose comparison.",
+      "hint": "Strict versus loose assertions.",
+      "difficulty": 3
+    },
+    {
+      "id": "php_m_l15_032",
+      "lessonId": "php_l15",
+      "type": "outputPrediction",
+      "questionText": "What does this code print?",
+      "code": "<?php // In a PHPUnit test:\n$this->assertEquals(5, '5');\n// Test result?",
+      "options": [
+        "Fail",
+        "Pass",
+        "Error",
+        "Skipped"
+      ],
+      "correctAnswer": "Pass",
+      "explanation": "assertSame is strict (type+value/order for arrays); assertEquals is loose comparison.",
+      "hint": "Strict versus loose assertions.",
+      "difficulty": 3
+    },
+    {
+      "id": "php_m_l15_033",
+      "lessonId": "php_l15",
+      "type": "outputPrediction",
+      "questionText": "What does this code print?",
+      "code": "<?php // In a PHPUnit test:\n$this->assertFalse(2 < 1);\n// Test result?",
+      "options": [
+        "Error",
+        "Pass",
+        "Fail",
+        "Skipped"
+      ],
+      "correctAnswer": "Pass",
+      "explanation": "assertSame is strict (type+value/order for arrays); assertEquals is loose comparison.",
+      "hint": "Strict versus loose assertions.",
+      "difficulty": 3
+    },
+    {
+      "id": "php_m_l15_034",
+      "lessonId": "php_l15",
+      "type": "outputPrediction",
+      "questionText": "What does this code print?",
+      "code": "<?php // In a PHPUnit test:\n$this->assertSame(5, '5');\n// Test result?",
+      "options": [
+        "Fail",
+        "Pass",
+        "Skipped",
         "Error"
       ],
       "correctAnswer": "Fail",
@@ -15882,33 +15995,16 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l15_028",
-      "lessonId": "php_l15",
-      "type": "bugFixing",
-      "questionText": "What is the best fix (or verdict) for this code?",
-      "code": "<?php $mailer->expects($this->once())->method('send'); // service sends twice in new feature, test updated blindly",
-      "options": [
-        "Verify intended behaviour: update expectation only if two sends are correct",
-        "Echo sends",
-        "Remove mock",
-        "Change to any() to silence"
-      ],
-      "correctAnswer": "Verify intended behaviour: update expectation only if two sends are correct",
-      "explanation": "Expectations encode behaviour; investigate before loosening.",
-      "hint": "Behaviour change.",
-      "difficulty": 3
-    },
-    {
-      "id": "php_m_l15_029",
+      "id": "php_m_l15_035",
       "lessonId": "php_l15",
       "type": "bugFixing",
       "questionText": "What is the best fix (or verdict) for this code?",
       "code": "<?php $this->assertEquals(5, '5'); // type bug slips through",
       "options": [
-        "Use assertSame(5, ...) to enforce int type",
-        "Remove assertion",
         "Quote expected",
-        "Use assertTrue"
+        "Use assertSame(5, ...) to enforce int type",
+        "Use assertTrue",
+        "Remove assertion"
       ],
       "correctAnswer": "Use assertSame(5, ...) to enforce int type",
       "explanation": "Loose equality hides type regressions.",
@@ -15916,16 +16012,16 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l15_030",
+      "id": "php_m_l15_036",
       "lessonId": "php_l15",
       "type": "bugFixing",
       "questionText": "What is the best fix (or verdict) for this code?",
       "code": "<?php private static $shared; // tests mutate shared state, order-dependent failures",
       "options": [
         "Run tests in fixed order forever",
-        "Delete failing test",
+        "Create fresh fixture in setUp; avoid shared mutable statics",
         "Add retries",
-        "Create fresh fixture in setUp; avoid shared mutable statics"
+        "Delete failing test"
       ],
       "correctAnswer": "Create fresh fixture in setUp; avoid shared mutable statics",
       "explanation": "Shared state breaks isolation.",
@@ -15933,7 +16029,7 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l15_031",
+      "id": "php_m_l15_037",
       "lessonId": "php_l15",
       "type": "bugFixing",
       "questionText": "What is the best fix (or verdict) for this code?",
@@ -15941,8 +16037,8 @@
       "options": [
         "Echo result",
         "Name it testAddsNumbers or add #[Test] attribute for discovery",
-        "Make it static",
-        "Remove assert"
+        "Remove assert",
+        "Make it static"
       ],
       "correctAnswer": "Name it testAddsNumbers or add #[Test] attribute for discovery",
       "explanation": "PHPUnit discovers test-prefixed or attributed methods.",
@@ -15950,33 +16046,16 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l15_032",
-      "lessonId": "php_l15",
-      "type": "bugFixing",
-      "questionText": "What is the best fix (or verdict) for this code?",
-      "code": "<?php public function testSleep(): void { sleep(5); $this->assertTrue(true); }",
-      "options": [
-        "Increase sleep",
-        "Inject clock/fake time instead of real sleeping; assert real behaviour",
-        "Mark risky",
-        "Echo time"
-      ],
-      "correctAnswer": "Inject clock/fake time instead of real sleeping; assert real behaviour",
-      "explanation": "Sleeps slow suites and assert nothing meaningful.",
-      "hint": "Fake time.",
-      "difficulty": 3
-    },
-    {
-      "id": "php_m_l15_033",
+      "id": "php_m_l15_038",
       "lessonId": "php_l15",
       "type": "multipleChoice",
       "questionText": "Which assertion strictly verifies Calculator::add(0, 0) returns int 0?",
       "code": null,
       "options": [
-        "echo Calculator::add(0, 0) === 0;",
+        "$this->assertTrue(Calculator::add(0, 0));",
         "$this->assertSame(0, Calculator::add(0, 0));",
-        "$this->assertEquals('0', Calculator::add(0, 0));",
-        "$this->assertTrue(Calculator::add(0, 0));"
+        "echo Calculator::add(0, 0) === 0;",
+        "$this->assertEquals('0', Calculator::add(0, 0));"
       ],
       "correctAnswer": "$this->assertSame(0, Calculator::add(0, 0));",
       "explanation": "assertSame with int expected checks type and value.",
@@ -15984,16 +16063,16 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l15_034",
+      "id": "php_m_l15_039",
       "lessonId": "php_l15",
       "type": "multipleChoice",
       "questionText": "Which assertion strictly verifies Calculator::add(10, 5) returns int 15?",
       "code": null,
       "options": [
-        "$this->assertSame(15, Calculator::add(10, 5));",
-        "$this->assertEquals('15', Calculator::add(10, 5));",
+        "echo Calculator::add(10, 5) === 15;",
         "$this->assertTrue(Calculator::add(10, 5));",
-        "echo Calculator::add(10, 5) === 15;"
+        "$this->assertEquals('15', Calculator::add(10, 5));",
+        "$this->assertSame(15, Calculator::add(10, 5));"
       ],
       "correctAnswer": "$this->assertSame(15, Calculator::add(10, 5));",
       "explanation": "assertSame with int expected checks type and value.",
@@ -16001,33 +16080,16 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l15_035",
-      "lessonId": "php_l15",
-      "type": "multipleChoice",
-      "questionText": "Which assertion strictly verifies Calculator::add(100, 23) returns int 123?",
-      "code": null,
-      "options": [
-        "echo Calculator::add(100, 23) === 123;",
-        "$this->assertSame(123, Calculator::add(100, 23));",
-        "$this->assertEquals('123', Calculator::add(100, 23));",
-        "$this->assertTrue(Calculator::add(100, 23));"
-      ],
-      "correctAnswer": "$this->assertSame(123, Calculator::add(100, 23));",
-      "explanation": "assertSame with int expected checks type and value.",
-      "hint": "Strict assertion.",
-      "difficulty": 3
-    },
-    {
-      "id": "php_m_l15_036",
+      "id": "php_m_l15_040",
       "lessonId": "php_l15",
       "type": "multipleChoice",
       "questionText": "Which assertion strictly verifies Calculator::add(2, 3) returns int 5?",
       "code": null,
       "options": [
-        "$this->assertEquals('5', Calculator::add(2, 3));",
-        "$this->assertSame(5, Calculator::add(2, 3));",
+        "$this->assertTrue(Calculator::add(2, 3));",
         "echo Calculator::add(2, 3) === 5;",
-        "$this->assertTrue(Calculator::add(2, 3));"
+        "$this->assertSame(5, Calculator::add(2, 3));",
+        "$this->assertEquals('5', Calculator::add(2, 3));"
       ],
       "correctAnswer": "$this->assertSame(5, Calculator::add(2, 3));",
       "explanation": "assertSame with int expected checks type and value.",
@@ -16035,33 +16097,16 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l15_037",
-      "lessonId": "php_l15",
-      "type": "multipleChoice",
-      "questionText": "Which assertion strictly verifies Calculator::add(6, 6) returns int 12?",
-      "code": null,
-      "options": [
-        "echo Calculator::add(6, 6) === 12;",
-        "$this->assertSame(12, Calculator::add(6, 6));",
-        "$this->assertTrue(Calculator::add(6, 6));",
-        "$this->assertEquals('12', Calculator::add(6, 6));"
-      ],
-      "correctAnswer": "$this->assertSame(12, Calculator::add(6, 6));",
-      "explanation": "assertSame with int expected checks type and value.",
-      "hint": "Strict assertion.",
-      "difficulty": 3
-    },
-    {
-      "id": "php_m_l15_038",
+      "id": "php_m_l15_041",
       "lessonId": "php_l15",
       "type": "multipleChoice",
       "questionText": "Arrange-Act-Assert pattern?",
       "code": null,
       "options": [
-        "Arrange production data",
-        "Set up inputs, execute the code, verify the outcome",
         "Only assert",
-        "Assert first, then arrange"
+        "Set up inputs, execute the code, verify the outcome",
+        "Assert first, then arrange",
+        "Arrange production data"
       ],
       "correctAnswer": "Set up inputs, execute the code, verify the outcome",
       "explanation": "AAA structures readable tests.",
@@ -16069,33 +16114,16 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l15_039",
-      "lessonId": "php_l15",
-      "type": "multipleChoice",
-      "questionText": "Data providers in PHPUnit 10+ use...?",
-      "code": null,
-      "options": [
-        "Global arrays",
-        "CSV files only",
-        "@dataProvider only in all versions",
-        "#[DataProvider('methodName')] attribute returning iterable of cases"
-      ],
-      "correctAnswer": "#[DataProvider('methodName')] attribute returning iterable of cases",
-      "explanation": "Attributes replace doc-block annotations in modern PHPUnit.",
-      "hint": "Attribute syntax.",
-      "difficulty": 3
-    },
-    {
-      "id": "php_m_l15_040",
+      "id": "php_m_l15_042",
       "lessonId": "php_l15",
       "type": "multipleChoice",
       "questionText": "PHPUnit test class convention?",
       "code": null,
       "options": [
-        "Extends Exception",
         "Methods named check* only",
-        "Extends PHPUnit\\Framework\\TestCase; test methods start with test or use #[Test]",
-        "Any class with echo"
+        "Any class with echo",
+        "Extends Exception",
+        "Extends PHPUnit\\Framework\\TestCase; test methods start with test or use #[Test]"
       ],
       "correctAnswer": "Extends PHPUnit\\Framework\\TestCase; test methods start with test or use #[Test]",
       "explanation": "Discovery relies on TestCase plus test prefix/attribute.",
@@ -16103,16 +16131,16 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l15_041",
+      "id": "php_m_l15_043",
       "lessonId": "php_l15",
       "type": "multipleChoice",
       "questionText": "assertSame versus assertEquals?",
       "code": null,
       "options": [
-        "Equals checks type",
-        "Same: identical value+type (===); Equals: loose equality (==)",
         "Same is loose",
-        "Identical behaviour"
+        "Identical behaviour",
+        "Same: identical value+type (===); Equals: loose equality (==)",
+        "Equals checks type"
       ],
       "correctAnswer": "Same: identical value+type (===); Equals: loose equality (==)",
       "explanation": "Prefer assertSame for precision.",
@@ -16120,53 +16148,19 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l15_042",
-      "lessonId": "php_l15",
-      "type": "multipleChoice",
-      "questionText": "setUp() versus setUpBeforeClass()?",
-      "code": null,
-      "options": [
-        "setUp runs after tests",
-        "Both once per class",
-        "Identical",
-        "setUp runs before each test; setUpBeforeClass once per class"
-      ],
-      "correctAnswer": "setUp runs before each test; setUpBeforeClass once per class",
-      "explanation": "Per-test fixtures ensure isolation.",
-      "hint": "Per test versus per class.",
-      "difficulty": 3
-    },
-    {
-      "id": "php_m_l15_043",
+      "id": "php_m_l15_044",
       "lessonId": "php_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "<?php #[DataProvider('cases')]\npublic function testAdd(int $a, int $b, int $exp): void {\n$this->assertSame($exp, Calculator::add($a, $b)); }\n// One case: a=1, b=1, expected=3. Result?",
       "options": [
         "Pass",
+        "Error",
         "Skipped",
-        "Fail",
-        "Error"
+        "Fail"
       ],
       "correctAnswer": "Fail",
       "explanation": "Data provider feeds cases; 1+1=2 versus expected 3.",
-      "hint": "Check the case arithmetic.",
-      "difficulty": 3
-    },
-    {
-      "id": "php_m_l15_044",
-      "lessonId": "php_l15",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "<?php #[DataProvider('cases')]\npublic function testAdd(int $a, int $b, int $exp): void {\n$this->assertSame($exp, Calculator::add($a, $b)); }\n// One case: a=2, b=3, expected=5. Result?",
-      "options": [
-        "Fail",
-        "Error",
-        "Skipped",
-        "Pass"
-      ],
-      "correctAnswer": "Pass",
-      "explanation": "Data provider feeds cases; 2+3=5 versus expected 5.",
       "hint": "Check the case arithmetic.",
       "difficulty": 3
     },
@@ -16175,15 +16169,15 @@
       "lessonId": "php_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "<?php #[DataProvider('cases')]\npublic function testAdd(int $a, int $b, int $exp): void {\n$this->assertSame($exp, Calculator::add($a, $b)); }\n// One case: a=2, b=3, expected=6. Result?",
+      "code": "<?php #[DataProvider('cases')]\npublic function testAdd(int $a, int $b, int $exp): void {\n$this->assertSame($exp, Calculator::add($a, $b)); }\n// One case: a=2, b=3, expected=5. Result?",
       "options": [
         "Error",
         "Skipped",
-        "Pass",
-        "Fail"
+        "Fail",
+        "Pass"
       ],
-      "correctAnswer": "Fail",
-      "explanation": "Data provider feeds cases; 2+3=5 versus expected 6.",
+      "correctAnswer": "Pass",
+      "explanation": "Data provider feeds cases; 2+3=5 versus expected 5.",
       "hint": "Check the case arithmetic.",
       "difficulty": 3
     },
@@ -16192,15 +16186,15 @@
       "lessonId": "php_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "<?php #[DataProvider('cases')]\npublic function testAdd(int $a, int $b, int $exp): void {\n$this->assertSame($exp, Calculator::add($a, $b)); }\n// One case: a=5, b=5, expected=10. Result?",
+      "code": "<?php #[DataProvider('cases')]\npublic function testAdd(int $a, int $b, int $exp): void {\n$this->assertSame($exp, Calculator::add($a, $b)); }\n// One case: a=2, b=3, expected=6. Result?",
       "options": [
         "Skipped",
         "Error",
-        "Pass",
-        "Fail"
+        "Fail",
+        "Pass"
       ],
-      "correctAnswer": "Pass",
-      "explanation": "Data provider feeds cases; 5+5=10 versus expected 10.",
+      "correctAnswer": "Fail",
+      "explanation": "Data provider feeds cases; 2+3=5 versus expected 6.",
       "hint": "Check the case arithmetic.",
       "difficulty": 3
     },
@@ -16209,7 +16203,7 @@
       "lessonId": "php_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "<?php #[DataProvider('cases')]\npublic function testAdd(int $a, int $b, int $exp): void {\n$this->assertSame($exp, Calculator::add($a, $b)); }\n// One case: a=7, b=8, expected=15. Result?",
+      "code": "<?php #[DataProvider('cases')]\npublic function testAdd(int $a, int $b, int $exp): void {\n$this->assertSame($exp, Calculator::add($a, $b)); }\n// One case: a=5, b=5, expected=10. Result?",
       "options": [
         "Skipped",
         "Fail",
@@ -16217,7 +16211,7 @@
         "Pass"
       ],
       "correctAnswer": "Pass",
-      "explanation": "Data provider feeds cases; 7+8=15 versus expected 15.",
+      "explanation": "Data provider feeds cases; 5+5=10 versus expected 10.",
       "hint": "Check the case arithmetic.",
       "difficulty": 3
     },
@@ -16260,7 +16254,7 @@
       "lessonId": "php_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "<?php public function testRejects(): void {\n$this->expectException(LengthException::class);\nthrow new LengthException('bad'); }\n// Test result?",
+      "code": "<?php public function testRejects(): void {\n$this->expectException(LogicException::class);\nthrow new LogicException('bad'); }\n// Test result?",
       "options": [
         "Error",
         "Fail",
@@ -16277,16 +16271,16 @@
       "lessonId": "php_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "<?php public function testRejects(): void {\n$this->expectException(LogicException::class);\nthrow new LogicException('bad'); }\n// Test result?",
+      "code": "<?php class Notifier { public function __construct(private $mailer) {} public function notify($n) { return $this->mailer->send($n); } }\n$mailer = $this->createMock(Mailer::class);\n$mailer->method('send')->willReturn(true);\n$service = new Notifier($mailer);\necho $service->notify('Liam') ? 'sent' : 'failed';",
       "options": [
-        "Pass",
-        "Fail",
-        "Skipped",
+        "sent",
+        "failed",
+        "Liam",
         "Error"
       ],
-      "correctAnswer": "Pass",
-      "explanation": "expectException declares the expected throw; matching exception passes.",
-      "hint": "Expected exception.",
+      "correctAnswer": "sent",
+      "explanation": "Mock returns configured true, so notifier reports sent without real email.",
+      "hint": "Stubbed return value.",
       "difficulty": 3
     },
     {
@@ -16294,16 +16288,16 @@
       "lessonId": "php_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "<?php public function testRejects(): void {\n$this->expectException(OutOfRangeException::class);\nthrow new OutOfRangeException('bad'); }\n// Test result?",
+      "code": "<?php class Notifier { public function __construct(private $mailer) {} public function notify($n) { return $this->mailer->send($n); } }\n$mailer = $this->createMock(Mailer::class);\n$mailer->method('send')->willReturn(true);\n$service = new Notifier($mailer);\necho $service->notify('Mina') ? 'sent' : 'failed';",
       "options": [
         "Error",
-        "Skipped",
-        "Pass",
-        "Fail"
+        "Mina",
+        "sent",
+        "failed"
       ],
-      "correctAnswer": "Pass",
-      "explanation": "expectException declares the expected throw; matching exception passes.",
-      "hint": "Expected exception.",
+      "correctAnswer": "sent",
+      "explanation": "Mock returns configured true, so notifier reports sent without real email.",
+      "hint": "Stubbed return value.",
       "difficulty": 3
     },
     {
@@ -16311,10 +16305,10 @@
       "lessonId": "php_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "<?php class Notifier { public function __construct(private $mailer) {} public function notify($n) { return $this->mailer->send($n); } }\n$mailer = $this->createMock(Mailer::class);\n$mailer->method('send')->willReturn(true);\n$service = new Notifier($mailer);\necho $service->notify('Liam') ? 'sent' : 'failed';",
+      "code": "<?php class Notifier { public function __construct(private $mailer) {} public function notify($n) { return $this->mailer->send($n); } }\n$mailer = $this->createMock(Mailer::class);\n$mailer->method('send')->willReturn(true);\n$service = new Notifier($mailer);\necho $service->notify('Nour') ? 'sent' : 'failed';",
       "options": [
         "Error",
-        "Liam",
+        "Nour",
         "sent",
         "failed"
       ],
@@ -16328,12 +16322,12 @@
       "lessonId": "php_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "<?php class Notifier { public function __construct(private $mailer) {} public function notify($n) { return $this->mailer->send($n); } }\n$mailer = $this->createMock(Mailer::class);\n$mailer->method('send')->willReturn(true);\n$service = new Notifier($mailer);\necho $service->notify('Mina') ? 'sent' : 'failed';",
+      "code": "<?php class Notifier { public function __construct(private $mailer) {} public function notify($n) { return $this->mailer->send($n); } }\n$mailer = $this->createMock(Mailer::class);\n$mailer->method('send')->willReturn(true);\n$service = new Notifier($mailer);\necho $service->notify('Omar') ? 'sent' : 'failed';",
       "options": [
         "sent",
         "Error",
         "failed",
-        "Mina"
+        "Omar"
       ],
       "correctAnswer": "sent",
       "explanation": "Mock returns configured true, so notifier reports sent without real email.",
@@ -16343,65 +16337,14 @@
     {
       "id": "php_m_l15_055",
       "lessonId": "php_l15",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "<?php class Notifier { public function __construct(private $mailer) {} public function notify($n) { return $this->mailer->send($n); } }\n$mailer = $this->createMock(Mailer::class);\n$mailer->method('send')->willReturn(true);\n$service = new Notifier($mailer);\necho $service->notify('Nour') ? 'sent' : 'failed';",
-      "options": [
-        "Nour",
-        "failed",
-        "sent",
-        "Error"
-      ],
-      "correctAnswer": "sent",
-      "explanation": "Mock returns configured true, so notifier reports sent without real email.",
-      "hint": "Stubbed return value.",
-      "difficulty": 3
-    },
-    {
-      "id": "php_m_l15_056",
-      "lessonId": "php_l15",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "<?php class Notifier { public function __construct(private $mailer) {} public function notify($n) { return $this->mailer->send($n); } }\n$mailer = $this->createMock(Mailer::class);\n$mailer->method('send')->willReturn(true);\n$service = new Notifier($mailer);\necho $service->notify('Omar') ? 'sent' : 'failed';",
-      "options": [
-        "Omar",
-        "failed",
-        "sent",
-        "Error"
-      ],
-      "correctAnswer": "sent",
-      "explanation": "Mock returns configured true, so notifier reports sent without real email.",
-      "hint": "Stubbed return value.",
-      "difficulty": 3
-    },
-    {
-      "id": "php_m_l15_057",
-      "lessonId": "php_l15",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "<?php class Notifier { public function __construct(private $mailer) {} public function notify($n) { return $this->mailer->send($n); } }\n$mailer = $this->createMock(Mailer::class);\n$mailer->method('send')->willReturn(true);\n$service = new Notifier($mailer);\necho $service->notify('Yusuf') ? 'sent' : 'failed';",
-      "options": [
-        "Yusuf",
-        "Error",
-        "sent",
-        "failed"
-      ],
-      "correctAnswer": "sent",
-      "explanation": "Mock returns configured true, so notifier reports sent without real email.",
-      "hint": "Stubbed return value.",
-      "difficulty": 3
-    },
-    {
-      "id": "php_m_l15_058",
-      "lessonId": "php_l15",
       "type": "multipleChoice",
       "questionText": "A bug fix needs regression protection. Best first step?",
       "code": null,
       "options": [
-        "Write a failing test reproducing the bug, fix, watch it pass",
+        "Skip test because fix is small",
         "Fix and hope",
-        "Add echo debugging permanently",
-        "Skip test because fix is small"
+        "Write a failing test reproducing the bug, fix, watch it pass",
+        "Add echo debugging permanently"
       ],
       "correctAnswer": "Write a failing test reproducing the bug, fix, watch it pass",
       "explanation": "Regression tests lock in fixes.",
@@ -16409,32 +16352,15 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l15_059",
-      "lessonId": "php_l15",
-      "type": "multipleChoice",
-      "questionText": "A test asserts implementation details (private method called). Better?",
-      "code": null,
-      "options": [
-        "Assert observable behaviour/output through public API",
-        "Remove assertions",
-        "Mock the class under test",
-        "Make privates public for tests"
-      ],
-      "correctAnswer": "Assert observable behaviour/output through public API",
-      "explanation": "Behaviour tests survive refactoring.",
-      "hint": "Test behaviour.",
-      "difficulty": 3
-    },
-    {
-      "id": "php_m_l15_060",
+      "id": "php_m_l15_056",
       "lessonId": "php_l15",
       "type": "multipleChoice",
       "questionText": "Many input/output combos for a parser. Best structure?",
       "code": null,
       "options": [
-        "Data provider with named cases",
-        "Copy-paste 30 test methods",
         "Echo outputs",
+        "Copy-paste 30 test methods",
+        "Data provider with named cases",
         "One giant test with loops and no case names"
       ],
       "correctAnswer": "Data provider with named cases",
@@ -16443,16 +16369,16 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l15_061",
+      "id": "php_m_l15_057",
       "lessonId": "php_l15",
       "type": "multipleChoice",
       "questionText": "Testing a service that sends email. Approach?",
       "code": null,
       "options": [
-        "Inject mailer interface; use mock/fake asserting send called",
-        "Send real emails in CI",
         "Test only by manual clicking",
-        "Disable service"
+        "Disable service",
+        "Inject mailer interface; use mock/fake asserting send called",
+        "Send real emails in CI"
       ],
       "correctAnswer": "Inject mailer interface; use mock/fake asserting send called",
       "explanation": "Doubles isolate and verify interactions.",
@@ -16460,49 +16386,15 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l15_062",
-      "lessonId": "php_l15",
-      "type": "multipleChoice",
-      "questionText": "Testing time-dependent expiry logic. Best?",
-      "code": null,
-      "options": [
-        "Inject a clock abstraction and control time in tests",
-        "sleep() in tests",
-        "Skip expiry tests",
-        "Use real time and hope"
-      ],
-      "correctAnswer": "Inject a clock abstraction and control time in tests",
-      "explanation": "Clock injection makes time deterministic.",
-      "hint": "Control time.",
-      "difficulty": 3
-    },
-    {
-      "id": "php_m_l15_063",
+      "id": "php_m_l15_058",
       "lessonId": "php_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "<?php class CounterTest extends TestCase {\nprivate Counter $c;\nprotected function setUp(): void { $this->c = new Counter(1); }\npublic function testInc(): void { $this->c->inc();\n$this->assertSame(2, $this->c->value()); } }\n// Result?",
       "options": [
-        "Fail",
-        "Skipped",
         "Pass",
-        "Error"
-      ],
-      "correctAnswer": "Pass",
-      "explanation": "setUp runs before each test, creating a fresh fixture.",
-      "hint": "Fresh fixture per test.",
-      "difficulty": 3
-    },
-    {
-      "id": "php_m_l15_064",
-      "lessonId": "php_l15",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "<?php class CounterTest extends TestCase {\nprivate Counter $c;\nprotected function setUp(): void { $this->c = new Counter(10); }\npublic function testInc(): void { $this->c->inc();\n$this->assertSame(11, $this->c->value()); } }\n// Result?",
-      "options": [
         "Fail",
         "Error",
-        "Pass",
         "Skipped"
       ],
       "correctAnswer": "Pass",
@@ -16511,7 +16403,7 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l15_065",
+      "id": "php_m_l15_059",
       "lessonId": "php_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
@@ -16519,41 +16411,7 @@
       "options": [
         "Pass",
         "Skipped",
-        "Fail",
-        "Error"
-      ],
-      "correctAnswer": "Pass",
-      "explanation": "setUp runs before each test, creating a fresh fixture.",
-      "hint": "Fresh fixture per test.",
-      "difficulty": 3
-    },
-    {
-      "id": "php_m_l15_066",
-      "lessonId": "php_l15",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "<?php class CounterTest extends TestCase {\nprivate Counter $c;\nprotected function setUp(): void { $this->c = new Counter(5); }\npublic function testInc(): void { $this->c->inc();\n$this->assertSame(6, $this->c->value()); } }\n// Result?",
-      "options": [
-        "Fail",
         "Error",
-        "Pass",
-        "Skipped"
-      ],
-      "correctAnswer": "Pass",
-      "explanation": "setUp runs before each test, creating a fresh fixture.",
-      "hint": "Fresh fixture per test.",
-      "difficulty": 3
-    },
-    {
-      "id": "php_m_l15_067",
-      "lessonId": "php_l15",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "<?php class CounterTest extends TestCase {\nprivate Counter $c;\nprotected function setUp(): void { $this->c = new Counter(8); }\npublic function testInc(): void { $this->c->inc();\n$this->assertSame(9, $this->c->value()); } }\n// Result?",
-      "options": [
-        "Error",
-        "Skipped",
-        "Pass",
         "Fail"
       ],
       "correctAnswer": "Pass",
@@ -16562,7 +16420,75 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l15_068",
+      "id": "php_m_l15_060",
+      "lessonId": "php_l15",
+      "type": "outputPrediction",
+      "questionText": "What does this code print?",
+      "code": "<?php class CounterTest extends TestCase {\nprivate Counter $c;\nprotected function setUp(): void { $this->c = new Counter(5); }\npublic function testInc(): void { $this->c->inc();\n$this->assertSame(6, $this->c->value()); } }\n// Result?",
+      "options": [
+        "Pass",
+        "Fail",
+        "Skipped",
+        "Error"
+      ],
+      "correctAnswer": "Pass",
+      "explanation": "setUp runs before each test, creating a fresh fixture.",
+      "hint": "Fresh fixture per test.",
+      "difficulty": 3
+    },
+    {
+      "id": "php_m_l15_061",
+      "lessonId": "php_l15",
+      "type": "multipleChoice",
+      "questionText": "Code coverage reports need a driver such as…",
+      "code": null,
+      "options": [
+        "Xdebug or PCOV enabled for the test run",
+        "OPcache alone",
+        "Composer's autoloader",
+        "The built-in web server"
+      ],
+      "correctAnswer": "Xdebug or PCOV enabled for the test run",
+      "explanation": "Coverage instrumentation comes from Xdebug/PCOV; without one PHPUnit cannot measure lines hit.",
+      "hint": "Xdebug/PCOV for coverage.",
+      "difficulty": 3
+    },
+    {
+      "id": "php_m_l15_062",
+      "lessonId": "php_l15",
+      "type": "multipleChoice",
+      "questionText": "Running only the tests whose name matches 'Invoice' is done with…",
+      "code": null,
+      "options": [
+        "vendor/bin/phpunit --filter Invoice",
+        "vendor/bin/phpunit --only Invoice",
+        "phpunit --grep Invoice",
+        "Deleting the other test files"
+      ],
+      "correctAnswer": "vendor/bin/phpunit --filter Invoice",
+      "explanation": "--filter matches test names, handy while iterating on one feature.",
+      "hint": "--filter selects by name.",
+      "difficulty": 3
+    },
+    {
+      "id": "php_m_l15_063",
+      "lessonId": "php_l15",
+      "type": "multipleChoice",
+      "questionText": "Slow integration tests should be separable from unit tests by…",
+      "code": null,
+      "options": [
+        "Naming files with a z prefix",
+        "Running the suite twice",
+        "Grouping them (#[Group('integration')]) and excluding the group in quick runs",
+        "Commenting them out locally"
+      ],
+      "correctAnswer": "Grouping them (#[Group('integration')]) and excluding the group in quick runs",
+      "explanation": "Groups let CI run everything while developers run the fast subset by default.",
+      "hint": "Group the slow tests.",
+      "difficulty": 3
+    },
+    {
+      "id": "php_m_l15_064",
       "lessonId": "php_l15",
       "type": "trueFalse",
       "questionText": "100% coverage guarantees no bugs.",
@@ -16577,22 +16503,7 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l15_069",
-      "lessonId": "php_l15",
-      "type": "trueFalse",
-      "questionText": "Test methods must return void in modern PHPUnit.",
-      "code": null,
-      "options": [
-        "True",
-        "False"
-      ],
-      "correctAnswer": "True",
-      "explanation": "public function testX(): void convention.",
-      "hint": "Void tests.",
-      "difficulty": 3
-    },
-    {
-      "id": "php_m_l15_070",
+      "id": "php_m_l15_065",
       "lessonId": "php_l15",
       "type": "trueFalse",
       "questionText": "assertSame(1, '1') fails.",
@@ -16607,22 +16518,7 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l15_071",
-      "lessonId": "php_l15",
-      "type": "trueFalse",
-      "questionText": "expectException must be set before the throwing code runs.",
-      "code": null,
-      "options": [
-        "True",
-        "False"
-      ],
-      "correctAnswer": "True",
-      "explanation": "Declare expectation first.",
-      "hint": "Order matters.",
-      "difficulty": 3
-    },
-    {
-      "id": "php_m_l15_072",
+      "id": "php_m_l15_066",
       "lessonId": "php_l15",
       "type": "trueFalse",
       "questionText": "setUp runs before every test method.",
@@ -16637,7 +16533,137 @@
       "difficulty": 3
     },
     {
+      "id": "php_m_l15_067",
+      "lessonId": "php_l15",
+      "type": "trueFalse",
+      "questionText": "A data provider with five datasets runs the test method five times.",
+      "code": null,
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctAnswer": "True",
+      "explanation": "Each dataset is an independent invocation with its own pass/fail.",
+      "hint": "One run per dataset.",
+      "difficulty": 3
+    },
+    {
+      "id": "php_m_l15_068",
+      "lessonId": "php_l15",
+      "type": "trueFalse",
+      "questionText": "Unit tests should call the real payment API to be realistic.",
+      "code": null,
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctAnswer": "False",
+      "explanation": "Real external calls make tests slow, flaky and costly; doubles stand in at the boundary.",
+      "hint": "Fake the boundary.",
+      "difficulty": 3
+    },
+    {
+      "id": "php_m_l15_069",
+      "lessonId": "php_l15",
+      "type": "trueFalse",
+      "questionText": "setUpBeforeClass runs once per test class and must be static.",
+      "code": null,
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctAnswer": "True",
+      "explanation": "Class-level fixtures are shared setup; per-test state belongs in setUp.",
+      "hint": "Once per class, static.",
+      "difficulty": 3
+    },
+    {
+      "id": "php_m_l15_070",
+      "lessonId": "php_l15",
+      "type": "outputPrediction",
+      "questionText": "A fake mailer records messages instead of sending. What is echoed?",
+      "code": "<?php class FakeMailer {\n    public array $sent = [];\n    public function send(string $to): void {\n        $this->sent[] = $to;\n    }\n}\n$m = new FakeMailer();\n$m->send('a@x.io');\n$m->send('b@x.io');\necho count($m->sent);",
+      "options": [
+        "0",
+        "Error",
+        "1",
+        "2"
+      ],
+      "correctAnswer": "2",
+      "explanation": "The fake captures interactions so the test asserts two messages without touching a mail server.",
+      "hint": "Fakes record, never send.",
+      "difficulty": 3
+    },
+    {
+      "id": "php_m_l15_071",
+      "lessonId": "php_l15",
+      "type": "outputPrediction",
+      "questionText": "A stub gateway returns a canned failure. What is echoed?",
+      "code": "<?php class StubGateway {\n    public function charge(): string {\n        return 'declined';\n    }\n}\necho (new StubGateway())->charge();",
+      "options": [
+        "Error",
+        "declined",
+        "approved",
+        "(empty)"
+      ],
+      "correctAnswer": "declined",
+      "explanation": "Stubs return preset answers to drive the code down the failure path deterministically.",
+      "hint": "Stubs preset the answer.",
+      "difficulty": 3
+    },
+    {
+      "id": "php_m_l15_072",
+      "lessonId": "php_l15",
+      "type": "outputPrediction",
+      "questionText": "An in-memory repository stands in for the database. What is echoed?",
+      "code": "<?php class InMemoryRepo {\n    private array $data = [];\n    public function save(int $id, string $n): void {\n        $this->data[$id] = $n;\n    }\n    public function find(int $id): ?string {\n        return $this->data[$id] ?? null;\n    }\n}\n$repo = new InMemoryRepo();\n$repo->save(7, 'Mina');\necho $repo->find(7);",
+      "options": [
+        "Error",
+        "7",
+        "(empty)",
+        "Mina"
+      ],
+      "correctAnswer": "Mina",
+      "explanation": "A working in-memory fake exercises save/find logic without database setup or cleanup.",
+      "hint": "In-memory fake, real behaviour.",
+      "difficulty": 3
+    },
+    {
       "id": "php_m_l16_001",
+      "lessonId": "php_l16",
+      "type": "outputPrediction",
+      "questionText": "A cache key is built from request parts. What is echoed?",
+      "code": "<?php $key = implode(':', ['user', 42, 'profile']);\necho $key;",
+      "options": [
+        "user42profile",
+        "Error",
+        "profile:42:user",
+        "user:42:profile"
+      ],
+      "correctAnswer": "user:42:profile",
+      "explanation": "Namespaced keys like user:42:profile avoid collisions between different cached things.",
+      "hint": "Namespace your cache keys.",
+      "difficulty": 2
+    },
+    {
+      "id": "php_m_l16_002",
+      "lessonId": "php_l16",
+      "type": "bugFixing",
+      "questionText": "The autoloader rescans the filesystem in production. Fix?",
+      "code": "<?php // composer.json autoload uses classmap scanning\n// every request stats many files",
+      "options": [
+        "Move all classes into one file",
+        "Disable the autoloader",
+        "Deploy with composer dump-autoload --classmap-authoritative so lookups use the generated map only",
+        "Enable display_errors to see the scans"
+      ],
+      "correctAnswer": "Deploy with composer dump-autoload --classmap-authoritative so lookups use the generated map only",
+      "explanation": "An authoritative classmap removes filesystem checks from the request path.",
+      "hint": "Authoritative classmap in prod.",
+      "difficulty": 2
+    },
+    {
+      "id": "php_m_l16_003",
       "lessonId": "php_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
@@ -16651,40 +16677,6 @@
       "correctAnswer": "disabled:128MB:10000 files",
       "explanation": "Production OPcache tuning: enable it, size shared memory for the codebase, and allow enough accelerated files so scripts are not evicted/recompiled.",
       "hint": "Enable, memory, max files.",
-      "difficulty": 2
-    },
-    {
-      "id": "php_m_l16_002",
-      "lessonId": "php_l16",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "; php.ini production settings:\n; opcache.enable=0\n; opcache.memory_consumption=64\n; opcache.max_accelerated_files=2000\n<?php echo (ini_get('opcache.enable') ? 'enabled' : 'disabled')\n    . ':' . ini_get('opcache.memory_consumption') . 'MB:'\n    . ini_get('opcache.max_accelerated_files') . ' files';",
-      "options": [
-        "disabled:2000MB:64 files",
-        "enabled:64MB:2000 files",
-        "disabled:64MB:2000 files",
-        "Error"
-      ],
-      "correctAnswer": "disabled:64MB:2000 files",
-      "explanation": "Production OPcache tuning: enable it, size shared memory for the codebase, and allow enough accelerated files so scripts are not evicted/recompiled.",
-      "hint": "Enable, memory, max files.",
-      "difficulty": 2
-    },
-    {
-      "id": "php_m_l16_003",
-      "lessonId": "php_l16",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "<?php $status = opcache_get_status();\n// opcache_enable=1, memory 256MB, used 64MB\n$enabled = $status['opcache_enabled'] ?? false;\n$free = $status['memory_usage']['free_memory'] ?? 0;\necho ($enabled ? 'on' : 'off') . ':' . intdiv($free, 1048576) . 'MB free';",
-      "options": [
-        "off:192MB free",
-        "Error",
-        "on:64MB free",
-        "on:192MB free"
-      ],
-      "correctAnswer": "on:192MB free",
-      "explanation": "opcache_get_status reports whether OPcache is enabled and its memory usage; free = total - used. Disabled OPcache recompiles every file on every request.",
-      "hint": "Enabled flag plus free memory.",
       "difficulty": 2
     },
     {
@@ -16741,35 +16733,35 @@
     {
       "id": "php_m_l16_007",
       "lessonId": "php_l16",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "<?php $hits = 99; $total = 100; echo intdiv($hits * 100, $total) . '%';",
+      "type": "multipleChoice",
+      "questionText": "For a Docker image build, which command installs production dependencies with optimised autoloading?",
+      "code": null,
       "options": [
-        "99",
-        "99%",
-        "Error",
-        "1%"
+        "composer require --optimize",
+        "composer install --no-dev -o",
+        "php -d opcache.enable=0 composer install",
+        "composer update --dev"
       ],
-      "correctAnswer": "99%",
-      "explanation": "Cache hit rate shows effectiveness; high hit rate means fewer expensive recomputations/queries.",
-      "hint": "Hits over total.",
+      "correctAnswer": "composer install --no-dev -o",
+      "explanation": "Production installs skip dev packages and optimise the autoloader; update would change versions.",
+      "hint": "Install, no-dev, optimise.",
       "difficulty": 2
     },
     {
       "id": "php_m_l16_008",
       "lessonId": "php_l16",
       "type": "multipleChoice",
-      "questionText": "For a Docker image build, which command installs production dependencies with optimised autoloading?",
+      "questionText": "Preloading (opcache.preload) helps by…",
       "code": null,
       "options": [
-        "composer install --no-dev -o",
-        "php -d opcache.enable=0 composer install",
-        "composer update --dev",
-        "composer require --optimize"
+        "Loading framework classes into shared memory at startup",
+        "Pre-rendering every page",
+        "Compiling SQL queries ahead of time",
+        "Warming the browser cache"
       ],
-      "correctAnswer": "composer install --no-dev -o",
-      "explanation": "Production installs skip dev packages and optimise the autoloader; update would change versions.",
-      "hint": "Install, no-dev, optimise.",
+      "correctAnswer": "Loading framework classes into shared memory at startup",
+      "explanation": "Preloaded classes skip per-request loading entirely, cutting startup cost per request.",
+      "hint": "Preload at FPM start.",
       "difficulty": 2
     },
     {
@@ -16794,23 +16786,6 @@
       "lessonId": "php_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "<?php // Memoised sum 1..1 computed once, cached\n$cache = []; function sumTo($n) { global $cache; return $cache[$n] ??= $n * ($n + 1) / 2; }\necho sumTo(1) . ':' . sumTo(1);",
-      "options": [
-        "1:0",
-        "1:1",
-        "1",
-        "Error"
-      ],
-      "correctAnswer": "1:1",
-      "explanation": "Memoisation caches results; second call returns cached value. Formula gives triangular number.",
-      "hint": "Cache hit second time.",
-      "difficulty": 2
-    },
-    {
-      "id": "php_m_l16_011",
-      "lessonId": "php_l16",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
       "code": "<?php // Memoised sum 1..20 computed once, cached\n$cache = []; function sumTo($n) { global $cache; return $cache[$n] ??= $n * ($n + 1) / 2; }\necho sumTo(20) . ':' . sumTo(20);",
       "options": [
         "210:0",
@@ -16824,16 +16799,16 @@
       "difficulty": 2
     },
     {
-      "id": "php_m_l16_012",
+      "id": "php_m_l16_011",
       "lessonId": "php_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "<?php // 1 query loads 200 users; loop runs 1 query per user\n$queries = 1 + 200; echo $queries;",
       "options": [
         "200",
-        "211",
         "201",
-        "202"
+        "202",
+        "211"
       ],
       "correctAnswer": "201",
       "explanation": "N+1 pattern: 1 + 200 = 201 queries. Eager loading collapses to ~2.",
@@ -16841,33 +16816,16 @@
       "difficulty": 2
     },
     {
-      "id": "php_m_l16_013",
-      "lessonId": "php_l16",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "<?php // 1 query loads 80 users; loop runs 1 query per user\n$queries = 1 + 80; echo $queries;",
-      "options": [
-        "91",
-        "82",
-        "81",
-        "80"
-      ],
-      "correctAnswer": "81",
-      "explanation": "N+1 pattern: 1 + 80 = 81 queries. Eager loading collapses to ~2.",
-      "hint": "Count queries.",
-      "difficulty": 2
-    },
-    {
-      "id": "php_m_l16_014",
+      "id": "php_m_l16_012",
       "lessonId": "php_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "<?php $total = 200; $perPage = 25; echo (int) ceil($total / $perPage);",
       "options": [
+        "7",
         "18",
         "8",
-        "9",
-        "7"
+        "9"
       ],
       "correctAnswer": "8",
       "explanation": "Pagination limits rows per request; ceil(200/25) = 8 pages.",
@@ -16875,33 +16833,16 @@
       "difficulty": 2
     },
     {
-      "id": "php_m_l16_015",
-      "lessonId": "php_l16",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "<?php $total = 80; $perPage = 20; echo (int) ceil($total / $perPage);",
-      "options": [
-        "3",
-        "5",
-        "4",
-        "14"
-      ],
-      "correctAnswer": "4",
-      "explanation": "Pagination limits rows per request; ceil(80/20) = 4 pages.",
-      "hint": "Ceiling division.",
-      "difficulty": 2
-    },
-    {
-      "id": "php_m_l16_016",
+      "id": "php_m_l16_013",
       "lessonId": "php_l16",
       "type": "multipleChoice",
       "questionText": "Expensive report computed identically every minute. Strategy?",
       "code": null,
       "options": [
-        "Recompute per request",
-        "Echo progress",
         "Add indexes only",
-        "Cache result (APCu/Redis) with TTL and invalidation on data change"
+        "Recompute per request",
+        "Cache result (APCu/Redis) with TTL and invalidation on data change",
+        "Echo progress"
       ],
       "correctAnswer": "Cache result (APCu/Redis) with TTL and invalidation on data change",
       "explanation": "Caching trades freshness for speed with controlled TTL.",
@@ -16909,7 +16850,7 @@
       "difficulty": 2
     },
     {
-      "id": "php_m_l16_017",
+      "id": "php_m_l16_014",
       "lessonId": "php_l16",
       "type": "trueFalse",
       "questionText": "Eager loading fixes N+1 query patterns.",
@@ -16924,16 +16865,167 @@
       "difficulty": 2
     },
     {
+      "id": "php_m_l16_015",
+      "lessonId": "php_l16",
+      "type": "trueFalse",
+      "questionText": "fetchAll on a huge result set can exhaust memory.",
+      "code": null,
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctAnswer": "True",
+      "explanation": "It materialises every row at once; iterating row by row streams instead.",
+      "hint": "Stream big results.",
+      "difficulty": 2
+    },
+    {
+      "id": "php_m_l16_016",
+      "lessonId": "php_l16",
+      "type": "outputPrediction",
+      "questionText": "Ninety-five items at twenty per page need how many pages?",
+      "code": "<?php echo (int) ceil(95 / 20);",
+      "options": [
+        "4",
+        "95",
+        "20",
+        "5"
+      ],
+      "correctAnswer": "5",
+      "explanation": "ceil rounds the partial last page up: 4.75 becomes 5 pages.",
+      "hint": "Ceil for page counts.",
+      "difficulty": 2
+    },
+    {
+      "id": "php_m_l16_017",
+      "lessonId": "php_l16",
+      "type": "outputPrediction",
+      "questionText": "A repeated separator is built efficiently. How long is it?",
+      "code": "<?php echo strlen(str_repeat('-', 40));",
+      "options": [
+        "Error",
+        "40",
+        "80",
+        "1"
+      ],
+      "correctAnswer": "40",
+      "explanation": "str_repeat allocates the final string directly instead of forty concatenations.",
+      "hint": "Repeat beats loop-concat.",
+      "difficulty": 2
+    },
+    {
       "id": "php_m_l16_018",
+      "lessonId": "php_l16",
+      "type": "outputPrediction",
+      "questionText": "A cache entry expires after its TTL. What is echoed?",
+      "code": "<?php $storedAt = 1000; $ttl = 60; $now = 1075;\necho ($now - $storedAt > $ttl) ? 'expired' : 'fresh';",
+      "options": [
+        "expired",
+        "fresh",
+        "75",
+        "Error"
+      ],
+      "correctAnswer": "expired",
+      "explanation": "75 seconds elapsed exceeds the 60-second TTL, so the entry must be recomputed.",
+      "hint": "Age versus TTL.",
+      "difficulty": 3
+    },
+    {
+      "id": "php_m_l16_019",
+      "lessonId": "php_l16",
+      "type": "outputPrediction",
+      "questionText": "A falsy cached value must still count as a hit. What is echoed?",
+      "code": "<?php $cache = ['flag' => false];\necho array_key_exists('flag', $cache) ? 'hit' : 'miss';",
+      "options": [
+        "false",
+        "miss",
+        "Error",
+        "hit"
+      ],
+      "correctAnswer": "hit",
+      "explanation": "isset returns false for stored false/null, so array_key_exists is the correct hit test.",
+      "hint": "array_key_exists sees falsy values.",
+      "difficulty": 3
+    },
+    {
+      "id": "php_m_l16_020",
+      "lessonId": "php_l16",
+      "type": "outputPrediction",
+      "questionText": "A memoised function computes each input once. What is echoed?",
+      "code": "<?php $cache = [];\n$calls = 0;\n$square = function (int $n) use (&$cache, &$calls): int {\n    if (!isset($cache[$n])) {\n        $calls++;\n        $cache[$n] = $n * $n;\n    }\n    return $cache[$n];\n};\n$square(4); $square(4); $square(5);\necho $calls;",
+      "options": [
+        "3",
+        "1",
+        "41",
+        "2"
+      ],
+      "correctAnswer": "2",
+      "explanation": "The second square(4) hits the cache, so only two real computations happen.",
+      "hint": "Cache hits skip recomputation.",
+      "difficulty": 3
+    },
+    {
+      "id": "php_m_l16_021",
+      "lessonId": "php_l16",
+      "type": "bugFixing",
+      "questionText": "A hot cache key expires and hundreds of requests recompute at once. This is…",
+      "code": "<?php // popular key expires; every request misses\n$data = $cache->get('homepage');\nif ($data === null) { $data = expensiveQuery(); }",
+      "options": [
+        "A memory leak",
+        "Normal behaviour needing no fix",
+        "OPcache warming up",
+        "A cache stampede; mitigate with a lock, early refresh or stale-while-revalidate"
+      ],
+      "correctAnswer": "A cache stampede; mitigate with a lock, early refresh or stale-while-revalidate",
+      "explanation": "Simultaneous misses hammer the backend; one worker should recompute while others serve stale data.",
+      "hint": "Stampede: lock or serve stale.",
+      "difficulty": 3
+    },
+    {
+      "id": "php_m_l16_022",
+      "lessonId": "php_l16",
+      "type": "bugFixing",
+      "questionText": "A report query filters on an unindexed column over millions of rows. First fix?",
+      "code": "<?php // SELECT * FROM events WHERE user_id = ?\n// full table scan every dashboard load",
+      "options": [
+        "Add an index on user_id (verified with EXPLAIN), then re-measure",
+        "Raise max_execution_time",
+        "Rewrite the query in a loop",
+        "Cache the whole table in APCu"
+      ],
+      "correctAnswer": "Add an index on user_id (verified with EXPLAIN), then re-measure",
+      "explanation": "An index turns the scan into a lookup; EXPLAIN confirms the plan actually uses it.",
+      "hint": "Index the filter column.",
+      "difficulty": 3
+    },
+    {
+      "id": "php_m_l16_023",
+      "lessonId": "php_l16",
+      "type": "bugFixing",
+      "questionText": "Counting rows loads every record into memory. Best fix?",
+      "code": "<?php $rows = $pdo->query('SELECT * FROM orders')\n    ->fetchAll();\n$count = count($rows);",
+      "options": [
+        "Fetch with FETCH_OBJ instead",
+        "Increase memory_limit and keep counting in PHP",
+        "Cache the full table in a session",
+        "Ask the database: SELECT COUNT(*) FROM orders"
+      ],
+      "correctAnswer": "Ask the database: SELECT COUNT(*) FROM orders",
+      "explanation": "Aggregates belong in SQL; transferring a table just to count it wastes memory and bandwidth.",
+      "hint": "COUNT in SQL, not in PHP.",
+      "difficulty": 3
+    },
+    {
+      "id": "php_m_l16_024",
       "lessonId": "php_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "; php.ini production settings:\n; opcache.enable=1\n; opcache.memory_consumption=128\n; opcache.max_accelerated_files=10000\n<?php echo (ini_get('opcache.enable') ? 'enabled' : 'disabled')\n    . ':' . ini_get('opcache.memory_consumption') . 'MB:'\n    . ini_get('opcache.max_accelerated_files') . ' files';",
       "options": [
-        "enabled:128MB:10000 files",
         "disabled:128MB:10000 files",
         "enabled:10000MB:128 files",
-        "Error"
+        "Error",
+        "enabled:128MB:10000 files"
       ],
       "correctAnswer": "enabled:128MB:10000 files",
       "explanation": "Production OPcache tuning: enable it, size shared memory for the codebase, and allow enough accelerated files so scripts are not evicted/recompiled.",
@@ -16941,32 +17033,15 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l16_019",
-      "lessonId": "php_l16",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "; php.ini production settings:\n; opcache.enable=1\n; opcache.memory_consumption=128\n; opcache.max_accelerated_files=4000\n<?php echo (ini_get('opcache.enable') ? 'enabled' : 'disabled')\n    . ':' . ini_get('opcache.memory_consumption') . 'MB:'\n    . ini_get('opcache.max_accelerated_files') . ' files';",
-      "options": [
-        "enabled:4000MB:128 files",
-        "disabled:128MB:4000 files",
-        "Error",
-        "enabled:128MB:4000 files"
-      ],
-      "correctAnswer": "enabled:128MB:4000 files",
-      "explanation": "Production OPcache tuning: enable it, size shared memory for the codebase, and allow enough accelerated files so scripts are not evicted/recompiled.",
-      "hint": "Enable, memory, max files.",
-      "difficulty": 3
-    },
-    {
-      "id": "php_m_l16_020",
+      "id": "php_m_l16_025",
       "lessonId": "php_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "; php.ini production settings:\n; opcache.enable=1\n; opcache.memory_consumption=256\n; opcache.max_accelerated_files=20000\n<?php echo (ini_get('opcache.enable') ? 'enabled' : 'disabled')\n    . ':' . ini_get('opcache.memory_consumption') . 'MB:'\n    . ini_get('opcache.max_accelerated_files') . ' files';",
       "options": [
-        "disabled:256MB:20000 files",
-        "enabled:20000MB:256 files",
         "Error",
+        "enabled:20000MB:256 files",
+        "disabled:256MB:20000 files",
         "enabled:256MB:20000 files"
       ],
       "correctAnswer": "enabled:256MB:20000 files",
@@ -16975,33 +17050,16 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l16_021",
-      "lessonId": "php_l16",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "; php.ini production settings:\n; opcache.enable=1\n; opcache.memory_consumption=512\n; opcache.max_accelerated_files=50000\n<?php echo (ini_get('opcache.enable') ? 'enabled' : 'disabled')\n    . ':' . ini_get('opcache.memory_consumption') . 'MB:'\n    . ini_get('opcache.max_accelerated_files') . ' files';",
-      "options": [
-        "disabled:512MB:50000 files",
-        "Error",
-        "enabled:50000MB:512 files",
-        "enabled:512MB:50000 files"
-      ],
-      "correctAnswer": "enabled:512MB:50000 files",
-      "explanation": "Production OPcache tuning: enable it, size shared memory for the codebase, and allow enough accelerated files so scripts are not evicted/recompiled.",
-      "hint": "Enable, memory, max files.",
-      "difficulty": 3
-    },
-    {
-      "id": "php_m_l16_022",
+      "id": "php_m_l16_026",
       "lessonId": "php_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "; php.ini production settings:\n; opcache.enable=1\n; opcache.memory_consumption=64\n; opcache.max_accelerated_files=5000\n<?php echo (ini_get('opcache.enable') ? 'enabled' : 'disabled')\n    . ':' . ini_get('opcache.memory_consumption') . 'MB:'\n    . ini_get('opcache.max_accelerated_files') . ' files';",
       "options": [
-        "enabled:64MB:5000 files",
         "Error",
         "enabled:5000MB:64 files",
-        "disabled:64MB:5000 files"
+        "disabled:64MB:5000 files",
+        "enabled:64MB:5000 files"
       ],
       "correctAnswer": "enabled:64MB:5000 files",
       "explanation": "Production OPcache tuning: enable it, size shared memory for the codebase, and allow enough accelerated files so scripts are not evicted/recompiled.",
@@ -17009,16 +17067,16 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l16_023",
+      "id": "php_m_l16_027",
       "lessonId": "php_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "<?php $status = opcache_get_status();\n// opcache_enable=0, memory 128MB, used 0MB\n$enabled = $status['opcache_enabled'] ?? false;\n$free = $status['memory_usage']['free_memory'] ?? 0;\necho ($enabled ? 'on' : 'off') . ':' . intdiv($free, 1048576) . 'MB free';",
       "options": [
-        "on:128MB free",
-        "off:0MB free",
+        "off:128MB free",
         "Error",
-        "off:128MB free"
+        "off:0MB free",
+        "on:128MB free"
       ],
       "correctAnswer": "off:128MB free",
       "explanation": "opcache_get_status reports whether OPcache is enabled and its memory usage; free = total - used. Disabled OPcache recompiles every file on every request.",
@@ -17026,33 +17084,16 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l16_024",
-      "lessonId": "php_l16",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "<?php $status = opcache_get_status();\n// opcache_enable=1, memory 128MB, used 120MB\n$enabled = $status['opcache_enabled'] ?? false;\n$free = $status['memory_usage']['free_memory'] ?? 0;\necho ($enabled ? 'on' : 'off') . ':' . intdiv($free, 1048576) . 'MB free';",
-      "options": [
-        "off:8MB free",
-        "on:120MB free",
-        "Error",
-        "on:8MB free"
-      ],
-      "correctAnswer": "on:8MB free",
-      "explanation": "opcache_get_status reports whether OPcache is enabled and its memory usage; free = total - used. Disabled OPcache recompiles every file on every request.",
-      "hint": "Enabled flag plus free memory.",
-      "difficulty": 3
-    },
-    {
-      "id": "php_m_l16_025",
+      "id": "php_m_l16_028",
       "lessonId": "php_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "<?php $status = opcache_get_status();\n// opcache_enable=1, memory 128MB, used 96MB\n$enabled = $status['opcache_enabled'] ?? false;\n$free = $status['memory_usage']['free_memory'] ?? 0;\necho ($enabled ? 'on' : 'off') . ':' . intdiv($free, 1048576) . 'MB free';",
       "options": [
-        "Error",
+        "on:32MB free",
         "on:96MB free",
         "off:32MB free",
-        "on:32MB free"
+        "Error"
       ],
       "correctAnswer": "on:32MB free",
       "explanation": "opcache_get_status reports whether OPcache is enabled and its memory usage; free = total - used. Disabled OPcache recompiles every file on every request.",
@@ -17060,16 +17101,16 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l16_026",
+      "id": "php_m_l16_029",
       "lessonId": "php_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "<?php $status = opcache_get_status();\n// opcache_enable=1, memory 256MB, used 180MB\n$enabled = $status['opcache_enabled'] ?? false;\n$free = $status['memory_usage']['free_memory'] ?? 0;\necho ($enabled ? 'on' : 'off') . ':' . intdiv($free, 1048576) . 'MB free';",
       "options": [
-        "Error",
+        "on:76MB free",
         "on:180MB free",
         "off:76MB free",
-        "on:76MB free"
+        "Error"
       ],
       "correctAnswer": "on:76MB free",
       "explanation": "opcache_get_status reports whether OPcache is enabled and its memory usage; free = total - used. Disabled OPcache recompiles every file on every request.",
@@ -17077,7 +17118,7 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l16_027",
+      "id": "php_m_l16_030",
       "lessonId": "php_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
@@ -17094,16 +17135,16 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l16_028",
+      "id": "php_m_l16_031",
       "lessonId": "php_l16",
       "type": "bugFixing",
       "questionText": "What is the best fix for this code/situation?",
       "code": "<?php $rows = $stmt->fetchAll(); // 2 million rows, OOM",
       "options": [
-        "Fetch row-by-row / stream with generator and process incrementally",
         "Echo rows faster",
-        "Increase memory limit indefinitely",
-        "Sort rows"
+        "Sort rows",
+        "Fetch row-by-row / stream with generator and process incrementally",
+        "Increase memory limit indefinitely"
       ],
       "correctAnswer": "Fetch row-by-row / stream with generator and process incrementally",
       "explanation": "Materialising huge results exhausts memory.",
@@ -17111,33 +17152,16 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l16_029",
-      "lessonId": "php_l16",
-      "type": "bugFixing",
-      "questionText": "What is the best fix for this code/situation?",
-      "code": "<?php // Deployed fix, users still see old behaviour; validate_timestamps=0",
-      "options": [
-        "Reset OPcache / restart PHP-FPM as part of deployment",
-        "Rename files each deploy only",
-        "Clear browser caches of users",
-        "Disable OPcache permanently"
-      ],
-      "correctAnswer": "Reset OPcache / restart PHP-FPM as part of deployment",
-      "explanation": "Stale bytecode keeps running.",
-      "hint": "Invalidate OPcache.",
-      "difficulty": 3
-    },
-    {
-      "id": "php_m_l16_030",
+      "id": "php_m_l16_032",
       "lessonId": "php_l16",
       "type": "bugFixing",
       "questionText": "What is the best fix for this code/situation?",
       "code": "<?php // Production php.ini: opcache.enable=0",
       "options": [
-        "Enable OPcache in production with sufficient memory",
-        "Increase upload size",
         "Disable JIT only",
-        "Enable display_errors instead"
+        "Enable OPcache in production with sufficient memory",
+        "Enable display_errors instead",
+        "Increase upload size"
       ],
       "correctAnswer": "Enable OPcache in production with sufficient memory",
       "explanation": "Without OPcache every request recompiles files.",
@@ -17145,33 +17169,16 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l16_031",
-      "lessonId": "php_l16",
-      "type": "bugFixing",
-      "questionText": "What is the best fix for this code/situation?",
-      "code": "<?php SELECT * FROM users; // returns all columns/rows for a dropdown of names",
-      "options": [
-        "Use fetchAll",
-        "Echo query",
-        "Select only needed columns and paginate/limit results",
-        "Add index on *"
-      ],
-      "correctAnswer": "Select only needed columns and paginate/limit results",
-      "explanation": "Over-fetching wastes DB, network, and memory.",
-      "hint": "Select narrowly.",
-      "difficulty": 3
-    },
-    {
-      "id": "php_m_l16_032",
+      "id": "php_m_l16_033",
       "lessonId": "php_l16",
       "type": "bugFixing",
       "questionText": "What is the best fix for this code/situation?",
       "code": "<?php foreach ($posts as $post) { $author = queryAuthor($post->author_id); } // 101 queries",
       "options": [
-        "Cache each author forever",
         "Eager load authors in one IN/JOIN query before the loop",
-        "Add index only and keep loop queries",
-        "Remove authors"
+        "Remove authors",
+        "Cache each author forever",
+        "Add index only and keep loop queries"
       ],
       "correctAnswer": "Eager load authors in one IN/JOIN query before the loop",
       "explanation": "N+1 query pattern.",
@@ -17179,31 +17186,14 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l16_033",
+      "id": "php_m_l16_034",
       "lessonId": "php_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "<?php $hits = 180; $total = 200; echo intdiv($hits * 100, $total) . '%';",
       "options": [
         "90%",
-        "90",
         "180%",
-        "10%"
-      ],
-      "correctAnswer": "90%",
-      "explanation": "Cache hit rate shows effectiveness; high hit rate means fewer expensive recomputations/queries.",
-      "hint": "Hits over total.",
-      "difficulty": 3
-    },
-    {
-      "id": "php_m_l16_034",
-      "lessonId": "php_l16",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "<?php $hits = 27; $total = 30; echo intdiv($hits * 100, $total) . '%';",
-      "options": [
-        "90%",
-        "27%",
         "90",
         "10%"
       ],
@@ -17234,29 +17224,12 @@
       "lessonId": "php_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "<?php $hits = 64; $total = 80; echo intdiv($hits * 100, $total) . '%';",
-      "options": [
-        "64%",
-        "20%",
-        "80",
-        "80%"
-      ],
-      "correctAnswer": "80%",
-      "explanation": "Cache hit rate shows effectiveness; high hit rate means fewer expensive recomputations/queries.",
-      "hint": "Hits over total.",
-      "difficulty": 3
-    },
-    {
-      "id": "php_m_l16_037",
-      "lessonId": "php_l16",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
       "code": "<?php $hits = 90; $total = 100; echo intdiv($hits * 100, $total) . '%';",
       "options": [
-        "90%",
         "90",
+        "10%",
         "Error",
-        "10%"
+        "90%"
       ],
       "correctAnswer": "90%",
       "explanation": "Cache hit rate shows effectiveness; high hit rate means fewer expensive recomputations/queries.",
@@ -17264,18 +17237,35 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l16_038",
+      "id": "php_m_l16_037",
       "lessonId": "php_l16",
       "type": "multipleChoice",
       "questionText": "For a CI deploy step, which command installs production dependencies with optimised autoloading?",
       "code": null,
       "options": [
+        "composer install --no-dev --classmap-authoritative",
+        "composer require --optimize",
+        "php -d opcache.enable=0 composer install",
+        "composer update --dev"
+      ],
+      "correctAnswer": "composer install --no-dev --classmap-authoritative",
+      "explanation": "Production installs skip dev packages and optimise the autoloader; update would change versions.",
+      "hint": "Install, no-dev, optimise.",
+      "difficulty": 3
+    },
+    {
+      "id": "php_m_l16_038",
+      "lessonId": "php_l16",
+      "type": "multipleChoice",
+      "questionText": "For a fresh production server, which command installs production dependencies with optimised autoloading?",
+      "code": null,
+      "options": [
         "composer update --dev",
         "php -d opcache.enable=0 composer install",
         "composer require --optimize",
-        "composer install --no-dev --classmap-authoritative"
+        "composer install --no-dev --optimize-autoloader"
       ],
-      "correctAnswer": "composer install --no-dev --classmap-authoritative",
+      "correctAnswer": "composer install --no-dev --optimize-autoloader",
       "explanation": "Production installs skip dev packages and optimise the autoloader; update would change versions.",
       "hint": "Install, no-dev, optimise.",
       "difficulty": 3
@@ -17284,7 +17274,7 @@
       "id": "php_m_l16_039",
       "lessonId": "php_l16",
       "type": "multipleChoice",
-      "questionText": "For a fresh production server, which command installs production dependencies with optimised autoloading?",
+      "questionText": "For a staging mirror of prod, which command installs production dependencies with optimised autoloading?",
       "code": null,
       "options": [
         "composer update --dev",
@@ -17301,98 +17291,64 @@
       "id": "php_m_l16_040",
       "lessonId": "php_l16",
       "type": "multipleChoice",
-      "questionText": "For a release pipeline, which command installs production dependencies with optimised autoloading?",
+      "questionText": "APCu is the right tool for…",
       "code": null,
       "options": [
-        "composer require --optimize",
-        "composer update --dev",
-        "composer install --no-dev -o",
-        "php -d opcache.enable=0 composer install"
+        "Storing user passwords",
+        "Caching across a fleet of servers",
+        "Caching shared data in memory on a single server",
+        "Replacing the database"
       ],
-      "correctAnswer": "composer install --no-dev -o",
-      "explanation": "Production installs skip dev packages and optimise the autoloader; update would change versions.",
-      "hint": "Install, no-dev, optimise.",
+      "correctAnswer": "Caching shared data in memory on a single server",
+      "explanation": "APCu is per-machine shared memory; multi-server caches need Redis/Memcached.",
+      "hint": "APCu is single-server.",
       "difficulty": 3
     },
     {
       "id": "php_m_l16_041",
       "lessonId": "php_l16",
       "type": "multipleChoice",
-      "questionText": "For a staging mirror of prod, which command installs production dependencies with optimised autoloading?",
+      "questionText": "Before optimising a slow endpoint, the professional first step is…",
       "code": null,
       "options": [
-        "composer install --no-dev --optimize-autoloader",
-        "composer update --dev",
-        "composer require --optimize",
-        "php -d opcache.enable=0 composer install"
+        "Profile it (e.g. Xdebug/Blackfire/SPX) to find the real hotspot",
+        "Rewrite it in a faster language",
+        "Add caching at every layer blindly",
+        "Increase server RAM and hope"
       ],
-      "correctAnswer": "composer install --no-dev --optimize-autoloader",
-      "explanation": "Production installs skip dev packages and optimise the autoloader; update would change versions.",
-      "hint": "Install, no-dev, optimise.",
+      "correctAnswer": "Profile it (e.g. Xdebug/Blackfire/SPX) to find the real hotspot",
+      "explanation": "Profiling targets effort where time actually goes instead of guessing.",
+      "hint": "Measure before optimising.",
       "difficulty": 3
     },
     {
       "id": "php_m_l16_042",
       "lessonId": "php_l16",
       "type": "multipleChoice",
-      "questionText": "For an autoscaled instance boot, which command installs production dependencies with optimised autoloading?",
+      "questionText": "OPcache is enabled but hit rate is low because…",
       "code": null,
       "options": [
-        "php -d opcache.enable=0 composer install",
-        "composer install --no-dev --classmap-authoritative",
-        "composer update --dev",
-        "composer require --optimize"
+        "Sessions are stored in files",
+        "opcache.memory_consumption is too small, evicting scripts",
+        "PHP files are too well formatted",
+        "The database is slow"
       ],
-      "correctAnswer": "composer install --no-dev --classmap-authoritative",
-      "explanation": "Production installs skip dev packages and optimise the autoloader; update would change versions.",
-      "hint": "Install, no-dev, optimise.",
+      "correctAnswer": "opcache.memory_consumption is too small, evicting scripts",
+      "explanation": "Undersized OPcache memory thrashes; sizing it to the codebase restores near-100% hits.",
+      "hint": "Size OPcache to the codebase.",
       "difficulty": 3
     },
     {
       "id": "php_m_l16_043",
       "lessonId": "php_l16",
       "type": "multipleChoice",
-      "questionText": "APCu is used for...",
-      "code": null,
-      "options": [
-        "Session storage only",
-        "In-memory user cache on a single server (shared across requests)",
-        "Distributed cache across servers",
-        "Opcode caching"
-      ],
-      "correctAnswer": "In-memory user cache on a single server (shared across requests)",
-      "explanation": "APCu is local; Redis/Memcached for distributed.",
-      "hint": "Local shared cache.",
-      "difficulty": 3
-    },
-    {
-      "id": "php_m_l16_044",
-      "lessonId": "php_l16",
-      "type": "multipleChoice",
-      "questionText": "N+1 query problem is...",
-      "code": null,
-      "options": [
-        "Missing OPcache",
-        "One query for a list plus one per item for related data; fix with eager loading/JOIN",
-        "One slow query",
-        "Too many indexes"
-      ],
-      "correctAnswer": "One query for a list plus one per item for related data; fix with eager loading/JOIN",
-      "explanation": "Query count grows with list size.",
-      "hint": "Per-item queries.",
-      "difficulty": 3
-    },
-    {
-      "id": "php_m_l16_045",
-      "lessonId": "php_l16",
-      "type": "multipleChoice",
       "questionText": "OPcache does what?",
       "code": null,
       "options": [
-        "Caches HTML output",
-        "Minifies JavaScript",
+        "Caches database rows",
         "Caches compiled PHP bytecode in shared memory, avoiding re-parsing files each request",
-        "Caches database rows"
+        "Caches HTML output",
+        "Minifies JavaScript"
       ],
       "correctAnswer": "Caches compiled PHP bytecode in shared memory, avoiding re-parsing files each request",
       "explanation": "Opcode caching removes compile overhead per request.",
@@ -17400,16 +17356,16 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l16_046",
+      "id": "php_m_l16_044",
       "lessonId": "php_l16",
       "type": "multipleChoice",
       "questionText": "OPcache preloading (PHP 7.4+)?",
       "code": null,
       "options": [
-        "Preloads database",
-        "Loads specified files/classes into memory at server start, permanently available",
         "Warms browser cache",
-        "Downloads packages"
+        "Loads specified files/classes into memory at server start, permanently available",
+        "Downloads packages",
+        "Preloads database"
       ],
       "correctAnswer": "Loads specified files/classes into memory at server start, permanently available",
       "explanation": "Preloaded code avoids per-request loading/linking.",
@@ -17417,7 +17373,7 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l16_047",
+      "id": "php_m_l16_045",
       "lessonId": "php_l16",
       "type": "multipleChoice",
       "questionText": "composer install --optimize-autoloader does what?",
@@ -17434,18 +17390,52 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l16_048",
+      "id": "php_m_l16_046",
       "lessonId": "php_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "<?php // Memoised sum 1..10 computed once, cached\n$cache = []; function sumTo($n) { global $cache; return $cache[$n] ??= $n * ($n + 1) / 2; }\necho sumTo(10) . ':' . sumTo(10);",
       "options": [
-        "55:0",
-        "10:10",
+        "55",
         "55:55",
-        "55"
+        "10:10",
+        "55:0"
       ],
       "correctAnswer": "55:55",
+      "explanation": "Memoisation caches results; second call returns cached value. Formula gives triangular number.",
+      "hint": "Cache hit second time.",
+      "difficulty": 3
+    },
+    {
+      "id": "php_m_l16_047",
+      "lessonId": "php_l16",
+      "type": "outputPrediction",
+      "questionText": "What does this code print?",
+      "code": "<?php // Memoised sum 1..3 computed once, cached\n$cache = []; function sumTo($n) { global $cache; return $cache[$n] ??= $n * ($n + 1) / 2; }\necho sumTo(3) . ':' . sumTo(3);",
+      "options": [
+        "6",
+        "3:3",
+        "6:6",
+        "6:0"
+      ],
+      "correctAnswer": "6:6",
+      "explanation": "Memoisation caches results; second call returns cached value. Formula gives triangular number.",
+      "hint": "Cache hit second time.",
+      "difficulty": 3
+    },
+    {
+      "id": "php_m_l16_048",
+      "lessonId": "php_l16",
+      "type": "outputPrediction",
+      "questionText": "What does this code print?",
+      "code": "<?php // Memoised sum 1..5 computed once, cached\n$cache = []; function sumTo($n) { global $cache; return $cache[$n] ??= $n * ($n + 1) / 2; }\necho sumTo(5) . ':' . sumTo(5);",
+      "options": [
+        "15:0",
+        "5:5",
+        "15:15",
+        "15"
+      ],
+      "correctAnswer": "15:15",
       "explanation": "Memoisation caches results; second call returns cached value. Formula gives triangular number.",
       "hint": "Cache hit second time.",
       "difficulty": 3
@@ -17455,14 +17445,14 @@
       "lessonId": "php_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "<?php // Memoised sum 1..15 computed once, cached\n$cache = []; function sumTo($n) { global $cache; return $cache[$n] ??= $n * ($n + 1) / 2; }\necho sumTo(15) . ':' . sumTo(15);",
+      "code": "<?php // Memoised sum 1..7 computed once, cached\n$cache = []; function sumTo($n) { global $cache; return $cache[$n] ??= $n * ($n + 1) / 2; }\necho sumTo(7) . ':' . sumTo(7);",
       "options": [
-        "120:0",
-        "120",
-        "15:15",
-        "120:120"
+        "28:0",
+        "28",
+        "7:7",
+        "28:28"
       ],
-      "correctAnswer": "120:120",
+      "correctAnswer": "28:28",
       "explanation": "Memoisation caches results; second call returns cached value. Formula gives triangular number.",
       "hint": "Cache hit second time.",
       "difficulty": 3
@@ -17472,61 +17462,10 @@
       "lessonId": "php_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "<?php // Memoised sum 1..3 computed once, cached\n$cache = []; function sumTo($n) { global $cache; return $cache[$n] ??= $n * ($n + 1) / 2; }\necho sumTo(3) . ':' . sumTo(3);",
-      "options": [
-        "6:0",
-        "6:6",
-        "6",
-        "3:3"
-      ],
-      "correctAnswer": "6:6",
-      "explanation": "Memoisation caches results; second call returns cached value. Formula gives triangular number.",
-      "hint": "Cache hit second time.",
-      "difficulty": 3
-    },
-    {
-      "id": "php_m_l16_051",
-      "lessonId": "php_l16",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "<?php // Memoised sum 1..5 computed once, cached\n$cache = []; function sumTo($n) { global $cache; return $cache[$n] ??= $n * ($n + 1) / 2; }\necho sumTo(5) . ':' . sumTo(5);",
-      "options": [
-        "15",
-        "5:5",
-        "15:0",
-        "15:15"
-      ],
-      "correctAnswer": "15:15",
-      "explanation": "Memoisation caches results; second call returns cached value. Formula gives triangular number.",
-      "hint": "Cache hit second time.",
-      "difficulty": 3
-    },
-    {
-      "id": "php_m_l16_052",
-      "lessonId": "php_l16",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "<?php // Memoised sum 1..7 computed once, cached\n$cache = []; function sumTo($n) { global $cache; return $cache[$n] ??= $n * ($n + 1) / 2; }\necho sumTo(7) . ':' . sumTo(7);",
-      "options": [
-        "7:7",
-        "28:28",
-        "28:0",
-        "28"
-      ],
-      "correctAnswer": "28:28",
-      "explanation": "Memoisation caches results; second call returns cached value. Formula gives triangular number.",
-      "hint": "Cache hit second time.",
-      "difficulty": 3
-    },
-    {
-      "id": "php_m_l16_053",
-      "lessonId": "php_l16",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
       "code": "<?php // 1 query loads 10 users; loop runs 1 query per user\n$queries = 1 + 10; echo $queries;",
       "options": [
-        "11",
         "10",
+        "11",
         "12",
         "21"
       ],
@@ -17536,16 +17475,16 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l16_054",
+      "id": "php_m_l16_051",
       "lessonId": "php_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "<?php // 1 query loads 100 users; loop runs 1 query per user\n$queries = 1 + 100; echo $queries;",
       "options": [
-        "100",
-        "101",
         "102",
-        "111"
+        "111",
+        "100",
+        "101"
       ],
       "correctAnswer": "101",
       "explanation": "N+1 pattern: 1 + 100 = 101 queries. Eager loading collapses to ~2.",
@@ -17553,16 +17492,16 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l16_055",
+      "id": "php_m_l16_052",
       "lessonId": "php_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "<?php // 1 query loads 1000 users; loop runs 1 query per user\n$queries = 1 + 1000; echo $queries;",
       "options": [
         "1011",
+        "1001",
         "1000",
-        "1002",
-        "1001"
+        "1002"
       ],
       "correctAnswer": "1001",
       "explanation": "N+1 pattern: 1 + 1000 = 1001 queries. Eager loading collapses to ~2.",
@@ -17570,33 +17509,16 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l16_056",
-      "lessonId": "php_l16",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "<?php // 1 query loads 25 users; loop runs 1 query per user\n$queries = 1 + 25; echo $queries;",
-      "options": [
-        "36",
-        "27",
-        "26",
-        "25"
-      ],
-      "correctAnswer": "26",
-      "explanation": "N+1 pattern: 1 + 25 = 26 queries. Eager loading collapses to ~2.",
-      "hint": "Count queries.",
-      "difficulty": 3
-    },
-    {
-      "id": "php_m_l16_057",
+      "id": "php_m_l16_053",
       "lessonId": "php_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "<?php // 1 query loads 50 users; loop runs 1 query per user\n$queries = 1 + 50; echo $queries;",
       "options": [
-        "61",
         "51",
+        "50",
         "52",
-        "50"
+        "61"
       ],
       "correctAnswer": "51",
       "explanation": "N+1 pattern: 1 + 50 = 51 queries. Eager loading collapses to ~2.",
@@ -17604,16 +17526,16 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l16_058",
+      "id": "php_m_l16_054",
       "lessonId": "php_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "<?php $total = 1000; $perPage = 50; echo (int) ceil($total / $perPage);",
       "options": [
         "19",
-        "30",
+        "20",
         "21",
-        "20"
+        "30"
       ],
       "correctAnswer": "20",
       "explanation": "Pagination limits rows per request; ceil(1000/50) = 20 pages.",
@@ -17621,16 +17543,16 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l16_059",
+      "id": "php_m_l16_055",
       "lessonId": "php_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "<?php $total = 100; $perPage = 10; echo (int) ceil($total / $perPage);",
       "options": [
-        "11",
-        "10",
         "20",
-        "9"
+        "9",
+        "11",
+        "10"
       ],
       "correctAnswer": "10",
       "explanation": "Pagination limits rows per request; ceil(100/10) = 10 pages.",
@@ -17638,33 +17560,16 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l16_060",
-      "lessonId": "php_l16",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "<?php $total = 33; $perPage = 10; echo (int) ceil($total / $perPage);",
-      "options": [
-        "3",
-        "4",
-        "5",
-        "14"
-      ],
-      "correctAnswer": "4",
-      "explanation": "Pagination limits rows per request; ceil(33/10) = 4 pages.",
-      "hint": "Ceiling division.",
-      "difficulty": 3
-    },
-    {
-      "id": "php_m_l16_061",
+      "id": "php_m_l16_056",
       "lessonId": "php_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "<?php $total = 57; $perPage = 10; echo (int) ceil($total / $perPage);",
       "options": [
-        "5",
-        "6",
+        "16",
         "7",
-        "16"
+        "6",
+        "5"
       ],
       "correctAnswer": "6",
       "explanation": "Pagination limits rows per request; ceil(57/10) = 6 pages.",
@@ -17672,14 +17577,14 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l16_062",
+      "id": "php_m_l16_057",
       "lessonId": "php_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "<?php $total = 9; $perPage = 10; echo (int) ceil($total / $perPage);",
       "options": [
-        "1",
         "11",
+        "1",
         "2",
         "0"
       ],
@@ -17689,50 +17594,16 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l16_063",
-      "lessonId": "php_l16",
-      "type": "multipleChoice",
-      "questionText": "API returns 10k records in one response, slow and heavy. Fix?",
-      "code": null,
-      "options": [
-        "Paginate with LIMIT/OFFSET or cursor pagination",
-        "Remove JSON encoding",
-        "Increase timeout only",
-        "Compress with echo"
-      ],
-      "correctAnswer": "Paginate with LIMIT/OFFSET or cursor pagination",
-      "explanation": "Pagination bounds payload and query cost.",
-      "hint": "Paginate results.",
-      "difficulty": 3
-    },
-    {
-      "id": "php_m_l16_064",
-      "lessonId": "php_l16",
-      "type": "multipleChoice",
-      "questionText": "Deploy updated code but old behaviour persists. Cause?",
-      "code": null,
-      "options": [
-        "DNS",
-        "Browser only",
-        "Composer lock",
-        "OPcache validate_timestamps=0 or stale cache; reset OPcache/restart FPM on deploy"
-      ],
-      "correctAnswer": "OPcache validate_timestamps=0 or stale cache; reset OPcache/restart FPM on deploy",
-      "explanation": "Opcode cache must be invalidated on deploy.",
-      "hint": "Cache invalidation.",
-      "difficulty": 3
-    },
-    {
-      "id": "php_m_l16_065",
+      "id": "php_m_l16_058",
       "lessonId": "php_l16",
       "type": "multipleChoice",
       "questionText": "Page loads 100 posts, each triggering an author query. Fix?",
       "code": null,
       "options": [
-        "Eager load authors with JOIN/IN query (2 queries total)",
+        "Cache HTML forever",
         "Remove author names",
         "Increase memory limit",
-        "Cache HTML forever"
+        "Eager load authors with JOIN/IN query (2 queries total)"
       ],
       "correctAnswer": "Eager load authors with JOIN/IN query (2 queries total)",
       "explanation": "Classic N+1; batch related data.",
@@ -17740,16 +17611,16 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l16_066",
+      "id": "php_m_l16_059",
       "lessonId": "php_l16",
       "type": "multipleChoice",
       "questionText": "Production PHP re-parses files every request. Enable?",
       "code": null,
       "options": [
-        "allow_url_fopen",
-        "OPcache with adequate memory and validate_timestamps tuned for deploys",
         "display_errors",
-        "short_open_tag"
+        "OPcache with adequate memory and validate_timestamps tuned for deploys",
+        "short_open_tag",
+        "allow_url_fopen"
       ],
       "correctAnswer": "OPcache with adequate memory and validate_timestamps tuned for deploys",
       "explanation": "OPcache eliminates repeated compilation.",
@@ -17757,16 +17628,16 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l16_067",
+      "id": "php_m_l16_060",
       "lessonId": "php_l16",
       "type": "multipleChoice",
       "questionText": "Slow query filtering by email on million-row table. Check?",
       "code": null,
       "options": [
-        "Use fetchAll",
-        "Add OPcache",
         "Increase page size",
-        "EXPLAIN plan; add index on email if full scan"
+        "EXPLAIN plan; add index on email if full scan",
+        "Add OPcache",
+        "Use fetchAll"
       ],
       "correctAnswer": "EXPLAIN plan; add index on email if full scan",
       "explanation": "Index avoids scanning all rows.",
@@ -17774,7 +17645,7 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l16_068",
+      "id": "php_m_l16_061",
       "lessonId": "php_l16",
       "type": "trueFalse",
       "questionText": "--optimize-autoloader generates a classmap for faster lookup.",
@@ -17789,37 +17660,7 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l16_069",
-      "lessonId": "php_l16",
-      "type": "trueFalse",
-      "questionText": "Caching without invalidation strategy causes stale data bugs.",
-      "code": null,
-      "options": [
-        "True",
-        "False"
-      ],
-      "correctAnswer": "True",
-      "explanation": "TTL/invalidation design is essential.",
-      "hint": "Stale data risk.",
-      "difficulty": 3
-    },
-    {
-      "id": "php_m_l16_070",
-      "lessonId": "php_l16",
-      "type": "trueFalse",
-      "questionText": "Indexes speed reads but slow writes somewhat.",
-      "code": null,
-      "options": [
-        "True",
-        "False"
-      ],
-      "correctAnswer": "True",
-      "explanation": "Trade-off of index maintenance.",
-      "hint": "Write cost.",
-      "difficulty": 3
-    },
-    {
-      "id": "php_m_l16_071",
+      "id": "php_m_l16_062",
       "lessonId": "php_l16",
       "type": "trueFalse",
       "questionText": "JIT makes database queries faster directly.",
@@ -17834,7 +17675,7 @@
       "difficulty": 3
     },
     {
-      "id": "php_m_l16_072",
+      "id": "php_m_l16_063",
       "lessonId": "php_l16",
       "type": "trueFalse",
       "questionText": "OPcache caches compiled bytecode, not application data.",
@@ -17846,6 +17687,153 @@
       "correctAnswer": "True",
       "explanation": "Opcode cache versus data cache.",
       "hint": "Bytecode only.",
+      "difficulty": 3
+    },
+    {
+      "id": "php_m_l16_064",
+      "lessonId": "php_l16",
+      "type": "trueFalse",
+      "questionText": "Adding an index speeds up writes as much as reads.",
+      "code": null,
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctAnswer": "False",
+      "explanation": "Indexes accelerate lookups but add maintenance cost to inserts and updates.",
+      "hint": "Indexes tax writes.",
+      "difficulty": 3
+    },
+    {
+      "id": "php_m_l16_065",
+      "lessonId": "php_l16",
+      "type": "trueFalse",
+      "questionText": "OPcache caches compiled bytecode, not query results.",
+      "code": null,
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctAnswer": "True",
+      "explanation": "It removes parsing/compilation per request; data caching is APCu/Redis territory.",
+      "hint": "Bytecode, not data.",
+      "difficulty": 3
+    },
+    {
+      "id": "php_m_l16_066",
+      "lessonId": "php_l16",
+      "type": "trueFalse",
+      "questionText": "The JIT makes database queries themselves faster.",
+      "code": null,
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctAnswer": "False",
+      "explanation": "JIT speeds CPU-bound PHP code; query time is spent in the database and network.",
+      "hint": "JIT helps CPU, not I/O.",
+      "difficulty": 3
+    },
+    {
+      "id": "php_m_l16_067",
+      "lessonId": "php_l16",
+      "type": "outputPrediction",
+      "questionText": "Fifty posts each lazy-load their author. How many queries run in total?",
+      "code": "<?php $queries = 1; // fetch posts\nfor ($i = 0; $i < 50; $i++) { $queries++; } // authors\necho $queries;",
+      "options": [
+        "1",
+        "50",
+        "2",
+        "51"
+      ],
+      "correctAnswer": "51",
+      "explanation": "The N+1 pattern: one query for the list plus one per row — eager loading collapses it to two.",
+      "hint": "One plus N.",
+      "difficulty": 3
+    },
+    {
+      "id": "php_m_l16_068",
+      "lessonId": "php_l16",
+      "type": "outputPrediction",
+      "questionText": "Only the current page slice is rendered. What is echoed?",
+      "code": "<?php $items = range(1, 100);\n$page = array_slice($items, 40, 3);\necho implode(',', $page);",
+      "options": [
+        "40,41,42",
+        "98,99,100",
+        "1,2,3",
+        "41,42,43"
+      ],
+      "correctAnswer": "41,42,43",
+      "explanation": "array_slice with offset 40 starts at the 41st element; in SQL, LIMIT/OFFSET does this in the database instead.",
+      "hint": "Offset is zero-based.",
+      "difficulty": 3
+    },
+    {
+      "id": "php_m_l16_069",
+      "lessonId": "php_l16",
+      "type": "outputPrediction",
+      "questionText": "Page three of twenty-per-page starts at which offset?",
+      "code": "<?php $page = 3; $perPage = 20;\necho ($page - 1) * $perPage;",
+      "options": [
+        "3",
+        "60",
+        "20",
+        "40"
+      ],
+      "correctAnswer": "40",
+      "explanation": "Offset = (page - 1) * perPage skips the first two full pages: 40 rows.",
+      "hint": "Skip full pages first.",
+      "difficulty": 3
+    },
+    {
+      "id": "php_m_l16_070",
+      "lessonId": "php_l16",
+      "type": "outputPrediction",
+      "questionText": "A small payload is JSON-encoded for an API. What is echoed?",
+      "code": "<?php echo json_encode(['a' => 1]);",
+      "options": [
+        "a=1",
+        "{\"a\":1}",
+        "Error",
+        "{'a':1}"
+      ],
+      "correctAnswer": "{\"a\":1}",
+      "explanation": "json_encode produces compact JSON with double quotes; encoding once and caching beats re-encoding per request.",
+      "hint": "Compact JSON, double quotes.",
+      "difficulty": 3
+    },
+    {
+      "id": "php_m_l16_071",
+      "lessonId": "php_l16",
+      "type": "outputPrediction",
+      "questionText": "A transformation maps over a list. What is echoed?",
+      "code": "<?php $nums = [1, 2, 3];\n$doubled = array_map(fn($n) => $n * 2, $nums);\necho array_sum($doubled);",
+      "options": [
+        "12",
+        "2,4,6",
+        "6",
+        "Error"
+      ],
+      "correctAnswer": "12",
+      "explanation": "array_map doubles each element (2+4+6) and array_sum totals 12 without manual loop bookkeeping.",
+      "hint": "Map, then sum.",
+      "difficulty": 3
+    },
+    {
+      "id": "php_m_l16_072",
+      "lessonId": "php_l16",
+      "type": "outputPrediction",
+      "questionText": "Parts are joined in one pass instead of concatenated. What is echoed?",
+      "code": "<?php $parts = ['a', 'b', 'c'];\necho implode('-', $parts);",
+      "options": [
+        "abc",
+        "c-b-a",
+        "a-b-c",
+        "a-b-c-"
+      ],
+      "correctAnswer": "a-b-c",
+      "explanation": "implode builds the string once; repeated concatenation in a loop copies the prefix each time.",
+      "hint": "implode joins in one pass.",
       "difficulty": 3
     }
   ]
