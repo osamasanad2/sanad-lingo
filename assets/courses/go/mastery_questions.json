@@ -14236,29 +14236,12 @@
       "lessonId": "go_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "ctx, cancel := context.WithCancel(context.Background())\ncancel()\nselect {\ncase <-ctx.Done():\n    fmt.Println(\"cancelled 25\")\ndefault:\n    fmt.Println(\"running\")\n}",
-      "options": [
-        "cancelled",
-        "deadlock",
-        "cancelled 25",
-        "running"
-      ],
-      "correctAnswer": "cancelled 25",
-      "explanation": "cancel() closes the Done channel, so the select case is ready.",
-      "hint": "Done closes on cancel.",
-      "difficulty": 2
-    },
-    {
-      "id": "go_m_l14_003",
-      "lessonId": "go_l14",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
       "code": "ctx, cancel := context.WithTimeout(context.Background(), -time.Second)\ndefer cancel()\n<-ctx.Done()\nfmt.Println(ctx.Err())",
       "options": [
-        "context canceled",
         "timeout",
+        "<nil>",
         "context deadline exceeded",
-        "<nil>"
+        "context canceled"
       ],
       "correctAnswer": "context deadline exceeded",
       "explanation": "An already-expired deadline closes Done with DeadlineExceeded.",
@@ -14266,20 +14249,37 @@
       "difficulty": 2
     },
     {
-      "id": "go_m_l14_004",
+      "id": "go_m_l14_003",
       "lessonId": "go_l14",
       "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "var w io.Writer = &strings.Builder{}\nfmt.Fprint(w, \"via writer\")\nfmt.Println(w)",
+      "questionText": "cancel() is called before Err() is read. What is printed?",
+      "code": "ctx, cancel := context.WithCancel(context.Background())\ncancel()\nfmt.Println(ctx.Err())",
       "options": [
         "<nil>",
-        "&{via writer}",
-        "compile error",
-        "via writer"
+        "panic",
+        "context canceled",
+        "context deadline exceeded"
       ],
-      "correctAnswer": "via writer",
-      "explanation": "fmt.Fprint writes to any io.Writer; Builder's String method prints contents.",
-      "hint": "Trace the API call.",
+      "correctAnswer": "context canceled",
+      "explanation": "Calling cancel closes Done and sets Err() to context.Canceled, whose message is 'context canceled'.",
+      "hint": "Explicit cancel means Canceled, not deadline.",
+      "difficulty": 2
+    },
+    {
+      "id": "go_m_l14_004",
+      "lessonId": "go_l14",
+      "type": "bugFixing",
+      "questionText": "This assertion can panic when the value is not a string. Safer form?",
+      "code": "func name(i any) string { return i.(string) }",
+      "options": [
+        "Assert to []byte instead",
+        "Wrap it in recover and ignore the panic",
+        "Compare i == \"\" first",
+        "s, ok := i.(string); return s only when ok is true"
+      ],
+      "correctAnswer": "s, ok := i.(string); return s only when ok is true",
+      "explanation": "The comma-ok assertion reports success instead of panicking on a mismatched dynamic type.",
+      "hint": "Comma-ok avoids the panic.",
       "difficulty": 2
     },
     {
@@ -14302,48 +14302,80 @@
     {
       "id": "go_m_l14_006",
       "lessonId": "go_l14",
-      "type": "bugFixing",
-      "questionText": "This fails: Square does not implement Shape. Why and fix?",
-      "code": "type Shape interface { Area() int }\ntype Square struct{ Side int }\nfunc (s *Square) Area() int { return s.Side * s.Side }\nvar sh Shape = Square{5}",
+      "type": "trueFalse",
+      "questionText": "A type must declare 'implements' before it can satisfy an interface.",
+      "code": null,
       "options": [
-        "Add implements Shape",
-        "Make Side exported (it already is)",
-        "Rename Area to area",
-        "Use Square value receiver, or assign &Square{5}"
+        "True",
+        "False"
       ],
-      "correctAnswer": "Use Square value receiver, or assign &Square{5}",
-      "explanation": "Only *Square has Area in its method set; a Square value does not satisfy Shape.",
-      "hint": "Pointer method set vs value.",
+      "correctAnswer": "False",
+      "explanation": "Satisfaction is implicit: having the methods is enough, no declaration exists in Go.",
+      "hint": "No implements keyword in Go.",
       "difficulty": 2
     },
     {
       "id": "go_m_l14_007",
       "lessonId": "go_l14",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "type Greeter interface { Greet() string }\ntype English struct{}\nfunc (English) Greet() string { return \"Hello Omar\" }\nvar g Greeter = English{}\nfmt.Println(g.Greet())",
+      "type": "multipleChoice",
+      "questionText": "Callers must tell 'not found' apart from other wrapped failures. The idiomatic check is…",
+      "code": null,
       "options": [
-        "Omar",
-        "Hello",
-        "compile error: not declared",
-        "Hello Omar"
+        "Checking err != nil twice",
+        "A type switch on every error message",
+        "err.Error() == \"not found\" string comparison",
+        "errors.Is(err, ErrNotFound) with %w wrapping"
       ],
-      "correctAnswer": "Hello Omar",
-      "explanation": "English satisfies Greeter implicitly by having Greet(); no implements keyword exists.",
-      "hint": "Method set decides.",
+      "correctAnswer": "errors.Is(err, ErrNotFound) with %w wrapping",
+      "explanation": "Sentinel errors plus %w wrapping let errors.Is match through layers of context.",
+      "hint": "Sentinel + %w + errors.Is.",
       "difficulty": 2
     },
     {
       "id": "go_m_l14_008",
       "lessonId": "go_l14",
       "type": "outputPrediction",
+      "questionText": "Inc has a pointer receiver; Value has a value receiver. What is printed after two increments?",
+      "code": "type Counter struct{ n int }\nfunc (c *Counter) Inc()      { c.n++ }\nfunc (c Counter) Value() int { return c.n }\nc := &Counter{}\nc.Inc()\nc.Inc()\nfmt.Println(c.Value())",
+      "options": [
+        "2",
+        "0",
+        "compile error",
+        "1"
+      ],
+      "correctAnswer": "2",
+      "explanation": "The pointer receiver mutates the shared Counter, and the value receiver reads the updated field through the pointer.",
+      "hint": "Pointer receivers mutate; value receivers read a copy.",
+      "difficulty": 2
+    },
+    {
+      "id": "go_m_l14_009",
+      "lessonId": "go_l14",
+      "type": "outputPrediction",
+      "questionText": "Both interfaces hold slices with equal elements. What happens?",
+      "code": "var a any = []int{1, 2}\nvar b any = []int{1, 2}\nfmt.Println(a == b)",
+      "options": [
+        "false",
+        "compile error",
+        "It panics: slices are not comparable",
+        "true"
+      ],
+      "correctAnswer": "It panics: slices are not comparable",
+      "explanation": "Comparing interfaces whose dynamic type is uncomparable (a slice) panics at runtime instead of returning false.",
+      "hint": "Uncomparable dynamic type: runtime panic.",
+      "difficulty": 2
+    },
+    {
+      "id": "go_m_l14_010",
+      "lessonId": "go_l14",
+      "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "type Greeter interface { Greet() string }\ntype English struct{}\nfunc (English) Greet() string { return \"Hello Sara\" }\nvar g Greeter = English{}\nfmt.Println(g.Greet())",
       "options": [
-        "Hello Sara",
-        "compile error: not declared",
         "Sara",
-        "Hello"
+        "Hello",
+        "Hello Sara",
+        "compile error: not declared"
       ],
       "correctAnswer": "Hello Sara",
       "explanation": "English satisfies Greeter implicitly by having Greet(); no implements keyword exists.",
@@ -14351,16 +14383,16 @@
       "difficulty": 2
     },
     {
-      "id": "go_m_l14_009",
+      "id": "go_m_l14_011",
       "lessonId": "go_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "type Shape interface { Area() int }\ntype Square struct{ Side int }\nfunc (s Square) Area() int { return s.Side * s.Side }\nvar sh Shape = Square{9}\nfmt.Println(sh.Area())",
       "options": [
-        "80",
-        "91",
         "81",
-        "82"
+        "80",
+        "82",
+        "91"
       ],
       "correctAnswer": "81",
       "explanation": "Dynamic dispatch calls Square.Area through the interface.",
@@ -14368,16 +14400,16 @@
       "difficulty": 2
     },
     {
-      "id": "go_m_l14_010",
+      "id": "go_m_l14_012",
       "lessonId": "go_l14",
       "type": "multipleChoice",
       "questionText": "Propagating cancellation to a DB call?",
       "code": null,
       "options": [
-        "time.Sleep then check",
         "Kill the goroutine",
         "Pass ctx and use QueryContext(ctx, ...)",
-        "Global cancel flag"
+        "Global cancel flag",
+        "time.Sleep then check"
       ],
       "correctAnswer": "Pass ctx and use QueryContext(ctx, ...)",
       "explanation": "Context carries cancellation down the call chain.",
@@ -14385,54 +14417,20 @@
       "difficulty": 2
     },
     {
-      "id": "go_m_l14_011",
-      "lessonId": "go_l14",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "type Name string\nfunc (n Name) String() string {\n    return \"<\" + string(n) + \">\"\n}\nfmt.Println(Name(\"Omar\"))",
-      "options": [
-        "<Omar>",
-        "\"Omar\"",
-        "Omar",
-        "Name(Omar)"
-      ],
-      "correctAnswer": "<Omar>",
-      "explanation": "fmt uses String() (fmt.Stringer) when printing the value.",
-      "hint": "String() controls printing.",
-      "difficulty": 2
-    },
-    {
-      "id": "go_m_l14_012",
+      "id": "go_m_l14_013",
       "lessonId": "go_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "type Name string\nfunc (n Name) String() string {\n    return \"<\" + string(n) + \">\"\n}\nfmt.Println(Name(\"Sara\"))",
       "options": [
-        "\"Sara\"",
-        "<Sara>",
         "Sara",
-        "Name(Sara)"
+        "\"Sara\"",
+        "Name(Sara)",
+        "<Sara>"
       ],
       "correctAnswer": "<Sara>",
       "explanation": "fmt uses String() (fmt.Stringer) when printing the value.",
       "hint": "String() controls printing.",
-      "difficulty": 2
-    },
-    {
-      "id": "go_m_l14_013",
-      "lessonId": "go_l14",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "var v any = \"Omar\"\ns, ok := v.(string)\nfmt.Println(s, ok)",
-      "options": [
-        "Omar false",
-        "panic",
-        " true",
-        "Omar true"
-      ],
-      "correctAnswer": "Omar true",
-      "explanation": "Comma-ok type assertion succeeds for the dynamic type string.",
-      "hint": "Assert with ok to be safe.",
       "difficulty": 2
     },
     {
@@ -14474,23 +14472,6 @@
       "lessonId": "go_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "var v any = 25\nswitch x := v.(type) {\ncase int:\n    fmt.Println(\"int\", x)\ncase string:\n    fmt.Println(\"string\", x)\ndefault:\n    fmt.Println(\"other\")\n}",
-      "options": [
-        "int 25",
-        "int",
-        "string 25",
-        "other"
-      ],
-      "correctAnswer": "int 25",
-      "explanation": "A type switch branches on the dynamic type; x is int here.",
-      "hint": "Match the dynamic type.",
-      "difficulty": 2
-    },
-    {
-      "id": "go_m_l14_017",
-      "lessonId": "go_l14",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
       "code": "ctx, cancel := context.WithCancel(context.Background())\ncancel()\nselect {\ncase <-ctx.Done():\n    fmt.Println(\"cancelled 15\")\ndefault:\n    fmt.Println(\"running\")\n}",
       "options": [
         "cancelled 15",
@@ -14504,7 +14485,7 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l14_018",
+      "id": "go_m_l14_017",
       "lessonId": "go_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
@@ -14512,8 +14493,8 @@
       "options": [
         "cancelled 20",
         "cancelled",
-        "deadlock",
-        "running"
+        "running",
+        "deadlock"
       ],
       "correctAnswer": "cancelled 20",
       "explanation": "cancel() closes the Done channel, so the select case is ready.",
@@ -14521,33 +14502,16 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l14_019",
-      "lessonId": "go_l14",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "ctx, cancel := context.WithCancel(context.Background())\ncancel()\nselect {\ncase <-ctx.Done():\n    fmt.Println(\"cancelled 30\")\ndefault:\n    fmt.Println(\"running\")\n}",
-      "options": [
-        "cancelled 30",
-        "cancelled",
-        "running",
-        "deadlock"
-      ],
-      "correctAnswer": "cancelled 30",
-      "explanation": "cancel() closes the Done channel, so the select case is ready.",
-      "hint": "Done closes on cancel.",
-      "difficulty": 3
-    },
-    {
-      "id": "go_m_l14_020",
+      "id": "go_m_l14_018",
       "lessonId": "go_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "ctx, cancel := context.WithCancel(context.Background())\ncancel()\nselect {\ncase <-ctx.Done():\n    fmt.Println(\"cancelled 5\")\ndefault:\n    fmt.Println(\"running\")\n}",
       "options": [
-        "deadlock",
-        "running",
+        "cancelled 5",
         "cancelled",
-        "cancelled 5"
+        "deadlock",
+        "running"
       ],
       "correctAnswer": "cancelled 5",
       "explanation": "cancel() closes the Done channel, so the select case is ready.",
@@ -14555,16 +14519,16 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l14_021",
+      "id": "go_m_l14_019",
       "lessonId": "go_l14",
       "type": "multipleChoice",
       "questionText": "A typed nil pointer stored in an interface is…",
       "code": null,
       "options": [
-        "Equal to nil",
         "Non-nil as an interface (type present, value nil)",
-        "A compile error",
-        "Automatically unwrapped"
+        "Automatically unwrapped",
+        "Equal to nil",
+        "A compile error"
       ],
       "correctAnswer": "Non-nil as an interface (type present, value nil)",
       "explanation": "Classic pitfall: return nil explicitly for error interfaces.",
@@ -14572,16 +14536,16 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l14_022",
+      "id": "go_m_l14_020",
       "lessonId": "go_l14",
       "type": "multipleChoice",
       "questionText": "Accept interfaces, return structs means…",
       "code": null,
       "options": [
+        "Accept structs only",
         "Return interfaces always",
-        "Parameters are small interfaces; results are concrete types",
         "Avoid interfaces",
-        "Accept structs only"
+        "Parameters are small interfaces; results are concrete types"
       ],
       "correctAnswer": "Parameters are small interfaces; results are concrete types",
       "explanation": "Callers stay decoupled; constructors stay concrete.",
@@ -14589,16 +14553,16 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l14_023",
+      "id": "go_m_l14_021",
       "lessonId": "go_l14",
       "type": "multipleChoice",
       "questionText": "Why pass ctx as the first parameter?",
       "code": null,
       "options": [
         "Compiler requirement",
+        "Convention makes cancellation flow visible in signatures",
         "It must be stored in structs",
-        "For performance",
-        "Convention makes cancellation flow visible in signatures"
+        "For performance"
       ],
       "correctAnswer": "Convention makes cancellation flow visible in signatures",
       "explanation": "ctx first, never stored in a struct, is the Go convention.",
@@ -14606,33 +14570,16 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l14_024",
-      "lessonId": "go_l14",
-      "type": "multipleChoice",
-      "questionText": "context.AfterFunc runs a function…",
-      "code": null,
-      "options": [
-        "When the context is canceled, in its own goroutine",
-        "On every request",
-        "Before main",
-        "At compile time"
-      ],
-      "correctAnswer": "When the context is canceled, in its own goroutine",
-      "explanation": "Useful for cleanup tied to cancellation.",
-      "hint": "Cancel callback.",
-      "difficulty": 3
-    },
-    {
-      "id": "go_m_l14_025",
+      "id": "go_m_l14_022",
       "lessonId": "go_l14",
       "type": "multipleChoice",
       "questionText": "context.WithValue should carry…",
       "code": null,
       "options": [
-        "Function arguments generally",
-        "Configuration structs",
+        "Database handles",
         "Request-scoped data (trace IDs, auth), not optional parameters",
-        "Database handles"
+        "Configuration structs",
+        "Function arguments generally"
       ],
       "correctAnswer": "Request-scoped data (trace IDs, auth), not optional parameters",
       "explanation": "Values are for request scope, not dependency injection.",
@@ -14640,33 +14587,16 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l14_026",
-      "lessonId": "go_l14",
-      "type": "multipleChoice",
-      "questionText": "errgroup (golang.org/x/sync) adds…",
-      "code": null,
-      "options": [
-        "Automatic retries",
-        "WaitGroup-like coordination with first-error propagation and cancel",
-        "A mutex",
-        "A new channel type"
-      ],
-      "correctAnswer": "WaitGroup-like coordination with first-error propagation and cancel",
-      "explanation": "errgroup ties goroutine lifecycles to context cancellation.",
-      "hint": "Group with errors.",
-      "difficulty": 3
-    },
-    {
-      "id": "go_m_l14_027",
+      "id": "go_m_l14_023",
       "lessonId": "go_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "ctx, cancel := context.WithCancel(context.Background())\ncancel()\nfmt.Println(ctx.Err())",
       "options": [
-        "context canceled",
-        "panic",
+        "<nil>",
         "context deadline exceeded",
-        "<nil>"
+        "panic",
+        "context canceled"
       ],
       "correctAnswer": "context canceled",
       "explanation": "After cancel(), ctx.Err() reports context.Canceled.",
@@ -14674,16 +14604,16 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l14_028",
+      "id": "go_m_l14_024",
       "lessonId": "go_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "r := strings.NewReader(\"go interfaces\")\nb, _ := io.ReadAll(r)\nfmt.Println(string(b))",
       "options": [
         "go interfaces",
-        "error",
+        "go",
         "[103 111]",
-        "go"
+        "error"
       ],
       "correctAnswer": "go interfaces",
       "explanation": "io.ReadAll drains any io.Reader into bytes.",
@@ -14691,32 +14621,15 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l14_029",
-      "lessonId": "go_l14",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "type Stringer interface{ String() string }\nvar s Stringer\nfmt.Println(s == nil)",
-      "options": [
-        "compile error",
-        "false",
-        "panic",
-        "true"
-      ],
-      "correctAnswer": "true",
-      "explanation": "A zero interface value is nil in both type and value.",
-      "hint": "Trace the API call.",
-      "difficulty": 3
-    },
-    {
-      "id": "go_m_l14_030",
+      "id": "go_m_l14_025",
       "lessonId": "go_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "type ctxKey string\nctx := context.WithValue(context.Background(), ctxKey(\"user\"), \"Mina\")\nfmt.Println(ctx.Value(ctxKey(\"user\")))",
       "options": [
         "user",
-        "Mina",
         "panic",
+        "Mina",
         "<nil>"
       ],
       "correctAnswer": "Mina",
@@ -14725,20 +14638,105 @@
       "difficulty": 3
     },
     {
+      "id": "go_m_l14_026",
+      "lessonId": "go_l14",
+      "type": "outputPrediction",
+      "questionText": "A request-scoped value rides in the context. What is printed?",
+      "code": "ctx := context.WithValue(context.Background(), \"user\", \"Mina\")\nfmt.Println(ctx.Value(\"user\"))",
+      "options": [
+        "user",
+        "Mina",
+        "panic",
+        "<nil>"
+      ],
+      "correctAnswer": "Mina",
+      "explanation": "WithValue stores the pair in the derived context and Value looks it up through the parent chain.",
+      "hint": "Value reads what WithValue stored.",
+      "difficulty": 3
+    },
+    {
+      "id": "go_m_l14_027",
+      "lessonId": "go_l14",
+      "type": "outputPrediction",
+      "questionText": "The root context is never cancelled. What is printed?",
+      "code": "fmt.Println(context.Background().Err())",
+      "options": [
+        "<nil>",
+        "(empty)",
+        "context deadline exceeded",
+        "context canceled"
+      ],
+      "correctAnswer": "<nil>",
+      "explanation": "Background is the non-cancellable root; its Err() stays nil and a nil error prints as <nil>.",
+      "hint": "Background never expires.",
+      "difficulty": 3
+    },
+    {
+      "id": "go_m_l14_028",
+      "lessonId": "go_l14",
+      "type": "outputPrediction",
+      "questionText": "The timeout is already in the past when created. What is printed?",
+      "code": "ctx, cancel := context.WithTimeout(context.Background(),\n    -time.Second)\ndefer cancel()\nfmt.Println(ctx.Err())",
+      "options": [
+        "context deadline exceeded",
+        "panic",
+        "<nil>",
+        "context canceled"
+      ],
+      "correctAnswer": "context deadline exceeded",
+      "explanation": "A deadline that has already passed expires immediately, so Err() reports DeadlineExceeded.",
+      "hint": "Past deadline: already expired.",
+      "difficulty": 3
+    },
+    {
+      "id": "go_m_l14_029",
+      "lessonId": "go_l14",
+      "type": "bugFixing",
+      "questionText": "Square is meant to satisfy Shape but does not. Why, and what fixes it?",
+      "code": "type Shape interface{ Area() float64 }\ntype Square struct{ side float64 }\nfunc (s Square) Area() int { return int(s.side * s.side) }",
+      "options": [
+        "Area must have a pointer receiver",
+        "Square needs an implements clause",
+        "side must be exported for the interface",
+        "Area returns int, not float64; change the return type to float64"
+      ],
+      "correctAnswer": "Area returns int, not float64; change the return type to float64",
+      "explanation": "Method signatures must match exactly, including return types; int does not satisfy Area() float64.",
+      "hint": "Exact signature match required.",
+      "difficulty": 3
+    },
+    {
+      "id": "go_m_l14_030",
+      "lessonId": "go_l14",
+      "type": "bugFixing",
+      "questionText": "The cancel function is thrown away. What is wrong?",
+      "code": "ctx, _ := context.WithTimeout(parent, time.Second)\ndoWork(ctx)",
+      "options": [
+        "The timeout should be a string",
+        "Keep cancel and defer cancel() so timer resources are released promptly",
+        "WithTimeout needs a goroutine to work",
+        "Nothing; timeouts clean up after themselves instantly"
+      ],
+      "correctAnswer": "Keep cancel and defer cancel() so timer resources are released promptly",
+      "explanation": "Discarding cancel leaks the timer until it fires; vet's lostcancel check flags exactly this.",
+      "hint": "Always call the cancel you are given.",
+      "difficulty": 3
+    },
+    {
       "id": "go_m_l14_031",
       "lessonId": "go_l14",
       "type": "bugFixing",
-      "questionText": "This fails: Square does not implement Shape. Why and fix?",
-      "code": "type Shape interface { Area() int }\ntype Square struct{ Side int }\nfunc (s *Square) Area() int { return s.Side * s.Side }\nvar sh Shape = Square{1}",
+      "questionText": "The handler reaches into a stored context instead of receiving one. Best fix?",
+      "code": "type Server struct{ ctx context.Context }\nfunc (s *Server) handle() { doWork(s.ctx) }",
       "options": [
-        "Use Square value receiver, or assign &Square{1}",
-        "Add implements Shape",
-        "Rename Area to area",
-        "Make Side exported (it already is)"
+        "Pass ctx as the first parameter: handle(ctx context.Context)",
+        "Store a fresher ctx before each request",
+        "Make ctx a package-level variable",
+        "Call context.Background() inside handle"
       ],
-      "correctAnswer": "Use Square value receiver, or assign &Square{1}",
-      "explanation": "Only *Square has Area in its method set; a Square value does not satisfy Shape.",
-      "hint": "Pointer method set vs value.",
+      "correctAnswer": "Pass ctx as the first parameter: handle(ctx context.Context)",
+      "explanation": "Contexts are request-scoped: pass them explicitly so each call carries its own cancellation and deadline.",
+      "hint": "ctx travels as a parameter.",
       "difficulty": 3
     },
     {
@@ -14746,14 +14744,14 @@
       "lessonId": "go_l14",
       "type": "bugFixing",
       "questionText": "This fails: Square does not implement Shape. Why and fix?",
-      "code": "type Shape interface { Area() int }\ntype Square struct{ Side int }\nfunc (s *Square) Area() int { return s.Side * s.Side }\nvar sh Shape = Square{3}",
+      "code": "type Shape interface { Area() int }\ntype Square struct{ Side int }\nfunc (s *Square) Area() int { return s.Side * s.Side }\nvar sh Shape = Square{1}",
       "options": [
         "Make Side exported (it already is)",
         "Rename Area to area",
         "Add implements Shape",
-        "Use Square value receiver, or assign &Square{3}"
+        "Use Square value receiver, or assign &Square{1}"
       ],
-      "correctAnswer": "Use Square value receiver, or assign &Square{3}",
+      "correctAnswer": "Use Square value receiver, or assign &Square{1}",
       "explanation": "Only *Square has Area in its method set; a Square value does not satisfy Shape.",
       "hint": "Pointer method set vs value.",
       "difficulty": 3
@@ -14763,14 +14761,14 @@
       "lessonId": "go_l14",
       "type": "bugFixing",
       "questionText": "This fails: Square does not implement Shape. Why and fix?",
-      "code": "type Shape interface { Area() int }\ntype Square struct{ Side int }\nfunc (s *Square) Area() int { return s.Side * s.Side }\nvar sh Shape = Square{4}",
+      "code": "type Shape interface { Area() int }\ntype Square struct{ Side int }\nfunc (s *Square) Area() int { return s.Side * s.Side }\nvar sh Shape = Square{3}",
       "options": [
         "Rename Area to area",
         "Add implements Shape",
         "Make Side exported (it already is)",
-        "Use Square value receiver, or assign &Square{4}"
+        "Use Square value receiver, or assign &Square{3}"
       ],
-      "correctAnswer": "Use Square value receiver, or assign &Square{4}",
+      "correctAnswer": "Use Square value receiver, or assign &Square{3}",
       "explanation": "Only *Square has Area in its method set; a Square value does not satisfy Shape.",
       "hint": "Pointer method set vs value.",
       "difficulty": 3
@@ -14780,14 +14778,14 @@
       "lessonId": "go_l14",
       "type": "bugFixing",
       "questionText": "This fails: Square does not implement Shape. Why and fix?",
-      "code": "type Shape interface { Area() int }\ntype Square struct{ Side int }\nfunc (s *Square) Area() int { return s.Side * s.Side }\nvar sh Shape = Square{6}",
+      "code": "type Shape interface { Area() int }\ntype Square struct{ Side int }\nfunc (s *Square) Area() int { return s.Side * s.Side }\nvar sh Shape = Square{4}",
       "options": [
         "Make Side exported (it already is)",
         "Rename Area to area",
         "Add implements Shape",
-        "Use Square value receiver, or assign &Square{6}"
+        "Use Square value receiver, or assign &Square{4}"
       ],
-      "correctAnswer": "Use Square value receiver, or assign &Square{6}",
+      "correctAnswer": "Use Square value receiver, or assign &Square{4}",
       "explanation": "Only *Square has Area in its method set; a Square value does not satisfy Shape.",
       "hint": "Pointer method set vs value.",
       "difficulty": 3
@@ -14795,14 +14793,197 @@
     {
       "id": "go_m_l14_035",
       "lessonId": "go_l14",
+      "type": "trueFalse",
+      "questionText": "An interface value internally pairs a dynamic type with a dynamic value.",
+      "code": null,
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctAnswer": "True",
+      "explanation": "That pair explains equality, assertions and the typed-nil surprise.",
+      "hint": "Type plus value.",
+      "difficulty": 3
+    },
+    {
+      "id": "go_m_l14_036",
+      "lessonId": "go_l14",
+      "type": "trueFalse",
+      "questionText": "context.Background() is never cancelled and has no deadline.",
+      "code": null,
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctAnswer": "True",
+      "explanation": "It is the root context from which cancellable ones derive.",
+      "hint": "Background is the root.",
+      "difficulty": 3
+    },
+    {
+      "id": "go_m_l14_037",
+      "lessonId": "go_l14",
+      "type": "multipleChoice",
+      "questionText": "A logger should accept files, buffers and network sinks without knowing which. The parameter type should be…",
+      "code": null,
+      "options": [
+        "any, with a type switch for each sink",
+        "io.Writer — anything with Write([]byte) (int, error)",
+        "string, printed later by main",
+        "*os.File, converted by callers"
+      ],
+      "correctAnswer": "io.Writer — anything with Write([]byte) (int, error)",
+      "explanation": "Depending on the small io.Writer interface decouples the logger from concrete destinations.",
+      "hint": "Depend on behaviour, not the concrete sink.",
+      "difficulty": 3
+    },
+    {
+      "id": "go_m_l14_038",
+      "lessonId": "go_l14",
+      "type": "multipleChoice",
+      "questionText": "A trace ID must follow one request through many calls. Where does it belong?",
+      "code": null,
+      "options": [
+        "In a package-level variable set per request",
+        "In an environment variable",
+        "As an extra parameter on every function signature",
+        "In the context via WithValue with an unexported key type"
+      ],
+      "correctAnswer": "In the context via WithValue with an unexported key type",
+      "explanation": "Request-scoped metadata is exactly what context values are for; a private key type avoids collisions.",
+      "hint": "Request-scoped data rides the context.",
+      "difficulty": 3
+    },
+    {
+      "id": "go_m_l14_039",
+      "lessonId": "go_l14",
+      "type": "multipleChoice",
+      "questionText": "An interface has grown to twelve methods and every fake is painful. The Go-style remedy is…",
+      "code": null,
+      "options": [
+        "Replace it with a struct of function fields everywhere",
+        "Add default implementations for all twelve",
+        "Split it into small interfaces each consumer actually needs",
+        "Make all methods unexported"
+      ],
+      "correctAnswer": "Split it into small interfaces each consumer actually needs",
+      "explanation": "Small, consumer-defined interfaces keep fakes trivial and coupling low.",
+      "hint": "The bigger the interface, the weaker the abstraction.",
+      "difficulty": 3
+    },
+    {
+      "id": "go_m_l14_040",
+      "lessonId": "go_l14",
+      "type": "outputPrediction",
+      "questionText": "An interface embeds Reader and Closer and File provides both methods. What is printed?",
+      "code": "type Reader interface{ Read() string }\ntype Closer interface{ Close() string }\ntype RC interface{ Reader; Closer }\ntype File struct{}\nfunc (File) Read() string  { return \"data\" }\nfunc (File) Close() string { return \"closed\" }\nvar rc RC = File{}\nfmt.Println(rc.Read(), rc.Close())",
+      "options": [
+        "data",
+        "closed data",
+        "compile error",
+        "data closed"
+      ],
+      "correctAnswer": "data closed",
+      "explanation": "Embedding unions the method sets, so RC requires Read and Close and both are callable through the interface value.",
+      "hint": "Embedded interfaces add their methods.",
+      "difficulty": 3
+    },
+    {
+      "id": "go_m_l14_041",
+      "lessonId": "go_l14",
+      "type": "outputPrediction",
+      "questionText": "String() is defined on the value type but t is a pointer. What does Println show?",
+      "code": "type Temp struct{ deg int }\nfunc (t Temp) String() string {\n    return fmt.Sprintf(\"%dC\", t.deg)\n}\nt := &Temp{21}\nfmt.Println(t)",
+      "options": [
+        "{21}",
+        "compile error",
+        "21C",
+        "&{21}"
+      ],
+      "correctAnswer": "21C",
+      "explanation": "A pointer's method set includes value-receiver methods, so *Temp satisfies fmt.Stringer and Println uses String().",
+      "hint": "Pointer method set includes value methods.",
+      "difficulty": 3
+    },
+    {
+      "id": "go_m_l14_042",
+      "lessonId": "go_l14",
+      "type": "outputPrediction",
+      "questionText": "The interface holds a Point; the assertion recovers it. What is printed?",
+      "code": "type Point struct{ X, Y int }\nvar i any = Point{3, 4}\np := i.(Point)\nfmt.Println(p.X + p.Y)",
+      "options": [
+        "7",
+        "4",
+        "panic",
+        "3"
+      ],
+      "correctAnswer": "7",
+      "explanation": "A single-value type assertion extracts the concrete Point, so its fields are accessible again.",
+      "hint": "Assert back to the concrete type.",
+      "difficulty": 3
+    },
+    {
+      "id": "go_m_l14_043",
+      "lessonId": "go_l14",
+      "type": "outputPrediction",
+      "questionText": "A declared-but-unassigned error interface is checked. What is printed?",
+      "code": "var err error\nfmt.Println(err == nil)",
+      "options": [
+        "false",
+        "compile error",
+        "panic",
+        "true"
+      ],
+      "correctAnswer": "true",
+      "explanation": "The zero interface value has neither type nor value, so it equals nil.",
+      "hint": "Zero interface equals nil.",
+      "difficulty": 3
+    },
+    {
+      "id": "go_m_l14_044",
+      "lessonId": "go_l14",
+      "type": "outputPrediction",
+      "questionText": "The dynamic types differ even though the text looks alike. What is printed?",
+      "code": "var a any = 3\nvar b any = \"3\"\nfmt.Println(a == b)",
+      "options": [
+        "compile error",
+        "true",
+        "panic",
+        "false"
+      ],
+      "correctAnswer": "false",
+      "explanation": "int 3 and string \"3\" have different dynamic types, so the interface values are not equal.",
+      "hint": "Type is part of interface equality.",
+      "difficulty": 3
+    },
+    {
+      "id": "go_m_l14_045",
+      "lessonId": "go_l14",
+      "type": "outputPrediction",
+      "questionText": "Two interface values hold the same int. What is printed?",
+      "code": "var a, b any = 3, 3\nfmt.Println(a == b)",
+      "options": [
+        "panic",
+        "true",
+        "compile error",
+        "false"
+      ],
+      "correctAnswer": "true",
+      "explanation": "Interface equality compares dynamic type and value; both hold int 3, so they are equal.",
+      "hint": "Same dynamic type and value.",
+      "difficulty": 3
+    },
+    {
+      "id": "go_m_l14_046",
+      "lessonId": "go_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "type Greeter interface { Greet() string }\ntype English struct{}\nfunc (English) Greet() string { return \"Hello Ali\" }\nvar g Greeter = English{}\nfmt.Println(g.Greet())",
       "options": [
         "Hello Ali",
         "Hello",
-        "Ali",
-        "compile error: not declared"
+        "compile error: not declared",
+        "Ali"
       ],
       "correctAnswer": "Hello Ali",
       "explanation": "English satisfies Greeter implicitly by having Greet(); no implements keyword exists.",
@@ -14810,32 +14991,15 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l14_036",
-      "lessonId": "go_l14",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "type Greeter interface { Greet() string }\ntype English struct{}\nfunc (English) Greet() string { return \"Hello Karim\" }\nvar g Greeter = English{}\nfmt.Println(g.Greet())",
-      "options": [
-        "Hello Karim",
-        "Hello",
-        "Karim",
-        "compile error: not declared"
-      ],
-      "correctAnswer": "Hello Karim",
-      "explanation": "English satisfies Greeter implicitly by having Greet(); no implements keyword exists.",
-      "hint": "Method set decides.",
-      "difficulty": 3
-    },
-    {
-      "id": "go_m_l14_037",
+      "id": "go_m_l14_047",
       "lessonId": "go_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "type Greeter interface { Greet() string }\ntype English struct{}\nfunc (English) Greet() string { return \"Hello Lina\" }\nvar g Greeter = English{}\nfmt.Println(g.Greet())",
       "options": [
         "Hello",
-        "Hello Lina",
         "Lina",
+        "Hello Lina",
         "compile error: not declared"
       ],
       "correctAnswer": "Hello Lina",
@@ -14844,16 +15008,16 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l14_038",
+      "id": "go_m_l14_048",
       "lessonId": "go_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "type Greeter interface { Greet() string }\ntype English struct{}\nfunc (English) Greet() string { return \"Hello Mina\" }\nvar g Greeter = English{}\nfmt.Println(g.Greet())",
       "options": [
         "compile error: not declared",
-        "Mina",
         "Hello",
-        "Hello Mina"
+        "Hello Mina",
+        "Mina"
       ],
       "correctAnswer": "Hello Mina",
       "explanation": "English satisfies Greeter implicitly by having Greet(); no implements keyword exists.",
@@ -14861,33 +15025,16 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l14_039",
-      "lessonId": "go_l14",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "type Greeter interface { Greet() string }\ntype English struct{}\nfunc (English) Greet() string { return \"Hello Nora\" }\nvar g Greeter = English{}\nfmt.Println(g.Greet())",
-      "options": [
-        "Hello",
-        "compile error: not declared",
-        "Hello Nora",
-        "Nora"
-      ],
-      "correctAnswer": "Hello Nora",
-      "explanation": "English satisfies Greeter implicitly by having Greet(); no implements keyword exists.",
-      "hint": "Method set decides.",
-      "difficulty": 3
-    },
-    {
-      "id": "go_m_l14_040",
+      "id": "go_m_l14_049",
       "lessonId": "go_l14",
       "type": "multipleChoice",
       "questionText": "A function only needs to read bytes sequentially. Accept…",
       "code": null,
       "options": [
-        "any and type-assert inside",
         "*os.File specifically",
-        "A struct with all methods",
-        "io.Reader (small interface), not a concrete file type"
+        "any and type-assert inside",
+        "io.Reader (small interface), not a concrete file type",
+        "A struct with all methods"
       ],
       "correctAnswer": "io.Reader (small interface), not a concrete file type",
       "explanation": "Accept interfaces, return structs; small interfaces decouple callers from implementations.",
@@ -14895,32 +15042,15 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l14_041",
-      "lessonId": "go_l14",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "type Shape interface { Area() int }\ntype Square struct{ Side int }\nfunc (s Square) Area() int { return s.Side * s.Side }\nvar sh Shape = Square{2}\nfmt.Println(sh.Area())",
-      "options": [
-        "3",
-        "14",
-        "4",
-        "5"
-      ],
-      "correctAnswer": "4",
-      "explanation": "Dynamic dispatch calls Square.Area through the interface.",
-      "hint": "Side squared.",
-      "difficulty": 3
-    },
-    {
-      "id": "go_m_l14_042",
+      "id": "go_m_l14_050",
       "lessonId": "go_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "type Shape interface { Area() int }\ntype Square struct{ Side int }\nfunc (s Square) Area() int { return s.Side * s.Side }\nvar sh Shape = Square{3}\nfmt.Println(sh.Area())",
       "options": [
-        "9",
-        "8",
         "19",
+        "8",
+        "9",
         "10"
       ],
       "correctAnswer": "9",
@@ -14929,16 +15059,16 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l14_043",
+      "id": "go_m_l14_051",
       "lessonId": "go_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "type Shape interface { Area() int }\ntype Square struct{ Side int }\nfunc (s Square) Area() int { return s.Side * s.Side }\nvar sh Shape = Square{5}\nfmt.Println(sh.Area())",
       "options": [
-        "26",
         "35",
-        "24",
-        "25"
+        "26",
+        "25",
+        "24"
       ],
       "correctAnswer": "25",
       "explanation": "Dynamic dispatch calls Square.Area through the interface.",
@@ -14946,16 +15076,16 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l14_044",
+      "id": "go_m_l14_052",
       "lessonId": "go_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "type Shape interface { Area() int }\ntype Square struct{ Side int }\nfunc (s Square) Area() int { return s.Side * s.Side }\nvar sh Shape = Square{7}\nfmt.Println(sh.Area())",
       "options": [
         "59",
-        "50",
+        "49",
         "48",
-        "49"
+        "50"
       ],
       "correctAnswer": "49",
       "explanation": "Dynamic dispatch calls Square.Area through the interface.",
@@ -14963,31 +15093,14 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l14_045",
-      "lessonId": "go_l14",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "type Shape interface { Area() int }\ntype Square struct{ Side int }\nfunc (s Square) Area() int { return s.Side * s.Side }\nvar sh Shape = Square{8}\nfmt.Println(sh.Area())",
-      "options": [
-        "63",
-        "64",
-        "74",
-        "65"
-      ],
-      "correctAnswer": "64",
-      "explanation": "Dynamic dispatch calls Square.Area through the interface.",
-      "hint": "Side squared.",
-      "difficulty": 3
-    },
-    {
-      "id": "go_m_l14_046",
+      "id": "go_m_l14_053",
       "lessonId": "go_l14",
       "type": "multipleChoice",
       "questionText": "A nil interface vs an interface holding a typed nil…",
       "code": null,
       "options": [
-        "The typed-nil interface is != nil",
         "Both panic on comparison",
+        "The typed-nil interface is != nil",
         "Both equal nil",
         "Typed nil equals nil"
       ],
@@ -14997,16 +15110,16 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l14_047",
+      "id": "go_m_l14_054",
       "lessonId": "go_l14",
       "type": "multipleChoice",
       "questionText": "How does a type satisfy an interface in Go?",
       "code": null,
       "options": [
-        "By embedding the interface",
         "By registering in init",
-        "Implicitly, by implementing its methods",
-        "With an implements clause"
+        "With an implements clause",
+        "By embedding the interface",
+        "Implicitly, by implementing its methods"
       ],
       "correctAnswer": "Implicitly, by implementing its methods",
       "explanation": "No declaration needed; the method set is what counts.",
@@ -15014,16 +15127,16 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l14_048",
+      "id": "go_m_l14_055",
       "lessonId": "go_l14",
       "type": "multipleChoice",
       "questionText": "What does context.Context carry?",
       "code": null,
       "options": [
-        "Database connections",
-        "Global variables",
         "Cancellation, deadlines, and request-scoped values",
-        "Goroutine IDs"
+        "Goroutine IDs",
+        "Database connections",
+        "Global variables"
       ],
       "correctAnswer": "Cancellation, deadlines, and request-scoped values",
       "explanation": "Context propagates cancellation and deadlines across calls.",
@@ -15031,33 +15144,16 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l14_049",
-      "lessonId": "go_l14",
-      "type": "multipleChoice",
-      "questionText": "What does context.WithTimeout return?",
-      "code": null,
-      "options": [
-        "Only a ctx",
-        "A timer channel only",
-        "A derived ctx and a cancel func you must call",
-        "An error"
-      ],
-      "correctAnswer": "A derived ctx and a cancel func you must call",
-      "explanation": "Always defer cancel() to release resources.",
-      "hint": "ctx + cancel pair.",
-      "difficulty": 3
-    },
-    {
-      "id": "go_m_l14_050",
+      "id": "go_m_l14_056",
       "lessonId": "go_l14",
       "type": "multipleChoice",
       "questionText": "What is the empty interface any?",
       "code": null,
       "options": [
-        "A generic type parameter",
-        "An interface with one method",
         "interface{} — satisfied by every type",
-        "A nil interface only"
+        "A nil interface only",
+        "A generic type parameter",
+        "An interface with one method"
       ],
       "correctAnswer": "interface{} — satisfied by every type",
       "explanation": "any is an alias for interface{} and holds any value.",
@@ -15065,39 +15161,7 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l14_051",
-      "lessonId": "go_l14",
-      "type": "multipleChoice",
-      "questionText": "Where should ctx usually appear in a function signature?",
-      "code": null,
-      "options": [
-        "As a global",
-        "Last parameter",
-        "First parameter: func f(ctx context.Context, ...)",
-        "As a struct field"
-      ],
-      "correctAnswer": "First parameter: func f(ctx context.Context, ...)",
-      "explanation": "Convention: ctx first, never stored in structs.",
-      "hint": "ctx first.",
-      "difficulty": 3
-    },
-    {
-      "id": "go_m_l14_052",
-      "lessonId": "go_l14",
-      "type": "trueFalse",
-      "questionText": "A type switch can bind the asserted value per case.",
-      "code": null,
-      "options": [
-        "True",
-        "False"
-      ],
-      "correctAnswer": "True",
-      "explanation": "switch x := v.(type) gives x the case's type.",
-      "hint": "Typed binding per case.",
-      "difficulty": 3
-    },
-    {
-      "id": "go_m_l14_053",
+      "id": "go_m_l14_057",
       "lessonId": "go_l14",
       "type": "trueFalse",
       "questionText": "Bigger interfaces are generally better design.",
@@ -15112,7 +15176,7 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l14_054",
+      "id": "go_m_l14_058",
       "lessonId": "go_l14",
       "type": "trueFalse",
       "questionText": "Go interfaces are satisfied implicitly.",
@@ -15127,7 +15191,7 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l14_055",
+      "id": "go_m_l14_059",
       "lessonId": "go_l14",
       "type": "trueFalse",
       "questionText": "Storing context.Context in a struct is idiomatic.",
@@ -15142,7 +15206,7 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l14_056",
+      "id": "go_m_l14_060",
       "lessonId": "go_l14",
       "type": "trueFalse",
       "questionText": "any and interface{} are the same type.",
@@ -15157,31 +15221,16 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l14_057",
-      "lessonId": "go_l14",
-      "type": "trueFalse",
-      "questionText": "ctx.Err() returns context.Canceled or DeadlineExceeded.",
-      "code": null,
-      "options": [
-        "True",
-        "False"
-      ],
-      "correctAnswer": "True",
-      "explanation": "Err explains why Done closed.",
-      "hint": "Reason for cancellation.",
-      "difficulty": 3
-    },
-    {
-      "id": "go_m_l14_058",
+      "id": "go_m_l14_061",
       "lessonId": "go_l14",
       "type": "multipleChoice",
       "questionText": "A deadline for an operation?",
       "code": null,
       "options": [
-        "Set a global timer",
+        "context.WithTimeout(parent, d) + defer cancel()",
         "time.Sleep(d) first",
         "A channel of durations",
-        "context.WithTimeout(parent, d) + defer cancel()"
+        "Set a global timer"
       ],
       "correctAnswer": "context.WithTimeout(parent, d) + defer cancel()",
       "explanation": "WithTimeout derives a deadline context.",
@@ -15189,16 +15238,16 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l14_059",
+      "id": "go_m_l14_062",
       "lessonId": "go_l14",
       "type": "multipleChoice",
       "questionText": "Accepting anything that can Read?",
       "code": null,
       "options": [
         "Parameter of type io.Reader",
-        "any parameter",
         "*os.File parameter",
-        "[]byte only"
+        "[]byte only",
+        "any parameter"
       ],
       "correctAnswer": "Parameter of type io.Reader",
       "explanation": "Small interfaces decouple implementations.",
@@ -15206,16 +15255,16 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l14_060",
+      "id": "go_m_l14_063",
       "lessonId": "go_l14",
       "type": "multipleChoice",
       "questionText": "Testing code that takes an interface?",
       "code": null,
       "options": [
-        "Pass a fake implementation in tests",
-        "Reflection hacks",
         "Only integration tests",
-        "Mock the whole standard library"
+        "Mock the whole standard library",
+        "Pass a fake implementation in tests",
+        "Reflection hacks"
       ],
       "correctAnswer": "Pass a fake implementation in tests",
       "explanation": "Interfaces make fakes easy.",
@@ -15223,69 +15272,18 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l14_061",
+      "id": "go_m_l14_064",
       "lessonId": "go_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "type Name string\nfunc (n Name) String() string {\n    return \"<\" + string(n) + \">\"\n}\nfmt.Println(Name(\"Ali\"))",
       "options": [
-        "<Ali>",
+        "Name(Ali)",
         "Ali",
         "\"Ali\"",
-        "Name(Ali)"
+        "<Ali>"
       ],
       "correctAnswer": "<Ali>",
-      "explanation": "fmt uses String() (fmt.Stringer) when printing the value.",
-      "hint": "String() controls printing.",
-      "difficulty": 3
-    },
-    {
-      "id": "go_m_l14_062",
-      "lessonId": "go_l14",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "type Name string\nfunc (n Name) String() string {\n    return \"<\" + string(n) + \">\"\n}\nfmt.Println(Name(\"Lina\"))",
-      "options": [
-        "<Lina>",
-        "Lina",
-        "Name(Lina)",
-        "\"Lina\""
-      ],
-      "correctAnswer": "<Lina>",
-      "explanation": "fmt uses String() (fmt.Stringer) when printing the value.",
-      "hint": "String() controls printing.",
-      "difficulty": 3
-    },
-    {
-      "id": "go_m_l14_063",
-      "lessonId": "go_l14",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "type Name string\nfunc (n Name) String() string {\n    return \"<\" + string(n) + \">\"\n}\nfmt.Println(Name(\"Mina\"))",
-      "options": [
-        "\"Mina\"",
-        "Mina",
-        "<Mina>",
-        "Name(Mina)"
-      ],
-      "correctAnswer": "<Mina>",
-      "explanation": "fmt uses String() (fmt.Stringer) when printing the value.",
-      "hint": "String() controls printing.",
-      "difficulty": 3
-    },
-    {
-      "id": "go_m_l14_064",
-      "lessonId": "go_l14",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "type Name string\nfunc (n Name) String() string {\n    return \"<\" + string(n) + \">\"\n}\nfmt.Println(Name(\"Nora\"))",
-      "options": [
-        "Name(Nora)",
-        "Nora",
-        "\"Nora\"",
-        "<Nora>"
-      ],
-      "correctAnswer": "<Nora>",
       "explanation": "fmt uses String() (fmt.Stringer) when printing the value.",
       "hint": "String() controls printing.",
       "difficulty": 3
@@ -15295,16 +15293,16 @@
       "lessonId": "go_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "var v any = \"Ali\"\ns, ok := v.(string)\nfmt.Println(s, ok)",
+      "code": "type Name string\nfunc (n Name) String() string {\n    return \"<\" + string(n) + \">\"\n}\nfmt.Println(Name(\"Lina\"))",
       "options": [
-        "Ali true",
-        "Ali false",
-        "panic",
-        " true"
+        "<Lina>",
+        "Lina",
+        "\"Lina\"",
+        "Name(Lina)"
       ],
-      "correctAnswer": "Ali true",
-      "explanation": "Comma-ok type assertion succeeds for the dynamic type string.",
-      "hint": "Assert with ok to be safe.",
+      "correctAnswer": "<Lina>",
+      "explanation": "fmt uses String() (fmt.Stringer) when printing the value.",
+      "hint": "String() controls printing.",
       "difficulty": 3
     },
     {
@@ -15312,16 +15310,16 @@
       "lessonId": "go_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "var v any = \"Lina\"\ns, ok := v.(string)\nfmt.Println(s, ok)",
+      "code": "type Name string\nfunc (n Name) String() string {\n    return \"<\" + string(n) + \">\"\n}\nfmt.Println(Name(\"Mina\"))",
       "options": [
-        " true",
-        "Lina false",
-        "panic",
-        "Lina true"
+        "Name(Mina)",
+        "Mina",
+        "\"Mina\"",
+        "<Mina>"
       ],
-      "correctAnswer": "Lina true",
-      "explanation": "Comma-ok type assertion succeeds for the dynamic type string.",
-      "hint": "Assert with ok to be safe.",
+      "correctAnswer": "<Mina>",
+      "explanation": "fmt uses String() (fmt.Stringer) when printing the value.",
+      "hint": "String() controls printing.",
       "difficulty": 3
     },
     {
@@ -15329,14 +15327,14 @@
       "lessonId": "go_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "var v any = \"Mina\"\ns, ok := v.(string)\nfmt.Println(s, ok)",
+      "code": "var v any = \"Ali\"\ns, ok := v.(string)\nfmt.Println(s, ok)",
       "options": [
         "panic",
         " true",
-        "Mina false",
-        "Mina true"
+        "Ali false",
+        "Ali true"
       ],
-      "correctAnswer": "Mina true",
+      "correctAnswer": "Ali true",
       "explanation": "Comma-ok type assertion succeeds for the dynamic type string.",
       "hint": "Assert with ok to be safe.",
       "difficulty": 3
@@ -15346,14 +15344,14 @@
       "lessonId": "go_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "var v any = \"Nora\"\ns, ok := v.(string)\nfmt.Println(s, ok)",
+      "code": "var v any = \"Lina\"\ns, ok := v.(string)\nfmt.Println(s, ok)",
       "options": [
-        "Nora false",
+        "Lina false",
         " true",
         "panic",
-        "Nora true"
+        "Lina true"
       ],
-      "correctAnswer": "Nora true",
+      "correctAnswer": "Lina true",
       "explanation": "Comma-ok type assertion succeeds for the dynamic type string.",
       "hint": "Assert with ok to be safe.",
       "difficulty": 3
@@ -15363,16 +15361,16 @@
       "lessonId": "go_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "var v any = 15\nswitch x := v.(type) {\ncase int:\n    fmt.Println(\"int\", x)\ncase string:\n    fmt.Println(\"string\", x)\ndefault:\n    fmt.Println(\"other\")\n}",
+      "code": "var v any = \"Mina\"\ns, ok := v.(string)\nfmt.Println(s, ok)",
       "options": [
-        "string 15",
-        "int",
-        "int 15",
-        "other"
+        "Mina false",
+        " true",
+        "Mina true",
+        "panic"
       ],
-      "correctAnswer": "int 15",
-      "explanation": "A type switch branches on the dynamic type; x is int here.",
-      "hint": "Match the dynamic type.",
+      "correctAnswer": "Mina true",
+      "explanation": "Comma-ok type assertion succeeds for the dynamic type string.",
+      "hint": "Assert with ok to be safe.",
       "difficulty": 3
     },
     {
@@ -15380,14 +15378,14 @@
       "lessonId": "go_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "var v any = 20\nswitch x := v.(type) {\ncase int:\n    fmt.Println(\"int\", x)\ncase string:\n    fmt.Println(\"string\", x)\ndefault:\n    fmt.Println(\"other\")\n}",
+      "code": "var v any = 15\nswitch x := v.(type) {\ncase int:\n    fmt.Println(\"int\", x)\ncase string:\n    fmt.Println(\"string\", x)\ndefault:\n    fmt.Println(\"other\")\n}",
       "options": [
-        "int 20",
+        "int 15",
         "other",
-        "string 20",
+        "string 15",
         "int"
       ],
-      "correctAnswer": "int 20",
+      "correctAnswer": "int 15",
       "explanation": "A type switch branches on the dynamic type; x is int here.",
       "hint": "Match the dynamic type.",
       "difficulty": 3
@@ -15397,14 +15395,14 @@
       "lessonId": "go_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "var v any = 30\nswitch x := v.(type) {\ncase int:\n    fmt.Println(\"int\", x)\ncase string:\n    fmt.Println(\"string\", x)\ndefault:\n    fmt.Println(\"other\")\n}",
+      "code": "var v any = 20\nswitch x := v.(type) {\ncase int:\n    fmt.Println(\"int\", x)\ncase string:\n    fmt.Println(\"string\", x)\ndefault:\n    fmt.Println(\"other\")\n}",
       "options": [
-        "int 30",
+        "int 20",
         "other",
         "int",
-        "string 30"
+        "string 20"
       ],
-      "correctAnswer": "int 30",
+      "correctAnswer": "int 20",
       "explanation": "A type switch branches on the dynamic type; x is int here.",
       "hint": "Match the dynamic type.",
       "difficulty": 3
@@ -15446,60 +15444,26 @@
     {
       "id": "go_m_l15_002",
       "lessonId": "go_l15",
-      "type": "multipleChoice",
-      "questionText": "Coverage is 80% but a critical error path is untested. Best next step?",
-      "code": null,
+      "type": "bugFixing",
+      "questionText": "Parallel subtests all see the last case (pre-1.22 style bug pattern). Robust fix?",
+      "code": "for _, tc := range cases {\n    t.Run(tc.name, func(t *testing.T) {\n        t.Parallel()\n        check(tc) // tc shared\n    })\n} // case 7",
       "options": [
-        "Delete the error path",
-        "Chase 100% with trivial getter tests",
-        "Add a table case forcing that error path and asserting handling",
-        "Lower the coverage gate"
+        "Add time.Sleep in each subtest",
+        "Remove t.Parallel and keep sharing",
+        "Shadow per iteration: tc := tc (or pass tc as parameter)",
+        "Rename tc to testCase"
       ],
-      "correctAnswer": "Add a table case forcing that error path and asserting handling",
-      "explanation": "Coverage is a guide; untested critical paths matter more than the percentage.",
-      "hint": "Risk over percentage.",
+      "correctAnswer": "Shadow per iteration: tc := tc (or pass tc as parameter)",
+      "explanation": "Each parallel subtest needs its own copy of the case value; shadowing (automatic in Go 1.22+) isolates them.",
+      "hint": "Per-iteration copy.",
       "difficulty": 2
     },
     {
       "id": "go_m_l15_003",
       "lessonId": "go_l15",
       "type": "bugFixing",
-      "questionText": "Parallel subtests all see the last case (pre-1.22 style bug pattern). Robust fix?",
-      "code": "for _, tc := range cases {\n    t.Run(tc.name, func(t *testing.T) {\n        t.Parallel()\n        check(tc) // tc shared\n    })\n} // case 12",
-      "options": [
-        "Remove t.Parallel and keep sharing",
-        "Rename tc to testCase",
-        "Add time.Sleep in each subtest",
-        "Shadow per iteration: tc := tc (or pass tc as parameter)"
-      ],
-      "correctAnswer": "Shadow per iteration: tc := tc (or pass tc as parameter)",
-      "explanation": "Each parallel subtest needs its own copy of the case value; shadowing (automatic in Go 1.22+) isolates them.",
-      "hint": "Per-iteration copy.",
-      "difficulty": 2
-    },
-    {
-      "id": "go_m_l15_004",
-      "lessonId": "go_l15",
-      "type": "bugFixing",
-      "questionText": "Parallel subtests all see the last case (pre-1.22 style bug pattern). Robust fix?",
-      "code": "for _, tc := range cases {\n    t.Run(tc.name, func(t *testing.T) {\n        t.Parallel()\n        check(tc) // tc shared\n    })\n} // case 7",
-      "options": [
-        "Remove t.Parallel and keep sharing",
-        "Rename tc to testCase",
-        "Shadow per iteration: tc := tc (or pass tc as parameter)",
-        "Add time.Sleep in each subtest"
-      ],
-      "correctAnswer": "Shadow per iteration: tc := tc (or pass tc as parameter)",
-      "explanation": "Each parallel subtest needs its own copy of the case value; shadowing (automatic in Go 1.22+) isolates them.",
-      "hint": "Per-iteration copy.",
-      "difficulty": 2
-    },
-    {
-      "id": "go_m_l15_005",
-      "lessonId": "go_l15",
-      "type": "bugFixing",
       "questionText": "This test never fails even when Add is wrong. Fix it:",
-      "code": "func TestAdd(t *testing.T) {\n    want := 16\n    if got := Add(12, 4); got != want {\n        fmt.Println(\"wrong\", got)\n    }\n}",
+      "code": "func TestAdd(t *testing.T) {\n    want := 9\n    if got := Add(7, 2); got != want {\n        fmt.Println(\"wrong\", got)\n    }\n}",
       "options": [
         "Print louder with log.Println",
         "Rename the test to CheckAdd",
@@ -15512,24 +15476,41 @@
       "difficulty": 2
     },
     {
-      "id": "go_m_l15_006",
+      "id": "go_m_l15_004",
       "lessonId": "go_l15",
       "type": "bugFixing",
-      "questionText": "This test never fails even when Add is wrong. Fix it:",
-      "code": "func TestAdd(t *testing.T) {\n    want := 9\n    if got := Add(7, 2); got != want {\n        fmt.Println(\"wrong\", got)\n    }\n}",
+      "questionText": "The float assertion is flaky across platforms. Better form?",
+      "code": "if got := 0.1 + 0.2; got != 0.3 {\n    t.Errorf(\"got %v\", got)\n}",
       "options": [
-        "Add t.Skip()",
-        "Report via t.Errorf(\"got %d, want %d\", got, want)",
-        "Rename the test to CheckAdd",
-        "Print louder with log.Println"
+        "Round got to an int before comparing",
+        "Retry the test until it passes",
+        "Check math.Abs(got-0.3) < 1e-9 instead of exact equality",
+        "Compare got.String() with \"0.3\""
       ],
-      "correctAnswer": "Report via t.Errorf(\"got %d, want %d\", got, want)",
-      "explanation": "fmt.Println does not fail a test; t.Errorf marks it failed.",
-      "hint": "Fail through t, not fmt.",
+      "correctAnswer": "Check math.Abs(got-0.3) < 1e-9 instead of exact equality",
+      "explanation": "Exact float equality breaks on representation error; a tolerance expresses the real requirement.",
+      "hint": "Tolerance, not equality, for floats.",
       "difficulty": 2
     },
     {
-      "id": "go_m_l15_007",
+      "id": "go_m_l15_005",
+      "lessonId": "go_l15",
+      "type": "outputPrediction",
+      "questionText": "A fixture path is assembled portably. What is printed?",
+      "code": "fmt.Println(path.Join(\"testdata\", \"cases\", \"add.json\"))",
+      "options": [
+        "testdata\\cases\\add.json",
+        "testdata/cases",
+        "add.json",
+        "testdata/cases/add.json"
+      ],
+      "correctAnswer": "testdata/cases/add.json",
+      "explanation": "path.Join joins with forward slashes and cleans the result, ideal for testdata fixture paths.",
+      "hint": "Join cleans and separates.",
+      "difficulty": 2
+    },
+    {
+      "id": "go_m_l15_006",
       "lessonId": "go_l15",
       "type": "multipleChoice",
       "questionText": "A test helper assertion failing shows wrong line. Add?",
@@ -15546,31 +15527,14 @@
       "difficulty": 2
     },
     {
-      "id": "go_m_l15_008",
-      "lessonId": "go_l15",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "name := fmt.Sprintf(\"add_%d_%d\", 12, 4)\nfmt.Println(name)",
-      "options": [
-        "add_12_4",
-        "add 12 4",
-        "TestAdd",
-        "add_12"
-      ],
-      "correctAnswer": "add_12_4",
-      "explanation": "Descriptive subtest names make -run selection and failure output clear.",
-      "hint": "Name encodes the case.",
-      "difficulty": 2
-    },
-    {
-      "id": "go_m_l15_009",
+      "id": "go_m_l15_007",
       "lessonId": "go_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "name := fmt.Sprintf(\"add_%d_%d\", 7, 2)\nfmt.Println(name)",
       "options": [
-        "add_7_2",
         "add_7",
+        "add_7_2",
         "TestAdd",
         "add 7 2"
       ],
@@ -15580,16 +15544,33 @@
       "difficulty": 2
     },
     {
-      "id": "go_m_l15_010",
+      "id": "go_m_l15_008",
+      "lessonId": "go_l15",
+      "type": "outputPrediction",
+      "questionText": "A float result is compared with a tolerance instead of ==. What is printed?",
+      "code": "got := 0.1 + 0.2\nfmt.Println(math.Abs(got-0.3) < 1e-9)",
+      "options": [
+        "true",
+        "false",
+        "panic",
+        "0.30000000000000004"
+      ],
+      "correctAnswer": "true",
+      "explanation": "Binary floating point makes 0.1+0.2 slightly more than 0.3, but well within a 1e-9 tolerance.",
+      "hint": "Floats need a tolerance.",
+      "difficulty": 2
+    },
+    {
+      "id": "go_m_l15_009",
       "lessonId": "go_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "func assertEqual(t *testing.T, got, want int) {\n    t.Helper()\n    if got != want {\n        t.Errorf(\"got %d, want %d\", got, want)\n    }\n}\n// in test: assertEqual(t, Add(2, 3), 5); fmt.Println(\"checked\")",
       "options": [
-        "FAIL",
         "checked",
+        "panic",
         "got 5, want 5",
-        "panic"
+        "FAIL"
       ],
       "correctAnswer": "checked",
       "explanation": "t.Helper marks the helper so failures point at the caller; equal values report nothing.",
@@ -15597,10 +15578,27 @@
       "difficulty": 2
     },
     {
-      "id": "go_m_l15_011",
+      "id": "go_m_l15_010",
       "lessonId": "go_l15",
       "type": "multipleChoice",
       "questionText": "Testing Add for cases (12,4) and more. Best structure?",
+      "code": null,
+      "options": [
+        "One Test function per case, copy-pasted",
+        "A slice of {a, b, want} cases looped with t.Run subtests",
+        "A single case is enough",
+        "Print results and eyeball them"
+      ],
+      "correctAnswer": "A slice of {a, b, want} cases looped with t.Run subtests",
+      "explanation": "Table-driven tests keep cases as data and name subtests for clear failures.",
+      "hint": "Cases as data.",
+      "difficulty": 2
+    },
+    {
+      "id": "go_m_l15_011",
+      "lessonId": "go_l15",
+      "type": "multipleChoice",
+      "questionText": "Testing Add for cases (7,2) and more. Best structure?",
       "code": null,
       "options": [
         "Print results and eyeball them",
@@ -15615,23 +15613,6 @@
     },
     {
       "id": "go_m_l15_012",
-      "lessonId": "go_l15",
-      "type": "multipleChoice",
-      "questionText": "Testing Add for cases (7,2) and more. Best structure?",
-      "code": null,
-      "options": [
-        "A single case is enough",
-        "One Test function per case, copy-pasted",
-        "Print results and eyeball them",
-        "A slice of {a, b, want} cases looped with t.Run subtests"
-      ],
-      "correctAnswer": "A slice of {a, b, want} cases looped with t.Run subtests",
-      "explanation": "Table-driven tests keep cases as data and name subtests for clear failures.",
-      "hint": "Cases as data.",
-      "difficulty": 2
-    },
-    {
-      "id": "go_m_l15_013",
       "lessonId": "go_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
@@ -15648,16 +15629,16 @@
       "difficulty": 2
     },
     {
-      "id": "go_m_l15_014",
+      "id": "go_m_l15_013",
       "lessonId": "go_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "cases := []struct{ name string; got, want int }{{\"add\", Add(7, 2), 9}}\nfor _, tc := range cases {\n    if tc.got != tc.want {\n        fmt.Println(tc.name, \"FAIL\")\n    } else {\n        fmt.Println(tc.name, \"ok\")\n    }\n}",
       "options": [
-        "ok",
-        "add ok",
         "FAIL",
-        "add FAIL"
+        "add FAIL",
+        "ok",
+        "add ok"
       ],
       "correctAnswer": "add ok",
       "explanation": "Equal got/want means the assertion passes silently in real tests (t.Errorf only fires on mismatch).",
@@ -15665,42 +15646,59 @@
       "difficulty": 2
     },
     {
+      "id": "go_m_l15_014",
+      "lessonId": "go_l15",
+      "type": "outputPrediction",
+      "questionText": "A stub repository always fails; the service wraps the error. What is printed?",
+      "code": "var ErrDB = errors.New(\"db down\")\nerr := fmt.Errorf(\"load user: %w\", ErrDB)\nfmt.Println(errors.Is(err, ErrDB))",
+      "options": [
+        "db down",
+        "true",
+        "panic",
+        "false"
+      ],
+      "correctAnswer": "true",
+      "explanation": "%w wrapping preserves the chain, so errors.Is still finds the stubbed sentinel.",
+      "hint": "Wrapped errors stay matchable.",
+      "difficulty": 2
+    },
+    {
       "id": "go_m_l15_015",
       "lessonId": "go_l15",
-      "type": "trueFalse",
-      "questionText": "Table-driven tests make adding cases cheap.",
+      "type": "multipleChoice",
+      "questionText": "An HTTP handler must be tested without a real server. The standard tool is…",
       "code": null,
       "options": [
-        "True",
-        "False"
+        "net/http/httptest.NewRecorder with a constructed request",
+        "Skipping handler tests entirely",
+        "A mocked net.Conn implementation",
+        "curl against localhost in the test"
       ],
-      "correctAnswer": "True",
-      "explanation": "One more row in the slice.",
-      "hint": "Data-driven cases.",
+      "correctAnswer": "net/http/httptest.NewRecorder with a constructed request",
+      "explanation": "httptest records the response in memory, so status, headers and body are assertable directly.",
+      "hint": "httptest records responses.",
       "difficulty": 2
     },
     {
       "id": "go_m_l15_016",
       "lessonId": "go_l15",
-      "type": "multipleChoice",
-      "questionText": "Coverage is 60% but a critical error path is untested. Best next step?",
+      "type": "trueFalse",
+      "questionText": "go test runs the tests of one package in parallel by default.",
       "code": null,
       "options": [
-        "Lower the coverage gate",
-        "Chase 100% with trivial getter tests",
-        "Add a table case forcing that error path and asserting handling",
-        "Delete the error path"
+        "True",
+        "False"
       ],
-      "correctAnswer": "Add a table case forcing that error path and asserting handling",
-      "explanation": "Coverage is a guide; untested critical paths matter more than the percentage.",
-      "hint": "Risk over percentage.",
-      "difficulty": 3
+      "correctAnswer": "False",
+      "explanation": "Tests run sequentially unless they call t.Parallel().",
+      "hint": "Parallel is opt-in.",
+      "difficulty": 2
     },
     {
       "id": "go_m_l15_017",
       "lessonId": "go_l15",
       "type": "multipleChoice",
-      "questionText": "Coverage is 70% but a critical error path is untested. Best next step?",
+      "questionText": "Coverage is 60% but a critical error path is untested. Best next step?",
       "code": null,
       "options": [
         "Lower the coverage gate",
@@ -15717,7 +15715,7 @@
       "id": "go_m_l15_018",
       "lessonId": "go_l15",
       "type": "multipleChoice",
-      "questionText": "Coverage is 75% but a critical error path is untested. Best next step?",
+      "questionText": "Coverage is 70% but a critical error path is untested. Best next step?",
       "code": null,
       "options": [
         "Add a table case forcing that error path and asserting handling",
@@ -15734,7 +15732,7 @@
       "id": "go_m_l15_019",
       "lessonId": "go_l15",
       "type": "multipleChoice",
-      "questionText": "Coverage is 85% but a critical error path is untested. Best next step?",
+      "questionText": "Coverage is 75% but a critical error path is untested. Best next step?",
       "code": null,
       "options": [
         "Add a table case forcing that error path and asserting handling",
@@ -15750,48 +15748,14 @@
     {
       "id": "go_m_l15_020",
       "lessonId": "go_l15",
-      "type": "multipleChoice",
-      "questionText": "Coverage is 90% but a critical error path is untested. Best next step?",
-      "code": null,
-      "options": [
-        "Delete the error path",
-        "Lower the coverage gate",
-        "Chase 100% with trivial getter tests",
-        "Add a table case forcing that error path and asserting handling"
-      ],
-      "correctAnswer": "Add a table case forcing that error path and asserting handling",
-      "explanation": "Coverage is a guide; untested critical paths matter more than the percentage.",
-      "hint": "Risk over percentage.",
-      "difficulty": 3
-    },
-    {
-      "id": "go_m_l15_021",
-      "lessonId": "go_l15",
       "type": "bugFixing",
       "questionText": "Parallel subtests all see the last case (pre-1.22 style bug pattern). Robust fix?",
       "code": "for _, tc := range cases {\n    t.Run(tc.name, func(t *testing.T) {\n        t.Parallel()\n        check(tc) // tc shared\n    })\n} // case 10",
       "options": [
-        "Shadow per iteration: tc := tc (or pass tc as parameter)",
         "Add time.Sleep in each subtest",
         "Rename tc to testCase",
-        "Remove t.Parallel and keep sharing"
-      ],
-      "correctAnswer": "Shadow per iteration: tc := tc (or pass tc as parameter)",
-      "explanation": "Each parallel subtest needs its own copy of the case value; shadowing (automatic in Go 1.22+) isolates them.",
-      "hint": "Per-iteration copy.",
-      "difficulty": 3
-    },
-    {
-      "id": "go_m_l15_022",
-      "lessonId": "go_l15",
-      "type": "bugFixing",
-      "questionText": "Parallel subtests all see the last case (pre-1.22 style bug pattern). Robust fix?",
-      "code": "for _, tc := range cases {\n    t.Run(tc.name, func(t *testing.T) {\n        t.Parallel()\n        check(tc) // tc shared\n    })\n} // case 15",
-      "options": [
-        "Shadow per iteration: tc := tc (or pass tc as parameter)",
         "Remove t.Parallel and keep sharing",
-        "Rename tc to testCase",
-        "Add time.Sleep in each subtest"
+        "Shadow per iteration: tc := tc (or pass tc as parameter)"
       ],
       "correctAnswer": "Shadow per iteration: tc := tc (or pass tc as parameter)",
       "explanation": "Each parallel subtest needs its own copy of the case value; shadowing (automatic in Go 1.22+) isolates them.",
@@ -15799,7 +15763,7 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l15_023",
+      "id": "go_m_l15_021",
       "lessonId": "go_l15",
       "type": "bugFixing",
       "questionText": "Parallel subtests all see the last case (pre-1.22 style bug pattern). Robust fix?",
@@ -15816,16 +15780,16 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l15_024",
+      "id": "go_m_l15_022",
       "lessonId": "go_l15",
       "type": "bugFixing",
       "questionText": "Parallel subtests all see the last case (pre-1.22 style bug pattern). Robust fix?",
       "code": "for _, tc := range cases {\n    t.Run(tc.name, func(t *testing.T) {\n        t.Parallel()\n        check(tc) // tc shared\n    })\n} // case 5",
       "options": [
-        "Add time.Sleep in each subtest",
-        "Remove t.Parallel and keep sharing",
         "Shadow per iteration: tc := tc (or pass tc as parameter)",
-        "Rename tc to testCase"
+        "Remove t.Parallel and keep sharing",
+        "Rename tc to testCase",
+        "Add time.Sleep in each subtest"
       ],
       "correctAnswer": "Shadow per iteration: tc := tc (or pass tc as parameter)",
       "explanation": "Each parallel subtest needs its own copy of the case value; shadowing (automatic in Go 1.22+) isolates them.",
@@ -15833,32 +15797,15 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l15_025",
-      "lessonId": "go_l15",
-      "type": "bugFixing",
-      "questionText": "Parallel subtests all see the last case (pre-1.22 style bug pattern). Robust fix?",
-      "code": "for _, tc := range cases {\n    t.Run(tc.name, func(t *testing.T) {\n        t.Parallel()\n        check(tc) // tc shared\n    })\n} // case 9",
-      "options": [
-        "Add time.Sleep in each subtest",
-        "Remove t.Parallel and keep sharing",
-        "Shadow per iteration: tc := tc (or pass tc as parameter)",
-        "Rename tc to testCase"
-      ],
-      "correctAnswer": "Shadow per iteration: tc := tc (or pass tc as parameter)",
-      "explanation": "Each parallel subtest needs its own copy of the case value; shadowing (automatic in Go 1.22+) isolates them.",
-      "hint": "Per-iteration copy.",
-      "difficulty": 3
-    },
-    {
-      "id": "go_m_l15_026",
+      "id": "go_m_l15_023",
       "lessonId": "go_l15",
       "type": "bugFixing",
       "questionText": "This test never fails even when Add is wrong. Fix it:",
       "code": "func TestAdd(t *testing.T) {\n    want := 11\n    if got := Add(5, 6); got != want {\n        fmt.Println(\"wrong\", got)\n    }\n}",
       "options": [
-        "Rename the test to CheckAdd",
         "Report via t.Errorf(\"got %d, want %d\", got, want)",
         "Add t.Skip()",
+        "Rename the test to CheckAdd",
         "Print louder with log.Println"
       ],
       "correctAnswer": "Report via t.Errorf(\"got %d, want %d\", got, want)",
@@ -15867,66 +15814,15 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l15_027",
+      "id": "go_m_l15_024",
       "lessonId": "go_l15",
       "type": "bugFixing",
       "questionText": "This test never fails even when Add is wrong. Fix it:",
       "code": "func TestAdd(t *testing.T) {\n    want := 13\n    if got := Add(10, 3); got != want {\n        fmt.Println(\"wrong\", got)\n    }\n}",
       "options": [
-        "Rename the test to CheckAdd",
-        "Print louder with log.Println",
-        "Report via t.Errorf(\"got %d, want %d\", got, want)",
-        "Add t.Skip()"
-      ],
-      "correctAnswer": "Report via t.Errorf(\"got %d, want %d\", got, want)",
-      "explanation": "fmt.Println does not fail a test; t.Errorf marks it failed.",
-      "hint": "Fail through t, not fmt.",
-      "difficulty": 3
-    },
-    {
-      "id": "go_m_l15_028",
-      "lessonId": "go_l15",
-      "type": "bugFixing",
-      "questionText": "This test never fails even when Add is wrong. Fix it:",
-      "code": "func TestAdd(t *testing.T) {\n    want := 14\n    if got := Add(9, 5); got != want {\n        fmt.Println(\"wrong\", got)\n    }\n}",
-      "options": [
-        "Print louder with log.Println",
-        "Rename the test to CheckAdd",
-        "Report via t.Errorf(\"got %d, want %d\", got, want)",
-        "Add t.Skip()"
-      ],
-      "correctAnswer": "Report via t.Errorf(\"got %d, want %d\", got, want)",
-      "explanation": "fmt.Println does not fail a test; t.Errorf marks it failed.",
-      "hint": "Fail through t, not fmt.",
-      "difficulty": 3
-    },
-    {
-      "id": "go_m_l15_029",
-      "lessonId": "go_l15",
-      "type": "bugFixing",
-      "questionText": "This test never fails even when Add is wrong. Fix it:",
-      "code": "func TestAdd(t *testing.T) {\n    want := 21\n    if got := Add(15, 6); got != want {\n        fmt.Println(\"wrong\", got)\n    }\n}",
-      "options": [
-        "Report via t.Errorf(\"got %d, want %d\", got, want)",
-        "Add t.Skip()",
-        "Rename the test to CheckAdd",
-        "Print louder with log.Println"
-      ],
-      "correctAnswer": "Report via t.Errorf(\"got %d, want %d\", got, want)",
-      "explanation": "fmt.Println does not fail a test; t.Errorf marks it failed.",
-      "hint": "Fail through t, not fmt.",
-      "difficulty": 3
-    },
-    {
-      "id": "go_m_l15_030",
-      "lessonId": "go_l15",
-      "type": "bugFixing",
-      "questionText": "This test never fails even when Add is wrong. Fix it:",
-      "code": "func TestAdd(t *testing.T) {\n    want := 7\n    if got := Add(3, 4); got != want {\n        fmt.Println(\"wrong\", got)\n    }\n}",
-      "options": [
-        "Report via t.Errorf(\"got %d, want %d\", got, want)",
         "Add t.Skip()",
         "Print louder with log.Println",
+        "Report via t.Errorf(\"got %d, want %d\", got, want)",
         "Rename the test to CheckAdd"
       ],
       "correctAnswer": "Report via t.Errorf(\"got %d, want %d\", got, want)",
@@ -15935,16 +15831,135 @@
       "difficulty": 3
     },
     {
+      "id": "go_m_l15_025",
+      "lessonId": "go_l15",
+      "type": "bugFixing",
+      "questionText": "This test never fails even when Add is wrong. Fix it:",
+      "code": "func TestAdd(t *testing.T) {\n    want := 7\n    if got := Add(3, 4); got != want {\n        fmt.Println(\"wrong\", got)\n    }\n}",
+      "options": [
+        "Add t.Skip()",
+        "Print louder with log.Println",
+        "Report via t.Errorf(\"got %d, want %d\", got, want)",
+        "Rename the test to CheckAdd"
+      ],
+      "correctAnswer": "Report via t.Errorf(\"got %d, want %d\", got, want)",
+      "explanation": "fmt.Println does not fail a test; t.Errorf marks it failed.",
+      "hint": "Fail through t, not fmt.",
+      "difficulty": 3
+    },
+    {
+      "id": "go_m_l15_026",
+      "lessonId": "go_l15",
+      "type": "bugFixing",
+      "questionText": "Tests pass alone but fail together; this fixture is shared. Best fix?",
+      "code": "var cache = map[string]int{}\nfunc TestA(t *testing.T) { cache[\"x\"] = 1 }\nfunc TestB(t *testing.T) { /* expects empty cache */ }",
+      "options": [
+        "Clear the map in TestA only",
+        "Give each test its own fixture (build it in the test or setUp), not a shared package-level map",
+        "Add t.Parallel to both tests",
+        "Run the tests in alphabetical order"
+      ],
+      "correctAnswer": "Give each test its own fixture (build it in the test or setUp), not a shared package-level map",
+      "explanation": "Shared mutable fixtures couple tests together; isolated setup makes order irrelevant.",
+      "hint": "Isolate mutable fixtures.",
+      "difficulty": 3
+    },
+    {
+      "id": "go_m_l15_027",
+      "lessonId": "go_l15",
+      "type": "bugFixing",
+      "questionText": "The failure call happens inside a goroutine the test spawned. What is wrong?",
+      "code": "go func() {\n    if err := work(); err != nil {\n        t.Fatal(err)\n    }\n}()",
+      "options": [
+        "Add time.Sleep after spawning",
+        "Nothing; Fatal is goroutine-safe",
+        "t.Fatal must run on the test goroutine; send the error back over a channel and fail there",
+        "Use t.Skip instead of t.Fatal"
+      ],
+      "correctAnswer": "t.Fatal must run on the test goroutine; send the error back over a channel and fail there",
+      "explanation": "FailNow/Fatal call runtime.Goexit, which only stops the calling goroutine and can hang or corrupt the test.",
+      "hint": "Fail on the test's own goroutine.",
+      "difficulty": 3
+    },
+    {
+      "id": "go_m_l15_028",
+      "lessonId": "go_l15",
+      "type": "bugFixing",
+      "questionText": "This assertion does not compile. What is the fix?",
+      "code": "func TestList(t *testing.T) {\n    if got := List(); got != []int{1, 2} {\n        t.Errorf(\"got %v\", got)\n    }\n}",
+      "options": [
+        "Cast got to string first",
+        "Add a build tag to the test",
+        "Compare with slices.Equal(got, []int{1, 2})",
+        "Use got == nil instead"
+      ],
+      "correctAnswer": "Compare with slices.Equal(got, []int{1, 2})",
+      "explanation": "Slices are not comparable with !=; slices.Equal (or reflect.DeepEqual) compares contents.",
+      "hint": "Slices need Equal, not ==.",
+      "difficulty": 3
+    },
+    {
+      "id": "go_m_l15_029",
+      "lessonId": "go_l15",
+      "type": "outputPrediction",
+      "questionText": "An environment variable is set for one test only. What is printed?",
+      "code": "os.Setenv(\"APP_MODE\", \"test\")\nfmt.Println(os.Getenv(\"APP_MODE\"))",
+      "options": [
+        "test",
+        "APP_MODE",
+        "(empty)",
+        "<nil>"
+      ],
+      "correctAnswer": "test",
+      "explanation": "Getenv returns what Setenv stored; t.Setenv additionally restores the old value after the test.",
+      "hint": "Setenv then Getenv.",
+      "difficulty": 3
+    },
+    {
+      "id": "go_m_l15_030",
+      "lessonId": "go_l15",
+      "type": "outputPrediction",
+      "questionText": "Golden output is compared after trimming. What is printed?",
+      "code": "got := \"  hello\\n\"\nfmt.Println(strings.TrimSpace(got) == \"hello\")",
+      "options": [
+        "true",
+        "hello",
+        "false",
+        "panic"
+      ],
+      "correctAnswer": "true",
+      "explanation": "TrimSpace removes surrounding whitespace so golden-file comparisons ignore trailing newlines.",
+      "hint": "Trim before comparing goldens.",
+      "difficulty": 3
+    },
+    {
       "id": "go_m_l15_031",
+      "lessonId": "go_l15",
+      "type": "outputPrediction",
+      "questionText": "Two deferred cleanups run at the end of the test helper. In what order do they print?",
+      "code": "func run() {\n    defer fmt.Print(\"close-db \")\n    defer fmt.Print(\"remove-files \")\n}\nrun()",
+      "options": [
+        "close-db remove-files",
+        "remove-files close-db",
+        "close-db",
+        "remove-files"
+      ],
+      "correctAnswer": "remove-files close-db",
+      "explanation": "Deferred calls run last-in-first-out, so the cleanup registered last runs first.",
+      "hint": "Defer is a stack: LIFO.",
+      "difficulty": 3
+    },
+    {
+      "id": "go_m_l15_032",
       "lessonId": "go_l15",
       "type": "multipleChoice",
       "questionText": "Flaky test depending on timing sleeps. Better?",
       "code": null,
       "options": [
-        "Longer sleeps",
-        "Synchronize with channels/WaitGroup or fake clocks",
+        "Skip in CI",
         "Retry until pass",
-        "Skip in CI"
+        "Longer sleeps",
+        "Synchronize with channels/WaitGroup or fake clocks"
       ],
       "correctAnswer": "Synchronize with channels/WaitGroup or fake clocks",
       "explanation": "Deterministic synchronization beats sleeps.",
@@ -15952,16 +15967,16 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l15_032",
+      "id": "go_m_l15_033",
       "lessonId": "go_l15",
       "type": "multipleChoice",
       "questionText": "Many input/output pairs to verify?",
       "code": null,
       "options": [
-        "One giant if",
-        "Print and eyeball",
         "Copy-pasted test funcs",
-        "Table-driven test with t.Run subtests"
+        "Table-driven test with t.Run subtests",
+        "Print and eyeball",
+        "One giant if"
       ],
       "correctAnswer": "Table-driven test with t.Run subtests",
       "explanation": "Cases as data scale well.",
@@ -15969,15 +15984,15 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l15_033",
+      "id": "go_m_l15_034",
       "lessonId": "go_l15",
       "type": "multipleChoice",
       "questionText": "Running one subtest while debugging?",
       "code": null,
       "options": [
-        "go test -only case",
         "go test -run 'TestX/case_name'",
         "go run test",
+        "go test -only case",
         "Delete other cases"
       ],
       "correctAnswer": "go test -run 'TestX/case_name'",
@@ -15986,35 +16001,18 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l15_034",
+      "id": "go_m_l15_035",
       "lessonId": "go_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "name := fmt.Sprintf(\"add_%d_%d\", 10, 3)\nfmt.Println(name)",
       "options": [
-        "add_10_3",
-        "add_10",
         "add 10 3",
-        "TestAdd"
+        "add_10_3",
+        "TestAdd",
+        "add_10"
       ],
       "correctAnswer": "add_10_3",
-      "explanation": "Descriptive subtest names make -run selection and failure output clear.",
-      "hint": "Name encodes the case.",
-      "difficulty": 3
-    },
-    {
-      "id": "go_m_l15_035",
-      "lessonId": "go_l15",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "name := fmt.Sprintf(\"add_%d_%d\", 15, 6)\nfmt.Println(name)",
-      "options": [
-        "add 15 6",
-        "add_15_6",
-        "TestAdd",
-        "add_15"
-      ],
-      "correctAnswer": "add_15_6",
       "explanation": "Descriptive subtest names make -run selection and failure output clear.",
       "hint": "Name encodes the case.",
       "difficulty": 3
@@ -16057,42 +16055,42 @@
       "id": "go_m_l15_038",
       "lessonId": "go_l15",
       "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "name := fmt.Sprintf(\"add_%d_%d\", 9, 5)\nfmt.Println(name)",
+      "questionText": "A map result is checked against the expected map. What is printed?",
+      "code": "got := map[string]int{\"a\": 1}\nwant := map[string]int{\"a\": 1, \"b\": 2}\nfmt.Println(reflect.DeepEqual(got, want))",
       "options": [
-        "TestAdd",
-        "add 9 5",
-        "add_9",
-        "add_9_5"
+        "panic",
+        "true",
+        "compile error",
+        "false"
       ],
-      "correctAnswer": "add_9_5",
-      "explanation": "Descriptive subtest names make -run selection and failure output clear.",
-      "hint": "Name encodes the case.",
+      "correctAnswer": "false",
+      "explanation": "DeepEqual requires the same keys and values; the missing \"b\" entry makes them unequal.",
+      "hint": "DeepEqual checks every key.",
       "difficulty": 3
     },
     {
       "id": "go_m_l15_039",
       "lessonId": "go_l15",
       "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "cases := []struct{ name string; in, want int }{{\"double\", 2, 4}, {\"zero\", 0, 0}}\nfor _, tc := range cases {\n    fmt.Println(tc.name, tc.in*2 == tc.want)\n}",
+      "questionText": "The loop counts how many table cases pass. What is printed?",
+      "code": "cases := []struct{ in, want int }{{2, 4}, {3, 7}, {5, 10}}\npass := 0\nfor _, tc := range cases {\n    if tc.in*2 == tc.want { pass++ }\n}\nfmt.Println(pass)",
       "options": [
-        "zero true\ndouble true",
-        "true",
-        "double false\nzero true",
-        "double true\nzero true"
+        "0",
+        "3",
+        "1",
+        "2"
       ],
-      "correctAnswer": "double true\nzero true",
-      "explanation": "Table cases run in slice order, each named for -run selection.",
-      "hint": "Trace the test API.",
+      "correctAnswer": "2",
+      "explanation": "Doubling matches the want for 2 and 5 but not 3, so two of the three cases pass.",
+      "hint": "Check each row by hand.",
       "difficulty": 3
     },
     {
       "id": "go_m_l15_040",
       "lessonId": "go_l15",
       "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "fmt.Println(testing.Short()) // with go test -short",
+      "questionText": "Two slices are compared element by element. What is printed?",
+      "code": "fmt.Println(slices.Equal([]int{1, 2, 3}, []int{1, 2, 3}))",
       "options": [
         "compile error",
         "panic",
@@ -16100,8 +16098,8 @@
         "false"
       ],
       "correctAnswer": "true",
-      "explanation": "testing.Short reports whether -short was passed, to skip slow tests.",
-      "hint": "Trace the test API.",
+      "explanation": "slices.Equal compares length and elements; == on slices does not even compile.",
+      "hint": "slices.Equal for slice comparison.",
       "difficulty": 3
     },
     {
@@ -16109,11 +16107,45 @@
       "lessonId": "go_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
+      "code": "cases := []struct{ name string; in, want int }{{\"double\", 2, 4}, {\"zero\", 0, 0}}\nfor _, tc := range cases {\n    fmt.Println(tc.name, tc.in*2 == tc.want)\n}",
+      "options": [
+        "double true\nzero true",
+        "double false\nzero true",
+        "zero true\ndouble true",
+        "true"
+      ],
+      "correctAnswer": "double true\nzero true",
+      "explanation": "Table cases run in slice order, each named for -run selection.",
+      "hint": "Trace the test API.",
+      "difficulty": 3
+    },
+    {
+      "id": "go_m_l15_042",
+      "lessonId": "go_l15",
+      "type": "outputPrediction",
+      "questionText": "What does this code print?",
+      "code": "fmt.Println(testing.Short()) // with go test -short",
+      "options": [
+        "compile error",
+        "panic",
+        "false",
+        "true"
+      ],
+      "correctAnswer": "true",
+      "explanation": "testing.Short reports whether -short was passed, to skip slow tests.",
+      "hint": "Trace the test API.",
+      "difficulty": 3
+    },
+    {
+      "id": "go_m_l15_043",
+      "lessonId": "go_l15",
+      "type": "outputPrediction",
+      "questionText": "What does this code print?",
       "code": "names := []string{\"add/positive\", \"add/negative\"}\nfmt.Println(strings.Join(names, \",\"))",
       "options": [
+        "compile error",
         "add/positive,add/negative",
         "add/positive add/negative",
-        "compile error",
         "add"
       ],
       "correctAnswer": "add/positive,add/negative",
@@ -16122,7 +16154,7 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l15_042",
+      "id": "go_m_l15_044",
       "lessonId": "go_l15",
       "type": "multipleChoice",
       "questionText": "Testing Add for cases (10,3) and more. Best structure?",
@@ -16139,44 +16171,10 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l15_043",
-      "lessonId": "go_l15",
-      "type": "multipleChoice",
-      "questionText": "Testing Add for cases (15,6) and more. Best structure?",
-      "code": null,
-      "options": [
-        "A single case is enough",
-        "A slice of {a, b, want} cases looped with t.Run subtests",
-        "One Test function per case, copy-pasted",
-        "Print results and eyeball them"
-      ],
-      "correctAnswer": "A slice of {a, b, want} cases looped with t.Run subtests",
-      "explanation": "Table-driven tests keep cases as data and name subtests for clear failures.",
-      "hint": "Cases as data.",
-      "difficulty": 3
-    },
-    {
-      "id": "go_m_l15_044",
-      "lessonId": "go_l15",
-      "type": "multipleChoice",
-      "questionText": "Testing Add for cases (3,4) and more. Best structure?",
-      "code": null,
-      "options": [
-        "Print results and eyeball them",
-        "A single case is enough",
-        "One Test function per case, copy-pasted",
-        "A slice of {a, b, want} cases looped with t.Run subtests"
-      ],
-      "correctAnswer": "A slice of {a, b, want} cases looped with t.Run subtests",
-      "explanation": "Table-driven tests keep cases as data and name subtests for clear failures.",
-      "hint": "Cases as data.",
-      "difficulty": 3
-    },
-    {
       "id": "go_m_l15_045",
       "lessonId": "go_l15",
       "type": "multipleChoice",
-      "questionText": "Testing Add for cases (5,6) and more. Best structure?",
+      "questionText": "Testing Add for cases (3,4) and more. Best structure?",
       "code": null,
       "options": [
         "Print results and eyeball them",
@@ -16193,7 +16191,7 @@
       "id": "go_m_l15_046",
       "lessonId": "go_l15",
       "type": "multipleChoice",
-      "questionText": "Testing Add for cases (9,5) and more. Best structure?",
+      "questionText": "Testing Add for cases (5,6) and more. Best structure?",
       "code": null,
       "options": [
         "A slice of {a, b, want} cases looped with t.Run subtests",
@@ -16228,7 +16226,7 @@
       "lessonId": "go_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "cases := []struct{ name string; got, want int }{{\"add\", Add(15, 6), 21}}\nfor _, tc := range cases {\n    if tc.got != tc.want {\n        fmt.Println(tc.name, \"FAIL\")\n    } else {\n        fmt.Println(tc.name, \"ok\")\n    }\n}",
+      "code": "cases := []struct{ name string; got, want int }{{\"add\", Add(3, 4), 7}}\nfor _, tc := range cases {\n    if tc.got != tc.want {\n        fmt.Println(tc.name, \"FAIL\")\n    } else {\n        fmt.Println(tc.name, \"ok\")\n    }\n}",
       "options": [
         "ok",
         "add ok",
@@ -16245,7 +16243,7 @@
       "lessonId": "go_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "cases := []struct{ name string; got, want int }{{\"add\", Add(3, 4), 7}}\nfor _, tc := range cases {\n    if tc.got != tc.want {\n        fmt.Println(tc.name, \"FAIL\")\n    } else {\n        fmt.Println(tc.name, \"ok\")\n    }\n}",
+      "code": "cases := []struct{ name string; got, want int }{{\"add\", Add(5, 6), 11}}\nfor _, tc := range cases {\n    if tc.got != tc.want {\n        fmt.Println(tc.name, \"FAIL\")\n    } else {\n        fmt.Println(tc.name, \"ok\")\n    }\n}",
       "options": [
         "FAIL",
         "add ok",
@@ -16261,47 +16259,64 @@
       "id": "go_m_l15_050",
       "lessonId": "go_l15",
       "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "cases := []struct{ name string; got, want int }{{\"add\", Add(5, 6), 11}}\nfor _, tc := range cases {\n    if tc.got != tc.want {\n        fmt.Println(tc.name, \"FAIL\")\n    } else {\n        fmt.Println(tc.name, \"ok\")\n    }\n}",
+      "questionText": "A fake clock only moves when told to. What is printed?",
+      "code": "type FakeClock struct{ t int }\nfunc (c *FakeClock) Advance(sec int) { c.t += sec }\nclock := &FakeClock{t: 100}\nclock.Advance(30)\nclock.Advance(12)\nfmt.Println(clock.t)",
       "options": [
-        "add FAIL",
-        "add ok",
-        "ok",
-        "FAIL"
+        "100",
+        "142",
+        "130",
+        "112"
       ],
-      "correctAnswer": "add ok",
-      "explanation": "Equal got/want means the assertion passes silently in real tests (t.Errorf only fires on mismatch).",
-      "hint": "Match means pass.",
+      "correctAnswer": "142",
+      "explanation": "Injecting a controllable clock makes expiry tests deterministic: 100 + 30 + 12 = 142.",
+      "hint": "Fake time advances on demand.",
       "difficulty": 3
     },
     {
       "id": "go_m_l15_051",
       "lessonId": "go_l15",
       "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "cases := []struct{ name string; got, want int }{{\"add\", Add(9, 5), 14}}\nfor _, tc := range cases {\n    if tc.got != tc.want {\n        fmt.Println(tc.name, \"FAIL\")\n    } else {\n        fmt.Println(tc.name, \"ok\")\n    }\n}",
+      "questionText": "A fake mailer records sends instead of delivering. What is printed?",
+      "code": "type FakeMailer struct{ sent int }\nfunc (f *FakeMailer) Send(to string) { f.sent++ }\nm := &FakeMailer{}\nm.Send(\"a@x.io\")\nm.Send(\"b@x.io\")\nfmt.Println(m.sent)",
       "options": [
-        "FAIL",
-        "ok",
-        "add FAIL",
-        "add ok"
+        "compile error",
+        "1",
+        "0",
+        "2"
       ],
-      "correctAnswer": "add ok",
-      "explanation": "Equal got/want means the assertion passes silently in real tests (t.Errorf only fires on mismatch).",
-      "hint": "Match means pass.",
+      "correctAnswer": "2",
+      "explanation": "The fake counts calls, letting the test assert the service sent exactly two messages.",
+      "hint": "Fakes record interactions.",
       "difficulty": 3
     },
     {
       "id": "go_m_l15_052",
       "lessonId": "go_l15",
+      "type": "outputPrediction",
+      "questionText": "A spy remembers the last argument it saw. What is printed?",
+      "code": "type Spy struct{ last string }\nfunc (s *Spy) Notify(msg string) { s.last = msg }\nspy := &Spy{}\nspy.Notify(\"hi\")\nspy.Notify(\"bye\")\nfmt.Println(spy.last)",
+      "options": [
+        "bye",
+        "<nil>",
+        "hibye",
+        "hi"
+      ],
+      "correctAnswer": "bye",
+      "explanation": "Each call overwrites last, so the spy reports the most recent notification.",
+      "hint": "The spy keeps the latest call.",
+      "difficulty": 3
+    },
+    {
+      "id": "go_m_l15_053",
+      "lessonId": "go_l15",
       "type": "multipleChoice",
       "questionText": "A table case fails only sometimes depending on map order. Best fix in the code under test or test?",
       "code": null,
       "options": [
+        "Re-run until it passes",
         "Sort keys before output (or compare as sets) to make it deterministic",
         "Delete the case",
-        "Add time.Sleep",
-        "Re-run until it passes"
+        "Add time.Sleep"
       ],
       "correctAnswer": "Sort keys before output (or compare as sets) to make it deterministic",
       "explanation": "Flaky tests usually signal nondeterminism; fix the source, not the symptom.",
@@ -16309,16 +16324,16 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l15_053",
+      "id": "go_m_l15_054",
       "lessonId": "go_l15",
       "type": "multipleChoice",
       "questionText": "How do you run only tests matching Add?",
       "code": null,
       "options": [
+        "go run -test Add",
         "go test --only Add",
         "go test -run Add ./...",
-        "go test -filter Add",
-        "go run -test Add"
+        "go test -filter Add"
       ],
       "correctAnswer": "go test -run Add ./...",
       "explanation": "-run takes a regex matched against test names.",
@@ -16326,37 +16341,20 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l15_054",
+      "id": "go_m_l15_055",
       "lessonId": "go_l15",
       "type": "multipleChoice",
       "questionText": "Test functions must be named…",
       "code": null,
       "options": [
         "Test_Xxx() int",
+        "CheckXxx(t)",
         "testXxx()",
-        "TestXxx(t *testing.T) in _test.go files",
-        "CheckXxx(t)"
+        "TestXxx(t *testing.T) in _test.go files"
       ],
       "correctAnswer": "TestXxx(t *testing.T) in _test.go files",
       "explanation": "The testing package discovers TestXxx with that signature.",
       "hint": "Test prefix + *testing.T.",
-      "difficulty": 3
-    },
-    {
-      "id": "go_m_l15_055",
-      "lessonId": "go_l15",
-      "type": "multipleChoice",
-      "questionText": "What does go test -count=1 do?",
-      "code": null,
-      "options": [
-        "Limits to one package",
-        "Counts assertions",
-        "Runs each test once per CPU",
-        "Disables test result caching"
-      ],
-      "correctAnswer": "Disables test result caching",
-      "explanation": "Fresh run instead of cached pass.",
-      "hint": "Bypass the cache.",
       "difficulty": 3
     },
     {
@@ -16414,47 +16412,13 @@
       "id": "go_m_l15_059",
       "lessonId": "go_l15",
       "type": "multipleChoice",
-      "questionText": "t.Parallel() does what?",
-      "code": null,
-      "options": [
-        "Runs subtests in order",
-        "Uses all CPUs for one test",
-        "Lets the test run concurrently with other parallel tests",
-        "Retries on failure"
-      ],
-      "correctAnswer": "Lets the test run concurrently with other parallel tests",
-      "explanation": "Parallel tests pause until sequential ones finish, then run together.",
-      "hint": "Opt-in concurrency.",
-      "difficulty": 3
-    },
-    {
-      "id": "go_m_l15_060",
-      "lessonId": "go_l15",
-      "type": "multipleChoice",
-      "questionText": "Golden file testing compares output against…",
-      "code": null,
-      "options": [
-        "The previous run in memory",
-        "Random data",
-        "A stored expected file, updated with an -update flag pattern",
-        "Coverage"
-      ],
-      "correctAnswer": "A stored expected file, updated with an -update flag pattern",
-      "explanation": "Review diffs when goldens change.",
-      "hint": "Stored expected output.",
-      "difficulty": 3
-    },
-    {
-      "id": "go_m_l15_061",
-      "lessonId": "go_l15",
-      "type": "multipleChoice",
       "questionText": "The testdata directory is…",
       "code": null,
       "options": [
+        "Compiled into the binary",
         "For benchmarks only",
         "Ignored by the go tool; conventional home for test fixtures",
-        "Deleted by go test",
-        "Compiled into the binary"
+        "Deleted by go test"
       ],
       "correctAnswer": "Ignored by the go tool; conventional home for test fixtures",
       "explanation": "Golden files and fixtures live in testdata/.",
@@ -16462,50 +16426,16 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l15_062",
-      "lessonId": "go_l15",
-      "type": "multipleChoice",
-      "questionText": "go test -failfast stops…",
-      "code": null,
-      "options": [
-        "Before running tests",
-        "After the first failing test",
-        "At compile errors only",
-        "After all packages"
-      ],
-      "correctAnswer": "After the first failing test",
-      "explanation": "Fast feedback in large suites.",
-      "hint": "Stop at first failure.",
-      "difficulty": 3
-    },
-    {
-      "id": "go_m_l15_063",
-      "lessonId": "go_l15",
-      "type": "multipleChoice",
-      "questionText": "go test -shuffle=on helps find…",
-      "code": null,
-      "options": [
-        "Slow tests",
-        "Coverage gaps",
-        "Order-dependent tests by randomizing execution order",
-        "Race conditions only"
-      ],
-      "correctAnswer": "Order-dependent tests by randomizing execution order",
-      "explanation": "Shuffling exposes hidden inter-test dependencies.",
-      "hint": "Expose order dependence.",
-      "difficulty": 3
-    },
-    {
-      "id": "go_m_l15_064",
+      "id": "go_m_l15_060",
       "lessonId": "go_l15",
       "type": "multipleChoice",
       "questionText": "t.Error/t.Errorf vs t.Fatal/t.Fatalf?",
       "code": null,
       "options": [
         "Fatal continues",
-        "Identical",
         "Error stops the test",
-        "Error marks failure and execution continues; Fatal stops the test"
+        "Error marks failure and execution continues; Fatal stops the test",
+        "Identical"
       ],
       "correctAnswer": "Error marks failure and execution continues; Fatal stops the test",
       "explanation": "Use Fatal when continuing is meaningless (setup failure); Error to report multiple mismatches.",
@@ -16513,15 +16443,15 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l15_065",
+      "id": "go_m_l15_061",
       "lessonId": "go_l15",
       "type": "multipleChoice",
       "questionText": "t.Setenv(key, value) does what?",
       "code": null,
       "options": [
-        "Fails if unset",
-        "Sets an env var for the test and restores it after",
         "Reads env",
+        "Sets an env var for the test and restores it after",
+        "Fails if unset",
         "Sets it permanently"
       ],
       "correctAnswer": "Sets an env var for the test and restores it after",
@@ -16530,16 +16460,16 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l15_066",
+      "id": "go_m_l15_062",
       "lessonId": "go_l15",
       "type": "multipleChoice",
       "questionText": "t.TempDir() returns…",
       "code": null,
       "options": [
-        "A fresh temp directory removed after the test",
-        "A cached dir",
         "The system temp root",
-        "A file"
+        "A fresh temp directory removed after the test",
+        "A file",
+        "A cached dir"
       ],
       "correctAnswer": "A fresh temp directory removed after the test",
       "explanation": "Isolated filesystem state per test.",
@@ -16547,7 +16477,58 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l15_067",
+      "id": "go_m_l15_063",
+      "lessonId": "go_l15",
+      "type": "multipleChoice",
+      "questionText": "A data race is suspected in concurrent code. Which flag detects it during tests?",
+      "code": null,
+      "options": [
+        "go test -cover",
+        "go test -count=10",
+        "go test -race",
+        "go test -shuffle=on"
+      ],
+      "correctAnswer": "go test -race",
+      "explanation": "The race detector instruments memory accesses and reports unsynchronised concurrent use.",
+      "hint": "-race finds data races.",
+      "difficulty": 3
+    },
+    {
+      "id": "go_m_l15_064",
+      "lessonId": "go_l15",
+      "type": "multipleChoice",
+      "questionText": "Slow integration tests should be skippable in quick runs. The idiomatic guard is…",
+      "code": null,
+      "options": [
+        "Naming them with a Z prefix",
+        "A build tag nobody documents",
+        "Deleting them from CI",
+        "if testing.Short() { t.Skip(...) } with go test -short"
+      ],
+      "correctAnswer": "if testing.Short() { t.Skip(...) } with go test -short",
+      "explanation": "testing.Short lets developers run the fast suite locally while CI runs everything.",
+      "hint": "-short skips the slow ones.",
+      "difficulty": 3
+    },
+    {
+      "id": "go_m_l15_065",
+      "lessonId": "go_l15",
+      "type": "multipleChoice",
+      "questionText": "You want the fuzzer to hunt for inputs that break a parser invariant. You write…",
+      "code": null,
+      "options": [
+        "go vet with the fuzz flag",
+        "func FuzzParse(f *testing.F) with f.Add seeds and f.Fuzz",
+        "A benchmark with random data",
+        "func TestParse with a thousand hard-coded inputs"
+      ],
+      "correctAnswer": "func FuzzParse(f *testing.F) with f.Add seeds and f.Fuzz",
+      "explanation": "Native fuzzing mutates seed inputs and reports any that violate the invariant or crash.",
+      "hint": "FuzzParse + f.Add + f.Fuzz.",
+      "difficulty": 3
+    },
+    {
+      "id": "go_m_l15_066",
       "lessonId": "go_l15",
       "type": "trueFalse",
       "questionText": "A test with no t.Error calls passes.",
@@ -16562,22 +16543,7 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l15_068",
-      "lessonId": "go_l15",
-      "type": "trueFalse",
-      "questionText": "Example functions (ExampleXxx) are verified by output comment.",
-      "code": null,
-      "options": [
-        "True",
-        "False"
-      ],
-      "correctAnswer": "True",
-      "explanation": "// Output: comments are checked and shown in docs.",
-      "hint": "Executable docs.",
-      "difficulty": 3
-    },
-    {
-      "id": "go_m_l15_069",
+      "id": "go_m_l15_067",
       "lessonId": "go_l15",
       "type": "trueFalse",
       "questionText": "Subtests can be run individually with -run.",
@@ -16592,7 +16558,7 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l15_070",
+      "id": "go_m_l15_068",
       "lessonId": "go_l15",
       "type": "trueFalse",
       "questionText": "Test files end in _test.go and are excluded from builds.",
@@ -16607,22 +16573,7 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l15_071",
-      "lessonId": "go_l15",
-      "type": "trueFalse",
-      "questionText": "go test caches passing results by default.",
-      "code": null,
-      "options": [
-        "True",
-        "False"
-      ],
-      "correctAnswer": "True",
-      "explanation": "Use -count=1 to force a fresh run.",
-      "hint": "Cached passes.",
-      "difficulty": 3
-    },
-    {
-      "id": "go_m_l15_072",
+      "id": "go_m_l15_069",
       "lessonId": "go_l15",
       "type": "trueFalse",
       "questionText": "t.Fatalf can be called safely from any goroutine.",
@@ -16637,27 +16588,72 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l16_001",
-      "lessonId": "go_l16",
-      "type": "multipleChoice",
-      "questionText": "A hot function allocates a 1536-byte buffer per call. First optimization to try?",
+      "id": "go_m_l15_070",
+      "lessonId": "go_l15",
+      "type": "trueFalse",
+      "questionText": "A test in package foo can call unexported helpers of package foo.",
       "code": null,
       "options": [
-        "Rewrite in assembly immediately",
-        "Add a mutex around allocation",
-        "Disable the GC with GOGC=off in production",
-        "Reuse buffers via sync.Pool or a caller-provided buffer"
+        "True",
+        "False"
       ],
-      "correctAnswer": "Reuse buffers via sync.Pool or a caller-provided buffer",
-      "explanation": "Buffer reuse cuts allocation and GC pressure in hot paths.",
-      "hint": "Reuse, don't reallocate.",
+      "correctAnswer": "True",
+      "explanation": "Same-package (white-box) tests see unexported identifiers; foo_test package tests see only the public API.",
+      "hint": "White-box tests see internals.",
+      "difficulty": 3
+    },
+    {
+      "id": "go_m_l15_071",
+      "lessonId": "go_l15",
+      "type": "trueFalse",
+      "questionText": "An Example function without an // Output: comment is still verified by go test.",
+      "code": null,
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctAnswer": "False",
+      "explanation": "Without the Output comment the example is compiled but not run for verification.",
+      "hint": "No Output comment, no check.",
+      "difficulty": 3
+    },
+    {
+      "id": "go_m_l15_072",
+      "lessonId": "go_l15",
+      "type": "trueFalse",
+      "questionText": "t.Skip marks a test as skipped rather than passed or failed.",
+      "code": null,
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctAnswer": "True",
+      "explanation": "Skipped tests are reported separately, e.g. for missing fixtures or short mode.",
+      "hint": "Skip is its own outcome.",
+      "difficulty": 3
+    },
+    {
+      "id": "go_m_l16_001",
+      "lessonId": "go_l16",
+      "type": "outputPrediction",
+      "questionText": "An array assignment copies every element. What is printed?",
+      "code": "a := [3]int{1, 2, 3}\nb := a\nb[0] = 99\nfmt.Println(a[0])",
+      "options": [
+        "99",
+        "panic",
+        "3",
+        "1"
+      ],
+      "correctAnswer": "1",
+      "explanation": "Arrays are values: b is an independent copy, which is why large arrays are usually passed as slices.",
+      "hint": "Arrays copy; slices share.",
       "difficulty": 2
     },
     {
       "id": "go_m_l16_002",
       "lessonId": "go_l16",
       "type": "multipleChoice",
-      "questionText": "A hot function allocates a 3072-byte buffer per call. First optimization to try?",
+      "questionText": "A hot function allocates a 1536-byte buffer per call. First optimization to try?",
       "code": null,
       "options": [
         "Reuse buffers via sync.Pool or a caller-provided buffer",
@@ -16673,25 +16669,25 @@
     {
       "id": "go_m_l16_003",
       "lessonId": "go_l16",
-      "type": "multipleChoice",
-      "questionText": "Benchmarking Join over 120 strings. Correct skeleton?",
-      "code": null,
+      "type": "outputPrediction",
+      "questionText": "Allocations total 8000 bytes over 200 operations. What is printed?",
+      "code": "fmt.Println(8000/200, \"B/op\")",
       "options": [
-        "func BenchmarkJoin(b *testing.B) { Join(parts) }",
-        "func BenchmarkJoin(b *testing.B) { for i := 0; i < b.N; i++ { Join(parts) } }",
-        "func TestJoin(b *testing.B) { for i := 0; i < 100; i++ {} }",
-        "func BenchmarkJoin(t *testing.T) { Join(parts) }"
+        "200 B/op",
+        "40 B/op",
+        "4 B/op",
+        "8000 B/op"
       ],
-      "correctAnswer": "func BenchmarkJoin(b *testing.B) { for i := 0; i < b.N; i++ { Join(parts) } }",
-      "explanation": "Benchmarks loop b.N times; the framework calibrates N.",
-      "hint": "Loop to b.N.",
+      "correctAnswer": "40 B/op",
+      "explanation": "-benchmem reports bytes per operation: 8000/200 = 40 B/op.",
+      "hint": "Bytes divided by operations.",
       "difficulty": 2
     },
     {
       "id": "go_m_l16_004",
       "lessonId": "go_l16",
       "type": "multipleChoice",
-      "questionText": "Benchmarking Join over 70 strings. Correct skeleton?",
+      "questionText": "Benchmarking Join over 120 strings. Correct skeleton?",
       "code": null,
       "options": [
         "func TestJoin(b *testing.B) { for i := 0; i < 100; i++ {} }",
@@ -16707,31 +16703,48 @@
     {
       "id": "go_m_l16_005",
       "lessonId": "go_l16",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "var sb strings.Builder\nfor i := 0; i < 12; i++ {\n    sb.WriteString(\"go\")\n}\nfmt.Println(sb.Len())",
+      "type": "multipleChoice",
+      "questionText": "Benchmarking Join over 70 strings. Correct skeleton?",
+      "code": null,
       "options": [
-        "24",
-        "23",
-        "34",
-        "25"
+        "func BenchmarkJoin(b *testing.B) { for i := 0; i < b.N; i++ { Join(parts) } }",
+        "func BenchmarkJoin(b *testing.B) { Join(parts) }",
+        "func TestJoin(b *testing.B) { for i := 0; i < 100; i++ {} }",
+        "func BenchmarkJoin(t *testing.T) { Join(parts) }"
       ],
-      "correctAnswer": "24",
-      "explanation": "Each WriteString adds 2 bytes; 12 writes give Len 24.",
-      "hint": "Builder accumulates length.",
+      "correctAnswer": "func BenchmarkJoin(b *testing.B) { for i := 0; i < b.N; i++ { Join(parts) } }",
+      "explanation": "Benchmarks loop b.N times; the framework calibrates N.",
+      "hint": "Loop to b.N.",
       "difficulty": 2
     },
     {
       "id": "go_m_l16_006",
       "lessonId": "go_l16",
       "type": "outputPrediction",
+      "questionText": "A bytes.Buffer is measured after two writes. What is printed?",
+      "code": "var buf bytes.Buffer\nbuf.WriteString(\"hello\")\nbuf.WriteString(\" world\")\nfmt.Println(buf.Len())",
+      "options": [
+        "11",
+        "12",
+        "5",
+        "6"
+      ],
+      "correctAnswer": "11",
+      "explanation": "The buffer holds both writes: 5 + 6 = 11 bytes, with no intermediate string copies.",
+      "hint": "Add the write lengths.",
+      "difficulty": 2
+    },
+    {
+      "id": "go_m_l16_007",
+      "lessonId": "go_l16",
+      "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "var sb strings.Builder\nfor i := 0; i < 7; i++ {\n    sb.WriteString(\"go\")\n}\nfmt.Println(sb.Len())",
       "options": [
-        "14",
-        "24",
+        "13",
         "15",
-        "13"
+        "24",
+        "14"
       ],
       "correctAnswer": "14",
       "explanation": "Each WriteString adds 2 bytes; 7 writes give Len 14.",
@@ -16739,28 +16752,11 @@
       "difficulty": 2
     },
     {
-      "id": "go_m_l16_007",
-      "lessonId": "go_l16",
-      "type": "bugFixing",
-      "questionText": "This benchmark reports nonsense (near-zero, unstable). Fix it:",
-      "code": "func BenchmarkJoin(b *testing.B) {\n    parts := make([]string, 20)\n    _ = strings.Join(parts, \",\")\n}",
-      "options": [
-        "Add b.Parallel() only",
-        "Rename it TestJoin",
-        "Print b.N",
-        "Loop the work b.N times: for i := 0; i < b.N; i++ { ... }"
-      ],
-      "correctAnswer": "Loop the work b.N times: for i := 0; i < b.N; i++ { ... }",
-      "explanation": "Without the b.N loop the framework cannot calibrate or measure per-operation cost.",
-      "hint": "Benchmarks must loop b.N.",
-      "difficulty": 2
-    },
-    {
       "id": "go_m_l16_008",
       "lessonId": "go_l16",
       "type": "bugFixing",
       "questionText": "This benchmark reports nonsense (near-zero, unstable). Fix it:",
-      "code": "func BenchmarkJoin(b *testing.B) {\n    parts := make([]string, 50)\n    _ = strings.Join(parts, \",\")\n}",
+      "code": "func BenchmarkJoin(b *testing.B) {\n    parts := make([]string, 20)\n    _ = strings.Join(parts, \",\")\n}",
       "options": [
         "Loop the work b.N times: for i := 0; i < b.N; i++ { ... }",
         "Print b.N",
@@ -16775,25 +16771,25 @@
     {
       "id": "go_m_l16_009",
       "lessonId": "go_l16",
-      "type": "multipleChoice",
-      "questionText": "Profiling shows 50% of time in string concatenation in a loop. Best fix?",
-      "code": null,
+      "type": "bugFixing",
+      "questionText": "Setup work is inside the timed loop. Best fix?",
+      "code": "func BenchmarkParse(b *testing.B) {\n    for i := 0; i < b.N; i++ {\n        data := loadFixture()\n        Parse(data)\n    }\n}",
       "options": [
-        "Switch to strings.Builder (with Grow if size is known)",
-        "Add more goroutines",
-        "Cache the binary",
-        "Increase GOMAXPROCS"
+        "Load the fixture once before the loop (and b.ResetTimer() if setup must be timed out)",
+        "Increase b.N so setup matters less",
+        "Run with -count=1",
+        "Move Parse into loadFixture"
       ],
-      "correctAnswer": "Switch to strings.Builder (with Grow if size is known)",
-      "explanation": "Builder avoids quadratic copying; Grow preallocates.",
-      "hint": "Builder beats += loops.",
+      "correctAnswer": "Load the fixture once before the loop (and b.ResetTimer() if setup must be timed out)",
+      "explanation": "Benchmarks must time only the operation of interest; fixture loading would dominate the measurement.",
+      "hint": "Setup outside the loop.",
       "difficulty": 2
     },
     {
       "id": "go_m_l16_010",
       "lessonId": "go_l16",
       "type": "multipleChoice",
-      "questionText": "Profiling shows 80% of time in string concatenation in a loop. Best fix?",
+      "questionText": "Profiling shows 50% of time in string concatenation in a loop. Best fix?",
       "code": null,
       "options": [
         "Increase GOMAXPROCS",
@@ -16826,18 +16822,16 @@
     {
       "id": "go_m_l16_012",
       "lessonId": "go_l16",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "s := make([]int, 0, 64)\nfor i := 0; i < 64; i++ {\n    s = append(s, i)\n}\nfmt.Println(len(s), cap(s))",
+      "type": "trueFalse",
+      "questionText": "Building a string with += in a loop copies the accumulated text each iteration.",
+      "code": null,
       "options": [
-        "64 0",
-        "0 64",
-        "64 64",
-        "64 128"
+        "True",
+        "False"
       ],
-      "correctAnswer": "64 64",
-      "explanation": "Appending exactly the preallocated capacity: len=cap=64, no reallocation.",
-      "hint": "Fill exactly to capacity.",
+      "correctAnswer": "True",
+      "explanation": "Strings are immutable, so each += allocates a fresh string; strings.Builder avoids the quadratic copying.",
+      "hint": "Immutable strings copy on +=",
       "difficulty": 2
     },
     {
@@ -16861,11 +16855,28 @@
       "id": "go_m_l16_014",
       "lessonId": "go_l16",
       "type": "multipleChoice",
+      "questionText": "Escape analysis decisions for a hot function are shown by…",
+      "code": null,
+      "options": [
+        "go test -cover",
+        "go build -gcflags='-m' and reading 'moved to heap' notes",
+        "The race detector",
+        "Adding fmt.Println of pointers"
+      ],
+      "correctAnswer": "go build -gcflags='-m' and reading 'moved to heap' notes",
+      "explanation": "-gcflags=-m prints inlining and escape decisions so you can see what forces heap allocation.",
+      "hint": "-m shows escape decisions.",
+      "difficulty": 2
+    },
+    {
+      "id": "go_m_l16_015",
+      "lessonId": "go_l16",
+      "type": "multipleChoice",
       "questionText": "Repeated string building in a hot loop?",
       "code": null,
       "options": [
-        "+= concatenation",
         "strings.Builder with Grow",
+        "+= concatenation",
         "[]string of runes",
         "fmt.Sprintf each time"
       ],
@@ -16875,16 +16886,16 @@
       "difficulty": 2
     },
     {
-      "id": "go_m_l16_015",
+      "id": "go_m_l16_016",
       "lessonId": "go_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "s := strings.Repeat(\"go\", 3)\nfmt.Println(len(s))",
       "options": [
+        "5",
         "6",
-        "7",
         "16",
-        "5"
+        "7"
       ],
       "correctAnswer": "6",
       "explanation": "Repeat builds the string in one allocation: 3 copies of 2 bytes = 6.",
@@ -16892,78 +16903,61 @@
       "difficulty": 2
     },
     {
-      "id": "go_m_l16_016",
-      "lessonId": "go_l16",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "s := strings.Repeat(\"go\", 6)\nfmt.Println(len(s))",
-      "options": [
-        "11",
-        "12",
-        "22",
-        "13"
-      ],
-      "correctAnswer": "12",
-      "explanation": "Repeat builds the string in one allocation: 6 copies of 2 bytes = 12.",
-      "hint": "Copies times length.",
-      "difficulty": 2
-    },
-    {
       "id": "go_m_l16_017",
       "lessonId": "go_l16",
-      "type": "multipleChoice",
-      "questionText": "A hot function allocates a 1024-byte buffer per call. First optimization to try?",
-      "code": null,
+      "type": "outputPrediction",
+      "questionText": "A map passed to a helper is shared, not copied. What is printed?",
+      "code": "func add(m map[string]int) { m[\"x\"] = 5 }\nm := map[string]int{}\nadd(m)\nfmt.Println(m[\"x\"])",
       "options": [
-        "Add a mutex around allocation",
-        "Rewrite in assembly immediately",
-        "Reuse buffers via sync.Pool or a caller-provided buffer",
-        "Disable the GC with GOGC=off in production"
+        "compile error",
+        "0",
+        "5",
+        "panic"
       ],
-      "correctAnswer": "Reuse buffers via sync.Pool or a caller-provided buffer",
-      "explanation": "Buffer reuse cuts allocation and GC pressure in hot paths.",
-      "hint": "Reuse, don't reallocate.",
+      "correctAnswer": "5",
+      "explanation": "Maps are reference-like: the helper's insert is visible to the caller without returning anything.",
+      "hint": "Maps are shared by reference.",
       "difficulty": 3
     },
     {
       "id": "go_m_l16_018",
       "lessonId": "go_l16",
-      "type": "multipleChoice",
-      "questionText": "A hot function allocates a 2048-byte buffer per call. First optimization to try?",
-      "code": null,
+      "type": "outputPrediction",
+      "questionText": "A slice alias writes through to the original. What is printed?",
+      "code": "s := []int{1, 2, 3}\nt := s\nt[0] = 99\nfmt.Println(s[0])",
       "options": [
-        "Rewrite in assembly immediately",
-        "Disable the GC with GOGC=off in production",
-        "Add a mutex around allocation",
-        "Reuse buffers via sync.Pool or a caller-provided buffer"
+        "1",
+        "3",
+        "panic",
+        "99"
       ],
-      "correctAnswer": "Reuse buffers via sync.Pool or a caller-provided buffer",
-      "explanation": "Buffer reuse cuts allocation and GC pressure in hot paths.",
-      "hint": "Reuse, don't reallocate.",
+      "correctAnswer": "99",
+      "explanation": "Slices share a backing array, so writing via t is visible through s — cheap, but aliasing surprises follow.",
+      "hint": "Slices alias their array.",
       "difficulty": 3
     },
     {
       "id": "go_m_l16_019",
       "lessonId": "go_l16",
-      "type": "multipleChoice",
-      "questionText": "A hot function allocates a 2560-byte buffer per call. First optimization to try?",
-      "code": null,
+      "type": "outputPrediction",
+      "questionText": "Converting a string to bytes copies it. What is printed?",
+      "code": "s := \"cat\"\nb := []byte(s)\nb[0] = 'b'\nfmt.Println(s)",
       "options": [
-        "Rewrite in assembly immediately",
-        "Reuse buffers via sync.Pool or a caller-provided buffer",
-        "Disable the GC with GOGC=off in production",
-        "Add a mutex around allocation"
+        "bat",
+        "cat",
+        "b",
+        "panic"
       ],
-      "correctAnswer": "Reuse buffers via sync.Pool or a caller-provided buffer",
-      "explanation": "Buffer reuse cuts allocation and GC pressure in hot paths.",
-      "hint": "Reuse, don't reallocate.",
+      "correctAnswer": "cat",
+      "explanation": "The []byte conversion allocates a copy, so mutating it leaves the immutable string untouched.",
+      "hint": "Conversion copies the bytes.",
       "difficulty": 3
     },
     {
       "id": "go_m_l16_020",
       "lessonId": "go_l16",
       "type": "multipleChoice",
-      "questionText": "A hot function allocates a 3584-byte buffer per call. First optimization to try?",
+      "questionText": "A hot function allocates a 1024-byte buffer per call. First optimization to try?",
       "code": null,
       "options": [
         "Rewrite in assembly immediately",
@@ -16980,51 +16974,51 @@
       "id": "go_m_l16_021",
       "lessonId": "go_l16",
       "type": "multipleChoice",
-      "questionText": "Escape analysis decides…",
+      "questionText": "A hot function allocates a 2048-byte buffer per call. First optimization to try?",
       "code": null,
       "options": [
-        "Inlining only",
-        "Whether a value can live on the stack or must heap-allocate",
-        "GC frequency",
-        "Goroutine scheduling"
+        "Disable the GC with GOGC=off in production",
+        "Reuse buffers via sync.Pool or a caller-provided buffer",
+        "Add a mutex around allocation",
+        "Rewrite in assembly immediately"
       ],
-      "correctAnswer": "Whether a value can live on the stack or must heap-allocate",
-      "explanation": "Values escaping the function allocate on the heap.",
-      "hint": "Stack vs heap.",
+      "correctAnswer": "Reuse buffers via sync.Pool or a caller-provided buffer",
+      "explanation": "Buffer reuse cuts allocation and GC pressure in hot paths.",
+      "hint": "Reuse, don't reallocate.",
       "difficulty": 3
     },
     {
       "id": "go_m_l16_022",
       "lessonId": "go_l16",
       "type": "multipleChoice",
-      "questionText": "How do you run benchmarks?",
+      "questionText": "A hot function allocates a 2560-byte buffer per call. First optimization to try?",
       "code": null,
       "options": [
-        "go test -bench=. (add -benchmem for allocations)",
-        "go test -run=Bench",
-        "go bench ./...",
-        "go run -bench"
+        "Reuse buffers via sync.Pool or a caller-provided buffer",
+        "Add a mutex around allocation",
+        "Rewrite in assembly immediately",
+        "Disable the GC with GOGC=off in production"
       ],
-      "correctAnswer": "go test -bench=. (add -benchmem for allocations)",
-      "explanation": "Benchmarks run via go test with -bench regex.",
-      "hint": "-bench flag.",
+      "correctAnswer": "Reuse buffers via sync.Pool or a caller-provided buffer",
+      "explanation": "Buffer reuse cuts allocation and GC pressure in hot paths.",
+      "hint": "Reuse, don't reallocate.",
       "difficulty": 3
     },
     {
       "id": "go_m_l16_023",
       "lessonId": "go_l16",
       "type": "multipleChoice",
-      "questionText": "How do you see escape decisions?",
+      "questionText": "How do you run benchmarks?",
       "code": null,
       "options": [
-        "go vet -escape",
-        "GODEBUG=escape=1",
-        "go test -benchmem",
-        "go build -gcflags='-m'"
+        "go bench ./...",
+        "go test -run=Bench",
+        "go run -bench",
+        "go test -bench=. (add -benchmem for allocations)"
       ],
-      "correctAnswer": "go build -gcflags='-m'",
-      "explanation": "-m prints inlining and escape diagnostics.",
-      "hint": "-gcflags=-m.",
+      "correctAnswer": "go test -bench=. (add -benchmem for allocations)",
+      "explanation": "Benchmarks run via go test with -bench regex.",
+      "hint": "-bench flag.",
       "difficulty": 3
     },
     {
@@ -17065,28 +17059,11 @@
       "id": "go_m_l16_026",
       "lessonId": "go_l16",
       "type": "multipleChoice",
-      "questionText": "What does pprof provide?",
-      "code": null,
-      "options": [
-        "Code formatting",
-        "Dependency graphs",
-        "CPU/heap profiles showing where time and memory go",
-        "Test coverage"
-      ],
-      "correctAnswer": "CPU/heap profiles showing where time and memory go",
-      "explanation": "Profile before optimizing; pprof shows hot spots.",
-      "hint": "Measure, then optimize.",
-      "difficulty": 3
-    },
-    {
-      "id": "go_m_l16_027",
-      "lessonId": "go_l16",
-      "type": "multipleChoice",
       "questionText": "Why is strings.Builder faster than += in a loop?",
       "code": null,
       "options": [
-        "It skips bounds checks",
         "It uses goroutines",
+        "It skips bounds checks",
         "It grows one buffer amortized instead of copying each time",
         "Strings become mutable"
       ],
@@ -17096,16 +17073,16 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l16_028",
+      "id": "go_m_l16_027",
       "lessonId": "go_l16",
       "type": "multipleChoice",
       "questionText": "A benchmark sink (package-level var) prevents…",
       "code": null,
       "options": [
-        "Dead-code elimination of the measured work",
         "Inlining",
-        "Race conditions",
-        "GC pauses"
+        "GC pauses",
+        "Dead-code elimination of the measured work",
+        "Race conditions"
       ],
       "correctAnswer": "Dead-code elimination of the measured work",
       "explanation": "Assign results to a sink so the compiler keeps the work.",
@@ -17113,15 +17090,15 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l16_029",
+      "id": "go_m_l16_028",
       "lessonId": "go_l16",
       "type": "multipleChoice",
       "questionText": "CPU profile vs heap profile in pprof?",
       "code": null,
       "options": [
-        "CPU shows memory",
         "CPU shows time hot spots; heap shows allocation sites",
         "Heap shows goroutines",
+        "CPU shows memory",
         "Identical"
       ],
       "correctAnswer": "CPU shows time hot spots; heap shows allocation sites",
@@ -17130,33 +17107,16 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l16_030",
-      "lessonId": "go_l16",
-      "type": "multipleChoice",
-      "questionText": "Escape analysis moving a value to heap happens when…",
-      "code": null,
-      "options": [
-        "It outlives the function (returned pointer, interface, closure)",
-        "Always for slices",
-        "It is a struct",
-        "It is large only"
-      ],
-      "correctAnswer": "It outlives the function (returned pointer, interface, closure)",
-      "explanation": "Check with -gcflags=-m when allocations surprise.",
-      "hint": "Outlives means heap.",
-      "difficulty": 3
-    },
-    {
-      "id": "go_m_l16_031",
+      "id": "go_m_l16_029",
       "lessonId": "go_l16",
       "type": "multipleChoice",
       "questionText": "benchstat is used to…",
       "code": null,
       "options": [
         "Format code",
-        "Run benchmarks",
         "Compare benchmark runs statistically (old vs new)",
-        "Profile CPU"
+        "Profile CPU",
+        "Run benchmarks"
       ],
       "correctAnswer": "Compare benchmark runs statistically (old vs new)",
       "explanation": "Multiple -count runs plus benchstat prove improvements.",
@@ -17164,16 +17124,16 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l16_032",
+      "id": "go_m_l16_030",
       "lessonId": "go_l16",
       "type": "multipleChoice",
       "questionText": "go test -bench=. -count=10 helps by…",
       "code": null,
       "options": [
-        "Using 10 CPUs",
+        "Repeating benchmarks to reduce measurement noise",
         "Caching results",
-        "Running tests 10x",
-        "Repeating benchmarks to reduce measurement noise"
+        "Using 10 CPUs",
+        "Running tests 10x"
       ],
       "correctAnswer": "Repeating benchmarks to reduce measurement noise",
       "explanation": "Repeat and compare distributions, not single runs.",
@@ -17181,20 +17141,54 @@
       "difficulty": 3
     },
     {
+      "id": "go_m_l16_031",
+      "lessonId": "go_l16",
+      "type": "outputPrediction",
+      "questionText": "A benchmark ran 500 iterations in 1500 ms total. What is the per-op cost printed?",
+      "code": "totalMs, ops := 1500, 500\nfmt.Println(totalMs/ops, \"ms/op\")",
+      "options": [
+        "1500 ms/op",
+        "0 ms/op",
+        "3 ms/op",
+        "500 ms/op"
+      ],
+      "correctAnswer": "3 ms/op",
+      "explanation": "ns/op (here ms/op) is total time divided by iterations: 1500/500 = 3.",
+      "hint": "Total divided by iterations.",
+      "difficulty": 3
+    },
+    {
+      "id": "go_m_l16_032",
+      "lessonId": "go_l16",
+      "type": "outputPrediction",
+      "questionText": "A change cuts runtime from 200 ns to 50 ns. What speedup is printed?",
+      "code": "fmt.Printf(\"%.1fx\\n\", 200.0/50.0)",
+      "options": [
+        "150.0x",
+        "4x",
+        "0.3x",
+        "4.0x"
+      ],
+      "correctAnswer": "4.0x",
+      "explanation": "Speedup is old time over new time: 200/50 = 4.0x, formatted to one decimal.",
+      "hint": "Old over new.",
+      "difficulty": 3
+    },
+    {
       "id": "go_m_l16_033",
       "lessonId": "go_l16",
-      "type": "multipleChoice",
-      "questionText": "sync.Pool is appropriate for…",
-      "code": null,
+      "type": "outputPrediction",
+      "questionText": "Half the allocations are eliminated from a 90 allocs/op baseline. What remains?",
+      "code": "allocs := 90\nallocs -= allocs / 2\nfmt.Println(allocs)",
       "options": [
-        "Reusing temporary buffers/objects across operations",
-        "Caching forever",
-        "Connection pooling with lifecycle",
-        "Shared mutable state"
+        "45",
+        "0",
+        "40",
+        "90"
       ],
-      "correctAnswer": "Reusing temporary buffers/objects across operations",
-      "explanation": "Pool items may be dropped at GC; no guarantees.",
-      "hint": "Reusable temporaries.",
+      "correctAnswer": "45",
+      "explanation": "Removing half of 90 leaves 45 allocs/op — the kind of before/after benchstat compares.",
+      "hint": "Half of ninety.",
       "difficulty": 3
     },
     {
@@ -17246,36 +17240,6 @@
       "id": "go_m_l16_037",
       "lessonId": "go_l16",
       "type": "trueFalse",
-      "questionText": "GOMAXPROCS defaults to the number of logical CPUs.",
-      "code": null,
-      "options": [
-        "True",
-        "False"
-      ],
-      "correctAnswer": "True",
-      "explanation": "Since Go 1.5 it defaults to NumCPU.",
-      "hint": "Defaults to CPUs.",
-      "difficulty": 3
-    },
-    {
-      "id": "go_m_l16_038",
-      "lessonId": "go_l16",
-      "type": "trueFalse",
-      "questionText": "Inlining small functions removes call overhead.",
-      "code": null,
-      "options": [
-        "True",
-        "False"
-      ],
-      "correctAnswer": "True",
-      "explanation": "The compiler inlines eligible small functions.",
-      "hint": "Small funcs inline.",
-      "difficulty": 3
-    },
-    {
-      "id": "go_m_l16_039",
-      "lessonId": "go_l16",
-      "type": "trueFalse",
       "questionText": "strings.Join is efficient for joining a slice of strings.",
       "code": null,
       "options": [
@@ -17288,31 +17252,16 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l16_040",
-      "lessonId": "go_l16",
-      "type": "trueFalse",
-      "questionText": "sync.Pool can reduce allocation pressure for reusable objects.",
-      "code": null,
-      "options": [
-        "True",
-        "False"
-      ],
-      "correctAnswer": "True",
-      "explanation": "Pooling reuses buffers across operations.",
-      "hint": "Reuse via Pool.",
-      "difficulty": 3
-    },
-    {
-      "id": "go_m_l16_041",
+      "id": "go_m_l16_038",
       "lessonId": "go_l16",
       "type": "multipleChoice",
       "questionText": "Benchmarking Join over 100 strings. Correct skeleton?",
       "code": null,
       "options": [
-        "func TestJoin(b *testing.B) { for i := 0; i < 100; i++ {} }",
-        "func BenchmarkJoin(b *testing.B) { for i := 0; i < b.N; i++ { Join(parts) } }",
         "func BenchmarkJoin(b *testing.B) { Join(parts) }",
-        "func BenchmarkJoin(t *testing.T) { Join(parts) }"
+        "func BenchmarkJoin(b *testing.B) { for i := 0; i < b.N; i++ { Join(parts) } }",
+        "func BenchmarkJoin(t *testing.T) { Join(parts) }",
+        "func TestJoin(b *testing.B) { for i := 0; i < 100; i++ {} }"
       ],
       "correctAnswer": "func BenchmarkJoin(b *testing.B) { for i := 0; i < b.N; i++ { Join(parts) } }",
       "explanation": "Benchmarks loop b.N times; the framework calibrates N.",
@@ -17320,33 +17269,16 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l16_042",
-      "lessonId": "go_l16",
-      "type": "multipleChoice",
-      "questionText": "Benchmarking Join over 150 strings. Correct skeleton?",
-      "code": null,
-      "options": [
-        "func BenchmarkJoin(b *testing.B) { for i := 0; i < b.N; i++ { Join(parts) } }",
-        "func TestJoin(b *testing.B) { for i := 0; i < 100; i++ {} }",
-        "func BenchmarkJoin(b *testing.B) { Join(parts) }",
-        "func BenchmarkJoin(t *testing.T) { Join(parts) }"
-      ],
-      "correctAnswer": "func BenchmarkJoin(b *testing.B) { for i := 0; i < b.N; i++ { Join(parts) } }",
-      "explanation": "Benchmarks loop b.N times; the framework calibrates N.",
-      "hint": "Loop to b.N.",
-      "difficulty": 3
-    },
-    {
-      "id": "go_m_l16_043",
+      "id": "go_m_l16_039",
       "lessonId": "go_l16",
       "type": "multipleChoice",
       "questionText": "Benchmarking Join over 30 strings. Correct skeleton?",
       "code": null,
       "options": [
-        "func TestJoin(b *testing.B) { for i := 0; i < 100; i++ {} }",
         "func BenchmarkJoin(b *testing.B) { for i := 0; i < b.N; i++ { Join(parts) } }",
+        "func BenchmarkJoin(t *testing.T) { Join(parts) }",
         "func BenchmarkJoin(b *testing.B) { Join(parts) }",
-        "func BenchmarkJoin(t *testing.T) { Join(parts) }"
+        "func TestJoin(b *testing.B) { for i := 0; i < 100; i++ {} }"
       ],
       "correctAnswer": "func BenchmarkJoin(b *testing.B) { for i := 0; i < b.N; i++ { Join(parts) } }",
       "explanation": "Benchmarks loop b.N times; the framework calibrates N.",
@@ -17354,33 +17286,16 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l16_044",
+      "id": "go_m_l16_040",
       "lessonId": "go_l16",
       "type": "multipleChoice",
       "questionText": "Benchmarking Join over 50 strings. Correct skeleton?",
       "code": null,
       "options": [
-        "func TestJoin(b *testing.B) { for i := 0; i < 100; i++ {} }",
-        "func BenchmarkJoin(b *testing.B) { Join(parts) }",
-        "func BenchmarkJoin(t *testing.T) { Join(parts) }",
-        "func BenchmarkJoin(b *testing.B) { for i := 0; i < b.N; i++ { Join(parts) } }"
-      ],
-      "correctAnswer": "func BenchmarkJoin(b *testing.B) { for i := 0; i < b.N; i++ { Join(parts) } }",
-      "explanation": "Benchmarks loop b.N times; the framework calibrates N.",
-      "hint": "Loop to b.N.",
-      "difficulty": 3
-    },
-    {
-      "id": "go_m_l16_045",
-      "lessonId": "go_l16",
-      "type": "multipleChoice",
-      "questionText": "Benchmarking Join over 90 strings. Correct skeleton?",
-      "code": null,
-      "options": [
-        "func BenchmarkJoin(t *testing.T) { Join(parts) }",
         "func BenchmarkJoin(b *testing.B) { for i := 0; i < b.N; i++ { Join(parts) } }",
-        "func TestJoin(b *testing.B) { for i := 0; i < 100; i++ {} }",
-        "func BenchmarkJoin(b *testing.B) { Join(parts) }"
+        "func BenchmarkJoin(t *testing.T) { Join(parts) }",
+        "func BenchmarkJoin(b *testing.B) { Join(parts) }",
+        "func TestJoin(b *testing.B) { for i := 0; i < 100; i++ {} }"
       ],
       "correctAnswer": "func BenchmarkJoin(b *testing.B) { for i := 0; i < b.N; i++ { Join(parts) } }",
       "explanation": "Benchmarks loop b.N times; the framework calibrates N.",
@@ -17388,16 +17303,67 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l16_046",
+      "id": "go_m_l16_041",
+      "lessonId": "go_l16",
+      "type": "outputPrediction",
+      "questionText": "A Builder accumulates pieces without copying each time. What is printed?",
+      "code": "var b strings.Builder\nb.WriteString(\"go\")\nb.WriteByte('!')\nfmt.Println(b.Len(), b.String())",
+      "options": [
+        "go! 3",
+        "3 go!",
+        "3 go",
+        "2 go"
+      ],
+      "correctAnswer": "3 go!",
+      "explanation": "WriteString and WriteByte append into the builder's buffer; Len reports the total bytes written.",
+      "hint": "Builder appends in place.",
+      "difficulty": 3
+    },
+    {
+      "id": "go_m_l16_042",
+      "lessonId": "go_l16",
+      "type": "outputPrediction",
+      "questionText": "A slice is created with spare capacity. What is printed?",
+      "code": "s := make([]int, 0, 10)\nfmt.Println(len(s), cap(s))",
+      "options": [
+        "0 10",
+        "10 0",
+        "0 0",
+        "10 10"
+      ],
+      "correctAnswer": "0 10",
+      "explanation": "make with length 0 and capacity 10 preallocates room for ten elements without exposing any.",
+      "hint": "Length zero, capacity reserved.",
+      "difficulty": 3
+    },
+    {
+      "id": "go_m_l16_043",
+      "lessonId": "go_l16",
+      "type": "outputPrediction",
+      "questionText": "Appending within capacity reuses the backing array. What is printed?",
+      "code": "s := make([]int, 2, 4)\ns = append(s, 3)\nfmt.Println(len(s), cap(s))",
+      "options": [
+        "2 4",
+        "3 4",
+        "3 8",
+        "3 3"
+      ],
+      "correctAnswer": "3 4",
+      "explanation": "With capacity to spare, append writes in place: length grows to 3 while capacity stays 4.",
+      "hint": "No growth needed inside capacity.",
+      "difficulty": 3
+    },
+    {
+      "id": "go_m_l16_044",
       "lessonId": "go_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "var sb strings.Builder\nfor i := 0; i < 10; i++ {\n    sb.WriteString(\"go\")\n}\nfmt.Println(sb.Len())",
       "options": [
         "30",
-        "20",
         "19",
-        "21"
+        "21",
+        "20"
       ],
       "correctAnswer": "20",
       "explanation": "Each WriteString adds 2 bytes; 10 writes give Len 20.",
@@ -17405,33 +17371,16 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l16_047",
-      "lessonId": "go_l16",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "var sb strings.Builder\nfor i := 0; i < 15; i++ {\n    sb.WriteString(\"go\")\n}\nfmt.Println(sb.Len())",
-      "options": [
-        "40",
-        "29",
-        "30",
-        "31"
-      ],
-      "correctAnswer": "30",
-      "explanation": "Each WriteString adds 2 bytes; 15 writes give Len 30.",
-      "hint": "Builder accumulates length.",
-      "difficulty": 3
-    },
-    {
-      "id": "go_m_l16_048",
+      "id": "go_m_l16_045",
       "lessonId": "go_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "var sb strings.Builder\nfor i := 0; i < 3; i++ {\n    sb.WriteString(\"go\")\n}\nfmt.Println(sb.Len())",
       "options": [
         "7",
+        "6",
         "16",
-        "5",
-        "6"
+        "5"
       ],
       "correctAnswer": "6",
       "explanation": "Each WriteString adds 2 bytes; 3 writes give Len 6.",
@@ -17439,16 +17388,16 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l16_049",
+      "id": "go_m_l16_046",
       "lessonId": "go_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "var sb strings.Builder\nfor i := 0; i < 5; i++ {\n    sb.WriteString(\"go\")\n}\nfmt.Println(sb.Len())",
       "options": [
-        "9",
+        "20",
         "10",
-        "11",
-        "20"
+        "9",
+        "11"
       ],
       "correctAnswer": "10",
       "explanation": "Each WriteString adds 2 bytes; 5 writes give Len 10.",
@@ -17456,33 +17405,16 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l16_050",
-      "lessonId": "go_l16",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "var sb strings.Builder\nfor i := 0; i < 9; i++ {\n    sb.WriteString(\"go\")\n}\nfmt.Println(sb.Len())",
-      "options": [
-        "28",
-        "17",
-        "19",
-        "18"
-      ],
-      "correctAnswer": "18",
-      "explanation": "Each WriteString adds 2 bytes; 9 writes give Len 18.",
-      "hint": "Builder accumulates length.",
-      "difficulty": 3
-    },
-    {
-      "id": "go_m_l16_051",
+      "id": "go_m_l16_047",
       "lessonId": "go_l16",
       "type": "bugFixing",
       "questionText": "This benchmark reports nonsense (near-zero, unstable). Fix it:",
       "code": "func BenchmarkJoin(b *testing.B) {\n    parts := make([]string, 10)\n    _ = strings.Join(parts, \",\")\n}",
       "options": [
         "Print b.N",
-        "Rename it TestJoin",
+        "Add b.Parallel() only",
         "Loop the work b.N times: for i := 0; i < b.N; i++ { ... }",
-        "Add b.Parallel() only"
+        "Rename it TestJoin"
       ],
       "correctAnswer": "Loop the work b.N times: for i := 0; i < b.N; i++ { ... }",
       "explanation": "Without the b.N loop the framework cannot calibrate or measure per-operation cost.",
@@ -17490,16 +17422,16 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l16_052",
+      "id": "go_m_l16_048",
       "lessonId": "go_l16",
       "type": "bugFixing",
       "questionText": "This benchmark reports nonsense (near-zero, unstable). Fix it:",
       "code": "func BenchmarkJoin(b *testing.B) {\n    parts := make([]string, 30)\n    _ = strings.Join(parts, \",\")\n}",
       "options": [
-        "Print b.N",
         "Rename it TestJoin",
-        "Loop the work b.N times: for i := 0; i < b.N; i++ { ... }",
-        "Add b.Parallel() only"
+        "Print b.N",
+        "Add b.Parallel() only",
+        "Loop the work b.N times: for i := 0; i < b.N; i++ { ... }"
       ],
       "correctAnswer": "Loop the work b.N times: for i := 0; i < b.N; i++ { ... }",
       "explanation": "Without the b.N loop the framework cannot calibrate or measure per-operation cost.",
@@ -17507,7 +17439,7 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l16_053",
+      "id": "go_m_l16_049",
       "lessonId": "go_l16",
       "type": "bugFixing",
       "questionText": "This benchmark reports nonsense (near-zero, unstable). Fix it:",
@@ -17524,65 +17456,65 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l16_054",
+      "id": "go_m_l16_050",
       "lessonId": "go_l16",
       "type": "bugFixing",
-      "questionText": "This benchmark reports nonsense (near-zero, unstable). Fix it:",
-      "code": "func BenchmarkJoin(b *testing.B) {\n    parts := make([]string, 60)\n    _ = strings.Join(parts, \",\")\n}",
+      "questionText": "Parallel benchmark workers share one counter unsynchronised. Best fix?",
+      "code": "var count int\nb.RunParallel(func(pb *testing.PB) {\n    for pb.Next() { count++; work() }\n})",
       "options": [
-        "Loop the work b.N times: for i := 0; i < b.N; i++ { ... }",
-        "Add b.Parallel() only",
-        "Print b.N",
-        "Rename it TestJoin"
+        "Remove work() from the loop",
+        "Make count a string",
+        "Add time.Sleep between increments",
+        "Use an atomic counter (sync/atomic) or per-goroutine counters summed afterwards"
       ],
-      "correctAnswer": "Loop the work b.N times: for i := 0; i < b.N; i++ { ... }",
-      "explanation": "Without the b.N loop the framework cannot calibrate or measure per-operation cost.",
-      "hint": "Benchmarks must loop b.N.",
+      "correctAnswer": "Use an atomic counter (sync/atomic) or per-goroutine counters summed afterwards",
+      "explanation": "RunParallel executes concurrently; a plain count++ is a data race that -race would flag.",
+      "hint": "Atomics for shared counters.",
       "difficulty": 3
     },
     {
-      "id": "go_m_l16_055",
+      "id": "go_m_l16_051",
       "lessonId": "go_l16",
       "type": "bugFixing",
-      "questionText": "This benchmark reports nonsense (near-zero, unstable). Fix it:",
-      "code": "func BenchmarkJoin(b *testing.B) {\n    parts := make([]string, 70)\n    _ = strings.Join(parts, \",\")\n}",
+      "questionText": "The loop count is hard-coded instead of using b.N. What is wrong?",
+      "code": "func BenchmarkSort(b *testing.B) {\n    for i := 0; i < 1000; i++ { sort.Ints(data) }\n}",
       "options": [
-        "Rename it TestJoin",
-        "Print b.N",
-        "Loop the work b.N times: for i := 0; i < b.N; i++ { ... }",
-        "Add b.Parallel() only"
+        "Benchmarks must return a value",
+        "1000 iterations is always too many",
+        "The framework scales b.N to get stable timing; a fixed count gives unreliable ns/op",
+        "sort.Ints cannot be benchmarked"
       ],
-      "correctAnswer": "Loop the work b.N times: for i := 0; i < b.N; i++ { ... }",
-      "explanation": "Without the b.N loop the framework cannot calibrate or measure per-operation cost.",
-      "hint": "Benchmarks must loop b.N.",
+      "correctAnswer": "The framework scales b.N to get stable timing; a fixed count gives unreliable ns/op",
+      "explanation": "b.N adapts to the machine and operation speed so results are comparable across runs.",
+      "hint": "Let b.N scale.",
       "difficulty": 3
     },
     {
-      "id": "go_m_l16_056",
+      "id": "go_m_l16_052",
       "lessonId": "go_l16",
-      "type": "multipleChoice",
-      "questionText": "Profiling shows 30% of time in string concatenation in a loop. Best fix?",
-      "code": null,
+      "type": "bugFixing",
+      "questionText": "This benchmark reports near-zero time. Why, and what fixes it?",
+      "code": "func BenchmarkAdd(b *testing.B) {\n    for i := 0; i < b.N; i++ { Add(2, 3) }\n}",
       "options": [
-        "Increase GOMAXPROCS",
-        "Add more goroutines",
-        "Switch to strings.Builder (with Grow if size is known)",
-        "Cache the binary"
+        "Benchmarks need t.Parallel",
+        "b.N is too small; hard-code 1000000",
+        "The result is unused so the call may be optimised away; assign it to a package-level sink",
+        "Add must be inlined manually"
       ],
-      "correctAnswer": "Switch to strings.Builder (with Grow if size is known)",
-      "explanation": "Builder avoids quadratic copying; Grow preallocates.",
-      "hint": "Builder beats += loops.",
+      "correctAnswer": "The result is unused so the call may be optimised away; assign it to a package-level sink",
+      "explanation": "Dead-code elimination removes unused work; a sink variable forces the computation to happen.",
+      "hint": "Sink the result.",
       "difficulty": 3
     },
     {
-      "id": "go_m_l16_057",
+      "id": "go_m_l16_053",
       "lessonId": "go_l16",
       "type": "multipleChoice",
       "questionText": "Profiling shows 40% of time in string concatenation in a loop. Best fix?",
       "code": null,
       "options": [
-        "Switch to strings.Builder (with Grow if size is known)",
         "Increase GOMAXPROCS",
+        "Switch to strings.Builder (with Grow if size is known)",
         "Add more goroutines",
         "Cache the binary"
       ],
@@ -17592,15 +17524,15 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l16_058",
+      "id": "go_m_l16_054",
       "lessonId": "go_l16",
       "type": "multipleChoice",
       "questionText": "Profiling shows 60% of time in string concatenation in a loop. Best fix?",
       "code": null,
       "options": [
+        "Switch to strings.Builder (with Grow if size is known)",
         "Increase GOMAXPROCS",
         "Cache the binary",
-        "Switch to strings.Builder (with Grow if size is known)",
         "Add more goroutines"
       ],
       "correctAnswer": "Switch to strings.Builder (with Grow if size is known)",
@@ -17609,16 +17541,16 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l16_059",
+      "id": "go_m_l16_055",
       "lessonId": "go_l16",
       "type": "multipleChoice",
       "questionText": "Profiling shows 70% of time in string concatenation in a loop. Best fix?",
       "code": null,
       "options": [
+        "Add more goroutines",
         "Cache the binary",
         "Switch to strings.Builder (with Grow if size is known)",
-        "Increase GOMAXPROCS",
-        "Add more goroutines"
+        "Increase GOMAXPROCS"
       ],
       "correctAnswer": "Switch to strings.Builder (with Grow if size is known)",
       "explanation": "Builder avoids quadratic copying; Grow preallocates.",
@@ -17626,16 +17558,16 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l16_060",
+      "id": "go_m_l16_056",
       "lessonId": "go_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "parts := []string{\"go\", \"bench\", \"mark\"}\nfmt.Println(len(strings.Join(parts, \"-\")))",
       "options": [
         "11",
-        "3",
+        "12",
         "13",
-        "12"
+        "3"
       ],
       "correctAnswer": "13",
       "explanation": "Join allocates once with exact total length: 2+1+5+1+4=13.",
@@ -17643,14 +17575,14 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l16_061",
+      "id": "go_m_l16_057",
       "lessonId": "go_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "var sb strings.Builder\nsb.Grow(64)\nsb.WriteString(\"hot\")\nfmt.Println(sb.Len(), sb.Cap() >= 64)",
       "options": [
-        "3 false",
         "3 true",
+        "3 false",
         "64 true",
         "0 true"
       ],
@@ -17660,31 +17592,59 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l16_062",
+      "id": "go_m_l16_058",
       "lessonId": "go_l16",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "s := make([]int, 0, 128)\nfor i := 0; i < 128; i++ {\n    s = append(s, i)\n}\nfmt.Println(len(s), cap(s))",
+      "type": "trueFalse",
+      "questionText": "A benchmark function runs exactly once per go test invocation.",
+      "code": null,
       "options": [
-        "0 128",
-        "128 0",
-        "128 128",
-        "128 256"
+        "True",
+        "False"
       ],
-      "correctAnswer": "128 128",
-      "explanation": "Appending exactly the preallocated capacity: len=cap=128, no reallocation.",
-      "hint": "Fill exactly to capacity.",
+      "correctAnswer": "False",
+      "explanation": "The framework runs it repeatedly with growing b.N until timing stabilises.",
+      "hint": "b.N scales up.",
       "difficulty": 3
     },
     {
-      "id": "go_m_l16_063",
+      "id": "go_m_l16_059",
+      "lessonId": "go_l16",
+      "type": "trueFalse",
+      "questionText": "Map iteration order in Go is randomised on purpose.",
+      "code": null,
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctAnswer": "True",
+      "explanation": "Randomised iteration prevents code from depending on an order that was never guaranteed.",
+      "hint": "Never rely on map order.",
+      "difficulty": 3
+    },
+    {
+      "id": "go_m_l16_060",
+      "lessonId": "go_l16",
+      "type": "trueFalse",
+      "questionText": "append may allocate a new backing array when capacity runs out.",
+      "code": null,
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctAnswer": "True",
+      "explanation": "Growth copies elements to a larger array, which is why preallocating capacity helps hot loops.",
+      "hint": "Growth means copying.",
+      "difficulty": 3
+    },
+    {
+      "id": "go_m_l16_061",
       "lessonId": "go_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "s := make([]int, 0, 16)\nfor i := 0; i < 16; i++ {\n    s = append(s, i)\n}\nfmt.Println(len(s), cap(s))",
       "options": [
-        "16 16",
         "0 16",
+        "16 16",
         "16 32",
         "16 0"
       ],
@@ -17694,14 +17654,14 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l16_064",
+      "id": "go_m_l16_062",
       "lessonId": "go_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "s := make([]int, 0, 32)\nfor i := 0; i < 32; i++ {\n    s = append(s, i)\n}\nfmt.Println(len(s), cap(s))",
       "options": [
-        "32 0",
         "0 32",
+        "32 0",
         "32 32",
         "32 64"
       ],
@@ -17711,7 +17671,7 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l16_065",
+      "id": "go_m_l16_063",
       "lessonId": "go_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
@@ -17728,7 +17688,58 @@
       "difficulty": 3
     },
     {
+      "id": "go_m_l16_064",
+      "lessonId": "go_l16",
+      "type": "multipleChoice",
+      "questionText": "A binary should be tuned with real workload profiles. The modern Go feature is…",
+      "code": null,
+      "options": [
+        "Building with -race for production",
+        "Disabling the garbage collector",
+        "Profile-guided optimization (PGO) using a CPU profile",
+        "Compiling with -O3"
+      ],
+      "correctAnswer": "Profile-guided optimization (PGO) using a CPU profile",
+      "explanation": "PGO feeds a representative CPU profile back into the compiler for better inlining and layout.",
+      "hint": "PGO uses production profiles.",
+      "difficulty": 3
+    },
+    {
+      "id": "go_m_l16_065",
+      "lessonId": "go_l16",
+      "type": "multipleChoice",
+      "questionText": "GC pressure is high but memory is plentiful. A first knob to try is…",
+      "code": null,
+      "options": [
+        "Raising GOGC (or setting GOMEMLIMIT) to collect less often",
+        "Making every variable global",
+        "Calling runtime.GC() in the hot loop",
+        "Disabling escape analysis"
+      ],
+      "correctAnswer": "Raising GOGC (or setting GOMEMLIMIT) to collect less often",
+      "explanation": "A higher GOGC trades memory for fewer collection cycles; GOMEMLIMIT caps the total footprint.",
+      "hint": "Trade memory for fewer GCs.",
+      "difficulty": 3
+    },
+    {
       "id": "go_m_l16_066",
+      "lessonId": "go_l16",
+      "type": "multipleChoice",
+      "questionText": "You need to know which functions allocate the most memory. You collect…",
+      "code": null,
+      "options": [
+        "Benchmark ns/op alone",
+        "The output of go vet",
+        "A heap profile and inspect it with go tool pprof",
+        "A CPU profile only"
+      ],
+      "correctAnswer": "A heap profile and inspect it with go tool pprof",
+      "explanation": "Heap profiles attribute allocations to call sites, showing where to cut allocs/op.",
+      "hint": "Heap profile for allocations.",
+      "difficulty": 3
+    },
+    {
+      "id": "go_m_l16_067",
       "lessonId": "go_l16",
       "type": "multipleChoice",
       "questionText": "Benchmark shows many allocs/op. Likely fix?",
@@ -17745,15 +17756,15 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l16_067",
+      "id": "go_m_l16_068",
       "lessonId": "go_l16",
       "type": "multipleChoice",
       "questionText": "Finding where CPU time actually goes?",
       "code": null,
       "options": [
-        "Remove interfaces",
-        "Add goroutines blindly",
         "Profile with pprof, then optimize the hot spot",
+        "Add goroutines blindly",
+        "Remove interfaces",
         "Guess and rewrite"
       ],
       "correctAnswer": "Profile with pprof, then optimize the hot spot",
@@ -17762,7 +17773,7 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l16_068",
+      "id": "go_m_l16_069",
       "lessonId": "go_l16",
       "type": "multipleChoice",
       "questionText": "Validating a speedup claim?",
@@ -17770,8 +17781,8 @@
       "options": [
         "Compare benchmarks before/after (benchstat)",
         "Trust intuition",
-        "Check binary size",
-        "Time one run by eye"
+        "Time one run by eye",
+        "Check binary size"
       ],
       "correctAnswer": "Compare benchmarks before/after (benchstat)",
       "explanation": "Benchmarks with statistics prove gains.",
@@ -17779,36 +17790,19 @@
       "difficulty": 3
     },
     {
-      "id": "go_m_l16_069",
+      "id": "go_m_l16_070",
       "lessonId": "go_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "s := strings.Repeat(\"go\", 2)\nfmt.Println(len(s))",
       "options": [
+        "14",
         "4",
-        "3",
         "5",
-        "14"
+        "3"
       ],
       "correctAnswer": "4",
       "explanation": "Repeat builds the string in one allocation: 2 copies of 2 bytes = 4.",
-      "hint": "Copies times length.",
-      "difficulty": 3
-    },
-    {
-      "id": "go_m_l16_070",
-      "lessonId": "go_l16",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "s := strings.Repeat(\"go\", 4)\nfmt.Println(len(s))",
-      "options": [
-        "18",
-        "8",
-        "9",
-        "7"
-      ],
-      "correctAnswer": "8",
-      "explanation": "Repeat builds the string in one allocation: 4 copies of 2 bytes = 8.",
       "hint": "Copies times length.",
       "difficulty": 3
     },
@@ -17817,15 +17811,15 @@
       "lessonId": "go_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "s := strings.Repeat(\"go\", 5)\nfmt.Println(len(s))",
+      "code": "s := strings.Repeat(\"go\", 4)\nfmt.Println(len(s))",
       "options": [
-        "9",
-        "20",
-        "10",
-        "11"
+        "7",
+        "18",
+        "8",
+        "9"
       ],
-      "correctAnswer": "10",
-      "explanation": "Repeat builds the string in one allocation: 5 copies of 2 bytes = 10.",
+      "correctAnswer": "8",
+      "explanation": "Repeat builds the string in one allocation: 4 copies of 2 bytes = 8.",
       "hint": "Copies times length.",
       "difficulty": 3
     },
@@ -17834,15 +17828,15 @@
       "lessonId": "go_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "s := strings.Repeat(\"go\", 7)\nfmt.Println(len(s))",
+      "code": "s := strings.Repeat(\"go\", 5)\nfmt.Println(len(s))",
       "options": [
-        "13",
-        "15",
-        "14",
-        "24"
+        "9",
+        "11",
+        "10",
+        "20"
       ],
-      "correctAnswer": "14",
-      "explanation": "Repeat builds the string in one allocation: 7 copies of 2 bytes = 14.",
+      "correctAnswer": "10",
+      "explanation": "Repeat builds the string in one allocation: 5 copies of 2 bytes = 10.",
       "hint": "Copies times length.",
       "difficulty": 3
     }
