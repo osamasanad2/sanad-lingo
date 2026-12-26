@@ -3,9 +3,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../core/constants/app_constants.dart';
 import '../../../models/course_progress_model.dart';
 import '../../../models/lesson_model.dart';
+import '../../../services/analytics_service.dart';
 import '../../../services/auth_service.dart';
+import '../../../services/cloud_sync_service.dart';
 import '../../../services/course_data_service.dart';
 import '../../../services/firestore_service.dart';
+import '../../../services/subscription_service.dart';
 import 'quiz_event.dart';
 import 'quiz_state.dart';
 
@@ -13,6 +16,9 @@ class QuizBloc extends Bloc<QuizEvent, QuizState> {
   final CourseDataService _courseDataService;
   final FirestoreService _firestoreService;
   final AuthService _authService;
+  final SubscriptionService _subscriptionService;
+  final AnalyticsService _analyticsService;
+  final CloudSyncService _cloudSyncService;
 
   LessonModel? _lesson;
   String _courseId = '';
@@ -28,9 +34,16 @@ class QuizBloc extends Bloc<QuizEvent, QuizState> {
     required CourseDataService courseDataService,
     required FirestoreService firestoreService,
     required AuthService authService,
+    SubscriptionService? subscriptionService,
+    AnalyticsService? analyticsService,
+    CloudSyncService? cloudSyncService,
   })  : _courseDataService = courseDataService,
         _firestoreService = firestoreService,
         _authService = authService,
+        _subscriptionService = subscriptionService ?? SubscriptionService(),
+        _analyticsService = analyticsService ?? AnalyticsService(),
+        _cloudSyncService =
+            cloudSyncService ?? CloudSyncService(firestoreService: firestoreService),
         super(const QuizInitial()) {
     on<QuizLoadRequested>(_onQuizLoadRequested);
     on<QuizAnswerSubmitted>(_onQuizAnswerSubmitted);
@@ -79,10 +92,15 @@ class QuizBloc extends Bloc<QuizEvent, QuizState> {
       _answers = [];
       _startTime = DateTime.now();
 
+      await _analyticsService.logLessonStarted(
+        courseId: event.courseId,
+        lessonId: lesson.id,
+      );
+
       emit(QuizInProgress(
-        question: lesson!.questions.first,
+        question: lesson.questions.first,
         currentIndex: 0,
-        totalQuestions: lesson!.questions.length,
+        totalQuestions: lesson.questions.length,
         hearts: _hearts,
         xpEarned: 0,
         answers: _answers,
@@ -113,7 +131,7 @@ class QuizBloc extends Bloc<QuizEvent, QuizState> {
       earnedXP =
           AppConstants.xpPerQuestion + (currentState.question.difficulty * 5);
       _totalXP += earnedXP;
-    } else {
+    } else if (!_subscriptionService.hasUnlimitedHearts) {
       _hearts = (_hearts - 1).clamp(0, AppConstants.maxHearts);
     }
 
@@ -298,7 +316,32 @@ class QuizBloc extends Bloc<QuizEvent, QuizState> {
           );
         }
         await _authService.saveCurrentUser(updatedUser);
+
+        try {
+          await _cloudSyncService.queueProgressUpdate(
+            userId: user.id,
+            xpDelta: finalXP,
+            completedLessonId: _lesson!.id,
+            streakCount: streak,
+          );
+        } catch (_) {
+          // Keep offline/demo mode resilient if cloud sync queueing fails.
+        }
       }
+
+      final durationSeconds = _startTime != null
+          ? DateTime.now().difference(_startTime!).inSeconds
+          : null;
+      final accuracy =
+          totalQuestions > 0 ? _correctAnswers / totalQuestions : 0.0;
+
+      await _analyticsService.logLessonCompleted(
+        courseId: _courseId,
+        lessonId: _lesson!.id,
+        xpEarned: finalXP,
+        durationSeconds: durationSeconds,
+        accuracy: accuracy,
+      );
 
       emit(QuizCompleted(
         xpEarned: finalXP,

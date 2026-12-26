@@ -27,7 +27,7 @@ jobs:
           java-version: '17'
           cache: 'gradle'
 
-      - name: Set up Flutter
+      - name: Set up Flutter (pinned stable)
         uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
@@ -39,8 +39,24 @@ jobs:
       - name: Run tests
         run: flutter test
 
-      - name: Build Release APK
-        run: flutter build apk --release
+      - name: Configure consistent Android signing (when secrets are set)
+        if: ${{ secrets.KEYSTORE_BASE64 != '' }}
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 --decode > android/app/release-keystore.jks
+          cat <<EOF > android/key.properties
+          storePassword=$KEYSTORE_PASSWORD
+          keyPassword=$KEY_PASSWORD
+          keyAlias=$KEY_ALIAS
+          storeFile=release-keystore.jks
+          EOF
+
+      - name: Build Upgrade-Compatible Release APK
+        run: flutter build apk --release --build-number=${{ github.run_number }}
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
