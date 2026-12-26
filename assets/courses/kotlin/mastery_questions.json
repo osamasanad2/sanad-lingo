@@ -14209,30 +14209,64 @@
     {
       "id": "kt_m_l14_003",
       "lessonId": "kotlin_l14",
-      "type": "multipleChoice",
-      "questionText": "Coverage is 65% but an error path is untested. Best step?",
-      "code": null,
+      "type": "outputPrediction",
+      "questionText": "An expected exception type is verified. What is printed?",
+      "code": "val result = runCatching { require(false) { \"bad\" } }\nprintln(result.exceptionOrNull() is IllegalArgumentException)",
       "options": [
-        "Lower the gate",
-        "Delete the path",
-        "Add a test forcing that error and asserting handling",
-        "Chase 100%% with trivial tests"
+        "Error",
+        "bad",
+        "true",
+        "false"
       ],
-      "correctAnswer": "Add a test forcing that error and asserting handling",
-      "explanation": "Risk-based testing beats percentage chasing.",
-      "hint": "Test risky path.",
+      "correctAnswer": "true",
+      "explanation": "require throws IllegalArgumentException; assertFailsWith checks exactly this in tests.",
+      "hint": "require throws IAE.",
       "difficulty": 2
     },
     {
       "id": "kt_m_l14_004",
       "lessonId": "kotlin_l14",
+      "type": "outputPrediction",
+      "questionText": "join waits for the child before continuing. In what order do lines print?",
+      "code": "fun main() = runBlocking {\n    val job = launch { println(\"child\") }\n    job.join()\n    println(\"parent\")\n}",
+      "options": [
+        "child\nparent",
+        "child",
+        "parent",
+        "parent\nchild"
+      ],
+      "correctAnswer": "child\nparent",
+      "explanation": "join suspends the parent until the launched child finishes, making the order deterministic.",
+      "hint": "join waits for completion.",
+      "difficulty": 2
+    },
+    {
+      "id": "kt_m_l14_005",
+      "lessonId": "kotlin_l14",
+      "type": "multipleChoice",
+      "questionText": "Coverage is 65% but an error path is untested. Best step?",
+      "code": null,
+      "options": [
+        "Delete the path",
+        "Chase 100%% with trivial tests",
+        "Add a test forcing that error and asserting handling",
+        "Lower the gate"
+      ],
+      "correctAnswer": "Add a test forcing that error and asserting handling",
+      "explanation": "Risk-based testing beats percentage chasing.",
+      "hint": "Test risky path.",
+      "difficulty": 2
+    },
+    {
+      "id": "kt_m_l14_006",
+      "lessonId": "kotlin_l14",
       "type": "multipleChoice",
       "questionText": "Coverage is 80% but an error path is untested. Best step?",
       "code": null,
       "options": [
-        "Add a test forcing that error and asserting handling",
-        "Delete the path",
         "Lower the gate",
+        "Delete the path",
+        "Add a test forcing that error and asserting handling",
         "Chase 100%% with trivial tests"
       ],
       "correctAnswer": "Add a test forcing that error and asserting handling",
@@ -14241,14 +14275,31 @@
       "difficulty": 2
     },
     {
-      "id": "kt_m_l14_005",
+      "id": "kt_m_l14_007",
+      "lessonId": "kotlin_l14",
+      "type": "outputPrediction",
+      "questionText": "A spy records how often it was called. What is printed?",
+      "code": "class SpyNotifier {\n    var calls = 0\n    fun notify() { calls++ }\n}\nval spy = SpyNotifier()\nspy.notify()\nspy.notify()\nprintln(spy.calls)",
+      "options": [
+        "Error",
+        "2",
+        "0",
+        "1"
+      ],
+      "correctAnswer": "2",
+      "explanation": "Spies record interactions so tests assert the service notified exactly twice.",
+      "hint": "Spy counts calls.",
+      "difficulty": 2
+    },
+    {
+      "id": "kt_m_l14_008",
       "lessonId": "kotlin_l14",
       "type": "bugFixing",
       "questionText": "This test passes even when add is wrong. Fix it:",
       "code": "@Test\nfun adds() {\n    val result = add(12, 4)\n    println(result)\n}",
       "options": [
-        "Add @Ignore",
         "Print with assertTrue(true)",
+        "Add @Ignore",
         "Assert: assertEquals(16, result)",
         "Rename the test"
       ],
@@ -14258,16 +14309,16 @@
       "difficulty": 2
     },
     {
-      "id": "kt_m_l14_006",
+      "id": "kt_m_l14_009",
       "lessonId": "kotlin_l14",
       "type": "bugFixing",
       "questionText": "This test passes even when add is wrong. Fix it:",
       "code": "@Test\nfun adds() {\n    val result = add(7, 2)\n    println(result)\n}",
       "options": [
-        "Rename the test",
         "Add @Ignore",
-        "Assert: assertEquals(9, result)",
-        "Print with assertTrue(true)"
+        "Print with assertTrue(true)",
+        "Rename the test",
+        "Assert: assertEquals(9, result)"
       ],
       "correctAnswer": "Assert: assertEquals(9, result)",
       "explanation": "Printing doesn't fail tests; assertions do.",
@@ -14275,16 +14326,50 @@
       "difficulty": 2
     },
     {
-      "id": "kt_m_l14_007",
+      "id": "kt_m_l14_010",
+      "lessonId": "kotlin_l14",
+      "type": "bugFixing",
+      "questionText": "Expected and actual are swapped, garbling the failure message. Fix?",
+      "code": "@Test fun adds() {\n    assertEquals(add(2, 3), 5)\n}",
+      "options": [
+        "Order never matters",
+        "Rename add to expected",
+        "assertEquals(5, add(2, 3)) — expected first",
+        "Use assertTrue(add(2, 3) == 5) and lose the diff"
+      ],
+      "correctAnswer": "assertEquals(5, add(2, 3)) — expected first",
+      "explanation": "kotlin.test/JUnit assertEquals takes expected first; correct order makes diffs readable.",
+      "hint": "Expected first.",
+      "difficulty": 2
+    },
+    {
+      "id": "kt_m_l14_011",
+      "lessonId": "kotlin_l14",
+      "type": "outputPrediction",
+      "questionText": "Flow operators transform emissions before collection. What is printed?",
+      "code": "fun main() = runBlocking {\n    val result = flowOf(1, 2, 3, 4)\n        .filter { it % 2 == 0 }\n        .map { it * 10 }\n        .toList()\n    println(result)\n}",
+      "options": [
+        "Error",
+        "[20, 40]",
+        "[10, 20, 30, 40]",
+        "[2, 4]"
+      ],
+      "correctAnswer": "[20, 40]",
+      "explanation": "filter keeps evens, map scales them: 2 and 4 become 20 and 40.",
+      "hint": "Filter, then map.",
+      "difficulty": 2
+    },
+    {
+      "id": "kt_m_l14_012",
       "lessonId": "kotlin_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "@Test\nfun order() = runTest {\n    launch { println(\"child\") }\n    println(\"parent\")\n}",
       "options": [
         "child",
-        "parent\nchild",
+        "parent",
         "child\nparent",
-        "parent"
+        "parent\nchild"
       ],
       "correctAnswer": "parent\nchild",
       "explanation": "StandardTestDispatcher queues launched coroutines until the scheduler advances (runTest drains at the end).",
@@ -14292,16 +14377,16 @@
       "difficulty": 2
     },
     {
-      "id": "kt_m_l14_008",
+      "id": "kt_m_l14_013",
       "lessonId": "kotlin_l14",
       "type": "multipleChoice",
       "questionText": "Testing a suspend function with delay(1200) without real waiting?",
       "code": null,
       "options": [
-        "runBlocking with real delay",
-        "Thread.sleep in test",
         "runTest { } — virtual time skips delays",
-        "Ignore the test"
+        "Thread.sleep in test",
+        "Ignore the test",
+        "runBlocking with real delay"
       ],
       "correctAnswer": "runTest { } — virtual time skips delays",
       "explanation": "runTest uses a test scheduler with virtual time.",
@@ -14309,16 +14394,16 @@
       "difficulty": 2
     },
     {
-      "id": "kt_m_l14_009",
+      "id": "kt_m_l14_014",
       "lessonId": "kotlin_l14",
       "type": "multipleChoice",
       "questionText": "Testing a suspend function with delay(700) without real waiting?",
       "code": null,
       "options": [
-        "Thread.sleep in test",
-        "runBlocking with real delay",
         "Ignore the test",
-        "runTest { } — virtual time skips delays"
+        "runTest { } — virtual time skips delays",
+        "Thread.sleep in test",
+        "runBlocking with real delay"
       ],
       "correctAnswer": "runTest { } — virtual time skips delays",
       "explanation": "runTest uses a test scheduler with virtual time.",
@@ -14326,16 +14411,16 @@
       "difficulty": 2
     },
     {
-      "id": "kt_m_l14_010",
+      "id": "kt_m_l14_015",
       "lessonId": "kotlin_l14",
       "type": "multipleChoice",
       "questionText": "Lightweight working test double?",
       "code": null,
       "options": [
         "Reflection",
-        "Real network",
         "Fake implementation",
-        "Mock everything"
+        "Mock everything",
+        "Real network"
       ],
       "correctAnswer": "Fake implementation",
       "explanation": "Fakes behave simply.",
@@ -14343,16 +14428,16 @@
       "difficulty": 2
     },
     {
-      "id": "kt_m_l14_011",
+      "id": "kt_m_l14_016",
       "lessonId": "kotlin_l14",
       "type": "multipleChoice",
       "questionText": "Verifying add(12, 4) == 16. Idiomatic test?",
       "code": null,
       "options": [
-        "assert in production code",
+        "@Test fun adds() { add(12, 4) }",
         "@Test fun adds() { assertEquals(16, add(12, 4)) }",
         "fun main() { println(add) }",
-        "@Test fun adds() { add(12, 4) }"
+        "assert in production code"
       ],
       "correctAnswer": "@Test fun adds() { assertEquals(16, add(12, 4)) }",
       "explanation": "assertEquals(expected, actual) reports both on failure.",
@@ -14360,16 +14445,16 @@
       "difficulty": 2
     },
     {
-      "id": "kt_m_l14_012",
+      "id": "kt_m_l14_017",
       "lessonId": "kotlin_l14",
       "type": "multipleChoice",
       "questionText": "Verifying add(7, 2) == 9. Idiomatic test?",
       "code": null,
       "options": [
-        "assert in production code",
-        "@Test fun adds() { add(7, 2) }",
         "fun main() { println(add) }",
-        "@Test fun adds() { assertEquals(9, add(7, 2)) }"
+        "@Test fun adds() { assertEquals(9, add(7, 2)) }",
+        "@Test fun adds() { add(7, 2) }",
+        "assert in production code"
       ],
       "correctAnswer": "@Test fun adds() { assertEquals(9, add(7, 2)) }",
       "explanation": "assertEquals(expected, actual) reports both on failure.",
@@ -14377,7 +14462,24 @@
       "difficulty": 2
     },
     {
-      "id": "kt_m_l14_013",
+      "id": "kt_m_l14_018",
+      "lessonId": "kotlin_l14",
+      "type": "multipleChoice",
+      "questionText": "Asserting a sequence of Flow emissions is eased by…",
+      "code": null,
+      "options": [
+        "Collecting into a global list with GlobalScope",
+        "Printing emissions and eyeballing",
+        "Turbine's flow.test { awaitItem() } assertions",
+        "delay() between assertions"
+      ],
+      "correctAnswer": "Turbine's flow.test { awaitItem() } assertions",
+      "explanation": "Turbine awaits items in order and fails on unexpected emissions or completion.",
+      "hint": "Turbine awaits items.",
+      "difficulty": 2
+    },
+    {
+      "id": "kt_m_l14_019",
       "lessonId": "kotlin_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
@@ -14394,15 +14496,15 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l14_014",
+      "id": "kt_m_l14_020",
       "lessonId": "kotlin_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "val expected = 11\nval actual = add(8, 3)\nprintln(if (expected == actual) \"pass\" else \"fail\")",
+      "code": "val expected = 13\nval actual = add(10, 3)\nprintln(if (expected == actual) \"pass\" else \"fail\")",
       "options": [
-        "Unit",
-        "pass",
         "AssertionError",
+        "pass",
+        "Unit",
         "fail"
       ],
       "correctAnswer": "pass",
@@ -14411,66 +14513,15 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l14_015",
-      "lessonId": "kotlin_l14",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "val expected = 13\nval actual = add(10, 3)\nprintln(if (expected == actual) \"pass\" else \"fail\")",
-      "options": [
-        "Unit",
-        "pass",
-        "fail",
-        "AssertionError"
-      ],
-      "correctAnswer": "pass",
-      "explanation": "assertEquals(expected, actual) checks exactly this equality and reports both values on failure.",
-      "hint": "Expected equals actual.",
-      "difficulty": 3
-    },
-    {
-      "id": "kt_m_l14_016",
-      "lessonId": "kotlin_l14",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "val expected = 14\nval actual = add(9, 5)\nprintln(if (expected == actual) \"pass\" else \"fail\")",
-      "options": [
-        "AssertionError",
-        "pass",
-        "fail",
-        "Unit"
-      ],
-      "correctAnswer": "pass",
-      "explanation": "assertEquals(expected, actual) checks exactly this equality and reports both values on failure.",
-      "hint": "Expected equals actual.",
-      "difficulty": 3
-    },
-    {
-      "id": "kt_m_l14_017",
-      "lessonId": "kotlin_l14",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "val expected = 21\nval actual = add(15, 6)\nprintln(if (expected == actual) \"pass\" else \"fail\")",
-      "options": [
-        "fail",
-        "pass",
-        "AssertionError",
-        "Unit"
-      ],
-      "correctAnswer": "pass",
-      "explanation": "assertEquals(expected, actual) checks exactly this equality and reports both values on failure.",
-      "hint": "Expected equals actual.",
-      "difficulty": 3
-    },
-    {
-      "id": "kt_m_l14_018",
+      "id": "kt_m_l14_021",
       "lessonId": "kotlin_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "val expected = 7\nval actual = add(3, 4)\nprintln(if (expected == actual) \"pass\" else \"fail\")",
       "options": [
         "fail",
-        "AssertionError",
         "pass",
+        "AssertionError",
         "Unit"
       ],
       "correctAnswer": "pass",
@@ -14479,33 +14530,118 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l14_019",
+      "id": "kt_m_l14_022",
       "lessonId": "kotlin_l14",
-      "type": "multipleChoice",
-      "questionText": "Coverage is 55% but an error path is untested. Best step?",
-      "code": null,
+      "type": "outputPrediction",
+      "questionText": "A containment assertion checks membership. What is printed?",
+      "code": "val roles = setOf(\"admin\", \"editor\")\nprintln(\"editor\" in roles)",
       "options": [
-        "Add a test forcing that error and asserting handling",
-        "Delete the path",
-        "Lower the gate",
-        "Chase 100%% with trivial tests"
+        "editor",
+        "false",
+        "Error",
+        "true"
       ],
-      "correctAnswer": "Add a test forcing that error and asserting handling",
-      "explanation": "Risk-based testing beats percentage chasing.",
-      "hint": "Test risky path.",
+      "correctAnswer": "true",
+      "explanation": "assertTrue(\"editor\" in roles) verifies membership without demanding the whole set match.",
+      "hint": "in checks membership.",
       "difficulty": 3
     },
     {
-      "id": "kt_m_l14_020",
+      "id": "kt_m_l14_023",
+      "lessonId": "kotlin_l14",
+      "type": "outputPrediction",
+      "questionText": "A nullable result is asserted null via Elvis. What is printed?",
+      "code": "val found: String? = null\nprintln(found ?: \"missing\")",
+      "options": [
+        "found",
+        "null",
+        "Error",
+        "missing"
+      ],
+      "correctAnswer": "missing",
+      "explanation": "assertNull(found) would pass here; Elvis shows the fallback the UI would display.",
+      "hint": "Elvis supplies the fallback.",
+      "difficulty": 3
+    },
+    {
+      "id": "kt_m_l14_024",
+      "lessonId": "kotlin_l14",
+      "type": "outputPrediction",
+      "questionText": "List equality is structural in assertions. What is printed?",
+      "code": "val expected = listOf(1, 2, 3)\nval actual = listOf(1, 2) + 3\nprintln(expected == actual)",
+      "options": [
+        "false",
+        "null",
+        "Error",
+        "true"
+      ],
+      "correctAnswer": "true",
+      "explanation": "Lists compare element by element, so assertEquals on lists checks contents and order.",
+      "hint": "Structural list equality.",
+      "difficulty": 3
+    },
+    {
+      "id": "kt_m_l14_025",
+      "lessonId": "kotlin_l14",
+      "type": "outputPrediction",
+      "questionText": "A cancelled job reports its state. What is printed?",
+      "code": "fun main() = runBlocking {\n    val job = launch { delay(10_000) }\n    job.cancel()\n    job.join()\n    println(job.isCancelled)\n}",
+      "options": [
+        "Error",
+        "false",
+        "true",
+        "null"
+      ],
+      "correctAnswer": "true",
+      "explanation": "After cancel and join, the job is completed as cancelled; delay is a cancellable suspension point.",
+      "hint": "cancel plus join settles state.",
+      "difficulty": 3
+    },
+    {
+      "id": "kt_m_l14_026",
+      "lessonId": "kotlin_l14",
+      "type": "outputPrediction",
+      "questionText": "Two async children are awaited and summed. What is printed?",
+      "code": "fun main() = runBlocking {\n    val a = async { 20 }\n    val b = async { 22 }\n    println(a.await() + b.await())\n}",
+      "options": [
+        "22",
+        "20",
+        "Error",
+        "42"
+      ],
+      "correctAnswer": "42",
+      "explanation": "async returns Deferreds; await suspends until each result is ready, then they add up.",
+      "hint": "await collects async results.",
+      "difficulty": 3
+    },
+    {
+      "id": "kt_m_l14_027",
+      "lessonId": "kotlin_l14",
+      "type": "outputPrediction",
+      "questionText": "withContext returns the block's value. What is printed?",
+      "code": "fun main() = runBlocking {\n    val name = withContext(Dispatchers.Default) {\n        \"computed\"\n    }\n    println(name)\n}",
+      "options": [
+        "Error",
+        "Default",
+        "null",
+        "computed"
+      ],
+      "correctAnswer": "computed",
+      "explanation": "withContext switches dispatcher for the block and returns its last expression to the caller.",
+      "hint": "withContext returns a value.",
+      "difficulty": 3
+    },
+    {
+      "id": "kt_m_l14_028",
       "lessonId": "kotlin_l14",
       "type": "multipleChoice",
       "questionText": "Coverage is 60% but an error path is untested. Best step?",
       "code": null,
       "options": [
-        "Delete the path",
-        "Add a test forcing that error and asserting handling",
+        "Chase 100%% with trivial tests",
         "Lower the gate",
-        "Chase 100%% with trivial tests"
+        "Delete the path",
+        "Add a test forcing that error and asserting handling"
       ],
       "correctAnswer": "Add a test forcing that error and asserting handling",
       "explanation": "Risk-based testing beats percentage chasing.",
@@ -14513,16 +14649,16 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l14_021",
+      "id": "kt_m_l14_029",
       "lessonId": "kotlin_l14",
       "type": "multipleChoice",
       "questionText": "Coverage is 70% but an error path is untested. Best step?",
       "code": null,
       "options": [
+        "Lower the gate",
         "Chase 100%% with trivial tests",
-        "Add a test forcing that error and asserting handling",
         "Delete the path",
-        "Lower the gate"
+        "Add a test forcing that error and asserting handling"
       ],
       "correctAnswer": "Add a test forcing that error and asserting handling",
       "explanation": "Risk-based testing beats percentage chasing.",
@@ -14530,16 +14666,16 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l14_022",
+      "id": "kt_m_l14_030",
       "lessonId": "kotlin_l14",
       "type": "multipleChoice",
       "questionText": "Coverage is 75% but an error path is untested. Best step?",
       "code": null,
       "options": [
         "Delete the path",
-        "Chase 100%% with trivial tests",
         "Lower the gate",
-        "Add a test forcing that error and asserting handling"
+        "Add a test forcing that error and asserting handling",
+        "Chase 100%% with trivial tests"
       ],
       "correctAnswer": "Add a test forcing that error and asserting handling",
       "explanation": "Risk-based testing beats percentage chasing.",
@@ -14547,50 +14683,67 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l14_023",
+      "id": "kt_m_l14_031",
       "lessonId": "kotlin_l14",
-      "type": "multipleChoice",
-      "questionText": "Coverage is 85% but an error path is untested. Best step?",
-      "code": null,
+      "type": "outputPrediction",
+      "questionText": "A fake repository serves a canned user. What is printed?",
+      "code": "interface UserRepo { fun find(id: Int): String? }\nclass FakeRepo : UserRepo {\n    override fun find(id: Int) = if (id == 7) \"Mina\" else null\n}\nprintln(FakeRepo().find(7))",
       "options": [
-        "Lower the gate",
-        "Chase 100%% with trivial tests",
-        "Delete the path",
-        "Add a test forcing that error and asserting handling"
+        "Error",
+        "7",
+        "Mina",
+        "null"
       ],
-      "correctAnswer": "Add a test forcing that error and asserting handling",
-      "explanation": "Risk-based testing beats percentage chasing.",
-      "hint": "Test risky path.",
+      "correctAnswer": "Mina",
+      "explanation": "The fake implements the same interface with in-memory behaviour, no database needed.",
+      "hint": "Fake implements the interface.",
       "difficulty": 3
     },
     {
-      "id": "kt_m_l14_024",
+      "id": "kt_m_l14_032",
       "lessonId": "kotlin_l14",
-      "type": "multipleChoice",
-      "questionText": "Coverage is 90% but an error path is untested. Best step?",
-      "code": null,
+      "type": "outputPrediction",
+      "questionText": "A stub clock freezes time for the test. What is printed?",
+      "code": "interface Clock { fun now(): Long }\nclass FixedClock(private val t: Long) : Clock {\n    override fun now() = t\n}\nprintln(FixedClock(1_000).now() + 60)",
       "options": [
-        "Chase 100%% with trivial tests",
-        "Lower the gate",
-        "Delete the path",
-        "Add a test forcing that error and asserting handling"
+        "1000",
+        "60",
+        "Error",
+        "1060"
       ],
-      "correctAnswer": "Add a test forcing that error and asserting handling",
-      "explanation": "Risk-based testing beats percentage chasing.",
-      "hint": "Test risky path.",
+      "correctAnswer": "1060",
+      "explanation": "Injecting a fixed clock makes expiry logic deterministic instead of depending on wall time.",
+      "hint": "Freeze time by injection.",
       "difficulty": 3
     },
     {
-      "id": "kt_m_l14_025",
+      "id": "kt_m_l14_033",
+      "lessonId": "kotlin_l14",
+      "type": "outputPrediction",
+      "questionText": "An in-memory DAO round-trips a value. What is printed?",
+      "code": "class InMemoryDao {\n    private val data = mutableMapOf<Int, String>()\n    fun save(id: Int, name: String) { data[id] = name }\n    fun load(id: Int) = data[id]\n}\nval dao = InMemoryDao()\ndao.save(3, \"Sara\")\nprintln(dao.load(3))",
+      "options": [
+        "Sara",
+        "Error",
+        "3",
+        "null"
+      ],
+      "correctAnswer": "Sara",
+      "explanation": "The fake DAO exercises save/load logic without Android Room or disk I/O.",
+      "hint": "In-memory round trip.",
+      "difficulty": 3
+    },
+    {
+      "id": "kt_m_l14_034",
       "lessonId": "kotlin_l14",
       "type": "bugFixing",
       "questionText": "This test passes even when add is wrong. Fix it:",
       "code": "@Test\nfun adds() {\n    val result = add(10, 3)\n    println(result)\n}",
       "options": [
-        "Add @Ignore",
-        "Print with assertTrue(true)",
+        "Rename the test",
         "Assert: assertEquals(13, result)",
-        "Rename the test"
+        "Print with assertTrue(true)",
+        "Add @Ignore"
       ],
       "correctAnswer": "Assert: assertEquals(13, result)",
       "explanation": "Printing doesn't fail tests; assertions do.",
@@ -14598,33 +14751,16 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l14_026",
-      "lessonId": "kotlin_l14",
-      "type": "bugFixing",
-      "questionText": "This test passes even when add is wrong. Fix it:",
-      "code": "@Test\nfun adds() {\n    val result = add(15, 6)\n    println(result)\n}",
-      "options": [
-        "Add @Ignore",
-        "Print with assertTrue(true)",
-        "Rename the test",
-        "Assert: assertEquals(21, result)"
-      ],
-      "correctAnswer": "Assert: assertEquals(21, result)",
-      "explanation": "Printing doesn't fail tests; assertions do.",
-      "hint": "Assert, don't print.",
-      "difficulty": 3
-    },
-    {
-      "id": "kt_m_l14_027",
+      "id": "kt_m_l14_035",
       "lessonId": "kotlin_l14",
       "type": "bugFixing",
       "questionText": "This test passes even when add is wrong. Fix it:",
       "code": "@Test\nfun adds() {\n    val result = add(3, 4)\n    println(result)\n}",
       "options": [
-        "Add @Ignore",
         "Print with assertTrue(true)",
+        "Assert: assertEquals(7, result)",
         "Rename the test",
-        "Assert: assertEquals(7, result)"
+        "Add @Ignore"
       ],
       "correctAnswer": "Assert: assertEquals(7, result)",
       "explanation": "Printing doesn't fail tests; assertions do.",
@@ -14632,15 +14768,15 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l14_028",
+      "id": "kt_m_l14_036",
       "lessonId": "kotlin_l14",
       "type": "bugFixing",
       "questionText": "This test passes even when add is wrong. Fix it:",
       "code": "@Test\nfun adds() {\n    val result = add(5, 6)\n    println(result)\n}",
       "options": [
-        "Print with assertTrue(true)",
         "Rename the test",
         "Add @Ignore",
+        "Print with assertTrue(true)",
         "Assert: assertEquals(11, result)"
       ],
       "correctAnswer": "Assert: assertEquals(11, result)",
@@ -14649,50 +14785,118 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l14_029",
+      "id": "kt_m_l14_037",
       "lessonId": "kotlin_l14",
       "type": "bugFixing",
-      "questionText": "This test passes even when add is wrong. Fix it:",
-      "code": "@Test\nfun adds() {\n    val result = add(8, 3)\n    println(result)\n}",
+      "questionText": "A data class is mocked to return canned fields. Problem?",
+      "code": "val user = mockk<User>()\nevery { user.name } returns \"Mina\"\nassertEquals(\"Mina\", user.name)",
       "options": [
-        "Rename the test",
-        "Print with assertTrue(true)",
-        "Add @Ignore",
-        "Assert: assertEquals(11, result)"
+        "Make User open",
+        "It tests the mock; just construct User(name = \"Mina\") directly",
+        "Add more every blocks",
+        "Nothing; data classes need mocks"
       ],
-      "correctAnswer": "Assert: assertEquals(11, result)",
-      "explanation": "Printing doesn't fail tests; assertions do.",
-      "hint": "Assert, don't print.",
+      "correctAnswer": "It tests the mock; just construct User(name = \"Mina\") directly",
+      "explanation": "Value objects are cheap to construct; mocking them verifies nothing real.",
+      "hint": "Construct values, mock behaviour.",
       "difficulty": 3
     },
     {
-      "id": "kt_m_l14_030",
+      "id": "kt_m_l14_038",
       "lessonId": "kotlin_l14",
       "type": "bugFixing",
-      "questionText": "This test passes even when add is wrong. Fix it:",
-      "code": "@Test\nfun adds() {\n    val result = add(9, 5)\n    println(result)\n}",
+      "questionText": "The coroutine test waits in real time. Best fix?",
+      "code": "@Test fun loads() = runBlocking {\n    delay(5_000) // five real seconds per run\n    assertEquals(\"done\", state.value)\n}",
       "options": [
-        "Add @Ignore",
-        "Rename the test",
-        "Assert: assertEquals(14, result)",
-        "Print with assertTrue(true)"
+        "Use runTest so delay is skipped in virtual time",
+        "Add Thread.sleep to be safe",
+        "Reduce the delay to 4 seconds",
+        "Run the test less often"
       ],
-      "correctAnswer": "Assert: assertEquals(14, result)",
-      "explanation": "Printing doesn't fail tests; assertions do.",
-      "hint": "Assert, don't print.",
+      "correctAnswer": "Use runTest so delay is skipped in virtual time",
+      "explanation": "runTest's virtual clock auto-advances delays, making coroutine tests fast and deterministic.",
+      "hint": "runTest skips delays.",
       "difficulty": 3
     },
     {
-      "id": "kt_m_l14_031",
+      "id": "kt_m_l14_039",
+      "lessonId": "kotlin_l14",
+      "type": "bugFixing",
+      "questionText": "The test sleeps to wait for async work. Better approach?",
+      "code": "@Test fun saves() {\n    viewModel.save()\n    Thread.sleep(2_000)\n    assertEquals(\"saved\", viewModel.state.value)\n}",
+      "options": [
+        "Remove the assertion",
+        "Retry the assertion in a loop forever",
+        "Sleep 5 seconds to be safer",
+        "Inject a test dispatcher and advance virtual time / await the state emission"
+      ],
+      "correctAnswer": "Inject a test dispatcher and advance virtual time / await the state emission",
+      "explanation": "Sleeps are slow and flaky; test dispatchers make async completion deterministic.",
+      "hint": "Virtual time, not sleep.",
+      "difficulty": 3
+    },
+    {
+      "id": "kt_m_l14_040",
+      "lessonId": "kotlin_l14",
+      "type": "outputPrediction",
+      "questionText": "A StateFlow always exposes its latest value. What is printed?",
+      "code": "val state = MutableStateFlow(\"idle\")\nstate.value = \"loading\"\nstate.value = \"done\"\nprintln(state.value)",
+      "options": [
+        "loading",
+        "done",
+        "Error",
+        "idle"
+      ],
+      "correctAnswer": "done",
+      "explanation": "StateFlow conflates to the newest value, which is what UI state holders rely on.",
+      "hint": "Latest value wins.",
+      "difficulty": 3
+    },
+    {
+      "id": "kt_m_l14_041",
+      "lessonId": "kotlin_l14",
+      "type": "outputPrediction",
+      "questionText": "A cold flow is collected into a list inside runTest. What is printed?",
+      "code": "@Test fun collects() = runTest {\n    val values = flowOf(1, 2, 3).toList()\n    println(values)\n}",
+      "options": [
+        "[3, 2, 1]",
+        "1",
+        "Error",
+        "[1, 2, 3]"
+      ],
+      "correctAnswer": "[1, 2, 3]",
+      "explanation": "toList collects every emission; the list prints in emission order.",
+      "hint": "Collect all emissions.",
+      "difficulty": 3
+    },
+    {
+      "id": "kt_m_l14_042",
+      "lessonId": "kotlin_l14",
+      "type": "outputPrediction",
+      "questionText": "A flow builder emits computed values. What is printed?",
+      "code": "fun main() = runBlocking {\n    val squares = flow {\n        for (n in 1..3) emit(n * n)\n    }\n    println(squares.toList())\n}",
+      "options": [
+        "[1, 2, 3]",
+        "[1, 4, 9]",
+        "Error",
+        "[9]"
+      ],
+      "correctAnswer": "[1, 4, 9]",
+      "explanation": "The builder emits 1, 4 and 9; nothing runs until a collector arrives (cold flow).",
+      "hint": "emit inside flow builder.",
+      "difficulty": 3
+    },
+    {
+      "id": "kt_m_l14_043",
       "lessonId": "kotlin_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "@Test\nfun loads() = runTest {\n    val job = launch {\n        delay(1000)\n        println(\"loaded\")\n    }\n    advanceTimeBy(1000)\n    job.join()\n    println(\"done\")\n}",
       "options": [
+        "done\nloaded",
         "loaded",
-        "done",
         "loaded\ndone",
-        "done\nloaded"
+        "done"
       ],
       "correctAnswer": "loaded\ndone",
       "explanation": "runTest virtual time: advancing 1000ms runs the delayed coroutine without real waiting.",
@@ -14700,16 +14904,16 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l14_032",
+      "id": "kt_m_l14_044",
       "lessonId": "kotlin_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "@Test\nfun states() = runTest {\n    val state = MutableStateFlow(\"idle\")\n    state.value = \"loading\"\n    assertEquals(\"loading\", state.value)\n    println(\"state ok\")\n}",
       "options": [
-        "idle",
-        "AssertionError",
+        "state ok",
         "compile error",
-        "state ok"
+        "AssertionError",
+        "idle"
       ],
       "correctAnswer": "state ok",
       "explanation": "StateFlow always exposes its current value synchronously.",
@@ -14717,15 +14921,15 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l14_033",
+      "id": "kt_m_l14_045",
       "lessonId": "kotlin_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "fun main() = runBlocking {\n    val flow = flowOf(1, 2, 3)\n    println(flow.first())\n}",
       "options": [
         "1",
-        "compile error",
         "3",
+        "compile error",
         "[1, 2, 3]"
       ],
       "correctAnswer": "1",
@@ -14734,31 +14938,14 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l14_034",
+      "id": "kt_m_l14_046",
       "lessonId": "kotlin_l14",
       "type": "multipleChoice",
       "questionText": "Testing a suspend function with delay(1000) without real waiting?",
       "code": null,
       "options": [
-        "Ignore the test",
         "runTest { } — virtual time skips delays",
         "runBlocking with real delay",
-        "Thread.sleep in test"
-      ],
-      "correctAnswer": "runTest { } — virtual time skips delays",
-      "explanation": "runTest uses a test scheduler with virtual time.",
-      "hint": "Virtual time.",
-      "difficulty": 3
-    },
-    {
-      "id": "kt_m_l14_035",
-      "lessonId": "kotlin_l14",
-      "type": "multipleChoice",
-      "questionText": "Testing a suspend function with delay(1500) without real waiting?",
-      "code": null,
-      "options": [
-        "runBlocking with real delay",
-        "runTest { } — virtual time skips delays",
         "Ignore the test",
         "Thread.sleep in test"
       ],
@@ -14768,16 +14955,16 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l14_036",
+      "id": "kt_m_l14_047",
       "lessonId": "kotlin_l14",
       "type": "multipleChoice",
       "questionText": "Testing a suspend function with delay(300) without real waiting?",
       "code": null,
       "options": [
-        "Ignore the test",
-        "Thread.sleep in test",
         "runBlocking with real delay",
-        "runTest { } — virtual time skips delays"
+        "Ignore the test",
+        "runTest { } — virtual time skips delays",
+        "Thread.sleep in test"
       ],
       "correctAnswer": "runTest { } — virtual time skips delays",
       "explanation": "runTest uses a test scheduler with virtual time.",
@@ -14785,7 +14972,7 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l14_037",
+      "id": "kt_m_l14_048",
       "lessonId": "kotlin_l14",
       "type": "multipleChoice",
       "questionText": "Testing a suspend function with delay(500) without real waiting?",
@@ -14802,50 +14989,16 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l14_038",
-      "lessonId": "kotlin_l14",
-      "type": "multipleChoice",
-      "questionText": "Testing a suspend function with delay(800) without real waiting?",
-      "code": null,
-      "options": [
-        "runTest { } — virtual time skips delays",
-        "Thread.sleep in test",
-        "runBlocking with real delay",
-        "Ignore the test"
-      ],
-      "correctAnswer": "runTest { } — virtual time skips delays",
-      "explanation": "runTest uses a test scheduler with virtual time.",
-      "hint": "Virtual time.",
-      "difficulty": 3
-    },
-    {
-      "id": "kt_m_l14_039",
-      "lessonId": "kotlin_l14",
-      "type": "multipleChoice",
-      "questionText": "Testing a suspend function with delay(900) without real waiting?",
-      "code": null,
-      "options": [
-        "Ignore the test",
-        "Thread.sleep in test",
-        "runBlocking with real delay",
-        "runTest { } — virtual time skips delays"
-      ],
-      "correctAnswer": "runTest { } — virtual time skips delays",
-      "explanation": "runTest uses a test scheduler with virtual time.",
-      "hint": "Virtual time.",
-      "difficulty": 3
-    },
-    {
-      "id": "kt_m_l14_040",
+      "id": "kt_m_l14_049",
       "lessonId": "kotlin_l14",
       "type": "multipleChoice",
       "questionText": "Asserting equality with diagnostics?",
       "code": null,
       "options": [
         "println",
+        "assertTrue(a == b) only",
         "assertEquals(expected, actual)",
-        "check()",
-        "assertTrue(a == b) only"
+        "check()"
       ],
       "correctAnswer": "assertEquals(expected, actual)",
       "explanation": "assertEquals reports values.",
@@ -14853,7 +15006,7 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l14_041",
+      "id": "kt_m_l14_050",
       "lessonId": "kotlin_l14",
       "type": "multipleChoice",
       "questionText": "Deterministic coroutine timing in tests?",
@@ -14861,8 +15014,8 @@
       "options": [
         "Retries",
         "Real delays",
-        "Longer timeouts",
-        "Test dispatcher + advanceTimeBy"
+        "Test dispatcher + advanceTimeBy",
+        "Longer timeouts"
       ],
       "correctAnswer": "Test dispatcher + advanceTimeBy",
       "explanation": "Control virtual time.",
@@ -14870,16 +15023,16 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l14_042",
+      "id": "kt_m_l14_051",
       "lessonId": "kotlin_l14",
       "type": "multipleChoice",
       "questionText": "Testing suspend code without real delays?",
       "code": null,
       "options": [
         "runBlocking real delay",
-        "runTest virtual time",
+        "Sleep",
         "Ignore",
-        "Sleep"
+        "runTest virtual time"
       ],
       "correctAnswer": "runTest virtual time",
       "explanation": "Virtual time in tests.",
@@ -14887,16 +15040,16 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l14_043",
+      "id": "kt_m_l14_052",
       "lessonId": "kotlin_l14",
       "type": "multipleChoice",
       "questionText": "Verifying add(10, 3) == 13. Idiomatic test?",
       "code": null,
       "options": [
         "fun main() { println(add) }",
-        "assert in production code",
         "@Test fun adds() { assertEquals(13, add(10, 3)) }",
-        "@Test fun adds() { add(10, 3) }"
+        "@Test fun adds() { add(10, 3) }",
+        "assert in production code"
       ],
       "correctAnswer": "@Test fun adds() { assertEquals(13, add(10, 3)) }",
       "explanation": "assertEquals(expected, actual) reports both on failure.",
@@ -14904,32 +15057,15 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l14_044",
-      "lessonId": "kotlin_l14",
-      "type": "multipleChoice",
-      "questionText": "Verifying add(15, 6) == 21. Idiomatic test?",
-      "code": null,
-      "options": [
-        "@Test fun adds() { assertEquals(21, add(15, 6)) }",
-        "assert in production code",
-        "@Test fun adds() { add(15, 6) }",
-        "fun main() { println(add) }"
-      ],
-      "correctAnswer": "@Test fun adds() { assertEquals(21, add(15, 6)) }",
-      "explanation": "assertEquals(expected, actual) reports both on failure.",
-      "hint": "assertEquals checks.",
-      "difficulty": 3
-    },
-    {
-      "id": "kt_m_l14_045",
+      "id": "kt_m_l14_053",
       "lessonId": "kotlin_l14",
       "type": "multipleChoice",
       "questionText": "Verifying add(3, 4) == 7. Idiomatic test?",
       "code": null,
       "options": [
-        "@Test fun adds() { assertEquals(7, add(3, 4)) }",
-        "@Test fun adds() { add(3, 4) }",
         "assert in production code",
+        "@Test fun adds() { add(3, 4) }",
+        "@Test fun adds() { assertEquals(7, add(3, 4)) }",
         "fun main() { println(add) }"
       ],
       "correctAnswer": "@Test fun adds() { assertEquals(7, add(3, 4)) }",
@@ -14938,7 +15074,7 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l14_046",
+      "id": "kt_m_l14_054",
       "lessonId": "kotlin_l14",
       "type": "multipleChoice",
       "questionText": "Verifying add(5, 6) == 11. Idiomatic test?",
@@ -14955,49 +15091,15 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l14_047",
-      "lessonId": "kotlin_l14",
-      "type": "multipleChoice",
-      "questionText": "Verifying add(8, 3) == 11. Idiomatic test?",
-      "code": null,
-      "options": [
-        "fun main() { println(add) }",
-        "assert in production code",
-        "@Test fun adds() { assertEquals(11, add(8, 3)) }",
-        "@Test fun adds() { add(8, 3) }"
-      ],
-      "correctAnswer": "@Test fun adds() { assertEquals(11, add(8, 3)) }",
-      "explanation": "assertEquals(expected, actual) reports both on failure.",
-      "hint": "assertEquals checks.",
-      "difficulty": 3
-    },
-    {
-      "id": "kt_m_l14_048",
-      "lessonId": "kotlin_l14",
-      "type": "multipleChoice",
-      "questionText": "Verifying add(9, 5) == 14. Idiomatic test?",
-      "code": null,
-      "options": [
-        "assert in production code",
-        "@Test fun adds() { assertEquals(14, add(9, 5)) }",
-        "@Test fun adds() { add(9, 5) }",
-        "fun main() { println(add) }"
-      ],
-      "correctAnswer": "@Test fun adds() { assertEquals(14, add(9, 5)) }",
-      "explanation": "assertEquals(expected, actual) reports both on failure.",
-      "hint": "assertEquals checks.",
-      "difficulty": 3
-    },
-    {
-      "id": "kt_m_l14_049",
+      "id": "kt_m_l14_055",
       "lessonId": "kotlin_l14",
       "type": "multipleChoice",
       "questionText": "A coroutine test hangs waiting for a never-ending Flow. Fix?",
       "code": null,
       "options": [
-        "Thread.sleep",
         "Longer timeout",
         "Take a finite prefix (take(n).toList()) or cancel collection",
+        "Thread.sleep",
         "Remove assertions"
       ],
       "correctAnswer": "Take a finite prefix (take(n).toList()) or cancel collection",
@@ -15006,49 +15108,15 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l14_050",
-      "lessonId": "kotlin_l14",
-      "type": "multipleChoice",
-      "questionText": "A flaky test usually indicates…",
-      "code": null,
-      "options": [
-        "Slow CI only",
-        "Too many assertions",
-        "Nondeterminism: time, order, shared state, or real IO",
-        "Bad naming"
-      ],
-      "correctAnswer": "Nondeterminism: time, order, shared state, or real IO",
-      "explanation": "Fix determinism at the source.",
-      "hint": "Nondeterminism source.",
-      "difficulty": 3
-    },
-    {
-      "id": "kt_m_l14_051",
-      "lessonId": "kotlin_l14",
-      "type": "multipleChoice",
-      "questionText": "AAA test structure means…",
-      "code": null,
-      "options": [
-        "Always Assert Anything",
-        "Arrange Assert Act",
-        "Act Arrange Assert",
-        "Arrange, Act, Assert"
-      ],
-      "correctAnswer": "Arrange, Act, Assert",
-      "explanation": "Readable test phases.",
-      "hint": "Arrange Act Assert.",
-      "difficulty": 3
-    },
-    {
-      "id": "kt_m_l14_052",
+      "id": "kt_m_l14_056",
       "lessonId": "kotlin_l14",
       "type": "multipleChoice",
       "questionText": "Fake vs mock?",
       "code": null,
       "options": [
         "Identical",
-        "Fake is a working lightweight implementation; mock verifies interactions",
         "Mock is always better",
+        "Fake is a working lightweight implementation; mock verifies interactions",
         "Fake needs a library"
       ],
       "correctAnswer": "Fake is a working lightweight implementation; mock verifies interactions",
@@ -15057,16 +15125,16 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l14_053",
+      "id": "kt_m_l14_057",
       "lessonId": "kotlin_l14",
       "type": "multipleChoice",
       "questionText": "StandardTestDispatcher vs UnconfinedTestDispatcher?",
       "code": null,
       "options": [
-        "Standard is for production",
         "Unconfined is slower",
-        "Standard queues coroutines for manual advance; Unconfined runs eagerly",
-        "Identical"
+        "Standard is for production",
+        "Identical",
+        "Standard queues coroutines for manual advance; Unconfined runs eagerly"
       ],
       "correctAnswer": "Standard queues coroutines for manual advance; Unconfined runs eagerly",
       "explanation": "Choose based on timing control needed.",
@@ -15074,33 +15142,16 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l14_054",
-      "lessonId": "kotlin_l14",
-      "type": "multipleChoice",
-      "questionText": "Testing Flow emissions can use…",
-      "code": null,
-      "options": [
-        "toList() in runTest, or Turbine's test { }",
-        "println only",
-        "runBlocking always",
-        "Thread.sleep"
-      ],
-      "correctAnswer": "toList() in runTest, or Turbine's test { }",
-      "explanation": "Collect emissions and assert the sequence.",
-      "hint": "Collect and assert.",
-      "difficulty": 3
-    },
-    {
-      "id": "kt_m_l14_055",
+      "id": "kt_m_l14_058",
       "lessonId": "kotlin_l14",
       "type": "multipleChoice",
       "questionText": "advanceTimeBy in runTest…",
       "code": null,
       "options": [
-        "Sleeps the thread",
         "Moves virtual clock forward, running scheduled coroutines",
+        "Restarts test",
         "Cancels jobs",
-        "Restarts test"
+        "Sleeps the thread"
       ],
       "correctAnswer": "Moves virtual clock forward, running scheduled coroutines",
       "explanation": "Deterministic time control.",
@@ -15108,14 +15159,14 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l14_056",
+      "id": "kt_m_l14_059",
       "lessonId": "kotlin_l14",
       "type": "multipleChoice",
       "questionText": "assertEquals argument order in kotlin.test/JUnit?",
       "code": null,
       "options": [
-        "assertEquals(actual, expected)",
         "Order doesn't matter for messages",
+        "assertEquals(actual, expected)",
         "assertEquals(expected, actual)",
         "Only one argument"
       ],
@@ -15125,16 +15176,16 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l14_057",
+      "id": "kt_m_l14_060",
       "lessonId": "kotlin_l14",
       "type": "multipleChoice",
       "questionText": "runTest does what with delay()?",
       "code": null,
       "options": [
-        "Throws",
         "Cancels",
-        "Waits in real time",
-        "Skips it via virtual time on the test scheduler"
+        "Throws",
+        "Skips it via virtual time on the test scheduler",
+        "Waits in real time"
       ],
       "correctAnswer": "Skips it via virtual time on the test scheduler",
       "explanation": "Delays are fast-forwarded deterministically.",
@@ -15142,16 +15193,16 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l14_058",
+      "id": "kt_m_l14_061",
       "lessonId": "kotlin_l14",
       "type": "multipleChoice",
       "questionText": "Dispatchers.setMain(testDispatcher) in tests…",
       "code": null,
       "options": [
+        "Changes production code",
         "Replaces Main dispatcher; resetMain() restores it after",
         "Runs UI",
-        "Disables coroutines",
-        "Changes production code"
+        "Disables coroutines"
       ],
       "correctAnswer": "Replaces Main dispatcher; resetMain() restores it after",
       "explanation": "kotlinx-coroutines-test Main replacement pattern.",
@@ -15159,33 +15210,16 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l14_059",
-      "lessonId": "kotlin_l14",
-      "type": "multipleChoice",
-      "questionText": "Screenshot/snapshot UI tests catch…",
-      "code": null,
-      "options": [
-        "Network errors",
-        "Logic bugs",
-        "Visual regressions by comparing rendered images",
-        "Memory leaks"
-      ],
-      "correctAnswer": "Visual regressions by comparing rendered images",
-      "explanation": "Complement unit tests for UI surfaces.",
-      "hint": "Visual regression.",
-      "difficulty": 3
-    },
-    {
-      "id": "kt_m_l14_060",
+      "id": "kt_m_l14_062",
       "lessonId": "kotlin_l14",
       "type": "multipleChoice",
       "questionText": "StandardTestDispatcher queues coroutines until…",
       "code": null,
       "options": [
-        "GC runs",
-        "Thread wakes",
+        "Real time passes",
         "The test scheduler advances (advanceTimeBy/runCurrent)",
-        "Real time passes"
+        "GC runs",
+        "Thread wakes"
       ],
       "correctAnswer": "The test scheduler advances (advanceTimeBy/runCurrent)",
       "explanation": "Deterministic control over coroutine execution order.",
@@ -15193,33 +15227,16 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l14_061",
-      "lessonId": "kotlin_l14",
-      "type": "multipleChoice",
-      "questionText": "Testing a ViewModel typically asserts…",
-      "code": null,
-      "options": [
-        "Private fields",
-        "StateFlow state transitions after events/intents",
-        "Thread names",
-        "Composable internals"
-      ],
-      "correctAnswer": "StateFlow state transitions after events/intents",
-      "explanation": "UDF: send event, assert new state.",
-      "hint": "State transitions.",
-      "difficulty": 3
-    },
-    {
-      "id": "kt_m_l14_062",
+      "id": "kt_m_l14_063",
       "lessonId": "kotlin_l14",
       "type": "multipleChoice",
       "questionText": "Turbine's flow.test { } provides…",
       "code": null,
       "options": [
-        "Mocking",
-        "awaitItem()/awaitComplete() assertions on emissions",
         "Screenshot tests",
-        "Coverage"
+        "Coverage",
+        "awaitItem()/awaitComplete() assertions on emissions",
+        "Mocking"
       ],
       "correctAnswer": "awaitItem()/awaitComplete() assertions on emissions",
       "explanation": "Structured Flow testing without manual collection jobs.",
@@ -15227,7 +15244,7 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l14_063",
+      "id": "kt_m_l14_064",
       "lessonId": "kotlin_l14",
       "type": "multipleChoice",
       "questionText": "UnconfinedTestDispatcher runs coroutines…",
@@ -15244,54 +15261,58 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l14_064",
-      "lessonId": "kotlin_l14",
-      "type": "multipleChoice",
-      "questionText": "runCurrent() in runTest…",
-      "code": null,
-      "options": [
-        "Restarts scheduler",
-        "Cancels all",
-        "Runs coroutines scheduled at the current virtual time",
-        "Advances 1 second"
-      ],
-      "correctAnswer": "Runs coroutines scheduled at the current virtual time",
-      "explanation": "Fine-grained scheduler control.",
-      "hint": "Run due tasks.",
-      "difficulty": 3
-    },
-    {
       "id": "kt_m_l14_065",
       "lessonId": "kotlin_l14",
-      "type": "trueFalse",
-      "questionText": "A test with no assertions can pass vacuously.",
+      "type": "multipleChoice",
+      "questionText": "Stubbing a suspend function with MockK uses…",
       "code": null,
       "options": [
-        "True",
-        "False"
+        "Thread.sleep until it returns",
+        "every { repo.load() } returns user",
+        "coEvery { repo.load() } returns user",
+        "whenever(repo.load()).thenReturn(user) in a non-coroutine test"
       ],
-      "correctAnswer": "True",
-      "explanation": "Always assert outcomes.",
-      "hint": "Assert outcomes.",
+      "correctAnswer": "coEvery { repo.load() } returns user",
+      "explanation": "coEvery/coVerify handle suspending calls inside a coroutine test scope.",
+      "hint": "coEvery for suspend functions.",
       "difficulty": 3
     },
     {
       "id": "kt_m_l14_066",
       "lessonId": "kotlin_l14",
-      "type": "trueFalse",
-      "questionText": "Constructor injection aids testability.",
+      "type": "multipleChoice",
+      "questionText": "Testing a ViewModel that uses viewModelScope requires…",
       "code": null,
       "options": [
-        "True",
-        "False"
+        "Dispatchers.setMain(testDispatcher) so Main is controlled in tests",
+        "Removing viewModelScope",
+        "A real Android device for every unit test",
+        "GlobalScope in production code"
       ],
-      "correctAnswer": "True",
-      "explanation": "Substitute fakes easily.",
-      "hint": "Inject dependencies.",
+      "correctAnswer": "Dispatchers.setMain(testDispatcher) so Main is controlled in tests",
+      "explanation": "setMain swaps the Main dispatcher for a test one, making viewModelScope deterministic on the JVM.",
+      "hint": "setMain for viewModelScope.",
       "difficulty": 3
     },
     {
       "id": "kt_m_l14_067",
+      "lessonId": "kotlin_l14",
+      "type": "multipleChoice",
+      "questionText": "The same test logic over many input rows is best expressed as…",
+      "code": null,
+      "options": [
+        "One test with twenty unrelated assertions and no labels",
+        "Copy-pasting the test twenty times",
+        "A parameterized test (@ParameterizedTest with a method/value source)",
+        "A loop that swallows failures"
+      ],
+      "correctAnswer": "A parameterized test (@ParameterizedTest with a method/value source)",
+      "explanation": "Parameterized tests report each row separately, so the failing input is named.",
+      "hint": "Parameterize the rows.",
+      "difficulty": 3
+    },
+    {
+      "id": "kt_m_l14_068",
       "lessonId": "kotlin_l14",
       "type": "trueFalse",
       "questionText": "Fakes implement real behavior simply.",
@@ -15306,7 +15327,7 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l14_068",
+      "id": "kt_m_l14_069",
       "lessonId": "kotlin_l14",
       "type": "trueFalse",
       "questionText": "Tests should depend on real network.",
@@ -15318,21 +15339,6 @@
       "correctAnswer": "False",
       "explanation": "Use fakes for determinism and speed.",
       "hint": "Fake dependencies.",
-      "difficulty": 3
-    },
-    {
-      "id": "kt_m_l14_069",
-      "lessonId": "kotlin_l14",
-      "type": "trueFalse",
-      "questionText": "Turbine helps test Flow emissions.",
-      "code": null,
-      "options": [
-        "True",
-        "False"
-      ],
-      "correctAnswer": "True",
-      "explanation": "awaitItem assertions.",
-      "hint": "Flow testing lib.",
       "difficulty": 3
     },
     {
@@ -15383,14 +15389,31 @@
     {
       "id": "kt_m_l15_001",
       "lessonId": "kotlin_l15",
+      "type": "multipleChoice",
+      "questionText": "Unidirectional data flow means…",
+      "code": null,
+      "options": [
+        "State flows down to UI, events flow up to the ViewModel",
+        "Data flows in circles between screens",
+        "UI mutates ViewModel fields directly",
+        "Repositories observe Activities"
+      ],
+      "correctAnswer": "State flows down to UI, events flow up to the ViewModel",
+      "explanation": "One-way flow makes state changes traceable to events.",
+      "hint": "State down, events up.",
+      "difficulty": 2
+    },
+    {
+      "id": "kt_m_l15_002",
+      "lessonId": "kotlin_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "interface Clock { fun now(): Long }\nclass FixedClock : Clock {\n    override fun now(): Long = 42L\n}\nclass Stamp(private val clock: Clock) {\n    fun label(): String = \"t=${clock.now()}\"\n}\nprintln(Stamp(FixedClock()).label())",
       "options": [
-        "t=42",
-        "compile error",
+        "42",
         "t=0",
-        "42"
+        "compile error",
+        "t=42"
       ],
       "correctAnswer": "t=42",
       "explanation": "Injecting a Clock interface makes time-dependent code testable.",
@@ -15398,27 +15421,10 @@
       "difficulty": 2
     },
     {
-      "id": "kt_m_l15_002",
-      "lessonId": "kotlin_l15",
-      "type": "multipleChoice",
-      "questionText": "Providing Omar's repository to a use case: best pattern?",
-      "code": null,
-      "options": [
-        "new inside the use case",
-        "Global singleton object access",
-        "Service locator lookups everywhere",
-        "Constructor injection of the interface"
-      ],
-      "correctAnswer": "Constructor injection of the interface",
-      "explanation": "Constructor injection makes dependencies explicit and testable.",
-      "hint": "Inject via constructor.",
-      "difficulty": 2
-    },
-    {
       "id": "kt_m_l15_003",
       "lessonId": "kotlin_l15",
       "type": "multipleChoice",
-      "questionText": "Providing Sara's repository to a use case: best pattern?",
+      "questionText": "Providing Omar's repository to a use case: best pattern?",
       "code": null,
       "options": [
         "Global singleton object access",
@@ -15434,31 +15440,65 @@
     {
       "id": "kt_m_l15_004",
       "lessonId": "kotlin_l15",
-      "type": "bugFixing",
-      "questionText": "This domain use case is hard to test and coupled. Fix it:",
-      "code": "class GetUser {\n    suspend fun execute(id: Int): String? =\n        RetrofitClient.api.getUser(id).name // Omar\n}",
+      "type": "multipleChoice",
+      "questionText": "Providing Sara's repository to a use case: best pattern?",
+      "code": null,
       "options": [
-        "Make RetrofitClient a singleton",
-        "Depend on a UserRepository interface injected via constructor",
-        "Move it to the UI layer unchanged",
-        "Add try/catch"
+        "Global singleton object access",
+        "Constructor injection of the interface",
+        "new inside the use case",
+        "Service locator lookups everywhere"
       ],
-      "correctAnswer": "Depend on a UserRepository interface injected via constructor",
-      "explanation": "Domain should depend on abstractions, not network clients.",
-      "hint": "Depend on abstraction.",
+      "correctAnswer": "Constructor injection of the interface",
+      "explanation": "Constructor injection makes dependencies explicit and testable.",
+      "hint": "Inject via constructor.",
       "difficulty": 2
     },
     {
       "id": "kt_m_l15_005",
       "lessonId": "kotlin_l15",
+      "type": "outputPrediction",
+      "questionText": "A lazy dependency initialises on first use only. What is printed?",
+      "code": "var created = 0\nval service by lazy {\n    created++\n    \"ready\"\n}\nprintln(created)\nprintln(service)\nprintln(created)",
+      "options": [
+        "0\nready\n0",
+        "ready",
+        "1\nready\n1",
+        "0\nready\n1"
+      ],
+      "correctAnswer": "0\nready\n1",
+      "explanation": "by lazy defers creation until first access and caches the value afterwards.",
+      "hint": "Lazy creates once, on demand.",
+      "difficulty": 2
+    },
+    {
+      "id": "kt_m_l15_006",
+      "lessonId": "kotlin_l15",
+      "type": "bugFixing",
+      "questionText": "The ViewModel exposes its mutable state publicly. Fix?",
+      "code": "class ProfileViewModel : ViewModel() {\n    val state = MutableStateFlow(\"idle\")\n}",
+      "options": [
+        "Use a global singleton instead",
+        "Make state a var so UI can reset it",
+        "Expose the MutableStateFlow but document 'do not touch'",
+        "Expose StateFlow read-only: private _state plus val state = _state.asStateFlow()"
+      ],
+      "correctAnswer": "Expose StateFlow read-only: private _state plus val state = _state.asStateFlow()",
+      "explanation": "Only the ViewModel should mutate state; the UI observes an immutable stream (unidirectional data flow).",
+      "hint": "Mutable inside, read-only outside.",
+      "difficulty": 2
+    },
+    {
+      "id": "kt_m_l15_007",
+      "lessonId": "kotlin_l15",
       "type": "bugFixing",
       "questionText": "This domain use case is hard to test and coupled. Fix it:",
-      "code": "class GetUser {\n    suspend fun execute(id: Int): String? =\n        RetrofitClient.api.getUser(id).name // Sara\n}",
+      "code": "class GetUser {\n    suspend fun execute(id: Int): String? =\n        RetrofitClient.api.getUser(id).name // Omar\n}",
       "options": [
-        "Add try/catch",
         "Move it to the UI layer unchanged",
-        "Make RetrofitClient a singleton",
-        "Depend on a UserRepository interface injected via constructor"
+        "Depend on a UserRepository interface injected via constructor",
+        "Add try/catch",
+        "Make RetrofitClient a singleton"
       ],
       "correctAnswer": "Depend on a UserRepository interface injected via constructor",
       "explanation": "Domain should depend on abstractions, not network clients.",
@@ -15466,16 +15506,33 @@
       "difficulty": 2
     },
     {
-      "id": "kt_m_l15_006",
+      "id": "kt_m_l15_008",
+      "lessonId": "kotlin_l15",
+      "type": "bugFixing",
+      "questionText": "This domain use case is hard to test and coupled. Fix it:",
+      "code": "class GetUser {\n    suspend fun execute(id: Int): String? =\n        RetrofitClient.api.getUser(id).name // Sara\n}",
+      "options": [
+        "Move it to the UI layer unchanged",
+        "Depend on a UserRepository interface injected via constructor",
+        "Add try/catch",
+        "Make RetrofitClient a singleton"
+      ],
+      "correctAnswer": "Depend on a UserRepository interface injected via constructor",
+      "explanation": "Domain should depend on abstractions, not network clients.",
+      "hint": "Depend on abstraction.",
+      "difficulty": 2
+    },
+    {
+      "id": "kt_m_l15_009",
       "lessonId": "kotlin_l15",
       "type": "multipleChoice",
       "questionText": "Omar's domain layer should depend on…?",
       "code": null,
       "options": [
-        "UI composables",
-        "Android SDK classes",
         "Database entities directly",
-        "Nothing framework-specific; pure Kotlin models and interfaces"
+        "Nothing framework-specific; pure Kotlin models and interfaces",
+        "Android SDK classes",
+        "UI composables"
       ],
       "correctAnswer": "Nothing framework-specific; pure Kotlin models and interfaces",
       "explanation": "Domain is the stable core; dependencies point inward.",
@@ -15483,16 +15540,16 @@
       "difficulty": 2
     },
     {
-      "id": "kt_m_l15_007",
+      "id": "kt_m_l15_010",
       "lessonId": "kotlin_l15",
       "type": "multipleChoice",
       "questionText": "Sara's domain layer should depend on…?",
       "code": null,
       "options": [
-        "UI composables",
-        "Nothing framework-specific; pure Kotlin models and interfaces",
         "Database entities directly",
-        "Android SDK classes"
+        "Android SDK classes",
+        "Nothing framework-specific; pure Kotlin models and interfaces",
+        "UI composables"
       ],
       "correctAnswer": "Nothing framework-specific; pure Kotlin models and interfaces",
       "explanation": "Domain is the stable core; dependencies point inward.",
@@ -15500,16 +15557,33 @@
       "difficulty": 2
     },
     {
-      "id": "kt_m_l15_008",
+      "id": "kt_m_l15_011",
+      "lessonId": "kotlin_l15",
+      "type": "outputPrediction",
+      "questionText": "An enum drives exhaustive UI text. What is printed?",
+      "code": "enum class Status { IDLE, LOADING, DONE }\nprintln(when (Status.LOADING) {\n    Status.IDLE -> \"wait\"\n    Status.LOADING -> \"working\"\n    Status.DONE -> \"finished\"\n})",
+      "options": [
+        "working",
+        "wait",
+        "LOADING",
+        "finished"
+      ],
+      "correctAnswer": "working",
+      "explanation": "when over an enum must cover every entry, so new states force handling at compile time.",
+      "hint": "Enum when is exhaustive.",
+      "difficulty": 2
+    },
+    {
+      "id": "kt_m_l15_012",
       "lessonId": "kotlin_l15",
       "type": "multipleChoice",
       "questionText": "Feature module 3 must not depend on another feature's internals. Share via…?",
       "code": null,
       "options": [
-        "Global mutable state",
+        "Direct imports of internals",
         "A shared core/domain module with public interfaces",
-        "Copy-paste code",
-        "Direct imports of internals"
+        "Global mutable state",
+        "Copy-paste code"
       ],
       "correctAnswer": "A shared core/domain module with public interfaces",
       "explanation": "Shared abstractions in core keep features decoupled.",
@@ -15517,15 +15591,15 @@
       "difficulty": 2
     },
     {
-      "id": "kt_m_l15_009",
+      "id": "kt_m_l15_013",
       "lessonId": "kotlin_l15",
       "type": "multipleChoice",
       "questionText": "Feature module 6 must not depend on another feature's internals. Share via…?",
       "code": null,
       "options": [
-        "Copy-paste code",
         "A shared core/domain module with public interfaces",
         "Direct imports of internals",
+        "Copy-paste code",
         "Global mutable state"
       ],
       "correctAnswer": "A shared core/domain module with public interfaces",
@@ -15534,16 +15608,33 @@
       "difficulty": 2
     },
     {
-      "id": "kt_m_l15_010",
+      "id": "kt_m_l15_014",
+      "lessonId": "kotlin_l15",
+      "type": "outputPrediction",
+      "questionText": "A cache miss falls back to a default. What is printed?",
+      "code": "val cache = mapOf(1 to \"one\")\nprintln(cache[2] ?: \"unknown\")",
+      "options": [
+        "Error",
+        "one",
+        "null",
+        "unknown"
+      ],
+      "correctAnswer": "unknown",
+      "explanation": "Elvis fallback models cache-miss handling without exceptions for a normal case.",
+      "hint": "Elvis for cache misses.",
+      "difficulty": 2
+    },
+    {
+      "id": "kt_m_l15_015",
       "lessonId": "kotlin_l15",
       "type": "multipleChoice",
       "questionText": "Data source abstraction?",
       "code": null,
       "options": [
-        "Global client",
         "Direct DB calls in UI",
-        "Repository interface",
-        "Static methods"
+        "Global client",
+        "Static methods",
+        "Repository interface"
       ],
       "correctAnswer": "Repository interface",
       "explanation": "Repository abstracts data.",
@@ -15551,16 +15642,16 @@
       "difficulty": 2
     },
     {
-      "id": "kt_m_l15_011",
+      "id": "kt_m_l15_016",
       "lessonId": "kotlin_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "interface UserRepository {\n    suspend fun findById(id: Int): String?\n}\nclass FakeRepo : UserRepository {\n    override suspend fun findById(id: Int): String? = \"Omar\"\n}\nclass GetUser(private val repo: UserRepository) {\n    suspend operator fun invoke(id: Int): String? =\n        repo.findById(id)\n}\nfun main() = runBlocking {\n    println(GetUser(FakeRepo())(5))\n}",
       "options": [
         "Omar",
-        "null",
+        "compile error",
         "FakeRepo",
-        "compile error"
+        "null"
       ],
       "correctAnswer": "Omar",
       "explanation": "Use case delegates to the repository interface; fake supplies data.",
@@ -15568,16 +15659,16 @@
       "difficulty": 2
     },
     {
-      "id": "kt_m_l15_012",
+      "id": "kt_m_l15_017",
       "lessonId": "kotlin_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "interface UserRepository {\n    suspend fun findById(id: Int): String?\n}\nclass FakeRepo : UserRepository {\n    override suspend fun findById(id: Int): String? = \"Sara\"\n}\nclass GetUser(private val repo: UserRepository) {\n    suspend operator fun invoke(id: Int): String? =\n        repo.findById(id)\n}\nfun main() = runBlocking {\n    println(GetUser(FakeRepo())(2))\n}",
       "options": [
-        "null",
+        "compile error",
         "Sara",
-        "FakeRepo",
-        "compile error"
+        "null",
+        "FakeRepo"
       ],
       "correctAnswer": "Sara",
       "explanation": "Use case delegates to the repository interface; fake supplies data.",
@@ -15585,7 +15676,75 @@
       "difficulty": 2
     },
     {
-      "id": "kt_m_l15_013",
+      "id": "kt_m_l15_018",
+      "lessonId": "kotlin_l15",
+      "type": "outputPrediction",
+      "questionText": "A use case is invoked like a function. What is printed?",
+      "code": "class DoublePrice {\n    operator fun invoke(amount: Int) = amount * 2\n}\nprintln(DoublePrice()(21))",
+      "options": [
+        "42",
+        "21",
+        "Error",
+        "null"
+      ],
+      "correctAnswer": "42",
+      "explanation": "operator invoke lets a single-purpose use case be called as if it were a function.",
+      "hint": "invoke makes it callable.",
+      "difficulty": 2
+    },
+    {
+      "id": "kt_m_l15_019",
+      "lessonId": "kotlin_l15",
+      "type": "multipleChoice",
+      "questionText": "Hilt @Binds versus @Provides: @Binds is used to…",
+      "code": null,
+      "options": [
+        "Bind a view to data",
+        "Create objects needing builder calls",
+        "Bind an interface to its implementation class",
+        "Provide primitive constants only"
+      ],
+      "correctAnswer": "Bind an interface to its implementation class",
+      "explanation": "@Binds maps interface to impl; @Provides constructs instances with custom logic.",
+      "hint": "Binds: interface to impl.",
+      "difficulty": 3
+    },
+    {
+      "id": "kt_m_l15_020",
+      "lessonId": "kotlin_l15",
+      "type": "multipleChoice",
+      "questionText": "Offline-first data should treat as the single source of truth…",
+      "code": null,
+      "options": [
+        "SharedPreferences for everything",
+        "The UI's in-memory list",
+        "Whichever of cache/network answered last",
+        "The local database, with network refreshing it"
+      ],
+      "correctAnswer": "The local database, with network refreshing it",
+      "explanation": "A single source of truth (local DB) gives consistent UI and offline behaviour.",
+      "hint": "Local DB is the truth.",
+      "difficulty": 3
+    },
+    {
+      "id": "kt_m_l15_021",
+      "lessonId": "kotlin_l15",
+      "type": "multipleChoice",
+      "questionText": "Packaging by feature rather than by layer helps because…",
+      "code": null,
+      "options": [
+        "Layers disappear entirely",
+        "Tests become unnecessary",
+        "Packages compile faster by magic",
+        "Everything for one feature lives together and modules can be extracted per feature"
+      ],
+      "correctAnswer": "Everything for one feature lives together and modules can be extracted per feature",
+      "explanation": "Feature packages keep related code cohesive and support modularisation along feature lines.",
+      "hint": "Cohesion by feature.",
+      "difficulty": 3
+    },
+    {
+      "id": "kt_m_l15_022",
       "lessonId": "kotlin_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
@@ -15593,8 +15752,8 @@
       "options": [
         "MINA",
         "mina",
-        "compile error",
-        "User"
+        "User",
+        "compile error"
       ],
       "correctAnswer": "MINA",
       "explanation": "DTO-to-domain mapping happens at the data boundary.",
@@ -15602,16 +15761,16 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l15_014",
+      "id": "kt_m_l15_023",
       "lessonId": "kotlin_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "sealed interface Result<out T> {\n    data class Success<T>(val data: T) : Result<T>\n    data class Error(val msg: String) : Result<Nothing>\n}\nfun render(r: Result<String>): String = when (r) {\n    is Result.Success -> r.data\n    is Result.Error -> \"error: ${r.msg}\"\n}\nprintln(render(Result.Error(\"offline\")))",
       "options": [
         "Error",
+        "error: offline",
         "offline",
-        "compile error",
-        "error: offline"
+        "compile error"
       ],
       "correctAnswer": "error: offline",
       "explanation": "Sealed Result mapping is exhaustive in the presentation layer.",
@@ -15619,16 +15778,16 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l15_015",
+      "id": "kt_m_l15_024",
       "lessonId": "kotlin_l15",
       "type": "multipleChoice",
       "questionText": "Clean Architecture dependency rule?",
       "code": null,
       "options": [
-        "UI depends on database directly",
-        "Everything depends on framework",
         "Circular dependencies allowed",
-        "Dependencies point inward; inner layers know nothing of outer"
+        "UI depends on database directly",
+        "Dependencies point inward; inner layers know nothing of outer",
+        "Everything depends on framework"
       ],
       "correctAnswer": "Dependencies point inward; inner layers know nothing of outer",
       "explanation": "Domain at the center, frameworks at the edge.",
@@ -15636,16 +15795,16 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l15_016",
+      "id": "kt_m_l15_025",
       "lessonId": "kotlin_l15",
       "type": "multipleChoice",
       "questionText": "Constructor injection benefits…",
       "code": null,
       "options": [
-        "Explicit dependencies, easy fakes in tests, immutability",
-        "Runtime flexibility only",
         "No interfaces needed",
-        "Less code always"
+        "Runtime flexibility only",
+        "Less code always",
+        "Explicit dependencies, easy fakes in tests, immutability"
       ],
       "correctAnswer": "Explicit dependencies, easy fakes in tests, immutability",
       "explanation": "Dependencies visible in the signature.",
@@ -15653,33 +15812,16 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l15_017",
-      "lessonId": "kotlin_l15",
-      "type": "multipleChoice",
-      "questionText": "DI frameworks (Hilt/Koin) provide…",
-      "code": null,
-      "options": [
-        "Database",
-        "Automated wiring of the object graph",
-        "Business logic",
-        "UI"
-      ],
-      "correctAnswer": "Automated wiring of the object graph",
-      "explanation": "They construct and inject dependencies per configuration.",
-      "hint": "Automated wiring.",
-      "difficulty": 3
-    },
-    {
-      "id": "kt_m_l15_018",
+      "id": "kt_m_l15_026",
       "lessonId": "kotlin_l15",
       "type": "multipleChoice",
       "questionText": "DTO vs domain model?",
       "code": null,
       "options": [
         "DTO mirrors wire/storage format; domain model expresses business rules",
-        "Identical always",
+        "Domain model is JSON",
         "DTO is for UI",
-        "Domain model is JSON"
+        "Identical always"
       ],
       "correctAnswer": "DTO mirrors wire/storage format; domain model expresses business rules",
       "explanation": "Mapping at boundaries keeps domain clean.",
@@ -15687,15 +15829,15 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l15_019",
+      "id": "kt_m_l15_027",
       "lessonId": "kotlin_l15",
       "type": "multipleChoice",
       "questionText": "Repository pattern abstracts…",
       "code": null,
       "options": [
-        "Threading",
-        "UI rendering",
         "Data sources behind a domain-facing interface",
+        "UI rendering",
+        "Threading",
         "Serialization only"
       ],
       "correctAnswer": "Data sources behind a domain-facing interface",
@@ -15704,50 +15846,16 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l15_020",
-      "lessonId": "kotlin_l15",
-      "type": "multipleChoice",
-      "questionText": "Single source of truth means…",
-      "code": null,
-      "options": [
-        "Caching everything",
-        "Copying data everywhere",
-        "Global variables",
-        "One authoritative owner of each piece of state/data"
-      ],
-      "correctAnswer": "One authoritative owner of each piece of state/data",
-      "explanation": "Avoids inconsistent duplicated state.",
-      "hint": "One owner of truth.",
-      "difficulty": 3
-    },
-    {
-      "id": "kt_m_l15_021",
-      "lessonId": "kotlin_l15",
-      "type": "multipleChoice",
-      "questionText": "Unidirectional data flow (UDF)?",
-      "code": null,
-      "options": [
-        "Two-way binding everywhere",
-        "Shared mutable state",
-        "Event bus globals",
-        "State flows down, events flow up"
-      ],
-      "correctAnswer": "State flows down, events flow up",
-      "explanation": "Predictable state management for UI.",
-      "hint": "State down, events up.",
-      "difficulty": 3
-    },
-    {
-      "id": "kt_m_l15_022",
+      "id": "kt_m_l15_028",
       "lessonId": "kotlin_l15",
       "type": "multipleChoice",
       "questionText": "Use case (interactor) encapsulates…",
       "code": null,
       "options": [
-        "One application action with its business logic",
-        "A screen",
         "All features",
-        "A database table"
+        "One application action with its business logic",
+        "A database table",
+        "A screen"
       ],
       "correctAnswer": "One application action with its business logic",
       "explanation": "Single-responsibility application operations.",
@@ -15755,16 +15863,16 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l15_023",
+      "id": "kt_m_l15_029",
       "lessonId": "kotlin_l15",
       "type": "multipleChoice",
       "questionText": "A mapper between DTO and domain belongs in…",
       "code": null,
       "options": [
-        "Nowhere",
-        "Data layer, keeping domain free of wire formats",
+        "UI composable",
         "Domain model importing DTO",
-        "UI composable"
+        "Data layer, keeping domain free of wire formats",
+        "Nowhere"
       ],
       "correctAnswer": "Data layer, keeping domain free of wire formats",
       "explanation": "Boundary translation protects the domain.",
@@ -15772,16 +15880,16 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l15_024",
+      "id": "kt_m_l15_030",
       "lessonId": "kotlin_l15",
       "type": "multipleChoice",
       "questionText": "API/impl module split (feature:api, feature:impl) ensures…",
       "code": null,
       "options": [
-        "Shared internals",
+        "No DI needed",
         "Faster compile always",
         "Other features depend only on public API, not implementation",
-        "No DI needed"
+        "Shared internals"
       ],
       "correctAnswer": "Other features depend only on public API, not implementation",
       "explanation": "Compile-time enforcement of module boundaries.",
@@ -15789,31 +15897,14 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l15_025",
-      "lessonId": "kotlin_l15",
-      "type": "multipleChoice",
-      "questionText": "Constructor injection vs field injection?",
-      "code": null,
-      "options": [
-        "Constructor needs framework",
-        "Identical",
-        "Field is always better",
-        "Constructor: explicit, immutable, testable; field hides deps"
-      ],
-      "correctAnswer": "Constructor: explicit, immutable, testable; field hides deps",
-      "explanation": "Prefer constructor injection.",
-      "hint": "Explicit constructors.",
-      "difficulty": 3
-    },
-    {
-      "id": "kt_m_l15_026",
+      "id": "kt_m_l15_031",
       "lessonId": "kotlin_l15",
       "type": "multipleChoice",
       "questionText": "Feature modules should communicate via…",
       "code": null,
       "options": [
-        "Shared core interfaces/events, not each other's internals",
         "Copy-pasted models",
+        "Shared core interfaces/events, not each other's internals",
         "Global mutable state",
         "Direct internal imports"
       ],
@@ -15823,16 +15914,16 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l15_027",
+      "id": "kt_m_l15_032",
       "lessonId": "kotlin_l15",
       "type": "multipleChoice",
       "questionText": "Hilt/Koin scopes control…",
       "code": null,
       "options": [
-        "Object lifetime: singleton vs per-screen/activity instances",
         "Threading",
-        "Serialization",
-        "Navigation"
+        "Object lifetime: singleton vs per-screen/activity instances",
+        "Navigation",
+        "Serialization"
       ],
       "correctAnswer": "Object lifetime: singleton vs per-screen/activity instances",
       "explanation": "Scope matches dependency lifetime to its owner.",
@@ -15840,33 +15931,16 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l15_028",
-      "lessonId": "kotlin_l15",
-      "type": "multipleChoice",
-      "questionText": "Over-modularizing early risks…",
-      "code": null,
-      "options": [
-        "No downside",
-        "Build complexity and indirection without team/scale benefit",
-        "Faster builds",
-        "Better architecture always"
-      ],
-      "correctAnswer": "Build complexity and indirection without team/scale benefit",
-      "explanation": "Modularize at real boundaries as the app grows.",
-      "hint": "Pragmatic modules.",
-      "difficulty": 3
-    },
-    {
-      "id": "kt_m_l15_029",
+      "id": "kt_m_l15_033",
       "lessonId": "kotlin_l15",
       "type": "multipleChoice",
       "questionText": "Single source of truth for user session means…",
       "code": null,
       "options": [
         "Globals everywhere",
-        "Each screen caches its own copy",
+        "Database plus memory unsynced",
         "One repository/state holder owns it; others observe",
-        "Database plus memory unsynced"
+        "Each screen caches its own copy"
       ],
       "correctAnswer": "One repository/state holder owns it; others observe",
       "explanation": "Avoid divergent copies of the same state.",
@@ -15874,24 +15948,7 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l15_030",
-      "lessonId": "kotlin_l15",
-      "type": "multipleChoice",
-      "questionText": "Use case returning Result/sealed state helps UI by…",
-      "code": null,
-      "options": [
-        "Removing state",
-        "Hiding errors",
-        "Making success/error/loading explicit and exhaustive",
-        "Speeding network"
-      ],
-      "correctAnswer": "Making success/error/loading explicit and exhaustive",
-      "explanation": "Exhaustive when over outcomes.",
-      "hint": "Explicit outcomes.",
-      "difficulty": 3
-    },
-    {
-      "id": "kt_m_l15_031",
+      "id": "kt_m_l15_034",
       "lessonId": "kotlin_l15",
       "type": "trueFalse",
       "questionText": "Constructor injection aids testing.",
@@ -15906,22 +15963,7 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l15_032",
-      "lessonId": "kotlin_l15",
-      "type": "trueFalse",
-      "questionText": "DI frameworks replace architecture design.",
-      "code": null,
-      "options": [
-        "True",
-        "False"
-      ],
-      "correctAnswer": "False",
-      "explanation": "They only wire objects; design still matters.",
-      "hint": "Wiring, not design.",
-      "difficulty": 3
-    },
-    {
-      "id": "kt_m_l15_033",
+      "id": "kt_m_l15_035",
       "lessonId": "kotlin_l15",
       "type": "trueFalse",
       "questionText": "DTOs and domain models must be the same class.",
@@ -15936,7 +15978,7 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l15_034",
+      "id": "kt_m_l15_036",
       "lessonId": "kotlin_l15",
       "type": "trueFalse",
       "questionText": "Domain layer should be framework-independent.",
@@ -15951,22 +15993,7 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l15_035",
-      "lessonId": "kotlin_l15",
-      "type": "trueFalse",
-      "questionText": "Global singletons are ideal dependency management.",
-      "code": null,
-      "options": [
-        "True",
-        "False"
-      ],
-      "correctAnswer": "False",
-      "explanation": "Hidden dependencies hurt testability.",
-      "hint": "Explicit dependencies.",
-      "difficulty": 3
-    },
-    {
-      "id": "kt_m_l15_036",
+      "id": "kt_m_l15_037",
       "lessonId": "kotlin_l15",
       "type": "trueFalse",
       "questionText": "Repositories hide data source details.",
@@ -15978,21 +16005,6 @@
       "correctAnswer": "True",
       "explanation": "Interface over storage/network.",
       "hint": "Hide data sources.",
-      "difficulty": 3
-    },
-    {
-      "id": "kt_m_l15_037",
-      "lessonId": "kotlin_l15",
-      "type": "trueFalse",
-      "questionText": "UDF: state down, events up.",
-      "code": null,
-      "options": [
-        "True",
-        "False"
-      ],
-      "correctAnswer": "True",
-      "explanation": "Predictable UI state flow.",
-      "hint": "State down events up.",
       "difficulty": 3
     },
     {
@@ -16031,7 +16043,7 @@
       "id": "kt_m_l15_040",
       "lessonId": "kotlin_l15",
       "type": "multipleChoice",
-      "questionText": "Providing Hana's repository to a use case: best pattern?",
+      "questionText": "Providing Lina's repository to a use case: best pattern?",
       "code": null,
       "options": [
         "Service locator lookups everywhere",
@@ -16048,7 +16060,7 @@
       "id": "kt_m_l15_041",
       "lessonId": "kotlin_l15",
       "type": "multipleChoice",
-      "questionText": "Providing Karim's repository to a use case: best pattern?",
+      "questionText": "Providing Mina's repository to a use case: best pattern?",
       "code": null,
       "options": [
         "new inside the use case",
@@ -16064,103 +16076,103 @@
     {
       "id": "kt_m_l15_042",
       "lessonId": "kotlin_l15",
-      "type": "multipleChoice",
-      "questionText": "Providing Lina's repository to a use case: best pattern?",
-      "code": null,
+      "type": "outputPrediction",
+      "questionText": "A factory creates a fresh instance per call. What is printed?",
+      "code": "class Token(val id: Int)\nvar next = 0\nfun newToken() = Token(++next)\nprintln(newToken().id)\nprintln(newToken().id)",
       "options": [
-        "new inside the use case",
-        "Service locator lookups everywhere",
-        "Global singleton object access",
-        "Constructor injection of the interface"
+        "Error",
+        "2\n2",
+        "1\n1",
+        "1\n2"
       ],
-      "correctAnswer": "Constructor injection of the interface",
-      "explanation": "Constructor injection makes dependencies explicit and testable.",
-      "hint": "Inject via constructor.",
+      "correctAnswer": "1\n2",
+      "explanation": "Unscoped/factory bindings create new instances, unlike singletons that are shared.",
+      "hint": "Factory means fresh each time.",
       "difficulty": 3
     },
     {
       "id": "kt_m_l15_043",
       "lessonId": "kotlin_l15",
-      "type": "multipleChoice",
-      "questionText": "Providing Mina's repository to a use case: best pattern?",
-      "code": null,
+      "type": "outputPrediction",
+      "questionText": "A singleton object shares one counter. What is printed?",
+      "code": "object Session {\n    var logins = 0\n}\nSession.logins++\nSession.logins++\nprintln(Session.logins)",
       "options": [
-        "Global singleton object access",
-        "new inside the use case",
-        "Constructor injection of the interface",
-        "Service locator lookups everywhere"
+        "0",
+        "Error",
+        "2",
+        "1"
       ],
-      "correctAnswer": "Constructor injection of the interface",
-      "explanation": "Constructor injection makes dependencies explicit and testable.",
-      "hint": "Inject via constructor.",
+      "correctAnswer": "2",
+      "explanation": "object declares a single instance; DI scopes (Hilt @Singleton) formalise this per graph.",
+      "hint": "object is one instance.",
       "difficulty": 3
     },
     {
       "id": "kt_m_l15_044",
       "lessonId": "kotlin_l15",
-      "type": "multipleChoice",
-      "questionText": "Providing Nora's repository to a use case: best pattern?",
-      "code": null,
+      "type": "outputPrediction",
+      "questionText": "Constructor injection receives a fake in tests. What is printed?",
+      "code": "interface Greeter { fun greet(): String }\nclass FakeGreeter : Greeter {\n    override fun greet() = \"fake hello\"\n}\nclass Screen(private val greeter: Greeter) {\n    fun show() = greeter.greet()\n}\nprintln(Screen(FakeGreeter()).show())",
       "options": [
-        "Service locator lookups everywhere",
-        "Global singleton object access",
-        "new inside the use case",
-        "Constructor injection of the interface"
+        "Error",
+        "hello",
+        "null",
+        "fake hello"
       ],
-      "correctAnswer": "Constructor injection of the interface",
-      "explanation": "Constructor injection makes dependencies explicit and testable.",
-      "hint": "Inject via constructor.",
+      "correctAnswer": "fake hello",
+      "explanation": "Depending on the Greeter interface lets tests inject a fake without any framework.",
+      "hint": "Inject the interface.",
       "difficulty": 3
     },
     {
       "id": "kt_m_l15_045",
       "lessonId": "kotlin_l15",
       "type": "bugFixing",
-      "questionText": "This domain use case is hard to test and coupled. Fix it:",
-      "code": "class GetUser {\n    suspend fun execute(id: Int): String? =\n        RetrofitClient.api.getUser(id).name // Ali\n}",
+      "questionText": "A singleton holds an Activity reference. The risk and fix?",
+      "code": "object Navigator {\n    lateinit var activity: Activity\n}",
       "options": [
-        "Add try/catch",
-        "Make RetrofitClient a singleton",
-        "Move it to the UI layer unchanged",
-        "Depend on a UserRepository interface injected via constructor"
+        "Make activity nullable and keep it",
+        "No risk; singletons are garbage collected with Activities",
+        "Store two Activities as backup",
+        "It leaks the Activity (and its views) for the process lifetime; hold applicationContext or pass Activity per call"
       ],
-      "correctAnswer": "Depend on a UserRepository interface injected via constructor",
-      "explanation": "Domain should depend on abstractions, not network clients.",
-      "hint": "Depend on abstraction.",
+      "correctAnswer": "It leaks the Activity (and its views) for the process lifetime; hold applicationContext or pass Activity per call",
+      "explanation": "Static/singleton references outlive Activities, leaking whole view hierarchies.",
+      "hint": "Never retain an Activity.",
       "difficulty": 3
     },
     {
       "id": "kt_m_l15_046",
       "lessonId": "kotlin_l15",
       "type": "bugFixing",
-      "questionText": "This domain use case is hard to test and coupled. Fix it:",
-      "code": "class GetUser {\n    suspend fun execute(id: Int): String? =\n        RetrofitClient.api.getUser(id).name // Hana\n}",
+      "questionText": "The UI receives raw network DTOs from the repository. Better design?",
+      "code": "class UserRepository(private val api: Api) {\n    suspend fun user(): UserDto = api.fetchUser()\n}",
       "options": [
-        "Depend on a UserRepository interface injected via constructor",
-        "Make RetrofitClient a singleton",
-        "Move it to the UI layer unchanged",
-        "Add try/catch"
+        "Map UserDto to the domain User inside the repository so API changes stay in the data layer",
+        "Rename UserDto to User and keep the fields",
+        "Cache the DTO in the Activity",
+        "Let each screen map it differently"
       ],
-      "correctAnswer": "Depend on a UserRepository interface injected via constructor",
-      "explanation": "Domain should depend on abstractions, not network clients.",
-      "hint": "Depend on abstraction.",
+      "correctAnswer": "Map UserDto to the domain User inside the repository so API changes stay in the data layer",
+      "explanation": "DTO leakage couples UI to wire format; mapping at the boundary localises change.",
+      "hint": "Map at the data boundary.",
       "difficulty": 3
     },
     {
       "id": "kt_m_l15_047",
       "lessonId": "kotlin_l15",
       "type": "bugFixing",
-      "questionText": "This domain use case is hard to test and coupled. Fix it:",
-      "code": "class GetUser {\n    suspend fun execute(id: Int): String? =\n        RetrofitClient.api.getUser(id).name // Karim\n}",
+      "questionText": "The domain layer imports Android types. Why is that a problem, and the fix?",
+      "code": "// domain/GetUser.kt\nimport android.content.Context\nclass GetUser(private val context: Context)",
       "options": [
-        "Add try/catch",
-        "Move it to the UI layer unchanged",
-        "Make RetrofitClient a singleton",
-        "Depend on a UserRepository interface injected via constructor"
+        "Move the import to the bottom of the file",
+        "Make GetUser an Activity",
+        "Nothing; Context is harmless everywhere",
+        "Domain must stay framework-free; pass plain data or an interface the data layer implements"
       ],
-      "correctAnswer": "Depend on a UserRepository interface injected via constructor",
-      "explanation": "Domain should depend on abstractions, not network clients.",
-      "hint": "Depend on abstraction.",
+      "correctAnswer": "Domain must stay framework-free; pass plain data or an interface the data layer implements",
+      "explanation": "Framework imports in domain break unit tests on the JVM and couple business rules to Android.",
+      "hint": "Domain stays framework-free.",
       "difficulty": 3
     },
     {
@@ -16168,7 +16180,7 @@
       "lessonId": "kotlin_l15",
       "type": "bugFixing",
       "questionText": "This domain use case is hard to test and coupled. Fix it:",
-      "code": "class GetUser {\n    suspend fun execute(id: Int): String? =\n        RetrofitClient.api.getUser(id).name // Lina\n}",
+      "code": "class GetUser {\n    suspend fun execute(id: Int): String? =\n        RetrofitClient.api.getUser(id).name // Ali\n}",
       "options": [
         "Make RetrofitClient a singleton",
         "Depend on a UserRepository interface injected via constructor",
@@ -16185,7 +16197,7 @@
       "lessonId": "kotlin_l15",
       "type": "bugFixing",
       "questionText": "This domain use case is hard to test and coupled. Fix it:",
-      "code": "class GetUser {\n    suspend fun execute(id: Int): String? =\n        RetrofitClient.api.getUser(id).name // Mina\n}",
+      "code": "class GetUser {\n    suspend fun execute(id: Int): String? =\n        RetrofitClient.api.getUser(id).name // Lina\n}",
       "options": [
         "Depend on a UserRepository interface injected via constructor",
         "Make RetrofitClient a singleton",
@@ -16202,7 +16214,7 @@
       "lessonId": "kotlin_l15",
       "type": "bugFixing",
       "questionText": "This domain use case is hard to test and coupled. Fix it:",
-      "code": "class GetUser {\n    suspend fun execute(id: Int): String? =\n        RetrofitClient.api.getUser(id).name // Nora\n}",
+      "code": "class GetUser {\n    suspend fun execute(id: Int): String? =\n        RetrofitClient.api.getUser(id).name // Mina\n}",
       "options": [
         "Add try/catch",
         "Move it to the UI layer unchanged",
@@ -16235,7 +16247,7 @@
       "id": "kt_m_l15_052",
       "lessonId": "kotlin_l15",
       "type": "multipleChoice",
-      "questionText": "Hana's domain layer should depend on…?",
+      "questionText": "Lina's domain layer should depend on…?",
       "code": null,
       "options": [
         "Android SDK classes",
@@ -16252,7 +16264,7 @@
       "id": "kt_m_l15_053",
       "lessonId": "kotlin_l15",
       "type": "multipleChoice",
-      "questionText": "Karim's domain layer should depend on…?",
+      "questionText": "Mina's domain layer should depend on…?",
       "code": null,
       "options": [
         "UI composables",
@@ -16268,52 +16280,52 @@
     {
       "id": "kt_m_l15_054",
       "lessonId": "kotlin_l15",
-      "type": "multipleChoice",
-      "questionText": "Lina's domain layer should depend on…?",
-      "code": null,
+      "type": "outputPrediction",
+      "questionText": "A data class copy changes one field immutably. What is printed?",
+      "code": "data class User(val name: String, val age: Int)\nval mina = User(\"Mina\", 30)\nprintln(mina.copy(age = 31))",
       "options": [
-        "UI composables",
-        "Android SDK classes",
-        "Nothing framework-specific; pure Kotlin models and interfaces",
-        "Database entities directly"
+        "Error",
+        "User(name=Mina, age=30)",
+        "User(name=Mina, age=31)",
+        "Mina"
       ],
-      "correctAnswer": "Nothing framework-specific; pure Kotlin models and interfaces",
-      "explanation": "Domain is the stable core; dependencies point inward.",
-      "hint": "Domain independent.",
+      "correctAnswer": "User(name=Mina, age=31)",
+      "explanation": "copy produces a new value with named overrides; the original stays unchanged, ideal for UI state.",
+      "hint": "copy for immutable updates.",
       "difficulty": 3
     },
     {
       "id": "kt_m_l15_055",
       "lessonId": "kotlin_l15",
-      "type": "multipleChoice",
-      "questionText": "Mina's domain layer should depend on…?",
-      "code": null,
+      "type": "outputPrediction",
+      "questionText": "A value class wraps an ID without runtime overhead. What is printed?",
+      "code": "@JvmInline\nvalue class UserId(val raw: Int)\nprintln(UserId(7).raw)",
       "options": [
-        "Android SDK classes",
-        "Nothing framework-specific; pure Kotlin models and interfaces",
-        "UI composables",
-        "Database entities directly"
+        "UserId(7)",
+        "7",
+        "null",
+        "Error"
       ],
-      "correctAnswer": "Nothing framework-specific; pure Kotlin models and interfaces",
-      "explanation": "Domain is the stable core; dependencies point inward.",
-      "hint": "Domain independent.",
+      "correctAnswer": "7",
+      "explanation": "Value classes give type safety (UserId vs OrderId) while erasing to the underlying Int at runtime.",
+      "hint": "Type safety, no wrapper cost.",
       "difficulty": 3
     },
     {
       "id": "kt_m_l15_056",
       "lessonId": "kotlin_l15",
-      "type": "multipleChoice",
-      "questionText": "Nora's domain layer should depend on…?",
-      "code": null,
+      "type": "outputPrediction",
+      "questionText": "Sealed UI state renders each case. What is printed?",
+      "code": "sealed interface UiState {\n    data object Loading : UiState\n    data class Content(val text: String) : UiState\n}\nval state: UiState = UiState.Content(\"hi\")\nprintln(when (state) {\n    UiState.Loading -> \"spinner\"\n    is UiState.Content -> state.text\n})",
       "options": [
-        "UI composables",
-        "Database entities directly",
-        "Android SDK classes",
-        "Nothing framework-specific; pure Kotlin models and interfaces"
+        "Error",
+        "Content",
+        "spinner",
+        "hi"
       ],
-      "correctAnswer": "Nothing framework-specific; pure Kotlin models and interfaces",
-      "explanation": "Domain is the stable core; dependencies point inward.",
-      "hint": "Domain independent.",
+      "correctAnswer": "hi",
+      "explanation": "Modelling UI state as a sealed type makes impossible combinations unrepresentable.",
+      "hint": "Sealed state, exhaustive UI.",
       "difficulty": 3
     },
     {
@@ -16370,52 +16382,52 @@
     {
       "id": "kt_m_l15_060",
       "lessonId": "kotlin_l15",
-      "type": "multipleChoice",
-      "questionText": "Feature module 7 must not depend on another feature's internals. Share via…?",
-      "code": null,
+      "type": "outputPrediction",
+      "questionText": "A repository maps domain values from a flow. What is printed?",
+      "code": "fun main() = runBlocking {\n    val names = flowOf(\"mina\", \"sara\")\n        .map { it.replaceFirstChar(Char::uppercase) }\n        .toList()\n    println(names)\n}",
       "options": [
-        "A shared core/domain module with public interfaces",
-        "Copy-paste code",
-        "Global mutable state",
-        "Direct imports of internals"
+        "[Mina, Sara]",
+        "[Mina]",
+        "Error",
+        "[mina, sara]"
       ],
-      "correctAnswer": "A shared core/domain module with public interfaces",
-      "explanation": "Shared abstractions in core keep features decoupled.",
-      "hint": "Shared core interfaces.",
+      "correctAnswer": "[Mina, Sara]",
+      "explanation": "Repositories expose transformed streams so collectors receive presentation-ready domain data.",
+      "hint": "Map inside the repository.",
       "difficulty": 3
     },
     {
       "id": "kt_m_l15_061",
       "lessonId": "kotlin_l15",
-      "type": "multipleChoice",
-      "questionText": "Feature module 8 must not depend on another feature's internals. Share via…?",
-      "code": null,
+      "type": "outputPrediction",
+      "questionText": "Duplicate emissions are suppressed. What is printed?",
+      "code": "fun main() = runBlocking {\n    val values = flowOf(1, 1, 2, 2, 3)\n        .distinctUntilChanged()\n        .toList()\n    println(values)\n}",
       "options": [
-        "Global mutable state",
-        "A shared core/domain module with public interfaces",
-        "Direct imports of internals",
-        "Copy-paste code"
+        "Error",
+        "[1, 2, 3]",
+        "[1, 1, 2, 2, 3]",
+        "[3]"
       ],
-      "correctAnswer": "A shared core/domain module with public interfaces",
-      "explanation": "Shared abstractions in core keep features decoupled.",
-      "hint": "Shared core interfaces.",
+      "correctAnswer": "[1, 2, 3]",
+      "explanation": "distinctUntilChanged drops consecutive duplicates, avoiding redundant UI updates.",
+      "hint": "Drop consecutive duplicates.",
       "difficulty": 3
     },
     {
       "id": "kt_m_l15_062",
       "lessonId": "kotlin_l15",
-      "type": "multipleChoice",
-      "questionText": "Feature module 9 must not depend on another feature's internals. Share via…?",
-      "code": null,
+      "type": "outputPrediction",
+      "questionText": "Two flows combine their latest values. What is printed?",
+      "code": "fun main() = runBlocking {\n    val combined = combine(flowOf(1), flowOf(\"a\")) { n, s -> \"$n$s\" }\n    println(combined.first())\n}",
       "options": [
-        "Global mutable state",
-        "A shared core/domain module with public interfaces",
-        "Copy-paste code",
-        "Direct imports of internals"
+        "Error",
+        "1a",
+        "1",
+        "a1"
       ],
-      "correctAnswer": "A shared core/domain module with public interfaces",
-      "explanation": "Shared abstractions in core keep features decoupled.",
-      "hint": "Shared core interfaces.",
+      "correctAnswer": "1a",
+      "explanation": "combine emits whenever either source updates, pairing the latest values — common for form validation state.",
+      "hint": "combine pairs latest values.",
       "difficulty": 3
     },
     {
@@ -16491,14 +16503,14 @@
       "lessonId": "kotlin_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "interface UserRepository {\n    suspend fun findById(id: Int): String?\n}\nclass FakeRepo : UserRepository {\n    override suspend fun findById(id: Int): String? = \"Hana\"\n}\nclass GetUser(private val repo: UserRepository) {\n    suspend operator fun invoke(id: Int): String? =\n        repo.findById(id)\n}\nfun main() = runBlocking {\n    println(GetUser(FakeRepo())(8))\n}",
+      "code": "interface UserRepository {\n    suspend fun findById(id: Int): String?\n}\nclass FakeRepo : UserRepository {\n    override suspend fun findById(id: Int): String? = \"Lina\"\n}\nclass GetUser(private val repo: UserRepository) {\n    suspend operator fun invoke(id: Int): String? =\n        repo.findById(id)\n}\nfun main() = runBlocking {\n    println(GetUser(FakeRepo())(4))\n}",
       "options": [
         "compile error",
         "null",
         "FakeRepo",
-        "Hana"
+        "Lina"
       ],
-      "correctAnswer": "Hana",
+      "correctAnswer": "Lina",
       "explanation": "Use case delegates to the repository interface; fake supplies data.",
       "hint": "Delegate to interface.",
       "difficulty": 3
@@ -16508,14 +16520,14 @@
       "lessonId": "kotlin_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "interface UserRepository {\n    suspend fun findById(id: Int): String?\n}\nclass FakeRepo : UserRepository {\n    override suspend fun findById(id: Int): String? = \"Karim\"\n}\nclass GetUser(private val repo: UserRepository) {\n    suspend operator fun invoke(id: Int): String? =\n        repo.findById(id)\n}\nfun main() = runBlocking {\n    println(GetUser(FakeRepo())(7))\n}",
+      "code": "interface UserRepository {\n    suspend fun findById(id: Int): String?\n}\nclass FakeRepo : UserRepository {\n    override suspend fun findById(id: Int): String? = \"Mina\"\n}\nclass GetUser(private val repo: UserRepository) {\n    suspend operator fun invoke(id: Int): String? =\n        repo.findById(id)\n}\nfun main() = runBlocking {\n    println(GetUser(FakeRepo())(1))\n}",
       "options": [
-        "Karim",
+        "Mina",
         "null",
         "compile error",
         "FakeRepo"
       ],
-      "correctAnswer": "Karim",
+      "correctAnswer": "Mina",
       "explanation": "Use case delegates to the repository interface; fake supplies data.",
       "hint": "Delegate to interface.",
       "difficulty": 3
@@ -16525,14 +16537,14 @@
       "lessonId": "kotlin_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "interface UserRepository {\n    suspend fun findById(id: Int): String?\n}\nclass FakeRepo : UserRepository {\n    override suspend fun findById(id: Int): String? = \"Lina\"\n}\nclass GetUser(private val repo: UserRepository) {\n    suspend operator fun invoke(id: Int): String? =\n        repo.findById(id)\n}\nfun main() = runBlocking {\n    println(GetUser(FakeRepo())(4))\n}",
+      "code": "interface UserRepository {\n    suspend fun findById(id: Int): String?\n}\nclass FakeRepo : UserRepository {\n    override suspend fun findById(id: Int): String? = \"Nora\"\n}\nclass GetUser(private val repo: UserRepository) {\n    suspend operator fun invoke(id: Int): String? =\n        repo.findById(id)\n}\nfun main() = runBlocking {\n    println(GetUser(FakeRepo())(6))\n}",
       "options": [
         "compile error",
-        "Lina",
+        "Nora",
         "null",
         "FakeRepo"
       ],
-      "correctAnswer": "Lina",
+      "correctAnswer": "Nora",
       "explanation": "Use case delegates to the repository interface; fake supplies data.",
       "hint": "Delegate to interface.",
       "difficulty": 3
@@ -16541,51 +16553,51 @@
       "id": "kt_m_l15_070",
       "lessonId": "kotlin_l15",
       "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "interface UserRepository {\n    suspend fun findById(id: Int): String?\n}\nclass FakeRepo : UserRepository {\n    override suspend fun findById(id: Int): String? = \"Mina\"\n}\nclass GetUser(private val repo: UserRepository) {\n    suspend operator fun invoke(id: Int): String? =\n        repo.findById(id)\n}\nfun main() = runBlocking {\n    println(GetUser(FakeRepo())(1))\n}",
+      "questionText": "A DTO is mapped to a domain model at the boundary. What is printed?",
+      "code": "data class UserDto(val name: String, val age: Int)\ndata class User(val displayName: String)\nval dto = UserDto(\"Mina\", 30)\nprintln(User(dto.name).displayName)",
       "options": [
-        "compile error",
-        "FakeRepo",
+        "UserDto",
+        "Error",
         "Mina",
-        "null"
+        "30"
       ],
       "correctAnswer": "Mina",
-      "explanation": "Use case delegates to the repository interface; fake supplies data.",
-      "hint": "Delegate to interface.",
+      "explanation": "Mapping at the data layer keeps API shapes from leaking into domain and UI code.",
+      "hint": "Map DTOs at the boundary.",
       "difficulty": 3
     },
     {
       "id": "kt_m_l15_071",
       "lessonId": "kotlin_l15",
       "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "interface UserRepository {\n    suspend fun findById(id: Int): String?\n}\nclass FakeRepo : UserRepository {\n    override suspend fun findById(id: Int): String? = \"Nora\"\n}\nclass GetUser(private val repo: UserRepository) {\n    suspend operator fun invoke(id: Int): String? =\n        repo.findById(id)\n}\nfun main() = runBlocking {\n    println(GetUser(FakeRepo())(6))\n}",
+      "questionText": "A sealed result is handled exhaustively. What is printed?",
+      "code": "sealed interface Outcome {\n    data class Ok(val total: Int) : Outcome\n    data object Empty : Outcome\n}\nval outcome: Outcome = Outcome.Ok(120)\nprintln(when (outcome) {\n    is Outcome.Ok -> outcome.total\n    Outcome.Empty -> 0\n})",
       "options": [
-        "null",
-        "Nora",
-        "FakeRepo",
-        "compile error"
+        "0",
+        "120",
+        "Error",
+        "Ok"
       ],
-      "correctAnswer": "Nora",
-      "explanation": "Use case delegates to the repository interface; fake supplies data.",
-      "hint": "Delegate to interface.",
+      "correctAnswer": "120",
+      "explanation": "Sealed types make when exhaustive: every outcome is handled or the code does not compile.",
+      "hint": "Sealed when is exhaustive.",
       "difficulty": 3
     },
     {
       "id": "kt_m_l15_072",
       "lessonId": "kotlin_l15",
       "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "interface UserRepository {\n    suspend fun findById(id: Int): String?\n}\nclass FakeRepo : UserRepository {\n    override suspend fun findById(id: Int): String? = \"Yusuf\"\n}\nclass GetUser(private val repo: UserRepository) {\n    suspend operator fun invoke(id: Int): String? =\n        repo.findById(id)\n}\nfun main() = runBlocking {\n    println(GetUser(FakeRepo())(9))\n}",
+      "questionText": "Domain validation rejects bad input early. What is printed?",
+      "code": "fun createAge(age: Int): Int {\n    require(age >= 0) { \"age negative\" }\n    return age\n}\nprintln(runCatching { createAge(-1) }.isFailure)",
       "options": [
-        "compile error",
-        "null",
-        "FakeRepo",
-        "Yusuf"
+        "-1",
+        "false",
+        "Error",
+        "true"
       ],
-      "correctAnswer": "Yusuf",
-      "explanation": "Use case delegates to the repository interface; fake supplies data.",
-      "hint": "Delegate to interface.",
+      "correctAnswer": "true",
+      "explanation": "require guards invariants in the domain layer, failing fast with a clear message.",
+      "hint": "require guards invariants.",
       "difficulty": 3
     },
     {
@@ -16643,30 +16655,47 @@
       "id": "kt_m_l16_004",
       "lessonId": "kotlin_l16",
       "type": "bugFixing",
-      "questionText": "This breaks coroutine cancellation. Fix it:",
-      "code": "suspend fun load(): String {\n    try {\n        return fetchData(50)\n    } catch (e: Exception) {\n        return \"fallback\"\n    }\n}",
+      "questionText": "A nullable network field is force-unwrapped. Safer form?",
+      "code": "val name = response.user!!.name",
       "options": [
-        "Rethrow CancellationException before handling other exceptions",
-        "Remove try/catch and crash",
-        "Add delay in catch",
-        "Catch Throwable instead"
+        "Handle null explicitly: response.user?.name ?: \"unknown\" (and log the malformed payload)",
+        "Use !! twice for emphasis",
+        "Make the DTO field lateinit",
+        "Wrap in try/catch and ignore"
       ],
-      "correctAnswer": "Rethrow CancellationException before handling other exceptions",
-      "explanation": "CancellationException must propagate for structured concurrency to work.",
-      "hint": "Rethrow cancellation.",
+      "correctAnswer": "Handle null explicitly: response.user?.name ?: \"unknown\" (and log the malformed payload)",
+      "explanation": "!! turns missing data into a crash; production payloads must be treated as untrusted.",
+      "hint": "Never !! untrusted data.",
       "difficulty": 2
     },
     {
       "id": "kt_m_l16_005",
+      "lessonId": "kotlin_l16",
+      "type": "multipleChoice",
+      "questionText": "A risky feature ships behind a flag so it can be…",
+      "code": null,
+      "options": [
+        "Tested exclusively in production",
+        "Hidden from code review",
+        "Disabled remotely (kill switch) without an app update",
+        "Enabled only on the developer's phone"
+      ],
+      "correctAnswer": "Disabled remotely (kill switch) without an app update",
+      "explanation": "Feature flags decouple deploy from release and give an emergency off switch.",
+      "hint": "Flags decouple deploy/release.",
+      "difficulty": 2
+    },
+    {
+      "id": "kt_m_l16_006",
       "lessonId": "kotlin_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "fun main() = runBlocking {\n    val shared = MutableSharedFlow<Int>(replay = 1)\n    shared.emit(7)\n    println(shared.first())\n}",
       "options": [
         "0",
+        "null",
         "compile error",
-        "7",
-        "null"
+        "7"
       ],
       "correctAnswer": "7",
       "explanation": "SharedFlow with replay=1 delivers the last value to new collectors.",
@@ -16674,27 +16703,10 @@
       "difficulty": 2
     },
     {
-      "id": "kt_m_l16_006",
-      "lessonId": "kotlin_l16",
-      "type": "multipleChoice",
-      "questionText": "Reading a 20 KB config file safely in production?",
-      "code": null,
-      "options": [
-        "Catch and ignore all errors silently",
-        "Read in GlobalScope",
-        "Open reader and never close",
-        "File(...).bufferedReader().use { it.readText() }"
-      ],
-      "correctAnswer": "File(...).bufferedReader().use { it.readText() }",
-      "explanation": "use {} guarantees closing.",
-      "hint": "use closes.",
-      "difficulty": 2
-    },
-    {
       "id": "kt_m_l16_007",
       "lessonId": "kotlin_l16",
       "type": "multipleChoice",
-      "questionText": "Reading a 50 KB config file safely in production?",
+      "questionText": "Reading a 20 KB config file safely in production?",
       "code": null,
       "options": [
         "Open reader and never close",
@@ -16711,12 +16723,63 @@
       "id": "kt_m_l16_008",
       "lessonId": "kotlin_l16",
       "type": "outputPrediction",
+      "questionText": "A custom Closeable is closed by use. In what order do lines print?",
+      "code": "class Conn : Closeable {\n    override fun close() = println(\"closed\")\n}\nConn().use { println(\"working\") }",
+      "options": [
+        "closed",
+        "working",
+        "closed\nworking",
+        "working\nclosed"
+      ],
+      "correctAnswer": "working\nclosed",
+      "explanation": "The block runs first, then use closes the resource — deterministic cleanup without try/finally boilerplate.",
+      "hint": "Block, then close.",
+      "difficulty": 2
+    },
+    {
+      "id": "kt_m_l16_009",
+      "lessonId": "kotlin_l16",
+      "type": "outputPrediction",
+      "questionText": "A failed parse falls back instead of crashing. What is printed?",
+      "code": "val parsed = runCatching { \"abc\".toInt() }\nprintln(parsed.getOrElse { -1 })",
+      "options": [
+        "Error",
+        "0",
+        "-1",
+        "abc"
+      ],
+      "correctAnswer": "-1",
+      "explanation": "NumberFormatException is captured as Result.failure, so the fallback -1 is used.",
+      "hint": "Failure becomes a value.",
+      "difficulty": 2
+    },
+    {
+      "id": "kt_m_l16_010",
+      "lessonId": "kotlin_l16",
+      "type": "outputPrediction",
+      "questionText": "Exponential backoff doubles each delay. What is printed?",
+      "code": "val delays = (0..3).map { 100 * (1 shl it) }\nprintln(delays)",
+      "options": [
+        "Error",
+        "[0, 100, 200, 400]",
+        "[100, 200, 300, 400]",
+        "[100, 200, 400, 800]"
+      ],
+      "correctAnswer": "[100, 200, 400, 800]",
+      "explanation": "Backoff spreads retries out so a struggling server is not hammered; jitter is added in practice.",
+      "hint": "Double the wait each time.",
+      "difficulty": 2
+    },
+    {
+      "id": "kt_m_l16_011",
+      "lessonId": "kotlin_l16",
+      "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "val result = runCatching { \"3\".toInt() }\nprintln(result.getOrNull())",
       "options": [
         "Result",
-        "NumberFormatException",
         "null",
+        "NumberFormatException",
         "3"
       ],
       "correctAnswer": "3",
@@ -16725,16 +16788,16 @@
       "difficulty": 2
     },
     {
-      "id": "kt_m_l16_009",
+      "id": "kt_m_l16_012",
       "lessonId": "kotlin_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "val result = runCatching { \"x3\".toInt() }\nprintln(result.getOrElse { -1 })",
       "options": [
-        "NumberFormatException",
         "null",
-        "-1",
-        "3"
+        "3",
+        "NumberFormatException",
+        "-1"
       ],
       "correctAnswer": "-1",
       "explanation": "Failure path: getOrElse supplies the fallback.",
@@ -16742,16 +16805,16 @@
       "difficulty": 2
     },
     {
-      "id": "kt_m_l16_010",
+      "id": "kt_m_l16_013",
       "lessonId": "kotlin_l16",
       "type": "multipleChoice",
       "questionText": "CancellationException handling?",
       "code": null,
       "options": [
-        "Convert to null",
+        "Rethrow it",
         "Log and continue",
-        "Swallow it",
-        "Rethrow it"
+        "Convert to null",
+        "Swallow it"
       ],
       "correctAnswer": "Rethrow it",
       "explanation": "Preserve cancellation.",
@@ -16759,33 +16822,16 @@
       "difficulty": 2
     },
     {
-      "id": "kt_m_l16_011",
-      "lessonId": "kotlin_l16",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "val seq = (1..64).asSequence().map { it * 2 }\nprintln(seq.first())",
-      "options": [
-        "compile error",
-        "128",
-        "1",
-        "2"
-      ],
-      "correctAnswer": "2",
-      "explanation": "Lazy sequence: first() computes only the first element.",
-      "hint": "Lazy first element.",
-      "difficulty": 2
-    },
-    {
-      "id": "kt_m_l16_012",
+      "id": "kt_m_l16_014",
       "lessonId": "kotlin_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "val seq = (1..8).asSequence().map { it * 2 }\nprintln(seq.first())",
       "options": [
+        "2",
         "16",
         "1",
-        "compile error",
-        "2"
+        "compile error"
       ],
       "correctAnswer": "2",
       "explanation": "Lazy sequence: first() computes only the first element.",
@@ -16793,15 +16839,32 @@
       "difficulty": 2
     },
     {
-      "id": "kt_m_l16_013",
+      "id": "kt_m_l16_015",
+      "lessonId": "kotlin_l16",
+      "type": "outputPrediction",
+      "questionText": "Filtering a sequence stops at the first match. What is printed?",
+      "code": "val first = (1..100).asSequence()\n    .filter { it % 7 == 0 }\n    .first()\nprintln(first)",
+      "options": [
+        "Error",
+        "null",
+        "7",
+        "14"
+      ],
+      "correctAnswer": "7",
+      "explanation": "Sequences evaluate element by element, so first() stops scanning at 7 instead of filtering all hundred.",
+      "hint": "Element-wise, early exit.",
+      "difficulty": 2
+    },
+    {
+      "id": "kt_m_l16_016",
       "lessonId": "kotlin_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "val text = StringBuilder().apply { append(\"data3\") }\n    .toString().reader().use { it.readText() }\nprintln(text)",
       "options": [
+        "Unit",
         "data3",
         "compile error",
-        "Unit",
         ""
       ],
       "correctAnswer": "data3",
@@ -16810,7 +16873,7 @@
       "difficulty": 2
     },
     {
-      "id": "kt_m_l16_014",
+      "id": "kt_m_l16_017",
       "lessonId": "kotlin_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
@@ -16827,61 +16890,10 @@
       "difficulty": 2
     },
     {
-      "id": "kt_m_l16_015",
-      "lessonId": "kotlin_l16",
-      "type": "multipleChoice",
-      "questionText": "Catching Exception in a coroutine (2 cases) must…?",
-      "code": null,
-      "options": [
-        "Log and continue always",
-        "Convert to null",
-        "Rethrow CancellationException to preserve structured cancellation",
-        "Swallow all exceptions"
-      ],
-      "correctAnswer": "Rethrow CancellationException to preserve structured cancellation",
-      "explanation": "Swallowing CancellationException breaks cancellation.",
-      "hint": "Rethrow cancellation.",
-      "difficulty": 3
-    },
-    {
-      "id": "kt_m_l16_016",
-      "lessonId": "kotlin_l16",
-      "type": "multipleChoice",
-      "questionText": "Catching Exception in a coroutine (4 cases) must…?",
-      "code": null,
-      "options": [
-        "Convert to null",
-        "Rethrow CancellationException to preserve structured cancellation",
-        "Log and continue always",
-        "Swallow all exceptions"
-      ],
-      "correctAnswer": "Rethrow CancellationException to preserve structured cancellation",
-      "explanation": "Swallowing CancellationException breaks cancellation.",
-      "hint": "Rethrow cancellation.",
-      "difficulty": 3
-    },
-    {
-      "id": "kt_m_l16_017",
-      "lessonId": "kotlin_l16",
-      "type": "multipleChoice",
-      "questionText": "Catching Exception in a coroutine (5 cases) must…?",
-      "code": null,
-      "options": [
-        "Rethrow CancellationException to preserve structured cancellation",
-        "Swallow all exceptions",
-        "Log and continue always",
-        "Convert to null"
-      ],
-      "correctAnswer": "Rethrow CancellationException to preserve structured cancellation",
-      "explanation": "Swallowing CancellationException breaks cancellation.",
-      "hint": "Rethrow cancellation.",
-      "difficulty": 3
-    },
-    {
       "id": "kt_m_l16_018",
       "lessonId": "kotlin_l16",
       "type": "multipleChoice",
-      "questionText": "Catching Exception in a coroutine (7 cases) must…?",
+      "questionText": "Catching Exception in a coroutine (2 cases) must…?",
       "code": null,
       "options": [
         "Convert to null",
@@ -16898,7 +16910,7 @@
       "id": "kt_m_l16_019",
       "lessonId": "kotlin_l16",
       "type": "multipleChoice",
-      "questionText": "Catching Exception in a coroutine (8 cases) must…?",
+      "questionText": "Catching Exception in a coroutine (4 cases) must…?",
       "code": null,
       "options": [
         "Convert to null",
@@ -16914,17 +16926,17 @@
     {
       "id": "kt_m_l16_020",
       "lessonId": "kotlin_l16",
-      "type": "bugFixing",
-      "questionText": "This breaks coroutine cancellation. Fix it:",
-      "code": "suspend fun load(): String {\n    try {\n        return fetchData(10)\n    } catch (e: Exception) {\n        return \"fallback\"\n    }\n}",
+      "type": "multipleChoice",
+      "questionText": "Catching Exception in a coroutine (5 cases) must…?",
+      "code": null,
       "options": [
-        "Catch Throwable instead",
-        "Add delay in catch",
-        "Rethrow CancellationException before handling other exceptions",
-        "Remove try/catch and crash"
+        "Swallow all exceptions",
+        "Convert to null",
+        "Rethrow CancellationException to preserve structured cancellation",
+        "Log and continue always"
       ],
-      "correctAnswer": "Rethrow CancellationException before handling other exceptions",
-      "explanation": "CancellationException must propagate for structured concurrency to work.",
+      "correctAnswer": "Rethrow CancellationException to preserve structured cancellation",
+      "explanation": "Swallowing CancellationException breaks cancellation.",
       "hint": "Rethrow cancellation.",
       "difficulty": 3
     },
@@ -16933,7 +16945,7 @@
       "lessonId": "kotlin_l16",
       "type": "bugFixing",
       "questionText": "This breaks coroutine cancellation. Fix it:",
-      "code": "suspend fun load(): String {\n    try {\n        return fetchData(30)\n    } catch (e: Exception) {\n        return \"fallback\"\n    }\n}",
+      "code": "suspend fun load(): String {\n    try {\n        return fetchData(10)\n    } catch (e: Exception) {\n        return \"fallback\"\n    }\n}",
       "options": [
         "Rethrow CancellationException before handling other exceptions",
         "Remove try/catch and crash",
@@ -16950,7 +16962,7 @@
       "lessonId": "kotlin_l16",
       "type": "bugFixing",
       "questionText": "This breaks coroutine cancellation. Fix it:",
-      "code": "suspend fun load(): String {\n    try {\n        return fetchData(40)\n    } catch (e: Exception) {\n        return \"fallback\"\n    }\n}",
+      "code": "suspend fun load(): String {\n    try {\n        return fetchData(30)\n    } catch (e: Exception) {\n        return \"fallback\"\n    }\n}",
       "options": [
         "Rethrow CancellationException before handling other exceptions",
         "Remove try/catch and crash",
@@ -16967,7 +16979,7 @@
       "lessonId": "kotlin_l16",
       "type": "bugFixing",
       "questionText": "This breaks coroutine cancellation. Fix it:",
-      "code": "suspend fun load(): String {\n    try {\n        return fetchData(60)\n    } catch (e: Exception) {\n        return \"fallback\"\n    }\n}",
+      "code": "suspend fun load(): String {\n    try {\n        return fetchData(40)\n    } catch (e: Exception) {\n        return \"fallback\"\n    }\n}",
       "options": [
         "Catch Throwable instead",
         "Remove try/catch and crash",
@@ -16983,30 +16995,115 @@
       "id": "kt_m_l16_024",
       "lessonId": "kotlin_l16",
       "type": "bugFixing",
-      "questionText": "This breaks coroutine cancellation. Fix it:",
-      "code": "suspend fun load(): String {\n    try {\n        return fetchData(70)\n    } catch (e: Exception) {\n        return \"fallback\"\n    }\n}",
+      "questionText": "A collector runs forever after the screen closes. Fix?",
+      "code": "lifecycleScope.launch {\n    viewModel.state.collect { render(it) }\n} // keeps collecting while stopped",
       "options": [
-        "Add delay in catch",
-        "Remove try/catch and crash",
-        "Rethrow CancellationException before handling other exceptions",
-        "Catch Throwable instead"
+        "Ignore it; collectors are free",
+        "Move collection into the Application class",
+        "Collect with repeatOnLifecycle(STARTED) so collection pauses when the UI is not visible",
+        "Collect faster to finish sooner"
       ],
-      "correctAnswer": "Rethrow CancellationException before handling other exceptions",
-      "explanation": "CancellationException must propagate for structured concurrency to work.",
-      "hint": "Rethrow cancellation.",
+      "correctAnswer": "Collect with repeatOnLifecycle(STARTED) so collection pauses when the UI is not visible",
+      "explanation": "Lifecycle-aware collection saves resources and avoids rendering into dead views.",
+      "hint": "repeatOnLifecycle for UI flows.",
       "difficulty": 3
     },
     {
       "id": "kt_m_l16_025",
       "lessonId": "kotlin_l16",
+      "type": "bugFixing",
+      "questionText": "The main thread sleeps waiting for a result. Fix?",
+      "code": "fun onClick() {\n    Thread.sleep(3_000)\n    showResult()\n}",
+      "options": [
+        "Increase the sleep to avoid flicker",
+        "Do the wait asynchronously (coroutine delay / callback) so the UI thread stays responsive",
+        "Sleep in smaller chunks on the main thread",
+        "Disable the button forever"
+      ],
+      "correctAnswer": "Do the wait asynchronously (coroutine delay / callback) so the UI thread stays responsive",
+      "explanation": "Blocking the main thread freezes UI and risks ANRs; suspend instead of sleeping.",
+      "hint": "Suspend, never sleep the UI.",
+      "difficulty": 3
+    },
+    {
+      "id": "kt_m_l16_026",
+      "lessonId": "kotlin_l16",
+      "type": "bugFixing",
+      "questionText": "Work is launched in GlobalScope from a screen. Problem and fix?",
+      "code": "class ProfileActivity : AppCompatActivity() {\n    fun load() {\n        GlobalScope.launch { fetchAndShow() }\n    }\n}",
+      "options": [
+        "Make fetchAndShow blocking",
+        "Add a second GlobalScope for symmetry",
+        "GlobalScope outlives the screen and leaks; use lifecycleScope/viewModelScope so work cancels with the UI",
+        "GlobalScope is fine if the work is fast"
+      ],
+      "correctAnswer": "GlobalScope outlives the screen and leaks; use lifecycleScope/viewModelScope so work cancels with the UI",
+      "explanation": "Structured concurrency ties work to a lifecycle; GlobalScope breaks cancellation and error handling.",
+      "hint": "Scope work to the lifecycle.",
+      "difficulty": 3
+    },
+    {
+      "id": "kt_m_l16_027",
+      "lessonId": "kotlin_l16",
+      "type": "multipleChoice",
+      "questionText": "Baseline Profiles improve production performance by…",
+      "code": null,
+      "options": [
+        "Removing unused permissions",
+        "Pre-compiling critical startup paths ahead of time",
+        "Caching network responses",
+        "Compressing images"
+      ],
+      "correctAnswer": "Pre-compiling critical startup paths ahead of time",
+      "explanation": "Profiles guide ART to compile hot startup code during install, cutting cold-start jank.",
+      "hint": "Pre-compile startup paths.",
+      "difficulty": 3
+    },
+    {
+      "id": "kt_m_l16_028",
+      "lessonId": "kotlin_l16",
+      "type": "multipleChoice",
+      "questionText": "R8/ProGuard shrinking breaks reflection-based parsing. The fix is…",
+      "code": null,
+      "options": [
+        "Keep rules for the model classes (or @Keep) verified in release builds",
+        "Renaming all fields to single letters manually",
+        "Shipping the debug build",
+        "Disabling shrinking for the whole app forever"
+      ],
+      "correctAnswer": "Keep rules for the model classes (or @Keep) verified in release builds",
+      "explanation": "Keep rules preserve names reflection needs while the rest of the app still shrinks.",
+      "hint": "Keep rules for reflected models.",
+      "difficulty": 3
+    },
+    {
+      "id": "kt_m_l16_029",
+      "lessonId": "kotlin_l16",
+      "type": "multipleChoice",
+      "questionText": "Structured logging in production means…",
+      "code": null,
+      "options": [
+        "One giant log line per day",
+        "Logging every variable at debug level",
+        "Printing stack traces to the UI",
+        "Key-value fields (event, userId, durationMs) instead of free-text strings"
+      ],
+      "correctAnswer": "Key-value fields (event, userId, durationMs) instead of free-text strings",
+      "explanation": "Structured fields are queryable in log systems, unlike prose messages.",
+      "hint": "Fields, not prose.",
+      "difficulty": 3
+    },
+    {
+      "id": "kt_m_l16_030",
+      "lessonId": "kotlin_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "sealed interface LoadState {\n    data object Loading : LoadState\n    data class Failed(val retryable: Boolean) : LoadState\n}\nfun message(s: LoadState): String = when (s) {\n    LoadState.Loading -> \"loading\"\n    is LoadState.Failed ->\n        if (s.retryable) \"retry\" else \"fatal\"\n}\nprintln(message(LoadState.Failed(true)))",
       "options": [
-        "loading",
         "retry",
-        "fatal",
-        "compile error"
+        "compile error",
+        "loading",
+        "fatal"
       ],
       "correctAnswer": "retry",
       "explanation": "Retryable vs fatal errors drive different production UX.",
@@ -17014,16 +17111,16 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l16_026",
+      "id": "kt_m_l16_031",
       "lessonId": "kotlin_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "val config = mapOf(\"retries\" to \"3\")\nval retries = config[\"retries\"]?.toIntOrNull() ?: 0\nprintln(retries)",
       "options": [
-        "NumberFormatException",
-        "null",
         "3",
-        "0"
+        "0",
+        "null",
+        "NumberFormatException"
       ],
       "correctAnswer": "3",
       "explanation": "Safe parsing with fallback avoids production crashes on bad config.",
@@ -17031,16 +17128,16 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l16_027",
+      "id": "kt_m_l16_032",
       "lessonId": "kotlin_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "val state = MutableStateFlow(0)\nstate.update { it + 1 }\nstate.update { it + 1 }\nprintln(state.value)",
       "options": [
-        "compile error",
         "2",
-        "1",
-        "0"
+        "0",
+        "compile error",
+        "1"
       ],
       "correctAnswer": "2",
       "explanation": "StateFlow.update atomically transforms the current value.",
@@ -17048,16 +17145,16 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l16_028",
+      "id": "kt_m_l16_033",
       "lessonId": "kotlin_l16",
       "type": "multipleChoice",
       "questionText": "Catching CancellationException and swallowing it…",
       "code": null,
       "options": [
-        "Breaks structured concurrency; always rethrow",
         "Speeds cancellation",
+        "Is recommended",
         "Has no effect",
-        "Is recommended"
+        "Breaks structured concurrency; always rethrow"
       ],
       "correctAnswer": "Breaks structured concurrency; always rethrow",
       "explanation": "Cancellation must propagate.",
@@ -17065,16 +17162,16 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l16_029",
+      "id": "kt_m_l16_034",
       "lessonId": "kotlin_l16",
       "type": "multipleChoice",
       "questionText": "Immutability in production code helps by…",
       "code": null,
       "options": [
+        "Reducing shared-state bugs and easing reasoning/threading",
         "Shrinking APK",
-        "Speeding compile",
         "Removing tests",
-        "Reducing shared-state bugs and easing reasoning/threading"
+        "Speeding compile"
       ],
       "correctAnswer": "Reducing shared-state bugs and easing reasoning/threading",
       "explanation": "val and read-only collections by default.",
@@ -17082,14 +17179,14 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l16_030",
+      "id": "kt_m_l16_035",
       "lessonId": "kotlin_l16",
       "type": "multipleChoice",
       "questionText": "Result<T> from runCatching is for…",
       "code": null,
       "options": [
-        "Wrapping computations that may throw into a value",
         "Serialization",
+        "Wrapping computations that may throw into a value",
         "Null safety",
         "Async streams"
       ],
@@ -17099,16 +17196,16 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l16_031",
+      "id": "kt_m_l16_036",
       "lessonId": "kotlin_l16",
       "type": "multipleChoice",
       "questionText": "Secrets in code/logs are…",
       "code": null,
       "options": [
-        "Never hardcode or log credentials/tokens",
-        "Fine if obfuscated",
         "OK in debug builds shipped",
-        "Required for debugging"
+        "Required for debugging",
+        "Never hardcode or log credentials/tokens",
+        "Fine if obfuscated"
       ],
       "correctAnswer": "Never hardcode or log credentials/tokens",
       "explanation": "Use secure storage and redacted logging.",
@@ -17116,49 +17213,15 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l16_032",
-      "lessonId": "kotlin_l16",
-      "type": "multipleChoice",
-      "questionText": "Sequences vs collections for large chains?",
-      "code": null,
-      "options": [
-        "Sequences avoid intermediate allocations via lazy evaluation",
-        "Collections always faster",
-        "Identical",
-        "Sequences are parallel"
-      ],
-      "correctAnswer": "Sequences avoid intermediate allocations via lazy evaluation",
-      "explanation": "Lazy pipelines for big data chains.",
-      "hint": "Lazy for large chains.",
-      "difficulty": 3
-    },
-    {
-      "id": "kt_m_l16_033",
-      "lessonId": "kotlin_l16",
-      "type": "multipleChoice",
-      "questionText": "repeatOnLifecycle (Android) ensures…",
-      "code": null,
-      "options": [
-        "Background collection always",
-        "Faster collection",
-        "No cancellation",
-        "Flow collection only while UI is in the given lifecycle state"
-      ],
-      "correctAnswer": "Flow collection only while UI is in the given lifecycle state",
-      "explanation": "Lifecycle-aware collection prevents waste/leaks.",
-      "hint": "Lifecycle-aware collect.",
-      "difficulty": 3
-    },
-    {
-      "id": "kt_m_l16_034",
+      "id": "kt_m_l16_037",
       "lessonId": "kotlin_l16",
       "type": "multipleChoice",
       "questionText": "use {} on a Closeable guarantees…",
       "code": null,
       "options": [
-        "close() is called even if the block throws",
-        "Caching",
         "Thread safety",
+        "Caching",
+        "close() is called even if the block throws",
         "Faster IO"
       ],
       "correctAnswer": "close() is called even if the block throws",
@@ -17167,50 +17230,16 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l16_035",
-      "lessonId": "kotlin_l16",
-      "type": "multipleChoice",
-      "questionText": "Defensive timeouts on network calls prevent…",
-      "code": null,
-      "options": [
-        "Caching",
-        "Hung coroutines/threads waiting forever on dead services",
-        "Retries",
-        "All errors"
-      ],
-      "correctAnswer": "Hung coroutines/threads waiting forever on dead services",
-      "explanation": "withTimeout bounds waiting.",
-      "hint": "Bound the wait.",
-      "difficulty": 3
-    },
-    {
-      "id": "kt_m_l16_036",
-      "lessonId": "kotlin_l16",
-      "type": "multipleChoice",
-      "questionText": "Exponential backoff with jitter prevents…",
-      "code": null,
-      "options": [
-        "Cancellation",
-        "Caching",
-        "Retry storms thundering-herding a recovering service",
-        "All failures"
-      ],
-      "correctAnswer": "Retry storms thundering-herding a recovering service",
-      "explanation": "Spread retries over time.",
-      "hint": "Backoff plus jitter.",
-      "difficulty": 3
-    },
-    {
-      "id": "kt_m_l16_037",
+      "id": "kt_m_l16_038",
       "lessonId": "kotlin_l16",
       "type": "multipleChoice",
       "questionText": "Feature flags in production enable…",
       "code": null,
       "options": [
-        "No testing",
-        "Secret storage",
         "Gradual rollout and instant rollback without redeploy",
-        "Faster code"
+        "Secret storage",
+        "Faster code",
+        "No testing"
       ],
       "correctAnswer": "Gradual rollout and instant rollback without redeploy",
       "explanation": "Decouple deployment from release.",
@@ -17218,14 +17247,14 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l16_038",
+      "id": "kt_m_l16_039",
       "lessonId": "kotlin_l16",
       "type": "multipleChoice",
       "questionText": "Graceful degradation means…",
       "code": null,
       "options": [
-        "Core features keep working when a dependency fails",
         "Retrying forever",
+        "Core features keep working when a dependency fails",
         "Crashing with a nice message",
         "Hiding all errors"
       ],
@@ -17235,15 +17264,15 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l16_039",
+      "id": "kt_m_l16_040",
       "lessonId": "kotlin_l16",
       "type": "multipleChoice",
       "questionText": "Idempotent operations are safe to…",
       "code": null,
       "options": [
-        "Cache forever",
         "Retry without duplicating side effects",
         "Run in parallel always",
+        "Cache forever",
         "Skip validation"
       ],
       "correctAnswer": "Retry without duplicating side effects",
@@ -17252,16 +17281,16 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l16_040",
+      "id": "kt_m_l16_041",
       "lessonId": "kotlin_l16",
       "type": "multipleChoice",
       "questionText": "Structured logging helps by…",
       "code": null,
       "options": [
-        "Machine-parseable fields for search/alerting, no secrets",
         "More verbose text",
         "Replacing metrics",
-        "Logging tokens"
+        "Logging tokens",
+        "Machine-parseable fields for search/alerting, no secrets"
       ],
       "correctAnswer": "Machine-parseable fields for search/alerting, no secrets",
       "explanation": "Key-value context without sensitive data.",
@@ -17269,39 +17298,7 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l16_041",
-      "lessonId": "kotlin_l16",
-      "type": "multipleChoice",
-      "questionText": "repeatOnLifecycle(STARTED) collection…",
-      "code": null,
-      "options": [
-        "Collects forever",
-        "Runs on IO",
-        "Cancels the flow permanently",
-        "Pauses Flow collection when UI is stopped, resumes on start"
-      ],
-      "correctAnswer": "Pauses Flow collection when UI is stopped, resumes on start",
-      "explanation": "Lifecycle-aware collection saves resources.",
-      "hint": "Lifecycle-aware.",
-      "difficulty": 3
-    },
-    {
       "id": "kt_m_l16_042",
-      "lessonId": "kotlin_l16",
-      "type": "trueFalse",
-      "questionText": "Hardcoding API keys in source is acceptable.",
-      "code": null,
-      "options": [
-        "True",
-        "False"
-      ],
-      "correctAnswer": "False",
-      "explanation": "Secrets belong in secure storage.",
-      "hint": "No hardcoded secrets.",
-      "difficulty": 3
-    },
-    {
-      "id": "kt_m_l16_043",
       "lessonId": "kotlin_l16",
       "type": "trueFalse",
       "questionText": "Immutability reduces concurrency bugs.",
@@ -17316,22 +17313,7 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l16_044",
-      "lessonId": "kotlin_l16",
-      "type": "trueFalse",
-      "questionText": "Sequences are lazy.",
-      "code": null,
-      "options": [
-        "True",
-        "False"
-      ],
-      "correctAnswer": "True",
-      "explanation": "Evaluated on demand.",
-      "hint": "Lazy sequences.",
-      "difficulty": 3
-    },
-    {
-      "id": "kt_m_l16_045",
+      "id": "kt_m_l16_043",
       "lessonId": "kotlin_l16",
       "type": "trueFalse",
       "questionText": "Swallowing CancellationException is safe.",
@@ -17346,22 +17328,7 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l16_046",
-      "lessonId": "kotlin_l16",
-      "type": "trueFalse",
-      "questionText": "require validates arguments.",
-      "code": null,
-      "options": [
-        "True",
-        "False"
-      ],
-      "correctAnswer": "True",
-      "explanation": "Throws IllegalArgumentException.",
-      "hint": "Argument checks.",
-      "difficulty": 3
-    },
-    {
-      "id": "kt_m_l16_047",
+      "id": "kt_m_l16_044",
       "lessonId": "kotlin_l16",
       "type": "trueFalse",
       "questionText": "runCatching returns Result<T>.",
@@ -17376,7 +17343,7 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l16_048",
+      "id": "kt_m_l16_045",
       "lessonId": "kotlin_l16",
       "type": "trueFalse",
       "questionText": "use {} closes resources even on exception.",
@@ -17391,49 +17358,15 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l16_049",
+      "id": "kt_m_l16_046",
       "lessonId": "kotlin_l16",
       "type": "multipleChoice",
       "questionText": "Reading a 10 KB config file safely in production?",
       "code": null,
       "options": [
-        "Catch and ignore all errors silently",
-        "File(...).bufferedReader().use { it.readText() }",
-        "Open reader and never close",
-        "Read in GlobalScope"
-      ],
-      "correctAnswer": "File(...).bufferedReader().use { it.readText() }",
-      "explanation": "use {} guarantees closing.",
-      "hint": "use closes.",
-      "difficulty": 3
-    },
-    {
-      "id": "kt_m_l16_050",
-      "lessonId": "kotlin_l16",
-      "type": "multipleChoice",
-      "questionText": "Reading a 30 KB config file safely in production?",
-      "code": null,
-      "options": [
         "Read in GlobalScope",
-        "File(...).bufferedReader().use { it.readText() }",
-        "Open reader and never close",
-        "Catch and ignore all errors silently"
-      ],
-      "correctAnswer": "File(...).bufferedReader().use { it.readText() }",
-      "explanation": "use {} guarantees closing.",
-      "hint": "use closes.",
-      "difficulty": 3
-    },
-    {
-      "id": "kt_m_l16_051",
-      "lessonId": "kotlin_l16",
-      "type": "multipleChoice",
-      "questionText": "Reading a 40 KB config file safely in production?",
-      "code": null,
-      "options": [
-        "Open reader and never close",
         "Catch and ignore all errors silently",
-        "Read in GlobalScope",
+        "Open reader and never close",
         "File(...).bufferedReader().use { it.readText() }"
       ],
       "correctAnswer": "File(...).bufferedReader().use { it.readText() }",
@@ -17442,16 +17375,16 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l16_052",
+      "id": "kt_m_l16_047",
       "lessonId": "kotlin_l16",
       "type": "multipleChoice",
-      "questionText": "Reading a 60 KB config file safely in production?",
+      "questionText": "Reading a 30 KB config file safely in production?",
       "code": null,
       "options": [
+        "Open reader and never close",
         "File(...).bufferedReader().use { it.readText() }",
         "Catch and ignore all errors silently",
-        "Read in GlobalScope",
-        "Open reader and never close"
+        "Read in GlobalScope"
       ],
       "correctAnswer": "File(...).bufferedReader().use { it.readText() }",
       "explanation": "use {} guarantees closing.",
@@ -17459,88 +17392,173 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l16_053",
+      "id": "kt_m_l16_048",
       "lessonId": "kotlin_l16",
       "type": "multipleChoice",
-      "questionText": "Reading a 70 KB config file safely in production?",
+      "questionText": "Reading a 40 KB config file safely in production?",
       "code": null,
       "options": [
         "Catch and ignore all errors silently",
-        "Read in GlobalScope",
+        "Open reader and never close",
         "File(...).bufferedReader().use { it.readText() }",
-        "Open reader and never close"
+        "Read in GlobalScope"
       ],
       "correctAnswer": "File(...).bufferedReader().use { it.readText() }",
       "explanation": "use {} guarantees closing.",
       "hint": "use closes.",
+      "difficulty": 3
+    },
+    {
+      "id": "kt_m_l16_049",
+      "lessonId": "kotlin_l16",
+      "type": "outputPrediction",
+      "questionText": "Buffered reading counts lines from a string. What is printed?",
+      "code": "val count = \"a\\nb\\nc\".bufferedReader().useLines {\n    it.count()\n}\nprintln(count)",
+      "options": [
+        "Error",
+        "3",
+        "2",
+        "abc"
+      ],
+      "correctAnswer": "3",
+      "explanation": "useLines streams lines lazily and closes the reader, safe for large files.",
+      "hint": "useLines streams and closes.",
+      "difficulty": 3
+    },
+    {
+      "id": "kt_m_l16_050",
+      "lessonId": "kotlin_l16",
+      "type": "outputPrediction",
+      "questionText": "StringBuilder builds a report in one pass. What is printed?",
+      "code": "val report = buildString {\n    append(\"total=\")\n    append(42)\n}\nprintln(report)",
+      "options": [
+        "42",
+        "total=42",
+        "total=",
+        "Error"
+      ],
+      "correctAnswer": "total=42",
+      "explanation": "buildString avoids repeated concatenation copies when assembling text in loops.",
+      "hint": "buildString appends efficiently.",
+      "difficulty": 3
+    },
+    {
+      "id": "kt_m_l16_051",
+      "lessonId": "kotlin_l16",
+      "type": "outputPrediction",
+      "questionText": "use closes the reader even after reading. What is printed?",
+      "code": "val text = \"line1\\nline2\".reader().use {\n    it.readLines().size\n}\nprintln(text)",
+      "options": [
+        "1",
+        "Error",
+        "line1",
+        "2"
+      ],
+      "correctAnswer": "2",
+      "explanation": "use guarantees close() in a finally block, so files and streams never leak on exceptions.",
+      "hint": "use closes reliably.",
+      "difficulty": 3
+    },
+    {
+      "id": "kt_m_l16_052",
+      "lessonId": "kotlin_l16",
+      "type": "outputPrediction",
+      "questionText": "A successful runCatching unwraps with getOrElse. What is printed?",
+      "code": "val parsed = runCatching { \"42\".toInt() }\nprintln(parsed.getOrElse { -1 })",
+      "options": [
+        "42",
+        "null",
+        "Error",
+        "-1"
+      ],
+      "correctAnswer": "42",
+      "explanation": "runCatching captures success as Result; getOrElse only runs its fallback on failure.",
+      "hint": "Fallback only on failure.",
+      "difficulty": 3
+    },
+    {
+      "id": "kt_m_l16_053",
+      "lessonId": "kotlin_l16",
+      "type": "outputPrediction",
+      "questionText": "Result.map transforms only successes. What is printed?",
+      "code": "val result = runCatching { 20 }.map { it + 2 }\nprintln(result.getOrNull())",
+      "options": [
+        "Error",
+        "null",
+        "22",
+        "20"
+      ],
+      "correctAnswer": "22",
+      "explanation": "map applies to the success value and passes failures through untouched.",
+      "hint": "map touches successes only.",
       "difficulty": 3
     },
     {
       "id": "kt_m_l16_054",
       "lessonId": "kotlin_l16",
       "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "val result = runCatching { \"2\".toInt() }\nprintln(result.getOrNull())",
+      "questionText": "fold handles both branches in one expression. What is printed?",
+      "code": "val result = runCatching { error(\"boom\") }\nprintln(result.fold(\n    onSuccess = { \"ok\" },\n    onFailure = { \"failed: ${it.message}\" }))",
       "options": [
-        "Result",
-        "null",
-        "2",
-        "NumberFormatException"
+        "Error",
+        "ok",
+        "failed: boom",
+        "boom"
       ],
-      "correctAnswer": "2",
-      "explanation": "runCatching wraps success in Result; getOrNull extracts it.",
-      "hint": "Result success value.",
+      "correctAnswer": "failed: boom",
+      "explanation": "fold forces handling success and failure, a tidy alternative to try/catch at call sites.",
+      "hint": "fold covers both branches.",
       "difficulty": 3
     },
     {
       "id": "kt_m_l16_055",
       "lessonId": "kotlin_l16",
       "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "val result = runCatching { \"4\".toInt() }\nprintln(result.getOrNull())",
+      "questionText": "A retry loop stops at the first success. What is printed?",
+      "code": "var attempts = 0\nvar result = \"fail\"\nwhile (result == \"fail\" && attempts < 3) {\n    attempts++\n    if (attempts == 2) result = \"ok\"\n}\nprintln(\"$result after $attempts\")",
       "options": [
-        "NumberFormatException",
-        "null",
-        "Result",
-        "4"
+        "fail after 3",
+        "ok after 3",
+        "Error",
+        "ok after 2"
       ],
-      "correctAnswer": "4",
-      "explanation": "runCatching wraps success in Result; getOrNull extracts it.",
-      "hint": "Result success value.",
+      "correctAnswer": "ok after 2",
+      "explanation": "Bounded retries with a success exit avoid infinite loops against a failing dependency.",
+      "hint": "Bounded retries, early success.",
       "difficulty": 3
     },
     {
       "id": "kt_m_l16_056",
       "lessonId": "kotlin_l16",
       "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "val result = runCatching { \"5\".toInt() }\nprintln(result.getOrNull())",
+      "questionText": "A timeout returns null instead of hanging. What is printed?",
+      "code": "fun main() = runBlocking {\n    val value = withTimeoutOrNull(50) {\n        delay(500)\n        \"late\"\n    }\n    println(value)\n}",
       "options": [
-        "NumberFormatException",
-        "Result",
-        "null",
-        "5"
+        "Error",
+        "50",
+        "late",
+        "null"
       ],
-      "correctAnswer": "5",
-      "explanation": "runCatching wraps success in Result; getOrNull extracts it.",
-      "hint": "Result success value.",
+      "correctAnswer": "null",
+      "explanation": "withTimeoutOrNull cancels the block after 50 ms and yields null for graceful degradation.",
+      "hint": "Timeout yields null.",
       "difficulty": 3
     },
     {
       "id": "kt_m_l16_057",
       "lessonId": "kotlin_l16",
       "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "val result = runCatching { \"x2\".toInt() }\nprintln(result.getOrElse { -1 })",
+      "questionText": "Idempotent inserts ignore duplicates. What is printed?",
+      "code": "val processed = mutableSetOf<String>()\nprocessed.add(\"order-1\")\nprocessed.add(\"order-1\")\nprintln(processed.size)",
       "options": [
-        "2",
-        "NumberFormatException",
-        "-1",
-        "null"
+        "0",
+        "Error",
+        "1",
+        "2"
       ],
-      "correctAnswer": "-1",
-      "explanation": "Failure path: getOrElse supplies the fallback.",
-      "hint": "Fallback on failure.",
+      "correctAnswer": "1",
+      "explanation": "Tracking processed IDs in a set makes redelivered events safe to handle twice.",
+      "hint": "Sets dedupe redeliveries.",
       "difficulty": 3
     },
     {
@@ -17548,11 +17566,45 @@
       "lessonId": "kotlin_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "val result = runCatching { \"x4\".toInt() }\nprintln(result.getOrElse { -1 })",
+      "code": "val result = runCatching { \"2\".toInt() }\nprintln(result.getOrNull())",
       "options": [
         "null",
+        "NumberFormatException",
+        "Result",
+        "2"
+      ],
+      "correctAnswer": "2",
+      "explanation": "runCatching wraps success in Result; getOrNull extracts it.",
+      "hint": "Result success value.",
+      "difficulty": 3
+    },
+    {
+      "id": "kt_m_l16_059",
+      "lessonId": "kotlin_l16",
+      "type": "outputPrediction",
+      "questionText": "What does this code print?",
+      "code": "val result = runCatching { \"4\".toInt() }\nprintln(result.getOrNull())",
+      "options": [
         "4",
         "NumberFormatException",
+        "null",
+        "Result"
+      ],
+      "correctAnswer": "4",
+      "explanation": "runCatching wraps success in Result; getOrNull extracts it.",
+      "hint": "Result success value.",
+      "difficulty": 3
+    },
+    {
+      "id": "kt_m_l16_060",
+      "lessonId": "kotlin_l16",
+      "type": "outputPrediction",
+      "questionText": "What does this code print?",
+      "code": "val result = runCatching { \"x2\".toInt() }\nprintln(result.getOrElse { -1 })",
+      "options": [
+        "NumberFormatException",
+        "2",
+        "null",
         "-1"
       ],
       "correctAnswer": "-1",
@@ -17561,16 +17613,16 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l16_059",
+      "id": "kt_m_l16_061",
       "lessonId": "kotlin_l16",
       "type": "multipleChoice",
       "questionText": "Closing a file reader reliably?",
       "code": null,
       "options": [
+        "Finalizer",
         "use {{ }} block",
-        "Never close",
         "Manual close in try only",
-        "Finalizer"
+        "Never close"
       ],
       "correctAnswer": "use {{ }} block",
       "explanation": "use guarantees close.",
@@ -17578,16 +17630,16 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l16_060",
+      "id": "kt_m_l16_062",
       "lessonId": "kotlin_l16",
       "type": "multipleChoice",
       "questionText": "Secrets management?",
       "code": null,
       "options": [
         "Commit to repo",
+        "Secure storage, never log",
         "Log for debug",
-        "Hardcode obfuscated",
-        "Secure storage, never log"
+        "Hardcode obfuscated"
       ],
       "correctAnswer": "Secure storage, never log",
       "explanation": "Protect secrets.",
@@ -17595,16 +17647,16 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l16_061",
+      "id": "kt_m_l16_063",
       "lessonId": "kotlin_l16",
       "type": "multipleChoice",
       "questionText": "Validating arguments early?",
       "code": null,
       "options": [
-        "Assertions in prod only",
+        "Try/catch all",
         "require(...) checks",
-        "Comments",
-        "Try/catch all"
+        "Assertions in prod only",
+        "Comments"
       ],
       "correctAnswer": "require(...) checks",
       "explanation": "Fail fast with require.",
@@ -17612,47 +17664,13 @@
       "difficulty": 3
     },
     {
-      "id": "kt_m_l16_062",
-      "lessonId": "kotlin_l16",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "val seq = (1..128).asSequence().map { it * 2 }\nprintln(seq.first())",
-      "options": [
-        "compile error",
-        "2",
-        "1",
-        "256"
-      ],
-      "correctAnswer": "2",
-      "explanation": "Lazy sequence: first() computes only the first element.",
-      "hint": "Lazy first element.",
-      "difficulty": 3
-    },
-    {
-      "id": "kt_m_l16_063",
+      "id": "kt_m_l16_064",
       "lessonId": "kotlin_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "val seq = (1..16).asSequence().map { it * 2 }\nprintln(seq.first())",
       "options": [
-        "1",
-        "2",
-        "compile error",
-        "32"
-      ],
-      "correctAnswer": "2",
-      "explanation": "Lazy sequence: first() computes only the first element.",
-      "hint": "Lazy first element.",
-      "difficulty": 3
-    },
-    {
-      "id": "kt_m_l16_064",
-      "lessonId": "kotlin_l16",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "val seq = (1..256).asSequence().map { it * 2 }\nprintln(seq.first())",
-      "options": [
-        "512",
+        "32",
         "2",
         "compile error",
         "1"
@@ -17700,51 +17718,51 @@
       "id": "kt_m_l16_067",
       "lessonId": "kotlin_l16",
       "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "val text = StringBuilder().apply { append(\"data2\") }\n    .toString().reader().use { it.readText() }\nprintln(text)",
+      "questionText": "A generated sequence is truncated lazily. What is printed?",
+      "code": "val powers = generateSequence(1) { it * 2 }\nprintln(powers.take(4).toList())",
       "options": [
-        "",
-        "Unit",
-        "compile error",
-        "data2"
+        "[2, 4, 8, 16]",
+        "Error",
+        "[1, 2, 3, 4]",
+        "[1, 2, 4, 8]"
       ],
-      "correctAnswer": "data2",
-      "explanation": "use {} closes the Closeable after the block, even on exception.",
-      "hint": "use closes resource.",
+      "correctAnswer": "[1, 2, 4, 8]",
+      "explanation": "generateSequence is infinite but lazy; take(4) computes only four values.",
+      "hint": "Lazy sequence, take what you need.",
       "difficulty": 3
     },
     {
       "id": "kt_m_l16_068",
       "lessonId": "kotlin_l16",
       "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "val text = StringBuilder().apply { append(\"data4\") }\n    .toString().reader().use { it.readText() }\nprintln(text)",
+      "questionText": "Chunking batches work for bulk operations. What is printed?",
+      "code": "println((1..5).chunked(2))",
       "options": [
-        "compile error",
-        "",
-        "Unit",
-        "data4"
+        "[1, 2, 3, 4, 5]",
+        "[[1, 2, 3], [4, 5]]",
+        "Error",
+        "[[1, 2], [3, 4], [5]]"
       ],
-      "correctAnswer": "data4",
-      "explanation": "use {} closes the Closeable after the block, even on exception.",
-      "hint": "use closes resource.",
+      "correctAnswer": "[[1, 2], [3, 4], [5]]",
+      "explanation": "chunked splits into fixed-size batches (last may be smaller), handy for batched DB inserts.",
+      "hint": "Fixed-size batches.",
       "difficulty": 3
     },
     {
       "id": "kt_m_l16_069",
       "lessonId": "kotlin_l16",
       "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "val text = StringBuilder().apply { append(\"data5\") }\n    .toString().reader().use { it.readText() }\nprintln(text)",
+      "questionText": "Windowed views support rolling calculations. What is printed?",
+      "code": "println(listOf(1, 2, 3, 4).windowed(2) { it.sum() })",
       "options": [
-        "data5",
-        "",
-        "Unit",
-        "compile error"
+        "[3, 5, 7]",
+        "[3, 7]",
+        "Error",
+        "[1, 2, 3, 4]"
       ],
-      "correctAnswer": "data5",
-      "explanation": "use {} closes the Closeable after the block, even on exception.",
-      "hint": "use closes resource.",
+      "correctAnswer": "[3, 5, 7]",
+      "explanation": "windowed slides a size-2 window, summing each adjacent pair.",
+      "hint": "Sliding window sums.",
       "difficulty": 3
     },
     {
@@ -17752,14 +17770,14 @@
       "lessonId": "kotlin_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "val text = StringBuilder().apply { append(\"data7\") }\n    .toString().reader().use { it.readText() }\nprintln(text)",
+      "code": "val text = StringBuilder().apply { append(\"data2\") }\n    .toString().reader().use { it.readText() }\nprintln(text)",
       "options": [
         "Unit",
         "compile error",
-        "data7",
+        "data2",
         ""
       ],
-      "correctAnswer": "data7",
+      "correctAnswer": "data2",
       "explanation": "use {} closes the Closeable after the block, even on exception.",
       "hint": "use closes resource.",
       "difficulty": 3
@@ -17769,14 +17787,14 @@
       "lessonId": "kotlin_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "val text = StringBuilder().apply { append(\"data8\") }\n    .toString().reader().use { it.readText() }\nprintln(text)",
+      "code": "val text = StringBuilder().apply { append(\"data4\") }\n    .toString().reader().use { it.readText() }\nprintln(text)",
       "options": [
         "compile error",
         "Unit",
-        "data8",
+        "data4",
         ""
       ],
-      "correctAnswer": "data8",
+      "correctAnswer": "data4",
       "explanation": "use {} closes the Closeable after the block, even on exception.",
       "hint": "use closes resource.",
       "difficulty": 3
@@ -17786,14 +17804,14 @@
       "lessonId": "kotlin_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "val text = StringBuilder().apply { append(\"data9\") }\n    .toString().reader().use { it.readText() }\nprintln(text)",
+      "code": "val text = StringBuilder().apply { append(\"data5\") }\n    .toString().reader().use { it.readText() }\nprintln(text)",
       "options": [
         "Unit",
         "",
-        "data9",
+        "data5",
         "compile error"
       ],
-      "correctAnswer": "data9",
+      "correctAnswer": "data5",
       "explanation": "use {} closes the Closeable after the block, even on exception.",
       "hint": "use closes resource.",
       "difficulty": 3
