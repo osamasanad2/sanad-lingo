@@ -2992,6 +2992,8 @@ def build(bank, lessons):
                 M(l2, "scenario-mc-%d" % fam_i, text, correct, distractors,
                   expl, hint, diff(li2, i))
 
+    _late_diversity(bank, L)
+
     # Drop exact duplicates arising from repeated parameter values.
     seen, uniq = set(), []
     for q in bank.pool:
@@ -3000,3 +3002,655 @@ def build(bank, lessons):
             seen.add(key)
             uniq.append(q)
     bank.pool[:] = uniq
+
+
+# ---------------------------------------------------------------------------
+# Late-lesson diversity families (L14-L16): each family has four variants
+# with different code shapes / phrasings / explanations (not just renamed
+# values), so round-robin selection keeps genuinely distinct patterns.
+# ---------------------------------------------------------------------------
+def _late_diversity(bank, L):
+    O, M, B, T = bank.output, bank.mc, bank.bug, bank.tf
+
+    def out(li, fam, rows):
+        for i, (text, code, correct, distr, expl, hint) in enumerate(rows):
+            O(L[li], fam, code, correct, distr, expl, hint, diff(li, i),
+              text=text)
+
+    def bug(li, fam, rows):
+        for i, (text, code, correct, distr, expl, hint) in enumerate(rows):
+            B(L[li], fam, text, code, correct, distr, expl, hint,
+              diff(li, i))
+
+    def mc(li, fam, rows):
+        for i, (text, correct, distr, expl, hint) in enumerate(rows):
+            M(L[li], fam, text, correct, distr, expl, hint, diff(li, i))
+
+    def tf(li, fam, rows):
+        for i, (text, is_true, expl, hint) in enumerate(rows):
+            T(L[li], fam, text, is_true, expl, hint, diff(li, i))
+
+    # ---- L14 interfaces & context ----
+    out(13, "iface-embed-methodset", [
+        ("An interface embeds Reader and Closer and File provides both "
+         "methods. What is printed?",
+         "type Reader interface{ Read() string }\n"
+         "type Closer interface{ Close() string }\n"
+         "type RC interface{ Reader; Closer }\n"
+         "type File struct{}\n"
+         "func (File) Read() string  { return \"data\" }\n"
+         "func (File) Close() string { return \"closed\" }\n"
+         "var rc RC = File{}\nfmt.Println(rc.Read(), rc.Close())",
+         "data closed", ["closed data", "data", "compile error"],
+         "Embedding unions the method sets, so RC requires Read and Close "
+         "and both are callable through the interface value.",
+         "Embedded interfaces add their methods."),
+        ("Inc has a pointer receiver; Value has a value receiver. What is "
+         "printed after two increments?",
+         "type Counter struct{ n int }\n"
+         "func (c *Counter) Inc()      { c.n++ }\n"
+         "func (c Counter) Value() int { return c.n }\n"
+         "c := &Counter{}\nc.Inc()\nc.Inc()\nfmt.Println(c.Value())",
+         "2", ["0", "1", "compile error"],
+         "The pointer receiver mutates the shared Counter, and the value "
+         "receiver reads the updated field through the pointer.",
+         "Pointer receivers mutate; value receivers read a copy."),
+        ("String() is defined on the value type but t is a pointer. What "
+         "does Println show?",
+         "type Temp struct{ deg int }\n"
+         "func (t Temp) String() string {\n"
+         "    return fmt.Sprintf(\"%dC\", t.deg)\n}\n"
+         "t := &Temp{21}\nfmt.Println(t)",
+         "21C", ["&{21}", "{21}", "compile error"],
+         "A pointer's method set includes value-receiver methods, so "
+         "*Temp satisfies fmt.Stringer and Println uses String().",
+         "Pointer method set includes value methods."),
+        ("The interface holds a Point; the assertion recovers it. What is "
+         "printed?",
+         "type Point struct{ X, Y int }\n"
+         "var i any = Point{3, 4}\n"
+         "p := i.(Point)\nfmt.Println(p.X + p.Y)",
+         "7", ["3", "4", "panic"],
+         "A single-value type assertion extracts the concrete Point, so "
+         "its fields are accessible again.",
+         "Assert back to the concrete type."),
+    ])
+    out(13, "ctx-lifecycle-output", [
+        ("A request-scoped value rides in the context. What is printed?",
+         "ctx := context.WithValue(context.Background(), \"user\", \"Mina\")\n"
+         "fmt.Println(ctx.Value(\"user\"))",
+         "Mina", ["<nil>", "user", "panic"],
+         "WithValue stores the pair in the derived context and Value "
+         "looks it up through the parent chain.",
+         "Value reads what WithValue stored."),
+        ("cancel() is called before Err() is read. What is printed?",
+         "ctx, cancel := context.WithCancel(context.Background())\n"
+         "cancel()\nfmt.Println(ctx.Err())",
+         "context canceled",
+         ["<nil>", "context deadline exceeded", "panic"],
+         "Calling cancel closes Done and sets Err() to context.Canceled, "
+         "whose message is 'context canceled'.",
+         "Explicit cancel means Canceled, not deadline."),
+        ("The timeout is already in the past when created. What is "
+         "printed?",
+         "ctx, cancel := context.WithTimeout(context.Background(),\n"
+         "    -time.Second)\ndefer cancel()\nfmt.Println(ctx.Err())",
+         "context deadline exceeded",
+         ["<nil>", "context canceled", "panic"],
+         "A deadline that has already passed expires immediately, so "
+         "Err() reports DeadlineExceeded.",
+         "Past deadline: already expired."),
+        ("The root context is never cancelled. What is printed?",
+         "fmt.Println(context.Background().Err())",
+         "<nil>", ["context canceled", "context deadline exceeded", "(empty)"],
+         "Background is the non-cancellable root; its Err() stays nil "
+         "and a nil error prints as <nil>.",
+         "Background never expires."),
+    ])
+    out(13, "iface-equality-output", [
+        ("Two interface values hold the same int. What is printed?",
+         "var a, b any = 3, 3\nfmt.Println(a == b)",
+         "true", ["false", "panic", "compile error"],
+         "Interface equality compares dynamic type and value; both hold "
+         "int 3, so they are equal.",
+         "Same dynamic type and value."),
+        ("Both interfaces hold slices with equal elements. What happens?",
+         "var a any = []int{1, 2}\nvar b any = []int{1, 2}\n"
+         "fmt.Println(a == b)",
+         "It panics: slices are not comparable",
+         ["true", "false", "compile error"],
+         "Comparing interfaces whose dynamic type is uncomparable (a "
+         "slice) panics at runtime instead of returning false.",
+         "Uncomparable dynamic type: runtime panic."),
+        ("A declared-but-unassigned error interface is checked. What is "
+         "printed?",
+         "var err error\nfmt.Println(err == nil)",
+         "true", ["false", "panic", "compile error"],
+         "The zero interface value has neither type nor value, so it "
+         "equals nil.",
+         "Zero interface equals nil."),
+        ("The dynamic types differ even though the text looks alike. What "
+         "is printed?",
+         "var a any = 3\nvar b any = \"3\"\nfmt.Println(a == b)",
+         "false", ["true", "panic", "compile error"],
+         "int 3 and string \"3\" have different dynamic types, so the "
+         "interface values are not equal.",
+         "Type is part of interface equality."),
+    ])
+    bug(13, "fix-ctx-iface-bugs", [
+        ("The handler reaches into a stored context instead of receiving "
+         "one. Best fix?",
+         "type Server struct{ ctx context.Context }\n"
+         "func (s *Server) handle() { doWork(s.ctx) }",
+         "Pass ctx as the first parameter: handle(ctx context.Context)",
+         ["Store a fresher ctx before each request",
+          "Make ctx a package-level variable",
+          "Call context.Background() inside handle"],
+         "Contexts are request-scoped: pass them explicitly so each "
+         "call carries its own cancellation and deadline.",
+         "ctx travels as a parameter."),
+        ("This assertion can panic when the value is not a string. "
+         "Safer form?",
+         "func name(i any) string { return i.(string) }",
+         "s, ok := i.(string); return s only when ok is true",
+         ["Wrap it in recover and ignore the panic",
+          "Assert to []byte instead",
+          "Compare i == \"\" first"],
+         "The comma-ok assertion reports success instead of panicking "
+         "on a mismatched dynamic type.",
+         "Comma-ok avoids the panic."),
+        ("Square is meant to satisfy Shape but does not. Why, and what "
+         "fixes it?",
+         "type Shape interface{ Area() float64 }\n"
+         "type Square struct{ side float64 }\n"
+         "func (s Square) Area() int { return int(s.side * s.side) }",
+         "Area returns int, not float64; change the return type to "
+         "float64",
+         ["Square needs an implements clause",
+          "side must be exported for the interface",
+          "Area must have a pointer receiver"],
+         "Method signatures must match exactly, including return "
+         "types; int does not satisfy Area() float64.",
+         "Exact signature match required."),
+        ("The cancel function is thrown away. What is wrong?",
+         "ctx, _ := context.WithTimeout(parent, time.Second)\n"
+         "doWork(ctx)",
+         "Keep cancel and defer cancel() so timer resources are "
+         "released promptly",
+         ["Nothing; timeouts clean up after themselves instantly",
+          "The timeout should be a string",
+          "WithTimeout needs a goroutine to work"],
+         "Discarding cancel leaks the timer until it fires; vet's "
+         "lostcancel check flags exactly this.",
+         "Always call the cancel you are given."),
+    ])
+    mc(13, "iface-design-choices", [
+        ("A logger should accept files, buffers and network sinks "
+         "without knowing which. The parameter type should be…",
+         "io.Writer — anything with Write([]byte) (int, error)",
+         ["*os.File, converted by callers",
+          "any, with a type switch for each sink",
+          "string, printed later by main"],
+         "Depending on the small io.Writer interface decouples the "
+         "logger from concrete destinations.",
+         "Depend on behaviour, not the concrete sink."),
+        ("Callers must tell 'not found' apart from other wrapped "
+         "failures. The idiomatic check is…",
+         "errors.Is(err, ErrNotFound) with %w wrapping",
+         ["err.Error() == \"not found\" string comparison",
+          "A type switch on every error message",
+          "Checking err != nil twice"],
+         "Sentinel errors plus %w wrapping let errors.Is match through "
+         "layers of context.",
+         "Sentinel + %w + errors.Is."),
+        ("An interface has grown to twelve methods and every fake is "
+         "painful. The Go-style remedy is…",
+         "Split it into small interfaces each consumer actually needs",
+         ["Add default implementations for all twelve",
+          "Replace it with a struct of function fields everywhere",
+          "Make all methods unexported"],
+         "Small, consumer-defined interfaces keep fakes trivial and "
+         "coupling low.",
+         "The bigger the interface, the weaker the abstraction."),
+        ("A trace ID must follow one request through many calls. Where "
+         "does it belong?",
+         "In the context via WithValue with an unexported key type",
+         ["In a package-level variable set per request",
+          "As an extra parameter on every function signature",
+          "In an environment variable"],
+         "Request-scoped metadata is exactly what context values are "
+         "for; a private key type avoids collisions.",
+         "Request-scoped data rides the context."),
+    ])
+    tf(13, "iface-ctx-truths", [
+        ("An interface value internally pairs a dynamic type with a "
+         "dynamic value.", True,
+         "That pair explains equality, assertions and the typed-nil "
+         "surprise.",
+         "Type plus value."),
+        ("A type must declare 'implements' before it can satisfy an "
+         "interface.", False,
+         "Satisfaction is implicit: having the methods is enough, no "
+         "declaration exists in Go.",
+         "No implements keyword in Go."),
+        ("context.Background() is never cancelled and has no deadline.",
+         True,
+         "It is the root context from which cancellable ones derive.",
+         "Background is the root."),
+        ("WithValue is the right way to pass optional function "
+         "parameters like a page size.", False,
+         "Values are for request-scoped data crossing API boundaries; "
+         "ordinary parameters should stay explicit.",
+         "Parameters stay parameters."),
+    ])
+
+    # ---- L15 table-driven tests ----
+    out(14, "table-count-output", [
+        ("The loop counts how many table cases pass. What is printed?",
+         "cases := []struct{ in, want int }{{2, 4}, {3, 7}, {5, 10}}\n"
+         "pass := 0\nfor _, tc := range cases {\n"
+         "    if tc.in*2 == tc.want { pass++ }\n}\nfmt.Println(pass)",
+         "2", ["1", "3", "0"],
+         "Doubling matches the want for 2 and 5 but not 3, so two of "
+         "the three cases pass.",
+         "Check each row by hand."),
+        ("A float result is compared with a tolerance instead of ==. "
+         "What is printed?",
+         "got := 0.1 + 0.2\n"
+         "fmt.Println(math.Abs(got-0.3) < 1e-9)",
+         "true", ["false", "0.30000000000000004", "panic"],
+         "Binary floating point makes 0.1+0.2 slightly more than 0.3, "
+         "but well within a 1e-9 tolerance.",
+         "Floats need a tolerance."),
+        ("Two slices are compared element by element. What is printed?",
+         "fmt.Println(slices.Equal([]int{1, 2, 3}, []int{1, 2, 3}))",
+         "true", ["false", "compile error", "panic"],
+         "slices.Equal compares length and elements; == on slices does "
+         "not even compile.",
+         "slices.Equal for slice comparison."),
+        ("A map result is checked against the expected map. What is "
+         "printed?",
+         "got := map[string]int{\"a\": 1}\n"
+         "want := map[string]int{\"a\": 1, \"b\": 2}\n"
+         "fmt.Println(reflect.DeepEqual(got, want))",
+         "false", ["true", "compile error", "panic"],
+         "DeepEqual requires the same keys and values; the missing "
+         "\"b\" entry makes them unequal.",
+         "DeepEqual checks every key."),
+    ])
+    out(14, "test-double-output", [
+        ("A fake mailer records sends instead of delivering. What is "
+         "printed?",
+         "type FakeMailer struct{ sent int }\n"
+         "func (f *FakeMailer) Send(to string) { f.sent++ }\n"
+         "m := &FakeMailer{}\nm.Send(\"a@x.io\")\nm.Send(\"b@x.io\")\n"
+         "fmt.Println(m.sent)",
+         "2", ["0", "1", "compile error"],
+         "The fake counts calls, letting the test assert the service "
+         "sent exactly two messages.",
+         "Fakes record interactions."),
+        ("A stub repository always fails; the service wraps the error. "
+         "What is printed?",
+         "var ErrDB = errors.New(\"db down\")\n"
+         "err := fmt.Errorf(\"load user: %w\", ErrDB)\n"
+         "fmt.Println(errors.Is(err, ErrDB))",
+         "true", ["false", "db down", "panic"],
+         "%w wrapping preserves the chain, so errors.Is still finds "
+         "the stubbed sentinel.",
+         "Wrapped errors stay matchable."),
+        ("A spy remembers the last argument it saw. What is printed?",
+         "type Spy struct{ last string }\n"
+         "func (s *Spy) Notify(msg string) { s.last = msg }\n"
+         "spy := &Spy{}\nspy.Notify(\"hi\")\nspy.Notify(\"bye\")\n"
+         "fmt.Println(spy.last)",
+         "bye", ["hi", "hibye", "<nil>"],
+         "Each call overwrites last, so the spy reports the most "
+         "recent notification.",
+         "The spy keeps the latest call."),
+        ("A fake clock only moves when told to. What is printed?",
+         "type FakeClock struct{ t int }\n"
+         "func (c *FakeClock) Advance(sec int) { c.t += sec }\n"
+         "clock := &FakeClock{t: 100}\nclock.Advance(30)\n"
+         "clock.Advance(12)\nfmt.Println(clock.t)",
+         "142", ["100", "130", "112"],
+         "Injecting a controllable clock makes expiry tests "
+         "deterministic: 100 + 30 + 12 = 142.",
+         "Fake time advances on demand."),
+    ])
+    out(14, "fixture-cleanup-output", [
+        ("Two deferred cleanups run at the end of the test helper. In "
+         "what order do they print?",
+         "func run() {\n    defer fmt.Print(\"close-db \")\n"
+         "    defer fmt.Print(\"remove-files \")\n}\nrun()",
+         "remove-files close-db",
+         ["close-db remove-files", "close-db", "remove-files"],
+         "Deferred calls run last-in-first-out, so the cleanup "
+         "registered last runs first.",
+         "Defer is a stack: LIFO."),
+        ("A fixture path is assembled portably. What is printed?",
+         "fmt.Println(path.Join(\"testdata\", \"cases\", \"add.json\"))",
+         "testdata/cases/add.json",
+         ["testdata\\cases\\add.json", "add.json", "testdata/cases"],
+         "path.Join joins with forward slashes and cleans the result, "
+         "ideal for testdata fixture paths.",
+         "Join cleans and separates."),
+        ("An environment variable is set for one test only. What is "
+         "printed?",
+         "os.Setenv(\"APP_MODE\", \"test\")\n"
+         "fmt.Println(os.Getenv(\"APP_MODE\"))",
+         "test", ["<nil>", "APP_MODE", "(empty)"],
+         "Getenv returns what Setenv stored; t.Setenv additionally "
+         "restores the old value after the test.",
+         "Setenv then Getenv."),
+        ("Golden output is compared after trimming. What is printed?",
+         "got := \"  hello\\n\"\n"
+         "fmt.Println(strings.TrimSpace(got) == \"hello\")",
+         "true", ["false", "hello", "panic"],
+         "TrimSpace removes surrounding whitespace so golden-file "
+         "comparisons ignore trailing newlines.",
+         "Trim before comparing goldens."),
+    ])
+    bug(14, "fix-test-bugs2", [
+        ("This assertion does not compile. What is the fix?",
+         "func TestList(t *testing.T) {\n"
+         "    if got := List(); got != []int{1, 2} {\n"
+         "        t.Errorf(\"got %v\", got)\n    }\n}",
+         "Compare with slices.Equal(got, []int{1, 2})",
+         ["Cast got to string first",
+          "Use got == nil instead",
+          "Add a build tag to the test"],
+         "Slices are not comparable with !=; slices.Equal (or "
+         "reflect.DeepEqual) compares contents.",
+         "Slices need Equal, not ==."),
+        ("The float assertion is flaky across platforms. Better form?",
+         "if got := 0.1 + 0.2; got != 0.3 {\n"
+         "    t.Errorf(\"got %v\", got)\n}",
+         "Check math.Abs(got-0.3) < 1e-9 instead of exact equality",
+         ["Round got to an int before comparing",
+          "Compare got.String() with \"0.3\"",
+          "Retry the test until it passes"],
+         "Exact float equality breaks on representation error; a "
+         "tolerance expresses the real requirement.",
+         "Tolerance, not equality, for floats."),
+        ("The failure call happens inside a goroutine the test spawned. "
+         "What is wrong?",
+         "go func() {\n    if err := work(); err != nil {\n"
+         "        t.Fatal(err)\n    }\n}()",
+         "t.Fatal must run on the test goroutine; send the error back "
+         "over a channel and fail there",
+         ["Nothing; Fatal is goroutine-safe",
+          "Use t.Skip instead of t.Fatal",
+          "Add time.Sleep after spawning"],
+         "FailNow/Fatal call runtime.Goexit, which only stops the "
+         "calling goroutine and can hang or corrupt the test.",
+         "Fail on the test's own goroutine."),
+        ("Tests pass alone but fail together; this fixture is shared. "
+         "Best fix?",
+         "var cache = map[string]int{}\n"
+         "func TestA(t *testing.T) { cache[\"x\"] = 1 }\n"
+         "func TestB(t *testing.T) { /* expects empty cache */ }",
+         "Give each test its own fixture (build it in the test or "
+         "setUp), not a shared package-level map",
+         ["Run the tests in alphabetical order",
+          "Add t.Parallel to both tests",
+          "Clear the map in TestA only"],
+         "Shared mutable fixtures couple tests together; isolated "
+         "setup makes order irrelevant.",
+         "Isolate mutable fixtures."),
+    ])
+    mc(14, "testing-toolbox-choices", [
+        ("You want the fuzzer to hunt for inputs that break a parser "
+         "invariant. You write…",
+         "func FuzzParse(f *testing.F) with f.Add seeds and f.Fuzz",
+         ["func TestParse with a thousand hard-coded inputs",
+          "A benchmark with random data",
+          "go vet with the fuzz flag"],
+         "Native fuzzing mutates seed inputs and reports any that "
+         "violate the invariant or crash.",
+         "FuzzParse + f.Add + f.Fuzz."),
+        ("An HTTP handler must be tested without a real server. The "
+         "standard tool is…",
+         "net/http/httptest.NewRecorder with a constructed request",
+         ["curl against localhost in the test",
+          "A mocked net.Conn implementation",
+          "Skipping handler tests entirely"],
+         "httptest records the response in memory, so status, headers "
+         "and body are assertable directly.",
+         "httptest records responses."),
+        ("A data race is suspected in concurrent code. Which flag "
+         "detects it during tests?",
+         "go test -race",
+         ["go test -cover", "go test -shuffle=on",
+          "go test -count=10"],
+         "The race detector instruments memory accesses and reports "
+         "unsynchronised concurrent use.",
+         "-race finds data races."),
+        ("Slow integration tests should be skippable in quick runs. "
+         "The idiomatic guard is…",
+         "if testing.Short() { t.Skip(...) } with go test -short",
+         ["Deleting them from CI",
+          "Naming them with a Z prefix",
+          "A build tag nobody documents"],
+         "testing.Short lets developers run the fast suite locally "
+         "while CI runs everything.",
+         "-short skips the slow ones."),
+    ])
+    tf(14, "testing-truths2", [
+        ("A test in package foo can call unexported helpers of package "
+         "foo.", True,
+         "Same-package (white-box) tests see unexported identifiers; "
+         "foo_test package tests see only the public API.",
+         "White-box tests see internals."),
+        ("go test runs the tests of one package in parallel by "
+         "default.", False,
+         "Tests run sequentially unless they call t.Parallel().",
+         "Parallel is opt-in."),
+        ("t.Skip marks a test as skipped rather than passed or failed.",
+         True,
+         "Skipped tests are reported separately, e.g. for missing "
+         "fixtures or short mode.",
+         "Skip is its own outcome."),
+        ("An Example function without an // Output: comment is still "
+         "verified by go test.", False,
+         "Without the Output comment the example is compiled but not "
+         "run for verification.",
+         "No Output comment, no check."),
+    ])
+
+    # ---- L16 benchmarks & optimisation ----
+    out(15, "builder-buffer-output", [
+        ("A Builder accumulates pieces without copying each time. What "
+         "is printed?",
+         "var b strings.Builder\nb.WriteString(\"go\")\n"
+         "b.WriteByte('!')\nfmt.Println(b.Len(), b.String())",
+         "3 go!", ["2 go", "3 go", "go! 3"],
+         "WriteString and WriteByte append into the builder's buffer; "
+         "Len reports the total bytes written.",
+         "Builder appends in place."),
+        ("A bytes.Buffer is measured after two writes. What is printed?",
+         "var buf bytes.Buffer\nbuf.WriteString(\"hello\")\n"
+         "buf.WriteString(\" world\")\nfmt.Println(buf.Len())",
+         "11", ["5", "6", "12"],
+         "The buffer holds both writes: 5 + 6 = 11 bytes, with no "
+         "intermediate string copies.",
+         "Add the write lengths."),
+        ("A slice is created with spare capacity. What is printed?",
+         "s := make([]int, 0, 10)\nfmt.Println(len(s), cap(s))",
+         "0 10", ["10 10", "0 0", "10 0"],
+         "make with length 0 and capacity 10 preallocates room for "
+         "ten elements without exposing any.",
+         "Length zero, capacity reserved."),
+        ("Appending within capacity reuses the backing array. What is "
+         "printed?",
+         "s := make([]int, 2, 4)\ns = append(s, 3)\n"
+         "fmt.Println(len(s), cap(s))",
+         "3 4", ["3 3", "3 8", "2 4"],
+         "With capacity to spare, append writes in place: length "
+         "grows to 3 while capacity stays 4.",
+         "No growth needed inside capacity."),
+    ])
+    out(15, "aliasing-copy-output", [
+        ("A slice alias writes through to the original. What is printed?",
+         "s := []int{1, 2, 3}\nt := s\nt[0] = 99\nfmt.Println(s[0])",
+         "99", ["1", "3", "panic"],
+         "Slices share a backing array, so writing via t is visible "
+         "through s — cheap, but aliasing surprises follow.",
+         "Slices alias their array."),
+        ("An array assignment copies every element. What is printed?",
+         "a := [3]int{1, 2, 3}\nb := a\nb[0] = 99\nfmt.Println(a[0])",
+         "1", ["99", "3", "panic"],
+         "Arrays are values: b is an independent copy, which is why "
+         "large arrays are usually passed as slices.",
+         "Arrays copy; slices share."),
+        ("Converting a string to bytes copies it. What is printed?",
+         "s := \"cat\"\nb := []byte(s)\nb[0] = 'b'\nfmt.Println(s)",
+         "cat", ["bat", "b", "panic"],
+         "The []byte conversion allocates a copy, so mutating it "
+         "leaves the immutable string untouched.",
+         "Conversion copies the bytes."),
+        ("A map passed to a helper is shared, not copied. What is "
+         "printed?",
+         "func add(m map[string]int) { m[\"x\"] = 5 }\n"
+         "m := map[string]int{}\nadd(m)\nfmt.Println(m[\"x\"])",
+         "5", ["0", "panic", "compile error"],
+         "Maps are reference-like: the helper's insert is visible to "
+         "the caller without returning anything.",
+         "Maps are shared by reference."),
+    ])
+    out(15, "bench-math-output", [
+        ("A benchmark ran 500 iterations in 1500 ms total. What is the "
+         "per-op cost printed?",
+         "totalMs, ops := 1500, 500\nfmt.Println(totalMs/ops, \"ms/op\")",
+         "3 ms/op", ["0 ms/op", "500 ms/op", "1500 ms/op"],
+         "ns/op (here ms/op) is total time divided by iterations: "
+         "1500/500 = 3.",
+         "Total divided by iterations."),
+        ("Allocations total 8000 bytes over 200 operations. What is "
+         "printed?",
+         "fmt.Println(8000/200, \"B/op\")",
+         "40 B/op", ["8000 B/op", "200 B/op", "4 B/op"],
+         "-benchmem reports bytes per operation: 8000/200 = 40 B/op.",
+         "Bytes divided by operations."),
+        ("A change cuts runtime from 200 ns to 50 ns. What speedup is "
+         "printed?",
+         "fmt.Printf(\"%.1fx\\n\", 200.0/50.0)",
+         "4.0x", ["0.3x", "150.0x", "4x"],
+         "Speedup is old time over new time: 200/50 = 4.0x, formatted "
+         "to one decimal.",
+         "Old over new."),
+        ("Half the allocations are eliminated from a 90 allocs/op "
+         "baseline. What remains?",
+         "allocs := 90\nallocs -= allocs / 2\nfmt.Println(allocs)",
+         "45", ["90", "40", "0"],
+         "Removing half of 90 leaves 45 allocs/op — the kind of "
+         "before/after benchstat compares.",
+         "Half of ninety."),
+    ])
+    bug(15, "fix-benchmark-bugs2", [
+        ("This benchmark reports near-zero time. Why, and what fixes "
+         "it?",
+         "func BenchmarkAdd(b *testing.B) {\n"
+         "    for i := 0; i < b.N; i++ { Add(2, 3) }\n}",
+         "The result is unused so the call may be optimised away; "
+         "assign it to a package-level sink",
+         ["b.N is too small; hard-code 1000000",
+          "Add must be inlined manually",
+          "Benchmarks need t.Parallel"],
+         "Dead-code elimination removes unused work; a sink variable "
+         "forces the computation to happen.",
+         "Sink the result."),
+        ("Setup work is inside the timed loop. Best fix?",
+         "func BenchmarkParse(b *testing.B) {\n"
+         "    for i := 0; i < b.N; i++ {\n"
+         "        data := loadFixture()\n        Parse(data)\n    }\n}",
+         "Load the fixture once before the loop (and b.ResetTimer() "
+         "if setup must be timed out)",
+         ["Increase b.N so setup matters less",
+          "Move Parse into loadFixture",
+          "Run with -count=1"],
+         "Benchmarks must time only the operation of interest; "
+         "fixture loading would dominate the measurement.",
+         "Setup outside the loop."),
+        ("The loop count is hard-coded instead of using b.N. What is "
+         "wrong?",
+         "func BenchmarkSort(b *testing.B) {\n"
+         "    for i := 0; i < 1000; i++ { sort.Ints(data) }\n}",
+         "The framework scales b.N to get stable timing; a fixed "
+         "count gives unreliable ns/op",
+         ["1000 iterations is always too many",
+          "sort.Ints cannot be benchmarked",
+          "Benchmarks must return a value"],
+         "b.N adapts to the machine and operation speed so results "
+         "are comparable across runs.",
+         "Let b.N scale."),
+        ("Parallel benchmark workers share one counter unsynchronised. "
+         "Best fix?",
+         "var count int\nb.RunParallel(func(pb *testing.PB) {\n"
+         "    for pb.Next() { count++; work() }\n})",
+         "Use an atomic counter (sync/atomic) or per-goroutine "
+         "counters summed afterwards",
+         ["Add time.Sleep between increments",
+          "Make count a string",
+          "Remove work() from the loop"],
+         "RunParallel executes concurrently; a plain count++ is a "
+         "data race that -race would flag.",
+         "Atomics for shared counters."),
+    ])
+    mc(15, "profiling-toolbox-choices", [
+        ("You need to know which functions allocate the most memory. "
+         "You collect…",
+         "A heap profile and inspect it with go tool pprof",
+         ["A CPU profile only",
+          "The output of go vet",
+          "Benchmark ns/op alone"],
+         "Heap profiles attribute allocations to call sites, showing "
+         "where to cut allocs/op.",
+         "Heap profile for allocations."),
+        ("Escape analysis decisions for a hot function are shown by…",
+         "go build -gcflags='-m' and reading 'moved to heap' notes",
+         ["go test -cover",
+          "Adding fmt.Println of pointers",
+          "The race detector"],
+         "-gcflags=-m prints inlining and escape decisions so you can "
+         "see what forces heap allocation.",
+         "-m shows escape decisions."),
+        ("A binary should be tuned with real workload profiles. The "
+         "modern Go feature is…",
+         "Profile-guided optimization (PGO) using a CPU profile",
+         ["Compiling with -O3",
+          "Disabling the garbage collector",
+          "Building with -race for production"],
+         "PGO feeds a representative CPU profile back into the "
+         "compiler for better inlining and layout.",
+         "PGO uses production profiles."),
+        ("GC pressure is high but memory is plentiful. A first knob "
+         "to try is…",
+         "Raising GOGC (or setting GOMEMLIMIT) to collect less often",
+         ["Calling runtime.GC() in the hot loop",
+          "Making every variable global",
+          "Disabling escape analysis"],
+         "A higher GOGC trades memory for fewer collection cycles; "
+         "GOMEMLIMIT caps the total footprint.",
+         "Trade memory for fewer GCs."),
+    ])
+    tf(15, "perf-truths2", [
+        ("append may allocate a new backing array when capacity runs "
+         "out.", True,
+         "Growth copies elements to a larger array, which is why "
+         "preallocating capacity helps hot loops.",
+         "Growth means copying."),
+        ("Building a string with += in a loop copies the accumulated "
+         "text each iteration.", True,
+         "Strings are immutable, so each += allocates a fresh string; "
+         "strings.Builder avoids the quadratic copying.",
+         "Immutable strings copy on +="),
+        ("A benchmark function runs exactly once per go test "
+         "invocation.", False,
+         "The framework runs it repeatedly with growing b.N until "
+         "timing stabilises.",
+         "b.N scales up."),
+        ("Map iteration order in Go is randomised on purpose.", True,
+         "Randomised iteration prevents code from depending on an "
+         "order that was never guaranteed.",
+         "Never rely on map order."),
+    ])

@@ -2859,6 +2859,8 @@ def build(bank, lessons):
                 M(l2, "scenario-mc-%d" % fam_i, text, correct, distractors,
                   expl, hint, diff(li2, i))
 
+    _late_diversity(bank, L)
+
     # Merge related output families into topic clusters (interleaved so
     # selection keeps every subtopic) for a balanced type mix.
     MERGE = {
@@ -2936,3 +2938,798 @@ def build(bank, lessons):
             seen.add(key)
             uniq.append(q)
     bank.pool[:] = uniq
+
+
+# ---------------------------------------------------------------------------
+# Late-lesson diversity families (L14-L16): four variants per family with
+# different code shapes / phrasings / explanations, not just renamed values.
+# Code-heavy mix (4 output + 1 bug + 1 MC) because late code diversity was
+# the weakest metric for this track.
+# ---------------------------------------------------------------------------
+def _late_diversity(bank, L):
+    O, M, B = bank.output, bank.mc, bank.bug
+
+    def out(li, fam, rows):
+        for i, (text, code, correct, distr, expl, hint) in enumerate(rows):
+            O(L[li], fam, code, correct, distr, expl, hint, diff(li, i),
+              text=text)
+
+    def bug(li, fam, rows):
+        for i, (text, code, correct, distr, expl, hint) in enumerate(rows):
+            B(L[li], fam, text, code, correct, distr, expl, hint,
+              diff(li, i))
+
+    def mc(li, fam, rows):
+        for i, (text, correct, distr, expl, hint) in enumerate(rows):
+            M(L[li], fam, text, correct, distr, expl, hint, diff(li, i))
+
+    # ---- L14 traits & generics ----
+    out(13, "trait-impl-output2", [
+        ("A custom trait is implemented for a struct. What is "
+         "printed?",
+         "trait Summary { fn summary(&self) -> String; }\n"
+         "struct Article { title: String }\n"
+         "impl Summary for Article {\n"
+         "    fn summary(&self) -> String {\n"
+         "        format!(\"Read: {}\", self.title)\n    }\n}\n"
+         "fn main() {\n"
+         "    let a = Article { title: String::from(\"Rust\") };\n"
+         "    println!(\"{}\", a.summary());\n}",
+         "Read: Rust", ["Rust", "Article", "compile error"],
+         "The impl provides summary for Article, so the method "
+         "call resolves to that implementation.",
+         "impl Trait for Type."),
+        ("A default trait method is overridden by one type. What is "
+         "printed?",
+         "trait Greet {\n"
+         "    fn hello(&self) -> &'static str { \"hello\" }\n}\n"
+         "struct Formal;\nimpl Greet for Formal {\n"
+         "    fn hello(&self) -> &'static str { \"good day\" }\n}\n"
+         "fn main() { println!(\"{}\", Formal.hello()); }",
+         "good day", ["hello", "compile error", "Formal"],
+         "Overriding replaces the default body for Formal; types "
+         "that do not override keep \"hello\".",
+         "Override beats default."),
+        ("Display is implemented so {} formatting works. What is "
+         "printed?",
+         "use std::fmt;\nstruct Temp(i32);\n"
+         "impl fmt::Display for Temp {\n"
+         "    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {\n"
+         "        write!(f, \"{}C\", self.0)\n    }\n}\n"
+         "fn main() { println!(\"{}\", Temp(21)); }",
+         "21C", ["Temp(21)", "21", "compile error"],
+         "Implementing Display defines the {} representation; "
+         "Debug ({:?}) would need its own derive/impl.",
+         "Display powers {}."),
+        ("Implementing From gives Into for free. What is printed?",
+         "struct Celsius(f64);\nstruct Fahrenheit(f64);\n"
+         "impl From<Celsius> for Fahrenheit {\n"
+         "    fn from(c: Celsius) -> Self {\n"
+         "        Fahrenheit(c.0 * 1.8 + 32.0)\n    }\n}\n"
+         "fn main() {\n"
+         "    let f: Fahrenheit = Celsius(100.0).into();\n"
+         "    println!(\"{}\", f.0);\n}",
+         "212", ["100", "180", "compile error"],
+         "The blanket Into impl in std converts via your From: "
+         "100C is 212F, printed without a decimal point.",
+         "From implies Into."),
+    ])
+    out(13, "generic-bounds-output", [
+        ("A generic largest function needs ordering and copying. "
+         "What is printed?",
+         "fn largest<T: PartialOrd + Copy>(list: &[T]) -> T {\n"
+         "    let mut max = list[0];\n"
+         "    for &item in list {\n"
+         "        if item > max { max = item; }\n    }\n    max\n}\n"
+         "fn main() {\n"
+         "    println!(\"{}\", largest(&[3, 9, 4]));\n}",
+         "9", ["3", "4", "compile error"],
+         "PartialOrd enables > and Copy lets values move out of "
+         "the slice; the maximum is 9.",
+         "Bounds grant operations."),
+        ("A generic swap works for any pair of types. What is "
+         "printed?",
+         "fn swap<A, B>(pair: (A, B)) -> (B, A) { (pair.1, pair.0) }\n"
+         "fn main() {\n"
+         "    let swapped = swap((1, \"one\"));\n"
+         "    println!(\"{} {}\", swapped.0, swapped.1);\n}",
+         "one 1", ["1 one", "compile error", "one one"],
+         "Two type parameters let the tuple elements trade places "
+         "with their types tracked statically.",
+         "Type params track positions."),
+        ("Generic contains needs equality. What is printed?",
+         "fn contains<T: PartialEq>(list: &[T], target: &T) -> bool {\n"
+         "    list.iter().any(|item| item == target)\n}\n"
+         "fn main() {\n"
+         "    println!(\"{}\", contains(&[\"a\", \"b\"], &\"b\"));\n}",
+         "true", ["false", "compile error", "b"],
+         "PartialEq is the bound that makes == available inside "
+         "the generic function.",
+         "PartialEq enables ==."),
+        ("A generic duplicate clones its argument. What is printed?",
+         "fn duplicated<T: Clone>(value: &T) -> (T, T) {\n"
+         "    (value.clone(), value.clone())\n}\n"
+         "fn main() {\n"
+         "    let pair = duplicated(&String::from(\"go\"));\n"
+         "    println!(\"{} {}\", pair.0, pair.1);\n}",
+         "go go", ["go", "compile error", "panic"],
+         "The Clone bound permits making two owned copies from a "
+         "borrowed value.",
+         "Clone bound, owned copies."),
+    ])
+    out(13, "iterator-trait-output", [
+        ("Iterator adapters chain without intermediate vectors. "
+         "What is printed?",
+         "fn main() {\n"
+         "    let total: i32 = (1..=5)\n"
+         "        .filter(|n| n % 2 == 0)\n"
+         "        .map(|n| n * 10)\n        .sum();\n"
+         "    println!(\"{}\", total);\n}",
+         "60", ["150", "6", "compile error"],
+         "Evens 2 and 4 map to 20 and 40; sum consumes the lazy "
+         "iterator chain in one pass.",
+         "Adapters are lazy until consumed."),
+        ("fold accumulates with an explicit starting value. What "
+         "is printed?",
+         "fn main() {\n"
+         "    let product = [2, 3, 4].iter().fold(1, |acc, n| "
+         "acc * n);\n    println!(\"{}\", product);\n}",
+         "24", ["9", "12", "compile error"],
+         "fold threads the accumulator: 1*2*3*4 = 24.",
+         "fold threads the accumulator."),
+        ("zip pairs two iterators element by element. What is "
+         "printed?",
+         "fn main() {\n"
+         "    let pairs: Vec<_> = [1, 2].iter()\n"
+         "        .zip([\"a\", \"b\"].iter())\n"
+         "        .map(|(n, s)| format!(\"{}{}\", n, s))\n"
+         "        .collect();\n    println!(\"{:?}\", pairs);\n}",
+         '["1a", "2b"]', ['["a1", "b2"]', '["1a"]', "compile error"],
+         "zip stops at the shorter iterator and pairs in order; "
+         "collect builds the Vec printed with Debug.",
+         "zip pairs in order."),
+        ("partition splits into two collections by predicate. What "
+         "is printed?",
+         "fn main() {\n"
+         "    let (even, odd): (Vec<_>, Vec<_>) = (1..=4)\n"
+         "        .partition(|n| n % 2 == 0);\n"
+         "    println!(\"{:?} {:?}\", even, odd);\n}",
+         "[2, 4] [1, 3]", ["[1, 3] [2, 4]", "[2, 4]", "compile error"],
+         "partition returns (matching, non-matching) in one pass "
+         "over the iterator.",
+         "Matching first, rest second."),
+    ])
+    out(13, "smart-pointer-output", [
+        ("Box dereferences to the heap value. What is printed?",
+         "fn main() {\n    let boxed = Box::new(42);\n"
+         "    println!(\"{}\", *boxed + 1);\n}",
+         "43", ["42", "compile error", "panic"],
+         "Box<T> owns a heap allocation; *boxed reads the i32 so "
+         "arithmetic works as usual.",
+         "Deref the Box."),
+        ("Rc tracks how many owners exist. What is printed?",
+         "use std::rc::Rc;\nfn main() {\n"
+         "    let a = Rc::new(String::from(\"shared\"));\n"
+         "    let b = Rc::clone(&a);\n"
+         "    println!(\"{} {}\", Rc::strong_count(&a), b);\n}",
+         "2 shared", ["1 shared", "2", "compile error"],
+         "Rc::clone bumps the reference count without copying the "
+         "String; both owners see the same data.",
+         "Clone the Rc, not the data."),
+        ("RefCell allows mutation through a shared reference. What "
+         "is printed?",
+         "use std::cell::RefCell;\nfn main() {\n"
+         "    let counter = RefCell::new(0);\n"
+         "    *counter.borrow_mut() += 5;\n"
+         "    println!(\"{}\", counter.borrow());\n}",
+         "5", ["0", "compile error", "panic"],
+         "Interior mutability checks borrow rules at runtime "
+         "instead of compile time.",
+         "borrow_mut to write."),
+        ("Cow avoids copying when the data is already fine. What "
+         "is printed?",
+         "use std::borrow::Cow;\n"
+         "fn label<'a>(name: &'a str) -> Cow<'a, str> {\n"
+         "    if name.is_empty() {\n"
+         "        Cow::Owned(String::from(\"unknown\"))\n"
+         "    } else {\n        Cow::Borrowed(name)\n    }\n}\n"
+         "fn main() { println!(\"{}\", label(\"\")); }",
+         "unknown", ["(empty)", "compile error", "panic"],
+         "Cow is Borrowed when no change is needed and Owned when "
+         "a new String must be allocated.",
+         "Borrowed if possible, owned if needed."),
+    ])
+    bug(13, "fix-trait-bugs2", [
+        ("This impl violates the orphan rule. Why, and what is the "
+         "fix?",
+         "impl std::fmt::Display for Vec<i32> {\n"
+         "    fn fmt(&self, f: &mut std::fmt::Formatter)\n"
+         "        -> std::fmt::Result { write!(f, \"list\") }\n}",
+         "Both trait and type are foreign; wrap Vec in a local "
+         "newtype and impl Display for that",
+         ["Add #[allow(orphan)] to silence it",
+          "Make the impl pub",
+          "Move it into a submodule"],
+         "Coherence requires the trait or the type to be local; a "
+         "newtype wrapper is the standard workaround.",
+         "Newtype for foreign types."),
+        ("The generic function cannot print its argument. Fix?",
+         "fn show<T>(value: T) {\n"
+         "    println!(\"{:?}\", value);\n}",
+         "Add the bound: fn show<T: std::fmt::Debug>(value: T)",
+         ["Cast value to String inside",
+          "Use println! without placeholders",
+          "Make T a concrete i32"],
+         "Operations inside a generic need trait bounds; Debug "
+         "enables {:?} formatting.",
+         "Bound grants the operation."),
+        ("This trait cannot be used as dyn Trait. Why?",
+         "trait Factory {\n"
+         "    fn make<T>(&self) -> T;\n}\n"
+         "let f: Box<dyn Factory> = todo!();",
+         "Generic methods are not object-safe; remove the type "
+         "parameter or use generics instead of dyn",
+         ["Box is the wrong pointer; use Rc",
+          "Traits need #[dyn] attribute",
+          "make must return Self"],
+         "Object safety forbids generic methods because the vtable "
+         "cannot cover every T.",
+         "Generic methods break dyn."),
+        ("Two impls conflict for the same type. What is wrong?",
+         "impl<T> Summary for T { /* blanket */ }\n"
+         "impl Summary for Article { /* specific */ }",
+         "The blanket impl already covers Article; Rust forbids "
+         "overlapping impls, so choose one",
+         ["Order the impls differently",
+          "Add a where clause to Article",
+          "Make Summary unsafe"],
+         "Coherence guarantees one impl per type/trait pair; "
+         "specialisation is not stable Rust.",
+         "One impl per pair."),
+    ])
+    mc(13, "trait-choices2", [
+        ("impl Trait in argument position versus a named generic "
+         "parameter: impl Trait…",
+         "Is sugar for an anonymous generic parameter, fine when "
+         "the type is used once",
+         ["Always uses dynamic dispatch",
+          "Allows returning different types per branch",
+          "Removes the need for bounds"],
+         "Argument-position impl Trait is generic sugar; dyn Trait "
+         "is the dynamic-dispatch form.",
+         "impl Trait is static sugar."),
+        ("An associated type is preferred over a generic parameter "
+         "when…",
+         "Each implementing type has exactly one natural choice "
+         "(like Iterator::Item)",
+         ["Callers must pick different types per call",
+          "The trait has no methods",
+          "You want runtime dispatch"],
+         "Associated types are determined by the impl; generic "
+         "parameters are chosen by the caller.",
+         "One natural choice: associated."),
+        ("trait Greet: Named means…",
+         "Implementors of Greet must also implement Named "
+         "(supertrait bound)",
+         ["Greet inherits Named's fields",
+          "Named is a module containing Greet",
+          "Greet can only be implemented in Named's crate"],
+         "Supertraits let Greet methods rely on Named's methods "
+         "being available.",
+         "Supertrait is a prerequisite."),
+        ("Adding methods to a foreign type is done via…",
+         "An extension trait defined locally and implemented for "
+         "the foreign type",
+         ["Reopening the type like Ruby",
+          "A macro that edits std",
+          "impl blocks in a build script"],
+         "Local extension traits are the orphan-rule-compliant way "
+         "to add behaviour.",
+         "Extension trait pattern."),
+    ])
+
+    # ---- L15 testing with Cargo ----
+    out(14, "assert-logic-output2", [
+        ("Vector equality is asserted structurally. What is "
+         "printed?",
+         "fn main() {\n"
+         "    let actual = vec![1, 2, 3];\n"
+         "    println!(\"{}\", actual == vec![1, 2, 3]);\n}",
+         "true", ["false", "compile error", "panic"],
+         "assert_eq! on vectors compares contents and order, "
+         "printing both sides on failure.",
+         "Structural vector equality."),
+        ("matches! checks a pattern without binding. What is "
+         "printed?",
+         "fn main() {\n"
+         "    let value: Option<i32> = Some(7);\n"
+         "    println!(\"{}\", matches!(value, Some(n) if n > 5));\n}",
+         "true", ["false", "Some(7)", "compile error"],
+         "assert!(matches!(...)) is the idiom for 'is this "
+         "variant with this property' in tests.",
+         "matches! for variant checks."),
+        ("Float results are compared with a tolerance. What is "
+         "printed?",
+         "fn main() {\n"
+         "    let got = 0.1 + 0.2;\n"
+         "    println!(\"{}\", (got - 0.3).abs() < 1e-9);\n}",
+         "true", ["false", "0.30000000000000004", "panic"],
+         "Exact float equality is brittle; epsilon comparison "
+         "expresses the real requirement.",
+         "Epsilon, not equality."),
+        ("assert_ne guards against a regression value. What is "
+         "printed?",
+         "fn main() {\n"
+         "    let status = \"ready\";\n"
+         "    println!(\"{}\", status != \"error\");\n}",
+         "true", ["false", "ready", "compile error"],
+         "assert_ne! fails if both sides are equal, useful when "
+         "the exact value may vary but must not be the bad one.",
+         "Not-equal assertions."),
+    ])
+    out(14, "test-fixture-output", [
+        ("A builder helper assembles test data tersely. What is "
+         "printed?",
+         "struct User { name: String, admin: bool }\n"
+         "fn a_user() -> User {\n"
+         "    User { name: String::from(\"Mina\"), admin: false }\n"
+         "}\nfn main() {\n"
+         "    let mut user = a_user();\n    user.admin = true;\n"
+         "    println!(\"{} {}\", user.name, user.admin);\n}",
+         "Mina true", ["Mina false", "true Mina", "compile error"],
+         "Fixture builders give sensible defaults so each test "
+         "states only what makes it different.",
+         "Defaults plus overrides."),
+        ("A fake clock makes expiry deterministic. What is "
+         "printed?",
+         "struct FakeClock { now: u64 }\n"
+         "impl FakeClock {\n"
+         "    fn advance(&mut self, secs: u64) { self.now += secs; }\n"
+         "}\nfn main() {\n"
+         "    let mut clock = FakeClock { now: 100 };\n"
+         "    clock.advance(30);\n"
+         "    println!(\"{}\", clock.now);\n}",
+         "130", ["100", "30", "compile error"],
+         "Injecting time avoids real sleeps and flaky wall-clock "
+         "assertions.",
+         "Fake time advances manually."),
+        ("An in-memory repository stands in for storage. What is "
+         "printed?",
+         "use std::collections::HashMap;\n"
+         "fn main() {\n"
+         "    let mut repo: HashMap<i32, &str> = HashMap::new();\n"
+         "    repo.insert(7, \"Mina\");\n"
+         "    println!(\"{}\", repo.get(&7).unwrap());\n}",
+         "Mina", ["7", "None", "panic"],
+         "HashMap-backed fakes exercise repository logic without "
+         "disk or database fixtures.",
+         "In-memory fake repository."),
+        ("A path fixture is built portably. What is printed?",
+         "use std::path::PathBuf;\nfn main() {\n"
+         "    let path: PathBuf = [\"tests\", \"fixtures\", "
+         "\"data.txt\"]\n        .iter().collect();\n"
+         "    println!(\"{}\", path.file_name().unwrap()\n"
+         "        .to_str().unwrap());\n}",
+         "data.txt", ["tests", "fixtures", "compile error"],
+         "PathBuf joins segments with the OS separator; tests "
+         "should build paths this way, not string-concatenate.",
+         "PathBuf joins portably."),
+    ])
+    out(14, "error-path-output", [
+        ("A custom error enum is matched in the test. What is "
+         "printed?",
+         "#[derive(Debug)]\nenum LoadError { NotFound, Corrupt }\n"
+         "fn load() -> Result<String, LoadError> {\n"
+         "    Err(LoadError::NotFound)\n}\nfn main() {\n"
+         "    println!(\"{}\", matches!(load(),\n"
+         "        Err(LoadError::NotFound)));\n}",
+         "true", ["false", "NotFound", "compile error"],
+         "Matching the exact error variant beats asserting merely "
+         "is_err() when the kind matters.",
+         "Match the error variant."),
+        ("unwrap_err extracts the failure for inspection. What is "
+         "printed?",
+         "fn main() {\n"
+         "    let result: Result<i32, &str> = Err(\"bad input\");\n"
+         "    println!(\"{}\", result.unwrap_err());\n}",
+         "bad input", ["panic", "Err", "compile error"],
+         "unwrap_err panics on Ok, so it also asserts the "
+         "operation really failed.",
+         "unwrap_err asserts failure."),
+        ("Parsing failure is a value, not a panic. What is "
+         "printed?",
+         "fn main() {\n"
+         "    let parsed: Result<i32, _> = \"abc\".parse();\n"
+         "    println!(\"{}\", parsed.is_err());\n}",
+         "true", ["false", "0", "panic"],
+         "parse returns Result; tests assert is_err for invalid "
+         "input instead of expecting a panic.",
+         "Parse errors are values."),
+        ("The ? operator propagates errors from a helper. What is "
+         "printed?",
+         "fn double(text: &str) -> Result<i32, "
+         "std::num::ParseIntError> {\n"
+         "    let n: i32 = text.parse()?;\n    Ok(n * 2)\n}\n"
+         "fn main() {\n"
+         "    println!(\"{:?}\", double(\"21\"));\n}",
+         "Ok(42)", ["42", "Err(42)", "compile error"],
+         "? unwraps Ok or returns the Err early; Debug prints the "
+         "Result wrapper.",
+         "? propagates, Debug shows wrapper."),
+    ])
+    out(14, "property-check-output", [
+        ("Reversing twice is the identity (a property). What is "
+         "printed?",
+         "fn main() {\n"
+         "    let data = vec![1, 2, 3];\n"
+         "    let twice: Vec<_> = data.iter().rev().rev()\n"
+         "        .cloned().collect();\n"
+         "    println!(\"{}\", twice == data);\n}",
+         "true", ["false", "[3, 2, 1]", "compile error"],
+         "Property tests assert invariants like reverse∘reverse = "
+         "identity over many generated inputs.",
+         "Invariants over examples."),
+        ("Sorting an already sorted list changes nothing. What is "
+         "printed?",
+         "fn main() {\n"
+         "    let mut data = vec![3, 1, 2];\n    data.sort();\n"
+         "    let once = data.clone();\n    data.sort();\n"
+         "    println!(\"{}\", data == once);\n}",
+         "true", ["false", "[3, 1, 2]", "compile error"],
+         "Idempotence (sort∘sort = sort) is a classic property "
+         "for proptest-style checks.",
+         "Sorting is idempotent."),
+        ("Encode/decode round-trips the original value. What is "
+         "printed?",
+         "fn main() {\n"
+         "    let original = 42;\n"
+         "    let encoded = original.to_string();\n"
+         "    let decoded: i32 = encoded.parse().unwrap();\n"
+         "    println!(\"{}\", decoded == original);\n}",
+         "true", ["false", "42", "compile error"],
+         "Round-trip properties catch asymmetric serialisation "
+         "bugs that example tests miss.",
+         "Round-trip must be identity."),
+        ("Addition commutes for the sampled pairs. What is "
+         "printed?",
+         "fn main() {\n"
+         "    let pairs = [(2, 3), (5, 7), (10, 1)];\n"
+         "    let ok = pairs.iter().all(|(a, b)| a + b == b + a);\n"
+         "    println!(\"{}\", ok);\n}",
+         "true", ["false", "3", "compile error"],
+         "all() checks the property across samples; property "
+         "frameworks generate the samples for you.",
+         "all() over samples."),
+    ])
+    bug(14, "fix-test-bugs2", [
+        ("Tests share mutable static state and flake in parallel. "
+         "Best fix?",
+         "static mut COUNT: i32 = 0;\n#[test]\nfn a() { unsafe { "
+         "COUNT += 1; } }\n#[test]\nfn b() { assert_eq!(unsafe { "
+         "COUNT }, 0); }",
+         "Give each test its own fixture; avoid shared statics "
+         "(tests run in parallel by default)",
+         ["Run with --test-threads=1 forever and keep the static",
+          "Rename the tests so a runs after b",
+          "Add sleeps between tests"],
+         "Parallel test execution makes shared mutable state a "
+         "race; isolation is the durable fix.",
+         "Isolate test state."),
+        ("unwrap in the test hides why setup failed. Better form?",
+         "#[test]\nfn loads() {\n"
+         "    let config = load_config().unwrap();\n"
+         "    assert_eq!(config.port, 8080);\n}",
+         "Return Result from the test and use ? so the error is "
+         "reported, or expect(\"context\")",
+         ["Ignore the Result with let _ =",
+          "Panic with a fixed string",
+          "Retry until it loads"],
+         "Tests may return Result<(), E>; ? then reports the real "
+         "error instead of a bare unwrap panic.",
+         "? in tests reports errors."),
+        ("should_panic passes for the wrong panic. Tighten it how?",
+         "#[test]\n#[should_panic]\nfn rejects() {\n"
+         "    parse(\"\"); // panics, but maybe from a bug elsewhere\n}",
+         "Add expected = \"...\" matching the intended panic "
+         "message",
+         ["Remove the attribute and hope",
+          "Catch the panic manually with no assertion",
+          "Make parse return ()"],
+         "expected substring ensures the panic is the one the "
+         "test means to verify.",
+         "Pin the panic message."),
+        ("The assertion message gives no context on failure. "
+         "Improve it:",
+         "#[test]\nfn totals() {\n"
+         "    assert!(total(&items) > 0);\n}",
+         "assert!(total(&items) > 0, \"total was {}\", "
+         "total(&items)) or assert_eq! with the expected value",
+         ["Add a comment above the assert",
+          "Print the total unconditionally",
+          "Split into two asserts with no messages"],
+         "Failure messages should show actual values so CI logs "
+         "are diagnosable without rerunning.",
+         "Messages carry actuals."),
+    ])
+    mc(14, "testing-toolbox-choices", [
+        ("Snapshot testing of formatted output is provided by…",
+         "insta, reviewing .snap changes before accepting",
+         ["assert_eq! with a thousand-line string literal",
+          "Printing and eyeballing in CI",
+          "The compiler's --emit flag"],
+         "insta stores snapshots beside tests and diffs them on "
+         "change for review.",
+         "insta snapshots output."),
+        ("Generating hundreds of random inputs for invariants is "
+         "done with…",
+         "proptest (property-based testing with shrinking)",
+         ["A loop over three hand-picked values",
+          "cargo fuzz only for parsers",
+          "Benchmarks"],
+         "proptest generates cases and shrinks failures to minimal "
+         "counterexamples.",
+         "proptest generates and shrinks."),
+        ("Mocking a trait dependency in unit tests is eased by…",
+         "mockall's #[automock] generating a mock type",
+         ["Editing the trait for tests",
+          "Global mutable statics",
+          "Sleeping until the real service responds"],
+         "mockall generates expectation-based mocks from the "
+         "trait definition.",
+         "mockall generates mocks."),
+        ("Measuring test coverage on stable Rust is typically "
+         "done with…",
+         "cargo llvm-cov using LLVM source-based coverage",
+         ["Counting #[test] functions",
+          "The release profile",
+          "rustfmt --check"],
+         "llvm-cov instruments via LLVM and reports line/region "
+         "coverage for the test run.",
+         "llvm-cov for coverage."),
+    ])
+
+    # ---- L16 performance & release builds ----
+    out(15, "borrow-avoid-copy-output", [
+        ("A function borrows a string slice instead of owning. "
+         "What is printed?",
+         "fn shout_len(text: &str) -> usize { text.len() }\n"
+         "fn main() {\n"
+         "    let owned = String::from(\"rust\");\n"
+         "    println!(\"{}\", shout_len(&owned));\n}",
+         "4", ["compile error", "rust", "panic"],
+         "&String coerces to &str, so callers avoid cloning just "
+         "to let a function read text.",
+         "&str accepts &String."),
+        ("Slice windows sum without allocating. What is printed?",
+         "fn main() {\n"
+         "    let data = [1, 2, 3, 4];\n"
+         "    let sums: Vec<i32> = data.windows(2)\n"
+         "        .map(|w| w[0] + w[1]).collect();\n"
+         "    println!(\"{:?}\", sums);\n}",
+         "[3, 5, 7]", ["[3, 7]", "[1, 2, 3, 4]", "compile error"],
+         "windows borrows overlapping slices; only the result "
+         "vector allocates.",
+         "Windows borrow, results allocate."),
+        ("A fixed-size array lives on the stack. What is printed?",
+         "fn main() {\n"
+         "    let buffer = [0u8; 4];\n"
+         "    println!(\"{} {}\", buffer.len(), buffer[0]);\n}",
+         "4 0", ["0 0", "compile error", "panic"],
+         "Arrays avoid heap allocation when the size is known at "
+         "compile time.",
+         "Known size: stack array."),
+        ("Passing a slice avoids copying the vector. What is "
+         "printed?",
+         "fn total(values: &[i32]) -> i32 { values.iter().sum() }\n"
+         "fn main() {\n"
+         "    let data = vec![10, 20, 12];\n"
+         "    println!(\"{}\", total(&data));\n}",
+         "42", ["compile error", "3", "panic"],
+         "&[T] parameters accept Vec, arrays and slices without "
+         "ownership transfer or copying.",
+         "Borrow slices, don't move Vecs."),
+    ])
+    out(15, "iterator-perf-output", [
+        ("Filter-map-sum runs in one pass, no collect. What is "
+         "printed?",
+         "fn main() {\n"
+         "    let total: i32 = (1..=10)\n"
+         "        .filter(|n| n % 3 == 0)\n"
+         "        .map(|n| n * 2)\n        .sum();\n"
+         "    println!(\"{}\", total);\n}",
+         "36", ["18", "55", "compile error"],
+         "Multiples of 3 (3,6,9) double to 6+12+18=36, computed "
+         "lazily without intermediate vectors.",
+         "One lazy pass."),
+        ("find stops at the first match. How many checks run?",
+         "use std::cell::Cell;\nfn main() {\n"
+         "    let checks = Cell::new(0);\n"
+         "    let found = (1..=100).find(|n| {\n"
+         "        checks.set(checks.get() + 1);\n"
+         "        *n == 4\n    });\n"
+         "    println!(\"{:?} {}\", found, checks.get());\n}",
+         "Some(4) 4", ["Some(4) 100", "4 4", "compile error"],
+         "find short-circuits: only four elements are inspected, "
+         "unlike collect-then-search.",
+         "find exits early."),
+        ("count consumes without building a collection. What is "
+         "printed?",
+         "fn main() {\n"
+         "    let evens = (1..=20).filter(|n| n % 2 == 0).count();\n"
+         "    println!(\"{}\", evens);\n}",
+         "10", ["20", "11", "compile error"],
+         "count tallies matches in place; collecting first would "
+         "allocate a throwaway Vec.",
+         "count without collect."),
+        ("fold builds a string in a single buffer. What is "
+         "printed?",
+         "fn main() {\n"
+         "    let joined = [\"a\", \"b\", \"c\"].iter()\n"
+         "        .fold(String::new(), |mut acc, s| {\n"
+         "            acc.push_str(s);\n            acc\n        });\n"
+         "    println!(\"{}\", joined);\n}",
+         "abc", ["cba", "a b c", "compile error"],
+         "Reusing one String buffer avoids the quadratic copying "
+         "of repeated format!/concat.",
+         "One buffer, push_str."),
+    ])
+    out(15, "numeric-overflow-output", [
+        ("checked_add reports overflow as None. What is printed?",
+         "fn main() {\n"
+         "    println!(\"{:?}\", 250u8.checked_add(10));\n}",
+         "None", ["Some(4)", "260", "panic"],
+         "Checked arithmetic returns Option, letting hot code "
+         "handle overflow without panicking in debug or wrapping "
+         "in release.",
+         "checked_ returns Option."),
+        ("saturating_add clamps at the maximum. What is printed?",
+         "fn main() {\n"
+         "    println!(\"{}\", 250u8.saturating_add(10));\n}",
+         "255", ["4", "260", "panic"],
+         "Saturating arithmetic pins to u8::MAX, useful for "
+         "counters and audio-style clamping.",
+         "Saturate at the limit."),
+        ("wrapping_add wraps modulo 256 explicitly. What is "
+         "printed?",
+         "fn main() {\n"
+         "    println!(\"{}\", 250u8.wrapping_add(10));\n}",
+         "4", ["255", "260", "panic"],
+         "Wrapping is defined behaviour when chosen explicitly, "
+         "unlike accidental release-mode overflow.",
+         "Explicit wrap modulo 2^8."),
+        ("try_from rejects values that do not fit. What is "
+         "printed?",
+         "fn main() {\n"
+         "    let small: Result<u8, _> = 300i32.try_into();\n"
+         "    println!(\"{}\", small.is_err());\n}",
+         "true", ["false", "44", "panic"],
+         "Fallible conversions return Result instead of silently "
+         "truncating with as casts.",
+         "try_into checks the range."),
+    ])
+    out(15, "string-perf-output2", [
+        ("push_str appends into existing capacity. What is "
+         "printed?",
+         "fn main() {\n"
+         "    let mut s = String::with_capacity(16);\n"
+         "    s.push_str(\"hello\");\n    s.push('!');\n"
+         "    println!(\"{} {}\", s, s.len());\n}",
+         "hello! 6", ["hello 5", "compile error", "panic"],
+         "Pre-sized capacity avoids reallocations while building "
+         "the string.",
+         "Reserve, then push."),
+        ("join builds one string from parts. What is printed?",
+         "fn main() {\n"
+         "    let parts = [\"usr\", \"local\", \"bin\"];\n"
+         "    println!(\"{}\", parts.join(\"/\"));\n}",
+         "usr/local/bin", ["usrlocalbin", "bin/local/usr",
+          "compile error"],
+         "join allocates once for the final string instead of "
+         "concatenating stepwise.",
+         "join allocates once."),
+        ("Byte length and char count differ for accents. What is "
+         "printed?",
+         "fn main() {\n"
+         "    let word = \"café\";\n"
+         "    println!(\"{} {}\", word.len(), word.chars().count());\n}",
+         "5 4", ["4 4", "4 5", "compile error"],
+         "len() is bytes (é is two UTF-8 bytes); chars().count() "
+         "walks scalar values — pick per need, it costs a scan.",
+         "Bytes versus chars."),
+        ("trim borrows a subslice without allocating. What is "
+         "printed?",
+         "fn main() {\n"
+         "    let raw = \"  ready  \";\n"
+         "    println!(\"[{}]\", raw.trim());\n}",
+         "[ready]", ["[  ready  ]", "ready", "compile error"],
+         "trim returns a &str view into the original, so no new "
+         "String is allocated.",
+         "trim returns a view."),
+    ])
+    bug(15, "fix-perf-bugs2", [
+        ("An intermediate collect feeds a single iteration. Fix?",
+         "let doubled: Vec<i32> = data.iter().map(|n| n * 2)"
+         ".collect();\nfor value in &doubled { process(value); }",
+         "Iterate the adapter directly without collecting: "
+         "for value in data.iter().map(|n| n * 2)",
+         ["Collect twice to be safe",
+          "Clone data first",
+          "Box the iterator"],
+         "Collecting allocates a Vec that is immediately thrown "
+         "away; lazy adapters stream instead.",
+         "Skip the throwaway Vec."),
+        ("format! inside a loop rebuilds the string each time. "
+         "Fix?",
+         "let mut out = String::new();\nfor row in rows {\n"
+         "    out = format!(\"{}{}\\n\", out, row);\n}",
+         "Append with push_str / write! into the same buffer "
+         "(reserve capacity first)",
+         ["Use format! with more arguments",
+          "Clone out each iteration",
+          "Make out a &'static str"],
+         "Reassigning format! copies the accumulated text every "
+         "iteration — quadratic behaviour.",
+         "Append, don't rebuild."),
+        ("A String is allocated just to compare with a literal. "
+         "Fix?",
+         "if name == String::from(\"admin\") { grant(); }",
+         "Compare with the &str directly: if name == \"admin\"",
+         ["Cache the String in a lazy static",
+          "Compare lengths only",
+          "Hash both sides"],
+         "String == &str works via PartialEq impls; allocating "
+         "for a comparison is pure waste.",
+         "Compare against &str."),
+        ("Bounds checks dominate a hot indexing loop. Idiomatic "
+         "fix?",
+         "for i in 0..data.len() {\n"
+         "    total += data[i]; // checked every access\n}",
+         "Iterate directly: for value in &data { total += value; } "
+         "so the compiler elides checks",
+         ["Wrap the loop in unsafe everywhere",
+          "Clone data into a bigger Vec",
+          "Index with get().unwrap() instead"],
+         "Iterator loops let LLVM prove bounds once; manual "
+         "indexing re-checks per element.",
+         "Iterators elide bounds checks."),
+    ])
+    mc(15, "release-choices2", [
+        ("overflow-checks = true in the release profile trades…",
+         "A little speed for panics instead of silent wrapping on "
+         "integer overflow",
+         ["Binary size for startup time",
+          "Safety for undefined behaviour",
+          "Compile time for nothing"],
+         "Release normally wraps on overflow; enabling checks "
+         "makes overflow a loud failure in production too.",
+         "Checks make overflow loud."),
+        ("A custom global allocator (mimalloc/jemalloc) is chosen "
+         "when…",
+         "Profiling shows allocation contention or fragmentation "
+         "in the default allocator",
+         ["The binary must be smaller",
+          "Code uses no heap at all",
+          "Tests are slow to compile"],
+         "Allocator swaps help allocation-heavy multithreaded "
+         "workloads; measure before adopting.",
+         "Profile allocations first."),
+        ("panic = \"abort\" in release mainly…",
+         "Shrinks the binary and removes unwinding, at the cost of "
+         "catch_unwind and destructors on panic",
+         ["Makes panics recoverable",
+          "Speeds up all arithmetic",
+          "Disables bounds checks"],
+         "Abort trades unwind machinery for size; panics then "
+         "terminate the process immediately.",
+         "Abort: smaller, no unwind."),
+        ("Incremental compilation should be off for release "
+         "because…",
+         "It can inhibit some optimisations and is meant for "
+         "edit-compile cycles",
+         ["It breaks the borrow checker",
+          "Release binaries cannot be incremental by law",
+          "It doubles binary size always"],
+         "Incremental favours rebuild speed over peak code "
+         "quality; release profiles disable it by default.",
+         "Incremental is for dev cycles."),
+    ])

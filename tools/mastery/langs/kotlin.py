@@ -2589,6 +2589,8 @@ def build(bank, lessons):
                 M(l2, "scenario-mc-%d" % fam_i, text, correct, distractors,
                   expl, hint, diff(li2, i))
 
+    _late_diversity(bank, L)
+
     # Drop exact duplicates arising from repeated parameter values.
     seen, uniq = set(), []
     for q in bank.pool:
@@ -2597,3 +2599,745 @@ def build(bank, lessons):
             seen.add(key)
             uniq.append(q)
     bank.pool[:] = uniq
+
+
+# ---------------------------------------------------------------------------
+# Late-lesson diversity families (L14-L16): four variants per family with
+# different code shapes / phrasings / explanations, not just renamed values.
+# Code-heavy mix (4 output + 1 bug + 1 MC) because late code diversity was
+# the weakest metric for this track.
+# ---------------------------------------------------------------------------
+def _late_diversity(bank, L):
+    O, M, B = bank.output, bank.mc, bank.bug
+
+    def out(li, fam, rows):
+        for i, (text, code, correct, distr, expl, hint) in enumerate(rows):
+            O(L[li], fam, code, correct, distr, expl, hint, diff(li, i),
+              text=text)
+
+    def bug(li, fam, rows):
+        for i, (text, code, correct, distr, expl, hint) in enumerate(rows):
+            B(L[li], fam, text, code, correct, distr, expl, hint,
+              diff(li, i))
+
+    def mc(li, fam, rows):
+        for i, (text, correct, distr, expl, hint) in enumerate(rows):
+            M(L[li], fam, text, correct, distr, expl, hint, diff(li, i))
+
+    # ---- L14 testing Kotlin & coroutines ----
+    out(13, "flow-test-output", [
+        ("A cold flow is collected into a list inside runTest. What "
+         "is printed?",
+         "@Test fun collects() = runTest {\n"
+         "    val values = flowOf(1, 2, 3).toList()\n"
+         "    println(values)\n}",
+         "[1, 2, 3]", ["1", "[3, 2, 1]", "Error"],
+         "toList collects every emission; the list prints in "
+         "emission order.",
+         "Collect all emissions."),
+        ("Flow operators transform emissions before collection. What "
+         "is printed?",
+         "fun main() = runBlocking {\n"
+         "    val result = flowOf(1, 2, 3, 4)\n"
+         "        .filter { it % 2 == 0 }\n"
+         "        .map { it * 10 }\n        .toList()\n"
+         "    println(result)\n}",
+         "[20, 40]", ["[10, 20, 30, 40]", "[2, 4]", "Error"],
+         "filter keeps evens, map scales them: 2 and 4 become 20 "
+         "and 40.",
+         "Filter, then map."),
+        ("A StateFlow always exposes its latest value. What is "
+         "printed?",
+         "val state = MutableStateFlow(\"idle\")\n"
+         "state.value = \"loading\"\nstate.value = \"done\"\n"
+         "println(state.value)",
+         "done", ["idle", "loading", "Error"],
+         "StateFlow conflates to the newest value, which is what "
+         "UI state holders rely on.",
+         "Latest value wins."),
+        ("A flow builder emits computed values. What is printed?",
+         "fun main() = runBlocking {\n"
+         "    val squares = flow {\n"
+         "        for (n in 1..3) emit(n * n)\n    }\n"
+         "    println(squares.toList())\n}",
+         "[1, 4, 9]", ["[1, 2, 3]", "[9]", "Error"],
+         "The builder emits 1, 4 and 9; nothing runs until a "
+         "collector arrives (cold flow).",
+         "emit inside flow builder."),
+    ])
+    out(13, "coroutine-order-output", [
+        ("Two async children are awaited and summed. What is "
+         "printed?",
+         "fun main() = runBlocking {\n"
+         "    val a = async { 20 }\n    val b = async { 22 }\n"
+         "    println(a.await() + b.await())\n}",
+         "42", ["20", "22", "Error"],
+         "async returns Deferreds; await suspends until each result "
+         "is ready, then they add up.",
+         "await collects async results."),
+        ("join waits for the child before continuing. In what order "
+         "do lines print?",
+         "fun main() = runBlocking {\n"
+         "    val job = launch { println(\"child\") }\n"
+         "    job.join()\n    println(\"parent\")\n}",
+         "child\nparent", ["parent\nchild", "child", "parent"],
+         "join suspends the parent until the launched child "
+         "finishes, making the order deterministic.",
+         "join waits for completion."),
+        ("withContext returns the block's value. What is printed?",
+         "fun main() = runBlocking {\n"
+         "    val name = withContext(Dispatchers.Default) {\n"
+         "        \"computed\"\n    }\n    println(name)\n}",
+         "computed", ["Default", "Error", "null"],
+         "withContext switches dispatcher for the block and returns "
+         "its last expression to the caller.",
+         "withContext returns a value."),
+        ("A cancelled job reports its state. What is printed?",
+         "fun main() = runBlocking {\n"
+         "    val job = launch { delay(10_000) }\n"
+         "    job.cancel()\n    job.join()\n"
+         "    println(job.isCancelled)\n}",
+         "true", ["false", "Error", "null"],
+         "After cancel and join, the job is completed as cancelled; "
+         "delay is a cancellable suspension point.",
+         "cancel plus join settles state."),
+    ])
+    out(13, "fake-double-output", [
+        ("A fake repository serves a canned user. What is printed?",
+         "interface UserRepo { fun find(id: Int): String? }\n"
+         "class FakeRepo : UserRepo {\n"
+         "    override fun find(id: Int) = if (id == 7) \"Mina\" "
+         "else null\n}\nprintln(FakeRepo().find(7))",
+         "Mina", ["null", "7", "Error"],
+         "The fake implements the same interface with in-memory "
+         "behaviour, no database needed.",
+         "Fake implements the interface."),
+        ("A spy records how often it was called. What is printed?",
+         "class SpyNotifier {\n    var calls = 0\n"
+         "    fun notify() { calls++ }\n}\n"
+         "val spy = SpyNotifier()\nspy.notify()\nspy.notify()\n"
+         "println(spy.calls)",
+         "2", ["0", "1", "Error"],
+         "Spies record interactions so tests assert the service "
+         "notified exactly twice.",
+         "Spy counts calls."),
+        ("A stub clock freezes time for the test. What is printed?",
+         "interface Clock { fun now(): Long }\n"
+         "class FixedClock(private val t: Long) : Clock {\n"
+         "    override fun now() = t\n}\n"
+         "println(FixedClock(1_000).now() + 60)",
+         "1060", ["1000", "60", "Error"],
+         "Injecting a fixed clock makes expiry logic deterministic "
+         "instead of depending on wall time.",
+         "Freeze time by injection."),
+        ("An in-memory DAO round-trips a value. What is printed?",
+         "class InMemoryDao {\n"
+         "    private val data = mutableMapOf<Int, String>()\n"
+         "    fun save(id: Int, name: String) { data[id] = name }\n"
+         "    fun load(id: Int) = data[id]\n}\n"
+         "val dao = InMemoryDao()\ndao.save(3, \"Sara\")\n"
+         "println(dao.load(3))",
+         "Sara", ["null", "3", "Error"],
+         "The fake DAO exercises save/load logic without Android "
+         "Room or disk I/O.",
+         "In-memory round trip."),
+    ])
+    out(13, "assertion-output", [
+        ("List equality is structural in assertions. What is "
+         "printed?",
+         "val expected = listOf(1, 2, 3)\n"
+         "val actual = listOf(1, 2) + 3\n"
+         "println(expected == actual)",
+         "true", ["false", "Error", "null"],
+         "Lists compare element by element, so assertEquals on "
+         "lists checks contents and order.",
+         "Structural list equality."),
+        ("An expected exception type is verified. What is printed?",
+         "val result = runCatching { require(false) { \"bad\" } }\n"
+         "println(result.exceptionOrNull() is "
+         "IllegalArgumentException)",
+         "true", ["false", "bad", "Error"],
+         "require throws IllegalArgumentException; assertFailsWith "
+         "checks exactly this in tests.",
+         "require throws IAE."),
+        ("A containment assertion checks membership. What is "
+         "printed?",
+         "val roles = setOf(\"admin\", \"editor\")\n"
+         "println(\"editor\" in roles)",
+         "true", ["false", "editor", "Error"],
+         "assertTrue(\"editor\" in roles) verifies membership "
+         "without demanding the whole set match.",
+         "in checks membership."),
+        ("A nullable result is asserted null via Elvis. What is "
+         "printed?",
+         "val found: String? = null\n"
+         "println(found ?: \"missing\")",
+         "missing", ["null", "Error", "found"],
+         "assertNull(found) would pass here; Elvis shows the "
+         "fallback the UI would display.",
+         "Elvis supplies the fallback."),
+    ])
+    bug(13, "fix-test-bugs2", [
+        ("The coroutine test waits in real time. Best fix?",
+         "@Test fun loads() = runBlocking {\n"
+         "    delay(5_000) // five real seconds per run\n"
+         "    assertEquals(\"done\", state.value)\n}",
+         "Use runTest so delay is skipped in virtual time",
+         ["Reduce the delay to 4 seconds",
+          "Add Thread.sleep to be safe",
+          "Run the test less often"],
+         "runTest's virtual clock auto-advances delays, making "
+         "coroutine tests fast and deterministic.",
+         "runTest skips delays."),
+        ("Expected and actual are swapped, garbling the failure "
+         "message. Fix?",
+         "@Test fun adds() {\n"
+         "    assertEquals(add(2, 3), 5)\n}",
+         "assertEquals(5, add(2, 3)) — expected first",
+         ["Use assertTrue(add(2, 3) == 5) and lose the diff",
+          "Rename add to expected",
+          "Order never matters"],
+         "kotlin.test/JUnit assertEquals takes expected first; "
+         "correct order makes diffs readable.",
+         "Expected first."),
+        ("The test sleeps to wait for async work. Better approach?",
+         "@Test fun saves() {\n    viewModel.save()\n"
+         "    Thread.sleep(2_000)\n"
+         "    assertEquals(\"saved\", viewModel.state.value)\n}",
+         "Inject a test dispatcher and advance virtual time / await "
+         "the state emission",
+         ["Sleep 5 seconds to be safer",
+          "Retry the assertion in a loop forever",
+          "Remove the assertion"],
+         "Sleeps are slow and flaky; test dispatchers make async "
+         "completion deterministic.",
+         "Virtual time, not sleep."),
+        ("A data class is mocked to return canned fields. Problem?",
+         "val user = mockk<User>()\n"
+         "every { user.name } returns \"Mina\"\n"
+         "assertEquals(\"Mina\", user.name)",
+         "It tests the mock; just construct User(name = \"Mina\") "
+         "directly",
+         ["Nothing; data classes need mocks",
+          "Add more every blocks",
+          "Make User open"],
+         "Value objects are cheap to construct; mocking them "
+         "verifies nothing real.",
+         "Construct values, mock behaviour."),
+    ])
+    mc(13, "testing-toolbox-choices", [
+        ("Stubbing a suspend function with MockK uses…",
+         "coEvery { repo.load() } returns user",
+         ["every { repo.load() } returns user",
+          "whenever(repo.load()).thenReturn(user) in a non-coroutine "
+          "test",
+          "Thread.sleep until it returns"],
+         "coEvery/coVerify handle suspending calls inside a "
+         "coroutine test scope.",
+         "coEvery for suspend functions."),
+        ("Asserting a sequence of Flow emissions is eased by…",
+         "Turbine's flow.test { awaitItem() } assertions",
+         ["Collecting into a global list with GlobalScope",
+          "Printing emissions and eyeballing",
+          "delay() between assertions"],
+         "Turbine awaits items in order and fails on unexpected "
+         "emissions or completion.",
+         "Turbine awaits items."),
+        ("The same test logic over many input rows is best "
+         "expressed as…",
+         "A parameterized test (@ParameterizedTest with a method/"
+         "value source)",
+         ["Copy-pasting the test twenty times",
+          "One test with twenty unrelated assertions and no labels",
+          "A loop that swallows failures"],
+         "Parameterized tests report each row separately, so the "
+         "failing input is named.",
+         "Parameterize the rows."),
+        ("Testing a ViewModel that uses viewModelScope requires…",
+         "Dispatchers.setMain(testDispatcher) so Main is controlled "
+         "in tests",
+         ["A real Android device for every unit test",
+          "Removing viewModelScope",
+          "GlobalScope in production code"],
+         "setMain swaps the Main dispatcher for a test one, making "
+         "viewModelScope deterministic on the JVM.",
+         "setMain for viewModelScope."),
+    ])
+
+    # ---- L15 clean architecture & DI ----
+    out(14, "usecase-result-output", [
+        ("A sealed result is handled exhaustively. What is printed?",
+         "sealed interface Outcome {\n"
+         "    data class Ok(val total: Int) : Outcome\n"
+         "    data object Empty : Outcome\n}\n"
+         "val outcome: Outcome = Outcome.Ok(120)\n"
+         "println(when (outcome) {\n"
+         "    is Outcome.Ok -> outcome.total\n"
+         "    Outcome.Empty -> 0\n})",
+         "120", ["0", "Ok", "Error"],
+         "Sealed types make when exhaustive: every outcome is "
+         "handled or the code does not compile.",
+         "Sealed when is exhaustive."),
+        ("A use case is invoked like a function. What is printed?",
+         "class DoublePrice {\n"
+         "    operator fun invoke(amount: Int) = amount * 2\n}\n"
+         "println(DoublePrice()(21))",
+         "42", ["21", "Error", "null"],
+         "operator invoke lets a single-purpose use case be called "
+         "as if it were a function.",
+         "invoke makes it callable."),
+        ("A DTO is mapped to a domain model at the boundary. What "
+         "is printed?",
+         "data class UserDto(val name: String, val age: Int)\n"
+         "data class User(val displayName: String)\n"
+         "val dto = UserDto(\"Mina\", 30)\n"
+         "println(User(dto.name).displayName)",
+         "Mina", ["30", "UserDto", "Error"],
+         "Mapping at the data layer keeps API shapes from leaking "
+         "into domain and UI code.",
+         "Map DTOs at the boundary."),
+        ("Domain validation rejects bad input early. What is "
+         "printed?",
+         "fun createAge(age: Int): Int {\n"
+         "    require(age >= 0) { \"age negative\" }\n"
+         "    return age\n}\n"
+         "println(runCatching { createAge(-1) }.isFailure)",
+         "true", ["false", "-1", "Error"],
+         "require guards invariants in the domain layer, failing "
+         "fast with a clear message.",
+         "require guards invariants."),
+    ])
+    out(14, "di-graph-output", [
+        ("Constructor injection receives a fake in tests. What is "
+         "printed?",
+         "interface Greeter { fun greet(): String }\n"
+         "class FakeGreeter : Greeter {\n"
+         "    override fun greet() = \"fake hello\"\n}\n"
+         "class Screen(private val greeter: Greeter) {\n"
+         "    fun show() = greeter.greet()\n}\n"
+         "println(Screen(FakeGreeter()).show())",
+         "fake hello", ["hello", "Error", "null"],
+         "Depending on the Greeter interface lets tests inject a "
+         "fake without any framework.",
+         "Inject the interface."),
+        ("A lazy dependency initialises on first use only. What is "
+         "printed?",
+         "var created = 0\nval service by lazy {\n"
+         "    created++\n    \"ready\"\n}\n"
+         "println(created)\nprintln(service)\nprintln(created)",
+         "0\nready\n1", ["1\nready\n1", "0\nready\n0", "ready"],
+         "by lazy defers creation until first access and caches "
+         "the value afterwards.",
+         "Lazy creates once, on demand."),
+        ("A singleton object shares one counter. What is printed?",
+         "object Session {\n    var logins = 0\n}\n"
+         "Session.logins++\nSession.logins++\n"
+         "println(Session.logins)",
+         "2", ["0", "1", "Error"],
+         "object declares a single instance; DI scopes (Hilt "
+         "@Singleton) formalise this per graph.",
+         "object is one instance."),
+        ("A factory creates a fresh instance per call. What is "
+         "printed?",
+         "class Token(val id: Int)\nvar next = 0\n"
+         "fun newToken() = Token(++next)\n"
+         "println(newToken().id)\nprintln(newToken().id)",
+         "1\n2", ["1\n1", "2\n2", "Error"],
+         "Unscoped/factory bindings create new instances, unlike "
+         "singletons that are shared.",
+         "Factory means fresh each time."),
+    ])
+    out(14, "layer-model-output", [
+        ("A data class copy changes one field immutably. What is "
+         "printed?",
+         "data class User(val name: String, val age: Int)\n"
+         "val mina = User(\"Mina\", 30)\n"
+         "println(mina.copy(age = 31))",
+         "User(name=Mina, age=31)",
+         ["User(name=Mina, age=30)", "Mina", "Error"],
+         "copy produces a new value with named overrides; the "
+         "original stays unchanged, ideal for UI state.",
+         "copy for immutable updates."),
+        ("An enum drives exhaustive UI text. What is printed?",
+         "enum class Status { IDLE, LOADING, DONE }\n"
+         "println(when (Status.LOADING) {\n"
+         "    Status.IDLE -> \"wait\"\n"
+         "    Status.LOADING -> \"working\"\n"
+         "    Status.DONE -> \"finished\"\n})",
+         "working", ["wait", "finished", "LOADING"],
+         "when over an enum must cover every entry, so new states "
+         "force handling at compile time.",
+         "Enum when is exhaustive."),
+        ("A value class wraps an ID without runtime overhead. What "
+         "is printed?",
+         "@JvmInline\nvalue class UserId(val raw: Int)\n"
+         "println(UserId(7).raw)",
+         "7", ["UserId(7)", "Error", "null"],
+         "Value classes give type safety (UserId vs OrderId) while "
+         "erasing to the underlying Int at runtime.",
+         "Type safety, no wrapper cost."),
+        ("Sealed UI state renders each case. What is printed?",
+         "sealed interface UiState {\n"
+         "    data object Loading : UiState\n"
+         "    data class Content(val text: String) : UiState\n}\n"
+         "val state: UiState = UiState.Content(\"hi\")\n"
+         "println(when (state) {\n"
+         "    UiState.Loading -> \"spinner\"\n"
+         "    is UiState.Content -> state.text\n})",
+         "hi", ["spinner", "Content", "Error"],
+         "Modelling UI state as a sealed type makes impossible "
+         "combinations unrepresentable.",
+         "Sealed state, exhaustive UI."),
+    ])
+    out(14, "repository-flow-output", [
+        ("A repository maps domain values from a flow. What is "
+         "printed?",
+         "fun main() = runBlocking {\n"
+         "    val names = flowOf(\"mina\", \"sara\")\n"
+         "        .map { it.replaceFirstChar(Char::uppercase) }\n"
+         "        .toList()\n    println(names)\n}",
+         "[Mina, Sara]", ["[mina, sara]", "[Mina]", "Error"],
+         "Repositories expose transformed streams so collectors "
+         "receive presentation-ready domain data.",
+         "Map inside the repository."),
+        ("A cache miss falls back to a default. What is printed?",
+         "val cache = mapOf(1 to \"one\")\n"
+         "println(cache[2] ?: \"unknown\")",
+         "unknown", ["one", "null", "Error"],
+         "Elvis fallback models cache-miss handling without "
+         "exceptions for a normal case.",
+         "Elvis for cache misses."),
+        ("Duplicate emissions are suppressed. What is printed?",
+         "fun main() = runBlocking {\n"
+         "    val values = flowOf(1, 1, 2, 2, 3)\n"
+         "        .distinctUntilChanged()\n        .toList()\n"
+         "    println(values)\n}",
+         "[1, 2, 3]", ["[1, 1, 2, 2, 3]", "[3]", "Error"],
+         "distinctUntilChanged drops consecutive duplicates, "
+         "avoiding redundant UI updates.",
+         "Drop consecutive duplicates."),
+        ("Two flows combine their latest values. What is printed?",
+         "fun main() = runBlocking {\n"
+         "    val combined = combine(flowOf(1), flowOf(\"a\")) "
+         "{ n, s -> \"$n$s\" }\n"
+         "    println(combined.first())\n}",
+         "1a", ["a1", "1", "Error"],
+         "combine emits whenever either source updates, pairing "
+         "the latest values — common for form validation state.",
+         "combine pairs latest values."),
+    ])
+    bug(14, "fix-arch-bugs2", [
+        ("The domain layer imports Android types. Why is that a "
+         "problem, and the fix?",
+         "// domain/GetUser.kt\nimport android.content.Context\n"
+         "class GetUser(private val context: Context)",
+         "Domain must stay framework-free; pass plain data or an "
+         "interface the data layer implements",
+         ["Nothing; Context is harmless everywhere",
+          "Move the import to the bottom of the file",
+          "Make GetUser an Activity"],
+         "Framework imports in domain break unit tests on the JVM "
+         "and couple business rules to Android.",
+         "Domain stays framework-free."),
+        ("The ViewModel exposes its mutable state publicly. Fix?",
+         "class ProfileViewModel : ViewModel() {\n"
+         "    val state = MutableStateFlow(\"idle\")\n}",
+         "Expose StateFlow read-only: private _state plus "
+         "val state = _state.asStateFlow()",
+         ["Make state a var so UI can reset it",
+          "Expose the MutableStateFlow but document 'do not touch'",
+          "Use a global singleton instead"],
+         "Only the ViewModel should mutate state; the UI observes "
+         "an immutable stream (unidirectional data flow).",
+         "Mutable inside, read-only outside."),
+        ("The UI receives raw network DTOs from the repository. "
+         "Better design?",
+         "class UserRepository(private val api: Api) {\n"
+         "    suspend fun user(): UserDto = api.fetchUser()\n}",
+         "Map UserDto to the domain User inside the repository so "
+         "API changes stay in the data layer",
+         ["Rename UserDto to User and keep the fields",
+          "Let each screen map it differently",
+          "Cache the DTO in the Activity"],
+         "DTO leakage couples UI to wire format; mapping at the "
+         "boundary localises change.",
+         "Map at the data boundary."),
+        ("A singleton holds an Activity reference. The risk and fix?",
+         "object Navigator {\n"
+         "    lateinit var activity: Activity\n}",
+         "It leaks the Activity (and its views) for the process "
+         "lifetime; hold applicationContext or pass Activity per call",
+         ["No risk; singletons are garbage collected with Activities",
+          "Make activity nullable and keep it",
+          "Store two Activities as backup"],
+         "Static/singleton references outlive Activities, leaking "
+         "whole view hierarchies.",
+         "Never retain an Activity."),
+    ])
+    mc(14, "arch-choices2", [
+        ("Offline-first data should treat as the single source of "
+         "truth…",
+         "The local database, with network refreshing it",
+         ["Whichever of cache/network answered last",
+          "The UI's in-memory list",
+          "SharedPreferences for everything"],
+         "A single source of truth (local DB) gives consistent UI "
+         "and offline behaviour.",
+         "Local DB is the truth."),
+        ("Unidirectional data flow means…",
+         "State flows down to UI, events flow up to the ViewModel",
+         ["UI mutates ViewModel fields directly",
+          "Data flows in circles between screens",
+          "Repositories observe Activities"],
+         "One-way flow makes state changes traceable to events.",
+         "State down, events up."),
+        ("Hilt @Binds versus @Provides: @Binds is used to…",
+         "Bind an interface to its implementation class",
+         ["Create objects needing builder calls",
+          "Bind a view to data",
+          "Provide primitive constants only"],
+         "@Binds maps interface to impl; @Provides constructs "
+         "instances with custom logic.",
+         "Binds: interface to impl."),
+        ("Packaging by feature rather than by layer helps because…",
+         "Everything for one feature lives together and modules can "
+         "be extracted per feature",
+         ["Layers disappear entirely",
+          "Tests become unnecessary",
+          "Packages compile faster by magic"],
+         "Feature packages keep related code cohesive and support "
+         "modularisation along feature lines.",
+         "Cohesion by feature."),
+    ])
+
+    # ---- L16 production best practices ----
+    out(15, "result-runcatching-output", [
+        ("A successful runCatching unwraps with getOrElse. What is "
+         "printed?",
+         "val parsed = runCatching { \"42\".toInt() }\n"
+         "println(parsed.getOrElse { -1 })",
+         "42", ["-1", "Error", "null"],
+         "runCatching captures success as Result; getOrElse only "
+         "runs its fallback on failure.",
+         "Fallback only on failure."),
+        ("A failed parse falls back instead of crashing. What is "
+         "printed?",
+         "val parsed = runCatching { \"abc\".toInt() }\n"
+         "println(parsed.getOrElse { -1 })",
+         "-1", ["0", "abc", "Error"],
+         "NumberFormatException is captured as Result.failure, so "
+         "the fallback -1 is used.",
+         "Failure becomes a value."),
+        ("Result.map transforms only successes. What is printed?",
+         "val result = runCatching { 20 }.map { it + 2 }\n"
+         "println(result.getOrNull())",
+         "22", ["20", "null", "Error"],
+         "map applies to the success value and passes failures "
+         "through untouched.",
+         "map touches successes only."),
+        ("fold handles both branches in one expression. What is "
+         "printed?",
+         "val result = runCatching { error(\"boom\") }\n"
+         "println(result.fold(\n"
+         "    onSuccess = { \"ok\" },\n"
+         "    onFailure = { \"failed: ${it.message}\" }))",
+         "failed: boom", ["ok", "boom", "Error"],
+         "fold forces handling success and failure, a tidy "
+         "alternative to try/catch at call sites.",
+         "fold covers both branches."),
+    ])
+    out(15, "resource-use-output", [
+        ("use closes the reader even after reading. What is "
+         "printed?",
+         "val text = \"line1\\nline2\".reader().use {\n"
+         "    it.readLines().size\n}\nprintln(text)",
+         "2", ["1", "line1", "Error"],
+         "use guarantees close() in a finally block, so files and "
+         "streams never leak on exceptions.",
+         "use closes reliably."),
+        ("A custom Closeable is closed by use. In what order do "
+         "lines print?",
+         "class Conn : Closeable {\n"
+         "    override fun close() = println(\"closed\")\n}\n"
+         "Conn().use { println(\"working\") }",
+         "working\nclosed", ["closed\nworking", "working", "closed"],
+         "The block runs first, then use closes the resource — "
+         "deterministic cleanup without try/finally boilerplate.",
+         "Block, then close."),
+        ("Buffered reading counts lines from a string. What is "
+         "printed?",
+         "val count = \"a\\nb\\nc\".bufferedReader().useLines {\n"
+         "    it.count()\n}\nprintln(count)",
+         "3", ["2", "abc", "Error"],
+         "useLines streams lines lazily and closes the reader, "
+         "safe for large files.",
+         "useLines streams and closes."),
+        ("StringBuilder builds a report in one pass. What is "
+         "printed?",
+         "val report = buildString {\n"
+         "    append(\"total=\")\n    append(42)\n}\n"
+         "println(report)",
+         "total=42", ["total=", "42", "Error"],
+         "buildString avoids repeated concatenation copies when "
+         "assembling text in loops.",
+         "buildString appends efficiently."),
+    ])
+    out(15, "sequence-lazy-output", [
+        ("A generated sequence is truncated lazily. What is "
+         "printed?",
+         "val powers = generateSequence(1) { it * 2 }\n"
+         "println(powers.take(4).toList())",
+         "[1, 2, 4, 8]", ["[2, 4, 8, 16]", "[1, 2, 3, 4]", "Error"],
+         "generateSequence is infinite but lazy; take(4) computes "
+         "only four values.",
+         "Lazy sequence, take what you need."),
+        ("Filtering a sequence stops at the first match. What is "
+         "printed?",
+         "val first = (1..100).asSequence()\n"
+         "    .filter { it % 7 == 0 }\n    .first()\n"
+         "println(first)",
+         "7", ["14", "Error", "null"],
+         "Sequences evaluate element by element, so first() stops "
+         "scanning at 7 instead of filtering all hundred.",
+         "Element-wise, early exit."),
+        ("Chunking batches work for bulk operations. What is "
+         "printed?",
+         "println((1..5).chunked(2))",
+         "[[1, 2], [3, 4], [5]]", ["[[1, 2, 3], [4, 5]]",
+          "[1, 2, 3, 4, 5]", "Error"],
+         "chunked splits into fixed-size batches (last may be "
+         "smaller), handy for batched DB inserts.",
+         "Fixed-size batches."),
+        ("Windowed views support rolling calculations. What is "
+         "printed?",
+         "println(listOf(1, 2, 3, 4).windowed(2) { it.sum() })",
+         "[3, 5, 7]", ["[3, 7]", "[1, 2, 3, 4]", "Error"],
+         "windowed slides a size-2 window, summing each adjacent "
+         "pair.",
+         "Sliding window sums."),
+    ])
+    out(15, "retry-timeout-output", [
+        ("A retry loop stops at the first success. What is "
+         "printed?",
+         "var attempts = 0\nvar result = \"fail\"\n"
+         "while (result == \"fail\" && attempts < 3) {\n"
+         "    attempts++\n"
+         "    if (attempts == 2) result = \"ok\"\n}\n"
+         "println(\"$result after $attempts\")",
+         "ok after 2", ["ok after 3", "fail after 3", "Error"],
+         "Bounded retries with a success exit avoid infinite loops "
+         "against a failing dependency.",
+         "Bounded retries, early success."),
+        ("Exponential backoff doubles each delay. What is printed?",
+         "val delays = (0..3).map { 100 * (1 shl it) }\n"
+         "println(delays)",
+         "[100, 200, 400, 800]", ["[100, 200, 300, 400]",
+          "[0, 100, 200, 400]", "Error"],
+         "Backoff spreads retries out so a struggling server is "
+         "not hammered; jitter is added in practice.",
+         "Double the wait each time."),
+        ("A timeout returns null instead of hanging. What is "
+         "printed?",
+         "fun main() = runBlocking {\n"
+         "    val value = withTimeoutOrNull(50) {\n"
+         "        delay(500)\n        \"late\"\n    }\n"
+         "    println(value)\n}",
+         "null", ["late", "Error", "50"],
+         "withTimeoutOrNull cancels the block after 50 ms and "
+         "yields null for graceful degradation.",
+         "Timeout yields null."),
+        ("Idempotent inserts ignore duplicates. What is printed?",
+         "val processed = mutableSetOf<String>()\n"
+         "processed.add(\"order-1\")\nprocessed.add(\"order-1\")\n"
+         "println(processed.size)",
+         "1", ["2", "0", "Error"],
+         "Tracking processed IDs in a set makes redelivered events "
+         "safe to handle twice.",
+         "Sets dedupe redeliveries."),
+    ])
+    bug(15, "fix-prod-bugs2", [
+        ("Work is launched in GlobalScope from a screen. Problem "
+         "and fix?",
+         "class ProfileActivity : AppCompatActivity() {\n"
+         "    fun load() {\n"
+         "        GlobalScope.launch { fetchAndShow() }\n"
+         "    }\n}",
+         "GlobalScope outlives the screen and leaks; use "
+         "lifecycleScope/viewModelScope so work cancels with the UI",
+         ["GlobalScope is fine if the work is fast",
+          "Add a second GlobalScope for symmetry",
+          "Make fetchAndShow blocking"],
+         "Structured concurrency ties work to a lifecycle; "
+         "GlobalScope breaks cancellation and error handling.",
+         "Scope work to the lifecycle."),
+        ("A nullable network field is force-unwrapped. Safer form?",
+         "val name = response.user!!.name",
+         "Handle null explicitly: response.user?.name ?: \"unknown\" "
+         "(and log the malformed payload)",
+         ["Wrap in try/catch and ignore",
+          "Use !! twice for emphasis",
+          "Make the DTO field lateinit"],
+         "!! turns missing data into a crash; production payloads "
+         "must be treated as untrusted.",
+         "Never !! untrusted data."),
+        ("The main thread sleeps waiting for a result. Fix?",
+         "fun onClick() {\n    Thread.sleep(3_000)\n"
+         "    showResult()\n}",
+         "Do the wait asynchronously (coroutine delay / callback) "
+         "so the UI thread stays responsive",
+         ["Sleep in smaller chunks on the main thread",
+          "Increase the sleep to avoid flicker",
+          "Disable the button forever"],
+         "Blocking the main thread freezes UI and risks ANRs; "
+         "suspend instead of sleeping.",
+         "Suspend, never sleep the UI."),
+        ("A collector runs forever after the screen closes. Fix?",
+         "lifecycleScope.launch {\n"
+         "    viewModel.state.collect { render(it) }\n"
+         "} // keeps collecting while stopped",
+         "Collect with repeatOnLifecycle(STARTED) so collection "
+         "pauses when the UI is not visible",
+         ["Collect faster to finish sooner",
+          "Move collection into the Application class",
+          "Ignore it; collectors are free"],
+         "Lifecycle-aware collection saves resources and avoids "
+         "rendering into dead views.",
+         "repeatOnLifecycle for UI flows."),
+    ])
+    mc(15, "prod-choices2", [
+        ("R8/ProGuard shrinking breaks reflection-based parsing. "
+         "The fix is…",
+         "Keep rules for the model classes (or @Keep) verified in "
+         "release builds",
+         ["Disabling shrinking for the whole app forever",
+          "Renaming all fields to single letters manually",
+          "Shipping the debug build"],
+         "Keep rules preserve names reflection needs while the "
+         "rest of the app still shrinks.",
+         "Keep rules for reflected models."),
+        ("A risky feature ships behind a flag so it can be…",
+         "Disabled remotely (kill switch) without an app update",
+         ["Hidden from code review",
+          "Enabled only on the developer's phone",
+          "Tested exclusively in production"],
+         "Feature flags decouple deploy from release and give an "
+         "emergency off switch.",
+         "Flags decouple deploy/release."),
+        ("Baseline Profiles improve production performance by…",
+         "Pre-compiling critical startup paths ahead of time",
+         ["Compressing images",
+          "Caching network responses",
+          "Removing unused permissions"],
+         "Profiles guide ART to compile hot startup code during "
+         "install, cutting cold-start jank.",
+         "Pre-compile startup paths."),
+        ("Structured logging in production means…",
+         "Key-value fields (event, userId, durationMs) instead of "
+         "free-text strings",
+         ["Logging every variable at debug level",
+          "Printing stack traces to the UI",
+          "One giant log line per day"],
+         "Structured fields are queryable in log systems, unlike "
+         "prose messages.",
+         "Fields, not prose."),
+    ])

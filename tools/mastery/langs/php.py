@@ -52,6 +52,8 @@ def build(bank, lessons):
     L = [lid for lid, _ in lessons]
     for pos, lesson in enumerate(L):
         _LESSONS[pos](bank, lesson, pos)
+        if pos >= 13:
+            _late_diversity(bank, lesson, pos)
 
 
 # ---------------------------------------------------------------- L1 echo
@@ -4563,3 +4565,676 @@ def l16(bank, lesson, pos):
 
 _LESSONS = [l1, l2, l3, l4, l5, l6, l7, l8, l9, l10, l11, l12, l13, l14,
             l15, l16]
+
+
+# ---------------------------------------------------------------------------
+# Late-lesson diversity families (L14-L16): four variants per family with
+# different code shapes / phrasings / explanations, not just renamed values.
+# ---------------------------------------------------------------------------
+def _late_diversity(bank, lesson, pos):
+    def out(fam, rows):
+        for i, (text, code, correct, distr, expl, hint) in enumerate(rows):
+            bank.output(lesson, fam, code, correct, distr, expl, hint,
+                        diff(pos, i), text=text)
+
+    def bug(fam, rows):
+        for i, (text, code, correct, distr, expl, hint) in enumerate(rows):
+            bank.bug(lesson, fam, text, code, correct, distr, expl, hint,
+                     diff(pos, i))
+
+    def mc(fam, rows):
+        for i, (text, correct, distr, expl, hint) in enumerate(rows):
+            bank.mc(lesson, fam, text, correct, distr, expl, hint,
+                    diff(pos, i))
+
+    def tf(fam, rows):
+        for i, (text, is_true, expl, hint) in enumerate(rows):
+            bank.tf(lesson, fam, text, is_true, expl, hint, diff(pos, i))
+
+    if pos == 13:  # L14 secure PDO / backend architecture
+        out("input-validation-output", [
+            ("An email is validated before it is trusted. What is echoed?",
+             "<?php $email = 'mina@example.com';\n"
+             "echo filter_var($email, FILTER_VALIDATE_EMAIL) !== false\n"
+             "    ? 'valid' : 'invalid';",
+             "valid", ["invalid", "mina@example.com", "Error"],
+             "filter_var with FILTER_VALIDATE_EMAIL returns the address "
+             "when valid and false otherwise; validation precedes use.",
+             "Validate, then trust."),
+            ("User input is normalised before a lookup. What is echoed?",
+             "<?php $name = '  Mina  ';\n"
+             "echo strtolower(trim($name));",
+             "mina", ["  Mina  ", "MINA", "Mina"],
+             "trim removes surrounding whitespace and strtolower folds "
+             "case, so lookups match regardless of typing style.",
+             "Trim, then fold case."),
+            ("A PIN must contain digits only. What is echoed?",
+             "<?php $pin = '4820';\n"
+             "echo ctype_digit($pin) ? 'digits' : 'mixed';",
+             "digits", ["mixed", "4820", "Error"],
+             "ctype_digit checks every character is a decimal digit, a "
+             "cheap allow-list validation for numeric strings.",
+             "Allow-list the character set."),
+            ("Byte length and character length differ for accented text. "
+             "What is echoed?",
+             "<?php $word = 'café';\n"
+             "echo strlen($word) . '/' . mb_strlen($word, 'UTF-8');",
+             "5/4", ["4/4", "4/5", "5/5"],
+             "strlen counts bytes (é is two UTF-8 bytes) while "
+             "mb_strlen counts characters, which matters for limits.",
+             "Bytes versus characters."),
+        ])
+        out("session-state-output", [
+            ("A login flag is stored in the session. What is echoed?",
+             "<?php $_SESSION['user'] = 'Mina';\n"
+             "echo isset($_SESSION['user']) ? $_SESSION['user'] "
+             ": 'guest';",
+             "Mina", ["guest", "user", "Error"],
+             "isset guards the read; the stored username is echoed for "
+             "the logged-in visitor.",
+             "isset before reading session data."),
+            ("Logout removes the user from the session. What is echoed?",
+             "<?php $_SESSION['user'] = 'Mina';\n"
+             "unset($_SESSION['user']);\n"
+             "echo $_SESSION['user'] ?? 'guest';",
+             "guest", ["Mina", "(empty)", "Error"],
+             "unset deletes the key, so the null-coalescing fallback "
+             "'guest' is used instead of a notice.",
+             "unset plus ?? fallback."),
+            ("Cart items accumulate in the session. What is echoed?",
+             "<?php $_SESSION['cart'] = ['book'];\n"
+             "$_SESSION['cart'][] = 'pen';\n"
+             "echo count($_SESSION['cart']);",
+             "2", ["1", "3", "book"],
+             "Appending with [] grows the session array; count reports "
+             "both items.",
+             "Session arrays append like normal arrays."),
+            ("A flash message is read once and cleared. What is echoed?",
+             "<?php $_SESSION['flash'] = 'Saved';\n"
+             "$msg = $_SESSION['flash'];\n"
+             "unset($_SESSION['flash']);\n"
+             "echo $msg . ':' . ($_SESSION['flash'] ?? 'none');",
+             "Saved:none", ["Saved:Saved", "none:Saved", "Saved:"],
+             "Flash data pattern: copy the message out, delete it, so "
+             "it shows exactly once after the redirect.",
+             "Read, then clear the flash."),
+        ])
+        out("token-compare-output", [
+            ("A CSRF token is compared in constant time. What is echoed?",
+             "<?php $stored = 'a1b2c3';\n"
+             "echo hash_equals($stored, 'a1b2c3') ? 'ok' : 'reject';",
+             "ok", ["reject", "a1b2c3", "Error"],
+             "hash_equals compares without leaking how many leading "
+             "characters matched, unlike ==.",
+             "hash_equals for secrets."),
+            ("A random token is generated for a form. How long is the "
+             "hex string echoed?",
+             "<?php $token = bin2hex(random_bytes(16));\n"
+             "echo strlen($token);",
+             "32", ["16", "64", "8"],
+             "16 random bytes become 32 hexadecimal characters (two per "
+             "byte) — the length is fixed even though the value is not.",
+             "Hex doubles the byte count."),
+            ("A digest length is checked before storage. What is echoed?",
+             "<?php echo strlen(hash('sha256', 'secret'));",
+             "64", ["32", "256", "16"],
+             "SHA-256 produces 256 bits, rendered as 64 hex characters "
+             "regardless of input length.",
+             "256 bits = 64 hex chars."),
+            ("A tampered token fails the comparison. What is echoed?",
+             "<?php echo hash_equals('expected-token', 'attacker-token')\n"
+             "    ? 'ok' : 'reject';",
+             "reject", ["ok", "expected-token", "Error"],
+             "Mismatched tokens are rejected; the state-changing "
+             "request must not proceed.",
+             "Mismatch means reject."),
+        ])
+        bug("fix-security-bugs2", [
+            ("The uploaded file's type is trusted from the request. Best "
+             "fix?",
+             "<?php // $_FILES['doc']['type'] comes from the client\n"
+             "if ($_FILES['doc']['type'] === 'application/pdf') {\n"
+             "    move_uploaded_file($_FILES['doc']['tmp_name'],\n"
+             "        'uploads/' . $_FILES['doc']['name']);\n}",
+             "Verify the real MIME type server-side (finfo), whitelist "
+             "extensions and store under a random generated name",
+             ["Trust the extension in the file name instead",
+              "Rename the upload folder to something obscure",
+              "Check the file size only"],
+             "Client-supplied type and name are attacker-controlled; "
+             "server-side MIME checks plus random names prevent web-shell "
+             "uploads.",
+             "Never trust client file metadata."),
+            ("Any website can call this credentialed API. What is wrong?",
+             "<?php header('Access-Control-Allow-Origin: *');\n"
+             "header('Access-Control-Allow-Credentials: true');",
+             "Wildcard origin with credentials is unsafe (and rejected "
+             "by browsers); echo back an allow-listed origin instead",
+             ["Nothing; CORS headers are cosmetic",
+              "Add more wildcard headers",
+              "Remove the credentials header and keep * for private data"],
+             "Credentialed CORS must name specific trusted origins, or "
+             "any site could read authenticated responses.",
+             "Allow-list origins for credentials."),
+            ("Login attempts are unlimited. The missing defence is…",
+             "<?php if (password_verify($pw, $user['hash'])) {\n"
+             "    login($user);\n} // no attempt tracking at all",
+             "Rate-limit / lock out after repeated failures (plus "
+             "logging), so online guessing is throttled",
+             ["Longer session cookies",
+              "Hashing the password twice",
+              "Hiding the login URL"],
+             "Strong hashing slows offline attacks; throttling is what "
+             "stops online credential guessing.",
+             "Throttle repeated failures."),
+            ("Secrets live in the repository. Best fix?",
+             "<?php // config.php committed to git\n"
+             "$dbPass = 'correct-horse-battery';\n"
+             "$apiKey = 'sk-live-123456';",
+             "Move secrets to environment variables / a secrets manager "
+             "and rotate the leaked ones",
+             ["Rename the variables so they look innocent",
+              "Base64-encode the secrets in the file",
+              "Make the repository private and forget it"],
+             "Committed secrets must be treated as compromised: rotate "
+             "them and inject new ones at deploy time.",
+             "Env vars, and rotate leaks."),
+        ])
+        mc("security-choices2", [
+            ("State-changing forms need CSRF protection. The standard "
+             "approach is…",
+             "A per-session random token in a hidden field, verified "
+             "with hash_equals on submit",
+             ["Checking the Referer header only",
+              "Using GET for all actions",
+              "Hiding the form URL"],
+             "An unpredictable token the attacker cannot read proves "
+             "the request came from your own form.",
+             "Unpredictable token per session."),
+            ("The database account used by the web app should have…",
+             "Least privilege: only the tables and operations the app "
+             "needs, no DROP/GRANT",
+             ["Root access for convenience",
+              "Access to every database on the server",
+              "No password on localhost"],
+             "Least privilege limits the blast radius if the app is "
+             "compromised.",
+             "Least privilege for the app user."),
+            ("Session cookies for a logged-in area should be set with…",
+             "HttpOnly, Secure and SameSite attributes",
+             ["No attributes so JavaScript can read them",
+              "A ten-year expiry",
+              "The password stored inside for convenience"],
+             "HttpOnly blocks script access, Secure requires HTTPS and "
+             "SameSite blunts CSRF.",
+             "HttpOnly + Secure + SameSite."),
+            ("After login succeeds, the session handling should…",
+             "Regenerate the session ID to prevent session fixation",
+             ["Keep the pre-login ID forever",
+              "Email the session ID to the user",
+              "Store the password in the session"],
+             "A fresh ID after privilege change stops an attacker "
+             "fixating a known ID before login.",
+             "New ID after login."),
+        ])
+        tf("security-truths2", [
+            ("htmlspecialchars on output also prevents SQL injection.",
+             False,
+             "Escaping is context-specific: HTML escaping for pages, "
+             "prepared statements for SQL.",
+             "Different contexts, different defences."),
+            ("An HttpOnly cookie cannot be read by JavaScript via "
+             "document.cookie.", True,
+             "HttpOnly hides the cookie from scripts, limiting XSS "
+             "session theft.",
+             "HttpOnly hides from scripts."),
+            ("password_verify compares hashes in a timing-safe way.",
+             True,
+             "It is designed for password verification, unlike a plain "
+             "== comparison.",
+             "Built for safe comparison."),
+            ("Putting the session ID in the URL is as safe as a cookie.",
+             False,
+             "URLs leak via logs, history and Referer headers; cookies "
+             "with proper flags are the safe carrier.",
+             "URLs leak; use cookies."),
+        ])
+    elif pos == 14:  # L15 PHPUnit testing
+        out("assertion-logic-output", [
+            ("A strict assertion compares int with string. What is "
+             "echoed?",
+             "<?php $actual = '5';\n"
+             "echo (5 === $actual) ? 'pass' : 'fail'; "
+             "// assertSame(5, $actual)",
+             "fail", ["pass", "5", "Error"],
+             "assertSame uses ===, so int 5 and string '5' differ; the "
+             "type bug is caught.",
+             "Same means same type too."),
+            ("A loose assertion compares int with string. What is echoed?",
+             "<?php $actual = '5';\n"
+             "echo (5 == $actual) ? 'pass' : 'fail'; "
+             "// assertEquals(5, $actual)",
+             "pass", ["fail", "5", "Error"],
+             "assertEquals uses loose comparison, so '5' equals 5; use "
+             "it only when type truly does not matter.",
+             "Equals is loose."),
+            ("A collection size is asserted. What is echoed?",
+             "<?php $items = ['a', 'b', 'c'];\n"
+             "echo count($items) === 3 ? 'pass' : 'fail'; "
+             "// assertCount(3, $items)",
+             "pass", ["fail", "3", "Error"],
+             "assertCount checks countable size directly, clearer than "
+             "asserting count() equality by hand.",
+             "assertCount for sizes."),
+            ("A substring assertion checks an error message. What is "
+             "echoed?",
+             "<?php $msg = 'User not found';\n"
+             "echo str_contains($msg, 'not found') ? 'pass' : 'fail';",
+             "pass", ["fail", "not found", "Error"],
+             "assertStringContainsString (modelled by str_contains) "
+             "verifies the key phrase without brittle full-string "
+             "matching.",
+             "Contains, not exact match."),
+        ])
+        out("data-provider-output", [
+            ("A provider feeds rows into one test; passes are counted. "
+             "What is echoed?",
+             "<?php $rows = [[2, 3, 5], [4, 4, 9], [1, 1, 2]];\n"
+             "$pass = 0;\n"
+             "foreach ($rows as [$a, $b, $want]) {\n"
+             "    if ($a + $b === $want) { $pass++; }\n}\n"
+             "echo $pass;",
+             "2", ["1", "3", "0"],
+             "Each dataset runs the test separately: 2+3 and 1+1 pass, "
+             "4+4=8 fails against 9.",
+             "One run per dataset."),
+            ("Named datasets make failures readable. What is echoed?",
+             "<?php $cases = ['empty' => '', 'space' => ' '];\n"
+             "echo implode(',', array_keys($cases));",
+             "empty,space", ["empty", "space,empty", "2"],
+             "String keys name each dataset, so PHPUnit reports "
+             "'empty' instead of an anonymous index.",
+             "Name your datasets."),
+            ("A provider is a generator yielding rows lazily. What is "
+             "echoed?",
+             "<?php function rows() { yield 1; yield 2; yield 3; }\n"
+             "$sum = 0;\nforeach (rows() as $n) { $sum += $n; }\n"
+             "echo $sum;",
+             "6", ["3", "123", "Error"],
+             "Generators can back data providers, yielding datasets "
+             "one at a time without building a big array.",
+             "Yield datasets lazily."),
+            ("The provider size decides how many test runs happen. What "
+             "is echoed?",
+             "<?php $provider = [[1], [2], [3], [4]];\n"
+             "echo count($provider) . ' runs';",
+             "4 runs", ["1 runs", "4", "Error"],
+             "PHPUnit invokes the test method once per dataset, so "
+             "four rows mean four runs.",
+             "Rows equal runs."),
+        ])
+        out("test-double-output", [
+            ("A fake mailer records messages instead of sending. What "
+             "is echoed?",
+             "<?php class FakeMailer {\n"
+             "    public array $sent = [];\n"
+             "    public function send(string $to): void {\n"
+             "        $this->sent[] = $to;\n    }\n}\n"
+             "$m = new FakeMailer();\n$m->send('a@x.io');\n"
+             "$m->send('b@x.io');\necho count($m->sent);",
+             "2", ["0", "1", "Error"],
+             "The fake captures interactions so the test asserts two "
+             "messages without touching a mail server.",
+             "Fakes record, never send."),
+            ("A stub gateway returns a canned failure. What is echoed?",
+             "<?php class StubGateway {\n"
+             "    public function charge(): string {\n"
+             "        return 'declined';\n    }\n}\n"
+             "echo (new StubGateway())->charge();",
+             "declined", ["approved", "(empty)", "Error"],
+             "Stubs return preset answers to drive the code down the "
+             "failure path deterministically.",
+             "Stubs preset the answer."),
+            ("A spy remembers the last argument. What is echoed?",
+             "<?php class Spy {\n"
+             "    public string $last = '';\n"
+             "    public function notify(string $m): void {\n"
+             "        $this->last = $m;\n    }\n}\n"
+             "$spy = new Spy();\n$spy->notify('hi');\n"
+             "$spy->notify('bye');\necho $spy->last;",
+             "bye", ["hi", "hibye", "Error"],
+             "Each call overwrites the recorded argument, so the spy "
+             "reports the most recent notification.",
+             "Spy keeps the latest call."),
+            ("An in-memory repository stands in for the database. What "
+             "is echoed?",
+             "<?php class InMemoryRepo {\n"
+             "    private array $data = [];\n"
+             "    public function save(int $id, string $n): void {\n"
+             "        $this->data[$id] = $n;\n    }\n"
+             "    public function find(int $id): ?string {\n"
+             "        return $this->data[$id] ?? null;\n    }\n}\n"
+             "$repo = new InMemoryRepo();\n$repo->save(7, 'Mina');\n"
+             "echo $repo->find(7);",
+             "Mina", ["7", "(empty)", "Error"],
+             "A working in-memory fake exercises save/find logic "
+             "without database setup or cleanup.",
+             "In-memory fake, real behaviour."),
+        ])
+        bug("fix-phpunit-bugs2", [
+            ("The expected/actual order is swapped, garbling failure "
+             "messages. Fix?",
+             "<?php $this->assertSame($result, 42); "
+             "// failure reads 'expected result...'",
+             "Put expected first: assertSame(42, $result)",
+             ["Use assertTrue($result === 42) and lose the diff",
+              "Swap the variable name instead",
+              "Order never matters in assertions"],
+             "PHPUnit assertions take expected first; correct order "
+             "makes failure diffs read sensibly.",
+             "Expected first, actual second."),
+            ("This data provider breaks on modern PHPUnit. Why?",
+             "<?php #[DataProvider('cases')]\n"
+             "public function testAdd(int $a, int $b): void { /*...*/ }\n"
+             "public function cases(): array { return [[1, 2]]; }",
+             "Providers must be public static in PHPUnit 10+: "
+             "public static function cases(): array",
+             ["Providers must return void",
+              "The attribute needs the class name too",
+              "Datasets must be objects"],
+             "Static providers let PHPUnit enumerate datasets without "
+             "instantiating the test class first.",
+             "Providers are static now."),
+            ("The test mocks the very class it should verify. Problem?",
+             "<?php $calc = $this->createMock(Calculator::class);\n"
+             "$calc->method('add')->willReturn(5);\n"
+             "$this->assertSame(5, $calc->add(2, 3));",
+             "It only tests the mock; instantiate the real Calculator "
+             "and mock its dependencies instead",
+             ["Nothing; mocks verify themselves",
+              "Add more willReturn calls",
+              "Make Calculator final"],
+             "Mocking the subject under test proves nothing about the "
+             "real implementation.",
+             "Never mock the subject."),
+            ("A test depends on another test having run first. Best "
+             "fix?",
+             "<?php public function testCreate(): void {\n"
+             "    self::$id = $this->repo->create();\n}\n"
+             "public function testFetch(): void {\n"
+             "    // fails unless testCreate ran before\n}",
+             "Make each test arrange its own fixture in setUp so it "
+             "passes alone and in any order",
+             ["Rename tests so alphabetical order saves you",
+              "Merge everything into one giant test",
+              "Disable random order forever"],
+             "Independent tests can run filtered, shuffled or in "
+             "parallel; hidden coupling makes suites brittle.",
+             "Each test stands alone."),
+        ])
+        mc("phpunit-toolbox-choices", [
+            ("Running only the tests whose name matches 'Invoice' is "
+             "done with…",
+             "vendor/bin/phpunit --filter Invoice",
+             ["vendor/bin/phpunit --only Invoice",
+              "Deleting the other test files",
+              "phpunit --grep Invoice"],
+             "--filter matches test names, handy while iterating on one "
+             "feature.",
+             "--filter selects by name."),
+            ("Code coverage reports need a driver such as…",
+             "Xdebug or PCOV enabled for the test run",
+             ["OPcache alone",
+              "The built-in web server",
+              "Composer's autoloader"],
+             "Coverage instrumentation comes from Xdebug/PCOV; without "
+             "one PHPUnit cannot measure lines hit.",
+             "Xdebug/PCOV for coverage."),
+            ("A test double that only returns canned values, with no "
+             "expectations, is best created as…",
+             "A stub (createStub), reserving mocks for verified "
+             "interactions",
+             ["A mock with expects($this->any()) everywhere",
+              "A real production service",
+              "A subclass overriding everything"],
+             "Stubs express 'given this answer'; mocks additionally "
+             "verify calls, which not every test needs.",
+             "Stub for answers, mock for verification."),
+            ("Slow integration tests should be separable from unit "
+             "tests by…",
+             "Grouping them (#[Group('integration')]) and excluding "
+             "the group in quick runs",
+             ["Naming files with a z prefix",
+              "Commenting them out locally",
+              "Running the suite twice"],
+             "Groups let CI run everything while developers run the "
+             "fast subset by default.",
+             "Group the slow tests."),
+        ])
+        tf("phpunit-truths2", [
+            ("setUpBeforeClass runs once per test class and must be "
+             "static.", True,
+             "Class-level fixtures are shared setup; per-test state "
+             "belongs in setUp.",
+             "Once per class, static."),
+            ("Unit tests should call the real payment API to be "
+             "realistic.", False,
+             "Real external calls make tests slow, flaky and costly; "
+             "doubles stand in at the boundary.",
+             "Fake the boundary."),
+            ("assertSame checks both value and type.", True,
+             "It uses === identity, catching int/string mix-ups that "
+             "assertEquals misses.",
+             "Same value, same type."),
+            ("A data provider with five datasets runs the test method "
+             "five times.", True,
+             "Each dataset is an independent invocation with its own "
+             "pass/fail.",
+             "One run per dataset."),
+        ])
+    else:  # L16 OPcache & performance
+        out("cache-behaviour-output", [
+            ("A memoised function computes each input once. What is "
+             "echoed?",
+             "<?php $cache = [];\n$calls = 0;\n"
+             "$square = function (int $n) use (&$cache, &$calls): int {\n"
+             "    if (!isset($cache[$n])) {\n"
+             "        $calls++;\n        $cache[$n] = $n * $n;\n    }\n"
+             "    return $cache[$n];\n};\n"
+             "$square(4); $square(4); $square(5);\necho $calls;",
+             "2", ["3", "1", "41"],
+             "The second square(4) hits the cache, so only two real "
+             "computations happen.",
+             "Cache hits skip recomputation."),
+            ("A cache entry expires after its TTL. What is echoed?",
+             "<?php $storedAt = 1000; $ttl = 60; $now = 1075;\n"
+             "echo ($now - $storedAt > $ttl) ? 'expired' : 'fresh';",
+             "expired", ["fresh", "75", "Error"],
+             "75 seconds elapsed exceeds the 60-second TTL, so the "
+             "entry must be recomputed.",
+             "Age versus TTL."),
+            ("A cache key is built from request parts. What is echoed?",
+             "<?php $key = implode(':', ['user', 42, 'profile']);\n"
+             "echo $key;",
+             "user:42:profile", ["user42profile", "profile:42:user",
+              "Error"],
+             "Namespaced keys like user:42:profile avoid collisions "
+             "between different cached things.",
+             "Namespace your cache keys."),
+            ("A falsy cached value must still count as a hit. What is "
+             "echoed?",
+             "<?php $cache = ['flag' => false];\n"
+             "echo array_key_exists('flag', $cache) ? 'hit' : 'miss';",
+             "hit", ["miss", "false", "Error"],
+             "isset returns false for stored false/null, so "
+             "array_key_exists is the correct hit test.",
+             "array_key_exists sees falsy values."),
+        ])
+        out("query-math-output", [
+            ("Fifty posts each lazy-load their author. How many queries "
+             "run in total?",
+             "<?php $queries = 1; // fetch posts\n"
+             "for ($i = 0; $i < 50; $i++) { $queries++; } // authors\n"
+             "echo $queries;",
+             "51", ["50", "2", "1"],
+             "The N+1 pattern: one query for the list plus one per "
+             "row — eager loading collapses it to two.",
+             "One plus N."),
+            ("Page three of twenty-per-page starts at which offset?",
+             "<?php $page = 3; $perPage = 20;\n"
+             "echo ($page - 1) * $perPage;",
+             "40", ["60", "20", "3"],
+             "Offset = (page - 1) * perPage skips the first two full "
+             "pages: 40 rows.",
+             "Skip full pages first."),
+            ("Ninety-five items at twenty per page need how many pages?",
+             "<?php echo (int) ceil(95 / 20);",
+             "5", ["4", "95", "20"],
+             "ceil rounds the partial last page up: 4.75 becomes 5 "
+             "pages.",
+             "Ceil for page counts."),
+            ("Only the current page slice is rendered. What is echoed?",
+             "<?php $items = range(1, 100);\n"
+             "$page = array_slice($items, 40, 3);\n"
+             "echo implode(',', $page);",
+             "41,42,43", ["40,41,42", "1,2,3", "98,99,100"],
+             "array_slice with offset 40 starts at the 41st element; "
+             "in SQL, LIMIT/OFFSET does this in the database instead.",
+             "Offset is zero-based."),
+        ])
+        out("string-array-perf-output", [
+            ("Parts are joined in one pass instead of concatenated. "
+             "What is echoed?",
+             "<?php $parts = ['a', 'b', 'c'];\n"
+             "echo implode('-', $parts);",
+             "a-b-c", ["abc", "c-b-a", "a-b-c-"],
+             "implode builds the string once; repeated concatenation "
+             "in a loop copies the prefix each time.",
+             "implode joins in one pass."),
+            ("A transformation maps over a list. What is echoed?",
+             "<?php $nums = [1, 2, 3];\n"
+             "$doubled = array_map(fn($n) => $n * 2, $nums);\n"
+             "echo array_sum($doubled);",
+             "12", ["6", "2,4,6", "Error"],
+             "array_map doubles each element (2+4+6) and array_sum "
+             "totals 12 without manual loop bookkeeping.",
+             "Map, then sum."),
+            ("A repeated separator is built efficiently. How long is "
+             "it?",
+             "<?php echo strlen(str_repeat('-', 40));",
+             "40", ["1", "80", "Error"],
+             "str_repeat allocates the final string directly instead "
+             "of forty concatenations.",
+             "Repeat beats loop-concat."),
+            ("A small payload is JSON-encoded for an API. What is "
+             "echoed?",
+             "<?php echo json_encode(['a' => 1]);",
+             '{"a":1}', ["{'a':1}", "a=1", "Error"],
+             "json_encode produces compact JSON with double quotes; "
+             "encoding once and caching beats re-encoding per request.",
+             "Compact JSON, double quotes."),
+        ])
+        bug("fix-perf-bugs2", [
+            ("Counting rows loads every record into memory. Best fix?",
+             "<?php $rows = $pdo->query('SELECT * FROM orders')\n"
+             "    ->fetchAll();\n$count = count($rows);",
+             "Ask the database: SELECT COUNT(*) FROM orders",
+             ["Fetch with FETCH_OBJ instead",
+              "Increase memory_limit and keep counting in PHP",
+              "Cache the full table in a session"],
+             "Aggregates belong in SQL; transferring a table just to "
+             "count it wastes memory and bandwidth.",
+             "COUNT in SQL, not in PHP."),
+            ("A hot cache key expires and hundreds of requests "
+             "recompute at once. This is…",
+             "<?php // popular key expires; every request misses\n"
+             "$data = $cache->get('homepage');\n"
+             "if ($data === null) { $data = expensiveQuery(); }",
+             "A cache stampede; mitigate with a lock, early refresh or "
+             "stale-while-revalidate",
+             ["A memory leak",
+              "OPcache warming up",
+              "Normal behaviour needing no fix"],
+             "Simultaneous misses hammer the backend; one worker "
+             "should recompute while others serve stale data.",
+             "Stampede: lock or serve stale."),
+            ("The autoloader rescans the filesystem in production. Fix?",
+             "<?php // composer.json autoload uses classmap scanning\n"
+             "// every request stats many files",
+             "Deploy with composer dump-autoload --classmap-authoritative "
+             "so lookups use the generated map only",
+             ["Disable the autoloader",
+              "Move all classes into one file",
+              "Enable display_errors to see the scans"],
+             "An authoritative classmap removes filesystem checks from "
+             "the request path.",
+             "Authoritative classmap in prod."),
+            ("A report query filters on an unindexed column over "
+             "millions of rows. First fix?",
+             "<?php // SELECT * FROM events WHERE user_id = ?\n"
+             "// full table scan every dashboard load",
+             "Add an index on user_id (verified with EXPLAIN), then "
+             "re-measure",
+             ["Cache the whole table in APCu",
+              "Rewrite the query in a loop",
+              "Raise max_execution_time"],
+             "An index turns the scan into a lookup; EXPLAIN confirms "
+             "the plan actually uses it.",
+             "Index the filter column."),
+        ])
+        mc("perf-choices2", [
+            ("OPcache is enabled but hit rate is low because…",
+             "opcache.memory_consumption is too small, evicting scripts",
+             ["PHP files are too well formatted",
+              "The database is slow",
+              "Sessions are stored in files"],
+             "Undersized OPcache memory thrashes; sizing it to the "
+             "codebase restores near-100% hits.",
+             "Size OPcache to the codebase."),
+            ("APCu is the right tool for…",
+             "Caching shared data in memory on a single server",
+             ["Caching across a fleet of servers",
+              "Storing user passwords",
+              "Replacing the database"],
+             "APCu is per-machine shared memory; multi-server caches "
+             "need Redis/Memcached.",
+             "APCu is single-server."),
+            ("Preloading (opcache.preload) helps by…",
+             "Loading framework classes into shared memory at startup",
+             ["Compiling SQL queries ahead of time",
+              "Warming the browser cache",
+              "Pre-rendering every page"],
+             "Preloaded classes skip per-request loading entirely, "
+             "cutting startup cost per request.",
+             "Preload at FPM start."),
+            ("Before optimising a slow endpoint, the professional "
+             "first step is…",
+             "Profile it (e.g. Xdebug/Blackfire/SPX) to find the real "
+             "hotspot",
+             ["Rewrite it in a faster language",
+              "Add caching at every layer blindly",
+              "Increase server RAM and hope"],
+             "Profiling targets effort where time actually goes "
+             "instead of guessing.",
+             "Measure before optimising."),
+        ])
+        tf("perf-truths2", [
+            ("OPcache caches compiled bytecode, not query results.",
+             True,
+             "It removes parsing/compilation per request; data caching "
+             "is APCu/Redis territory.",
+             "Bytecode, not data."),
+            ("Adding an index speeds up writes as much as reads.",
+             False,
+             "Indexes accelerate lookups but add maintenance cost to "
+             "inserts and updates.",
+             "Indexes tax writes."),
+            ("fetchAll on a huge result set can exhaust memory.", True,
+             "It materialises every row at once; iterating row by row "
+             "streams instead.",
+             "Stream big results."),
+            ("The JIT makes database queries themselves faster.", False,
+             "JIT speeds CPU-bound PHP code; query time is spent in "
+             "the database and network.",
+             "JIT helps CPU, not I/O."),
+        ])

@@ -66,6 +66,8 @@ def build(bank, lessons):
     L = [lid for lid, _ in lessons]
     for pos, lesson in enumerate(L):
         _LESSONS[pos](bank, lesson, pos)
+        if pos >= 13:
+            _late_diversity(bank, lesson, pos)
 
 
 # -------------------------------------------------------------- L1 puts
@@ -4091,3 +4093,665 @@ def l16(bank, lesson, pos):
 
 _LESSONS = [l1, l2, l3, l4, l5, l6, l7, l8, l9, l10, l11, l12, l13, l14,
             l15, l16]
+
+
+# ---------------------------------------------------------------------------
+# Late-lesson diversity families (L14-L16): four variants per family with
+# different code shapes / phrasings / explanations, not just renamed values.
+# ---------------------------------------------------------------------------
+def _late_diversity(bank, lesson, pos):
+    def out(fam, rows):
+        for i, (text, code, correct, distr, expl, hint) in enumerate(rows):
+            bank.output(lesson, fam, code, correct, distr, expl, hint,
+                        diff(pos, i), text=text)
+
+    def bug(fam, rows):
+        for i, (text, code, correct, distr, expl, hint) in enumerate(rows):
+            bank.bug(lesson, fam, text, code, correct, distr, expl, hint,
+                     diff(pos, i))
+
+    def mc(fam, rows):
+        for i, (text, correct, distr, expl, hint) in enumerate(rows):
+            bank.mc(lesson, fam, text, correct, distr, expl, hint,
+                    diff(pos, i))
+
+    def tf(fam, rows):
+        for i, (text, is_true, expl, hint) in enumerate(rows):
+            bank.tf(lesson, fam, text, is_true, expl, hint, diff(pos, i))
+
+    if pos == 13:  # L14 service objects & dependency injection
+        out("service-result-output", [
+            ("A Result object reports success or failure. What is "
+             "printed?",
+             "Result = Struct.new(:success, :value)\n"
+             "result = Result.new(true, 42)\n"
+             "puts result.success ? result.value : 'failed'",
+             "42", ["true", "failed", "Error"],
+             "Callers branch on success and read value only when the "
+             "operation worked — no exception for expected failures.",
+             "Check success, then read value."),
+            ("Validation errors are collected, not raised one by one. "
+             "What is printed?",
+             "errors = []\nerrors << 'name required'\n"
+             "errors << 'email invalid'\nputs errors.join(', ')",
+             "name required, email invalid",
+             ["name required", "email invalid, name required", "2"],
+             "Collecting all validation problems lets the form show "
+             "every issue at once instead of failing fast.",
+             "Join the collected errors."),
+            ("A guard clause returns early from the service. What is "
+             "printed?",
+             "def charge(amount)\n  return 'invalid' if amount <= 0\n"
+             "  'charged'\nend\nputs charge(0)",
+             "invalid", ["charged", "0", "Error"],
+             "Guard clauses handle the failure case first, keeping the "
+             "happy path unindented and readable.",
+             "Early return on bad input."),
+            ("The service returns a hash the caller destructures. What "
+             "is printed?",
+             "outcome = { status: :ok, total: 120 }\n"
+             "puts outcome.fetch(:total)",
+             "120", [":ok", "total", "Error"],
+             "fetch raises on a missing key, catching contract "
+             "violations early instead of propagating nil.",
+             "fetch is strict about keys."),
+        ])
+        out("di-collaborator-output", [
+            ("An injected lambda acts as the pricing strategy. What is "
+             "printed?",
+             "class Checkout\n"
+             "  def initialize(pricing:)\n    @pricing = pricing\n  end\n"
+             "  def total(amount)\n    @pricing.call(amount)\n  end\n"
+             "end\nvip = ->(amount) { amount * 0.9 }\n"
+             "puts Checkout.new(pricing: vip).total(100).to_i",
+             "90", ["100", "10", "Error"],
+             "A callable dependency is the lightest injection: tests "
+             "pass a lambda, production passes the real strategy.",
+             "Inject behaviour as a lambda."),
+            ("A null object replaces nil checks. What is printed?",
+             "class NullLogger\n  def info(msg); end\nend\n"
+             "logger = NullLogger.new\nlogger.info('boot')\n"
+             "puts 'ran'",
+             "ran", ["boot", "Error", "(empty)"],
+             "NullLogger responds to info by doing nothing, so callers "
+             "never branch on a missing logger.",
+             "Null object absorbs calls."),
+            ("Keyword injection falls back to a production default. "
+             "What is printed?",
+             "class Greeter\n"
+             "  def initialize(name: 'guest')\n    @name = name\n  end\n"
+             "  def hello\n    \"hi #{@name}\"\n  end\nend\n"
+             "puts Greeter.new.hello",
+             "hi guest", ["hi", "guest", "Error"],
+             "Defaults keep production wiring terse while tests "
+             "override the keyword with a fake.",
+             "Default for prod, override in tests."),
+            ("A fake repository serves records from memory. What is "
+             "printed?",
+             "class FakeRepo\n"
+             "  def initialize\n    @data = { 7 => 'Mina' }\n  end\n"
+             "  def find(id)\n    @data[id]\n  end\nend\n"
+             "puts FakeRepo.new.find(7)",
+             "Mina", ["7", "nil", "Error"],
+             "The service depends on the find interface, so an "
+             "in-memory fake replaces the database in tests.",
+             "Fake the repository boundary."),
+        ])
+        out("composition-output", [
+            ("Small steps compose into a pipeline. What is printed?",
+             "steps = [->(x) { x + 1 }, ->(x) { x * 3 }]\n"
+             "result = steps.reduce(4) { |acc, step| step.call(acc) }\n"
+             "puts result",
+             "15", ["13", "12", "7"],
+             "reduce threads the value through each step: (4 + 1) * 3 "
+             "= 15, each step independently testable.",
+             "Thread the value through steps."),
+            ("A decorator adds tax around a price object. What is "
+             "printed?",
+             "class Price\n  def total\n    100\n  end\nend\n"
+             "class WithTax\n"
+             "  def initialize(inner)\n    @inner = inner\n  end\n"
+             "  def total\n    @inner.total + 20\n  end\nend\n"
+             "puts WithTax.new(Price.new).total",
+             "120", ["100", "20", "Error"],
+             "The decorator wraps the same interface and adds "
+             "behaviour without modifying Price.",
+             "Wrap, delegate, add."),
+            ("Queued commands execute in order. What is printed?",
+             "log = []\nqueue = [-> { log << 'a' }, -> { log << 'b' }]\n"
+             "queue.each(&:call)\nputs log.join",
+             "ab", ["ba", "a", "2"],
+             "Commands as callables can be queued, retried or logged "
+             "before execution.",
+             "Commands are just callables."),
+            ("A policy object answers an authorisation question. What "
+             "is printed?",
+             "class PostPolicy\n"
+             "  def initialize(user, post)\n"
+             "    @user = user\n    @post = post\n  end\n"
+             "  def edit?\n    @user == @post[:author]\n  end\nend\n"
+             "puts PostPolicy.new('Mina', { author: 'Mina' }).edit?",
+             "true", ["false", "Mina", "Error"],
+             "Policies isolate permission rules from controllers and "
+             "models, so they unit-test in isolation.",
+             "Policy objects own the rules."),
+        ])
+        bug("fix-service-bugs2", [
+            ("Every failure is silently swallowed. Best fix?",
+             "class ImportUsers\n  def call(rows)\n"
+             "    rows.each { |r| create_user(r) }\n"
+             "  rescue StandardError\n    nil\n  end\nend",
+             "Rescue specific expected errors, log/report them, and "
+             "let unexpected ones propagate",
+             ["Rescue Exception instead to catch even more",
+              "Retry forever until it works",
+              "Print the error and continue silently"],
+             "Blanket rescue hides bugs and data loss; expected "
+             "failures get handled, the rest must surface.",
+             "Never swallow all errors."),
+            ("Two writes must succeed or fail together, but no "
+             "transaction wraps them. Fix?",
+             "def transfer(from, to, amount)\n"
+             "  debit(from, amount)\n  credit(to, amount) # may raise\n"
+             "end",
+             "Wrap both writes in a database transaction so a failure "
+             "rolls the debit back",
+             ["Rescue and ignore credit failures",
+              "Credit first, then debit",
+              "Add a sleep between the writes"],
+             "Atomicity is the service's job: partial transfers "
+             "corrupt balances.",
+             "Transaction around both writes."),
+            ("The service reaches for a global current user. Problem "
+             "and fix?",
+             "class PublishPost\n  def call(post)\n"
+             "    post.author = $current_user\n    post.save\n  end\nend",
+             "Hidden dependency; pass the user in explicitly: "
+             "call(post, author: user)",
+             ["Globals are faster; keep it",
+              "Rename the global to a constant",
+              "Set the global inside the service"],
+             "Explicit inputs make the service testable and its "
+             "contract honest; globals couple it to request state.",
+             "Pass dependencies explicitly."),
+            ("The service parses raw controller params itself. Better "
+             "design?",
+             "class CreateOrder\n  def call(params)\n"
+             "    items = params[:order][:items_attributes]\n"
+             "    # ... business logic on form-shaped data\n  end\nend",
+             "Accept plain domain inputs (items:, customer:) and let "
+             "the controller translate params",
+             ["Pass the whole request object instead",
+              "Move params parsing into the model",
+              "Read params from a global"],
+             "Services should speak domain language, not HTTP form "
+             "shapes, so jobs and APIs can reuse them.",
+             "Domain inputs, not params."),
+        ])
+        mc("service-choices2", [
+            ("A payment service may be retried by the job system. It "
+             "should accept…",
+             "An idempotency key so retries do not double-charge",
+             ["A longer timeout only",
+              "The customer's password for re-auth",
+              "No arguments, reading global state"],
+             "Idempotency keys make at-least-once delivery safe for "
+             "money-moving operations.",
+             "Retries need idempotency."),
+            ("Where should the transaction boundary usually live?",
+             "In the service orchestrating the use case",
+             ["In each model callback",
+              "In the view template",
+              "Nowhere; the database guesses"],
+             "The use-case service knows which writes form one atomic "
+             "unit.",
+             "Service owns the transaction."),
+            ("A service named ProcessData does five unrelated things. "
+             "The smell is…",
+             "Vague naming hiding low cohesion; split by use case "
+             "(ImportUsers, SendDigest, ...)",
+             ["The name is too short",
+              "Services must be modules",
+              "It needs more arguments"],
+             "Verb-noun names per use case keep services focused and "
+             "discoverable.",
+             "One use case per service."),
+            ("Dependencies should point from the service toward…",
+             "Abstractions it is given (repositories, gateways), not "
+             "concrete infrastructure it builds itself",
+             ["Global singletons it mutates",
+              "The controller that called it",
+              "Environment variables read mid-method"],
+             "Injected abstractions keep the domain testable and "
+             "infrastructure replaceable.",
+             "Depend on given abstractions."),
+        ])
+        tf("service-truths2", [
+            ("Service objects are a built-in Rails feature with a "
+             "generator.", False,
+             "They are a plain Ruby pattern (POROs); Rails neither "
+             "requires nor scaffolds them.",
+             "Pattern, not framework feature."),
+            ("Keyword-argument injection lets tests substitute fakes "
+             "without stubbing constants.", True,
+             "Passing mailer: FakeMailer.new in tests is explicit and "
+             "local.",
+             "Inject fakes via keywords."),
+            ("Dependency injection requires a DI container framework.",
+             False,
+             "Constructor arguments are injection; containers are "
+             "optional wiring helpers.",
+             "Arguments are injection."),
+            ("Expected validation failures are often modelled as "
+             "result values rather than exceptions.", True,
+             "Results keep control flow explicit for failures users "
+             "routinely cause.",
+             "Results for expected failures."),
+        ])
+    elif pos == 14:  # L15 testing, mocking & Bundler
+        out("rspec-expectation-output", [
+            ("An eq expectation checks exact equality. What is printed?",
+             "actual = 2 + 3\nputs(actual == 5 ? 'pass' : 'fail') "
+             "# expect(actual).to eq(5)",
+             "pass", ["fail", "5", "Error"],
+             "eq compares with ==, so type matters: 5 does not equal "
+             "'5'.",
+             "eq is exact."),
+            ("An include matcher checks membership. What is printed?",
+             "tags = %w[ruby rails]\n"
+             "puts(tags.include?('rails') ? 'pass' : 'fail')",
+             "pass", ["fail", "rails", "Error"],
+             "include asserts membership without demanding the whole "
+             "collection match.",
+             "include checks membership."),
+            ("A change matcher measures before and after. What is "
+             "printed?",
+             "count = 3\nbefore = count\ncount += 1\n"
+             "puts count - before # expect { }.to change { count }.by(1)",
+             "1", ["3", "4", "0"],
+             "The change matcher evaluates the probe before and after "
+             "the block and compares the delta.",
+             "Change measures the delta."),
+            ("A raise_error expectation captures the exception class. "
+             "What is printed?",
+             "begin\n  raise ArgumentError, 'bad'\n"
+             "rescue ArgumentError => e\n  puts e.class\nend",
+             "ArgumentError", ["bad", "StandardError", "Error"],
+             "expect { }.to raise_error(ArgumentError) passes only "
+             "when that class (or subclass) is raised.",
+             "Match the exception class."),
+        ])
+        out("minitest-assertion-output", [
+            ("assert_equal compares expected with actual. What is "
+             "printed?",
+             "expected = 'Mina'\nactual = 'Mi' + 'na'\n"
+             "puts(expected == actual ? 'pass' : 'fail')",
+             "pass", ["fail", "Mina", "Error"],
+             "assert_equal(expected, actual) uses == and prints a "
+             "diff on failure.",
+             "Expected first in Minitest too."),
+            ("assert_includes checks a collection. What is printed?",
+             "roles = %i[admin editor]\n"
+             "puts(roles.include?(:editor) ? 'pass' : 'fail')",
+             "pass", ["fail", "editor", "Error"],
+             "assert_includes(collection, item) reads better than "
+             "assert collection.include?(item).",
+             "assert_includes for membership."),
+            ("assert_nil distinguishes nil from false. What is "
+             "printed?",
+             "value = nil\nputs(value.nil? ? 'pass' : 'fail') "
+             "# assert_nil value",
+             "pass", ["fail", "false", "Error"],
+             "assert_nil fails for false, catching methods that return "
+             "the wrong falsy value.",
+             "nil is not false."),
+            ("assert_raises verifies the exception type. What is "
+             "printed?",
+             "begin\n  Integer('abc')\nrescue ArgumentError\n"
+             "  puts 'pass'\nend",
+             "pass", ["fail", "0", "Error"],
+             "Integer('abc') raises ArgumentError, which "
+             "assert_raises(ArgumentError) expects.",
+             "Strict conversion raises."),
+        ])
+        out("bundler-version-output", [
+            ("Gem versions compare numerically, not as strings. What "
+             "is printed?",
+             "puts Gem::Version.new('1.10') > Gem::Version.new('1.9')",
+             "true", ["false", "Error", "1.10"],
+             "Version segments compare as integers, so 10 beats 9 — "
+             "string comparison would get this wrong.",
+             "Segments, not strings."),
+            ("A pessimistic constraint allows patch-level updates. "
+             "What is printed?",
+             "req = Gem::Requirement.new('~> 2.3')\n"
+             "puts req.satisfied_by?(Gem::Version.new('2.9'))",
+             "true", ["false", "Error", "2.9"],
+             "~> 2.3 means >= 2.3 and < 3.0, so 2.9 satisfies it.",
+             "~> bumps the last segment."),
+            ("The same constraint rejects the next major. What is "
+             "printed?",
+             "req = Gem::Requirement.new('~> 2.3')\n"
+             "puts req.satisfied_by?(Gem::Version.new('3.0'))",
+             "false", ["true", "Error", "3.0"],
+             "3.0 crosses the pessimistic upper bound, protecting "
+             "against breaking major releases.",
+             "Major bump excluded."),
+            ("The lockfile pins exact resolved versions. What is "
+             "printed?",
+             "lock = ['rails (7.1.3)', 'puma (6.4.2)']\n"
+             "puts lock.size",
+             "2", ["7", "Error", "rails"],
+             "Gemfile.lock records the full resolved set so every "
+             "machine installs identical gems.",
+             "Lockfile pins everything."),
+        ])
+        bug("fix-testing-bugs2", [
+            ("The spec stubs a private method of the subject. Better "
+             "approach?",
+             "allow(order).to receive(:calculate_tax).and_return(10)\n"
+             "expect(order.total).to eq(110)",
+             "Test through the public interface with real inputs (or "
+             "inject the tax calculator) instead of stubbing internals",
+             ["Make calculate_tax public just for the test",
+              "Stub more private methods",
+              "Delete the expectation"],
+             "Stubbing internals couples tests to implementation and "
+             "breaks on refactors that preserve behaviour.",
+             "Test behaviour, not internals."),
+            ("let is lazy, so the record never gets created. Fix?",
+             "let(:user) { User.create!(name: 'Mina') }\n"
+             "it 'lists users' do\n  get :index\n"
+             "  expect(response.body).to include('Mina')\nend",
+             "Use let! to create it before the example, or reference "
+             "user explicitly in the example",
+             ["Rename let to let_lazy",
+              "Add sleep before the request",
+              "Create the user in a comment"],
+             "let only runs when referenced; let! forces creation in "
+             "a before hook.",
+             "let! forces creation."),
+            ("A unit spec builds full database factories for a pure "
+             "calculation. Faster approach?",
+             "invoice = create(:invoice, :with_items, :with_customer)\n"
+             "expect(invoice.tax).to eq(20) # tax is pure arithmetic",
+             "Use build_stubbed or plain objects so the spec skips the "
+             "database entirely",
+             ["Add more factory traits",
+              "Run the spec in parallel only",
+              "Cache the factory in a global"],
+             "Persisting associations to test arithmetic makes suites "
+             "slow and brittle; stubbed builds stay in memory.",
+             "build_stubbed skips the DB."),
+            ("The change expectation uses the wrong syntax and never "
+             "observes the block. Fix?",
+             "expect(User.count).to change { User.count }.by(1)\n"
+             "create_user",
+             "Wrap the action: expect { create_user }.to "
+             "change { User.count }.by(1)",
+             ["Move create_user into a comment",
+              "Use eq instead of change",
+              "Count users twice manually"],
+             "The change matcher needs a block to execute between its "
+             "before/after probes.",
+             "Action goes in the block."),
+        ])
+        mc("testing-toolbox-choices", [
+            ("A failure appears only with a certain test order. You "
+             "reproduce it with…",
+             "The printed --seed value to replay the same order",
+             ["Running the suite once more and hoping",
+              "Deleting the failing spec",
+              "Alphabetising file names"],
+             "RSpec prints the seed; rerunning with it reproduces the "
+             "exact ordering for debugging.",
+             "Seed replays the order."),
+            ("Finding which spec pollutes global state is automated "
+             "by…",
+             "rspec --bisect to minimise the failing set",
+             ["Reading every spec file manually",
+              "Disabling random order permanently",
+              "Adding retries to all specs"],
+             "--bisect narrows order-dependent failures to the "
+             "smallest reproducing subset.",
+             "--bisect minimises failures."),
+            ("Recording real HTTP interactions for replay in tests is "
+             "done with…",
+             "VCR cassettes around the external call",
+             ["Live calls in CI",
+              "Copy-pasting JSON into every spec",
+              "Disabling the network and skipping"],
+             "VCR records once and replays deterministically, keeping "
+             "suites fast and offline.",
+             "VCR records and replays."),
+            ("Line coverage of the Ruby suite is typically measured "
+             "by…",
+             "SimpleCov started before the app loads",
+             ["The Ruby profiler alone",
+              "Bundler's audit command",
+              "Counting test files"],
+             "SimpleCov uses Coverage stdlib; it must start before "
+             "application code loads to count those lines.",
+             "SimpleCov before app load."),
+        ])
+        tf("testing-truths2", [
+            ("RSpec let is evaluated lazily on first reference in each "
+             "example.", True,
+             "And memoised within that example; let! forces it in a "
+             "before hook.",
+             "Lazy and memoised."),
+            ("Factories and fixtures are the same thing.", False,
+             "Fixtures are static YAML rows; factories build objects "
+             "programmatically per test.",
+             "Static rows versus builders."),
+            ("bundle exec ensures gems come from the Gemfile.lock "
+             "set.", True,
+             "It restricts activation to the locked bundle, avoiding "
+             "system-gem surprises.",
+             "Locked set only."),
+            ("A verifying double fails when stubbing a method the "
+             "real class lacks.", True,
+             "instance_double checks the interface, catching drift "
+             "between fakes and reality.",
+             "Verifying doubles check methods."),
+        ])
+    else:  # L16 performance, frozen strings & concurrency
+        out("lazy-enumerator-output", [
+            ("An infinite range is mapped lazily and truncated. What "
+             "is printed?",
+             "p (1..).lazy.map { |n| n * n }.first(3)",
+             "[1, 4, 9]", ["[1, 2, 3]", "Error", "[4, 9, 16]"],
+             "Lazy evaluation computes only the three squares "
+             "requested from the endless range.",
+             "Lazy computes on demand."),
+            ("Filtering lazily stops as soon as enough matches exist. "
+             "What is printed?",
+             "p (1..100).lazy.select(&:even?).first(3)",
+             "[2, 4, 6]", ["[1, 3, 5]", "[2, 4, 6, 8]", "Error"],
+             "select stays lazy, so scanning stops after the third "
+             "even number instead of building all fifty.",
+             "Stop when satisfied."),
+            ("Slices stream through a lazy chain. What is printed?",
+             "p [1, 2, 3, 4, 5].lazy.each_slice(2).first(2)",
+             "[[1, 2], [3, 4]]", ["[[1, 2, 3]]", "[1, 2]", "Error"],
+             "each_slice yields chunks on demand; only two slices are "
+             "materialised.",
+             "Chunks on demand."),
+            ("Indexes ride along without an intermediate array. What "
+             "is printed?",
+             "p %w[a b].lazy.with_index.map { |w, i| \"#{i}:#{w}\" }"
+             ".force",
+             '["0:a", "1:b"]', ['["a:0", "b:1"]', '["a", "b"]',
+              "Error"],
+             "with_index composes lazily; force materialises the "
+             "final array.",
+             "force materialises."),
+        ])
+        out("frozen-string-output", [
+            ("A frozen literal reports its state. What is printed?",
+             "s = 'hello'.freeze\nputs s.frozen?",
+             "true", ["false", "hello", "Error"],
+             "freeze makes the string immutable; mutation attempts "
+             "raise FrozenError.",
+             "Frozen means immutable."),
+            ("Unary plus thaws a frozen literal for building. What is "
+             "printed?",
+             "# frozen_string_literal: true\ns = +'hi'\ns << ' there'\n"
+             "puts s",
+             "hi there", ["hi", "FrozenError", "Error"],
+             "+'hi' returns a mutable copy, the idiom for buffers "
+             "under frozen_string_literal.",
+             "+@ thaws a copy."),
+            ("Duplicating a frozen string gives a mutable copy. What "
+             "is printed?",
+             "s = 'abc'.freeze\nt = s.dup\nt << 'd'\nputs t",
+             "abcd", ["abc", "FrozenError", "Error"],
+             "dup copies without the frozen flag (clone keeps it), "
+             "so appending works on the copy.",
+             "dup thaws, clone keeps frozen."),
+            ("Symbols are inherently immutable identifiers. What is "
+             "printed?",
+             "puts :status.frozen?",
+             "true", ["false", "status", "Error"],
+             "Symbols are always frozen; frozen_string_literal only "
+             "affects string literals.",
+             "Symbols are born frozen."),
+        ])
+        out("concurrency-output", [
+            ("A thread's return value is collected with value. What "
+             "is printed?",
+             "t = Thread.new { 40 + 2 }\nputs t.value",
+             "42", ["nil", "Error", "40"],
+             "Thread#value joins the thread and returns its block's "
+             "result, re-raising any exception.",
+             "value joins and returns."),
+            ("A Queue hands work between threads safely. What is "
+             "printed?",
+             "q = Queue.new\nq << 'job'\nputs q.pop",
+             "job", ["nil", "Error", "1"],
+             "Queue is a thread-safe FIFO; pop blocks until an item "
+             "is available.",
+             "Queue is thread-safe FIFO."),
+            ("A Mutex serialises counter updates. What is printed?",
+             "mutex = Mutex.new\ncount = 0\n"
+             "3.times { mutex.synchronize { count += 1 } }\n"
+             "puts count",
+             "3", ["0", "1", "Error"],
+             "synchronize holds the lock for the block, preventing "
+             "lost updates between threads.",
+             "synchronize guards the section."),
+            ("A Fiber yields values one resume at a time. What is "
+             "printed?",
+             "fiber = Fiber.new do\n  Fiber.yield 'first'\n"
+             "  'second'\nend\nputs fiber.resume\nputs fiber.resume",
+             "first\nsecond", ["second\nfirst", "first", "Error"],
+             "Each resume runs until the next yield or completion, "
+             "giving cooperative, deterministic sequencing.",
+             "Resume until yield."),
+        ])
+        bug("fix-perf-bugs2", [
+            ("Membership checks inside a loop make this quadratic. "
+             "Fix?",
+             "seen = []\nitems.each do |item|\n"
+             "  seen << item unless seen.include?(item)\nend",
+             "Use a Set (or Hash) for O(1) membership instead of "
+             "Array#include? scans",
+             ["Sort seen after every insert",
+              "Call uniq inside the loop",
+              "Freeze the array"],
+             "Array#include? is linear, so the loop is O(n^2); a Set "
+             "keeps deduplication linear overall.",
+             "Set for membership."),
+            ("String building copies the prefix every iteration. "
+             "Fix?",
+             "out = ''\nrows.each { |row| out += row.to_s + \"\\n\" }",
+             "Append with << into a mutable buffer (or collect parts "
+             "and join)",
+             ["Freeze out before the loop",
+              "Use += with longer strings",
+              "Interpolate the whole array"],
+             "+= allocates a new string each time; << appends in "
+             "place, and join builds once.",
+             "<< appends, += copies."),
+            ("All records load just to sum one column. Best fix?",
+             "total = Order.all.map(&:amount).sum",
+             "Aggregate in the database (Order.sum(:amount)) or pluck "
+             "only the column",
+             ["Cache Order.all in a global",
+              "Use each instead of map",
+              "Freeze the records"],
+             "SQL aggregation avoids instantiating every model to "
+             "add numbers.",
+             "Sum in SQL."),
+            ("A regex is recompiled for every line. Fix?",
+             "lines.each do |line|\n"
+             "  pattern = Regexp.new('^ERROR')\n"
+             "  report(line) if line.match?(pattern)\nend",
+             "Hoist the literal regex outside the loop so it compiles "
+             "once",
+             ["Use a longer pattern",
+              "Match with include? on the pattern string",
+              "Rescue RegexpError per line"],
+             "Literal regexes are compiled once; building Regexp "
+             "objects in a hot loop wastes allocations.",
+             "Compile once, reuse."),
+        ])
+        mc("perf-choices2", [
+            ("Enabling Ruby's YJIT primarily speeds up…",
+             "CPU-bound Ruby code via just-in-time compilation",
+             ["Database query execution",
+              "Network latency",
+              "Disk I/O throughput"],
+             "YJIT compiles hot Ruby methods to machine code; I/O "
+             "waits are unaffected.",
+             "YJIT targets CPU-bound Ruby."),
+            ("Finding which methods allocate the most objects is done "
+             "with…",
+             "Allocation profiling (memory_profiler / ObjectSpace "
+             "tracing)",
+             ["The test suite's coverage report",
+              "bundle audit",
+              "Counting lines of code"],
+             "Allocation profiles attribute objects to call sites so "
+             "GC pressure can be cut at the source.",
+             "Profile allocations by site."),
+            ("Comparing two implementations' speed reliably uses…",
+             "benchmark-ips with warmup and iterations-per-second",
+             ["One Time.now measurement each",
+              "Whichever code is shorter",
+              "Production vibes"],
+             "IPS benchmarking warms up and repeats, reducing noise "
+             "versus single timings.",
+             "Warm up, repeat, compare IPS."),
+            ("A background job processes a huge CSV. Memory-safe "
+             "approach?",
+             "Stream row by row (CSV.foreach) instead of CSV.read "
+             "loading everything",
+             ["Read the file twice to be sure",
+              "Convert it to JSON first",
+              "Raise the memory limit indefinitely"],
+             "Streaming keeps memory flat regardless of file size.",
+             "Stream, don't slurp."),
+        ])
+        tf("perf-truths2", [
+            ("frozen_string_literal makes string literals immutable "
+             "in that file.", True,
+             "It deduplicates literals and raises FrozenError on "
+             "mutation, cutting allocations.",
+             "Magic comment freezes literals."),
+            ("A lazy enumerator computes every element up front.",
+             False,
+             "It computes on demand, which is why infinite ranges "
+             "work with first(n).",
+             "Lazy means on demand."),
+            ("Mutex#synchronize releases the lock even if the block "
+             "raises.", True,
+             "It uses ensure internally, so exceptions cannot leave "
+             "the mutex locked forever.",
+             "Lock released via ensure."),
+            ("Ractors can freely share mutable objects between "
+             "themselves.", False,
+             "Only shareable (frozen) objects cross Ractor "
+             "boundaries; mutable state stays isolated.",
+             "Only shareables cross."),
+        ])
