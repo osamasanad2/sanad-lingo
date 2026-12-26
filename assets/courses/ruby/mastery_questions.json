@@ -14214,34 +14214,34 @@
       "id": "rb_m_l14_001",
       "lessonId": "ruby_l14",
       "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "class FakeLogger\n  attr_reader :messages\n  def initialize\n    @messages = []\n  end\n  def info(msg)\n    @messages << msg\n  end\nend\nclass Greeter\n  def initialize(logger:)\n    @logger = logger\n  end\n  def greet(name)\n    @logger.info(\"greeted #{name}\")\n    \"Hi #{name}\"\n  end\nend\nlogger = FakeLogger.new\nGreeter.new(logger: logger).greet('Emma')\nputs logger.messages.first",
+      "questionText": "Queued commands execute in order. What is printed?",
+      "code": "log = []\nqueue = [-> { log << 'a' }, -> { log << 'b' }]\nqueue.each(&:call)\nputs log.join",
       "options": [
-        "Error",
-        "Emma",
-        "greeted Emma",
-        "Hi Emma"
+        "2",
+        "a",
+        "ab",
+        "ba"
       ],
-      "correctAnswer": "greeted Emma",
-      "explanation": "Injected fake logger records messages for assertion in tests.",
-      "hint": "Fake records calls.",
+      "correctAnswer": "ab",
+      "explanation": "Commands as callables can be queued, retried or logged before execution.",
+      "hint": "Commands are just callables.",
       "difficulty": 2
     },
     {
       "id": "rb_m_l14_002",
       "lessonId": "ruby_l14",
       "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "class FakeLogger\n  attr_reader :messages\n  def initialize\n    @messages = []\n  end\n  def info(msg)\n    @messages << msg\n  end\nend\nclass Greeter\n  def initialize(logger:)\n    @logger = logger\n  end\n  def greet(name)\n    @logger.info(\"greeted #{name}\")\n    \"Hi #{name}\"\n  end\nend\nlogger = FakeLogger.new\nGreeter.new(logger: logger).greet('Sara')\nputs logger.messages.first",
+      "questionText": "Keyword injection falls back to a production default. What is printed?",
+      "code": "class Greeter\n  def initialize(name: 'guest')\n    @name = name\n  end\n  def hello\n    \"hi #{@name}\"\n  end\nend\nputs Greeter.new.hello",
       "options": [
         "Error",
-        "greeted Sara",
-        "Sara",
-        "Hi Sara"
+        "hi guest",
+        "guest",
+        "hi"
       ],
-      "correctAnswer": "greeted Sara",
-      "explanation": "Injected fake logger records messages for assertion in tests.",
-      "hint": "Fake records calls.",
+      "correctAnswer": "hi guest",
+      "explanation": "Defaults keep production wiring terse while tests override the keyword with a fake.",
+      "hint": "Default for prod, override in tests.",
       "difficulty": 2
     },
     {
@@ -14249,33 +14249,33 @@
       "lessonId": "ruby_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "class InMemoryUserRepo\n  def initialize(users)\n    @users = users\n  end\n  def find_by_name(name)\n    @users.find { |u| u[:name] == name }\n  end\nend\nrepo = InMemoryUserRepo.new([{ name: 'Emma', role: :reviewer }])\nputs repo.find_by_name('Emma')[:role]",
+      "code": "class FakeLogger\n  attr_reader :messages\n  def initialize\n    @messages = []\n  end\n  def info(msg)\n    @messages << msg\n  end\nend\nclass Greeter\n  def initialize(logger:)\n    @logger = logger\n  end\n  def greet(name)\n    @logger.info(\"greeted #{name}\")\n    \"Hi #{name}\"\n  end\nend\nlogger = FakeLogger.new\nGreeter.new(logger: logger).greet('Sara')\nputs logger.messages.first",
       "options": [
-        "reviewer",
-        "nil",
-        "Emma",
+        "greeted Sara",
+        "Sara",
+        "Hi Sara",
         "Error"
       ],
-      "correctAnswer": "reviewer",
-      "explanation": "Repository abstracts persistence; in-memory version enables fast tests.",
-      "hint": "Repository lookup.",
+      "correctAnswer": "greeted Sara",
+      "explanation": "Injected fake logger records messages for assertion in tests.",
+      "hint": "Fake records calls.",
       "difficulty": 2
     },
     {
       "id": "rb_m_l14_004",
       "lessonId": "ruby_l14",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "class InMemoryUserRepo\n  def initialize(users)\n    @users = users\n  end\n  def find_by_name(name)\n    @users.find { |u| u[:name] == name }\n  end\nend\nrepo = InMemoryUserRepo.new([{ name: 'Sara', role: :viewer }])\nputs repo.find_by_name('Sara')[:role]",
+      "type": "bugFixing",
+      "questionText": "The service reaches for a global current user. Problem and fix?",
+      "code": "class PublishPost\n  def call(post)\n    post.author = $current_user\n    post.save\n  end\nend",
       "options": [
-        "Sara",
-        "nil",
-        "Error",
-        "viewer"
+        "Globals are faster; keep it",
+        "Rename the global to a constant",
+        "Set the global inside the service",
+        "Hidden dependency; pass the user in explicitly: call(post, author: user)"
       ],
-      "correctAnswer": "viewer",
-      "explanation": "Repository abstracts persistence; in-memory version enables fast tests.",
-      "hint": "Repository lookup.",
+      "correctAnswer": "Hidden dependency; pass the user in explicitly: call(post, author: user)",
+      "explanation": "Explicit inputs make the service testable and its contract honest; globals couple it to request state.",
+      "hint": "Pass dependencies explicitly.",
       "difficulty": 2
     },
     {
@@ -14283,16 +14283,16 @@
       "lessonId": "ruby_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "Result = Struct.new(:success, :error) do\n  def success?\n    success\n  end\nend\nresult = Result.new(false, nil) # booking\nputs result.success? ? 'success' : 'failure'",
+      "code": "class InMemoryUserRepo\n  def initialize(users)\n    @users = users\n  end\n  def find_by_name(name)\n    @users.find { |u| u[:name] == name }\n  end\nend\nrepo = InMemoryUserRepo.new([{ name: 'Sara', role: :viewer }])\nputs repo.find_by_name('Sara')[:role]",
       "options": [
-        "nil",
         "Error",
-        "failure",
-        "success"
+        "nil",
+        "viewer",
+        "Sara"
       ],
-      "correctAnswer": "failure",
-      "explanation": "Result objects communicate success/failure without exceptions for expected failures.",
-      "hint": "Result success flag.",
+      "correctAnswer": "viewer",
+      "explanation": "Repository abstracts persistence; in-memory version enables fast tests.",
+      "hint": "Repository lookup.",
       "difficulty": 2
     },
     {
@@ -14349,18 +14349,18 @@
     {
       "id": "rb_m_l14_009",
       "lessonId": "ruby_l14",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "class AddTax\n  def call(amount)\n    (amount * 1.2).round\n  end\nend\nclass PriceCalculator\n  def initialize(tax: AddTax.new)\n    @tax = tax\n  end\n  def total(amount)\n    @tax.call(amount)\n  end\nend\nputs PriceCalculator.new.total(15)",
+      "type": "multipleChoice",
+      "questionText": "A service named ProcessData does five unrelated things. The smell is…",
+      "code": null,
       "options": [
-        "28",
-        "18",
-        "17",
-        "19"
+        "It needs more arguments",
+        "Vague naming hiding low cohesion; split by use case (ImportUsers, SendDigest, ...)",
+        "Services must be modules",
+        "The name is too short"
       ],
-      "correctAnswer": "18",
-      "explanation": "Composition: calculator delegates tax logic to injected collaborator.",
-      "hint": "Delegated calculation.",
+      "correctAnswer": "Vague naming hiding low cohesion; split by use case (ImportUsers, SendDigest, ...)",
+      "explanation": "Verb-noun names per use case keep services focused and discoverable.",
+      "hint": "One use case per service.",
       "difficulty": 2
     },
     {
@@ -14402,14 +14402,14 @@
       "lessonId": "ruby_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "class FakeMailer\n  def deliver(invoice)\n    \"sent #{invoice[:amount]} to #{invoice[:name]}\"\n  end\nend\nclass SendInvoice\n  def initialize(mailer:)\n    @mailer = mailer\n  end\n  def call(invoice)\n    @mailer.deliver(invoice)\n  end\nend\nservice = SendInvoice.new(mailer: FakeMailer.new)\nputs service.call({ name: 'Emma', amount: 160 })",
+      "code": "class FakeMailer\n  def deliver(invoice)\n    \"sent #{invoice[:amount]} to #{invoice[:name]}\"\n  end\nend\nclass SendInvoice\n  def initialize(mailer:)\n    @mailer = mailer\n  end\n  def call(invoice)\n    @mailer.deliver(invoice)\n  end\nend\nservice = SendInvoice.new(mailer: FakeMailer.new)\nputs service.call({ name: 'Sara', amount: 120 })",
       "options": [
-        "sent 160 to Emma",
-        "sent Emma to 160",
+        "sent 120 to Sara",
+        "sent Sara to 120",
         "Error",
-        "Emma"
+        "Sara"
       ],
-      "correctAnswer": "sent 160 to Emma",
+      "correctAnswer": "sent 120 to Sara",
       "explanation": "Service object encapsulates workflow; injected mailer is used in call.",
       "hint": "Injected dependency.",
       "difficulty": 2
@@ -14418,17 +14418,17 @@
       "id": "rb_m_l14_013",
       "lessonId": "ruby_l14",
       "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "class FakeMailer\n  def deliver(invoice)\n    \"sent #{invoice[:amount]} to #{invoice[:name]}\"\n  end\nend\nclass SendInvoice\n  def initialize(mailer:)\n    @mailer = mailer\n  end\n  def call(invoice)\n    @mailer.deliver(invoice)\n  end\nend\nservice = SendInvoice.new(mailer: FakeMailer.new)\nputs service.call({ name: 'Sara', amount: 120 })",
+      "questionText": "A guard clause returns early from the service. What is printed?",
+      "code": "def charge(amount)\n  return 'invalid' if amount <= 0\n  'charged'\nend\nputs charge(0)",
       "options": [
-        "Sara",
+        "0",
         "Error",
-        "sent 120 to Sara",
-        "sent Sara to 120"
+        "invalid",
+        "charged"
       ],
-      "correctAnswer": "sent 120 to Sara",
-      "explanation": "Service object encapsulates workflow; injected mailer is used in call.",
-      "hint": "Injected dependency.",
+      "correctAnswer": "invalid",
+      "explanation": "Guard clauses handle the failure case first, keeping the happy path unindented and readable.",
+      "hint": "Early return on bad input.",
       "difficulty": 2
     },
     {
@@ -14466,18 +14466,16 @@
     {
       "id": "rb_m_l14_016",
       "lessonId": "ruby_l14",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "class ValidatePositive\n  def call(value)\n    value.positive? ? 'valid' : 'invalid'\n  end\nend\nputs ValidatePositive.new.call(0) # stock",
+      "type": "trueFalse",
+      "questionText": "Dependency injection requires a DI container framework.",
+      "code": null,
       "options": [
-        "valid",
-        "nil",
-        "invalid",
-        "Error"
+        "True",
+        "False"
       ],
-      "correctAnswer": "invalid",
-      "explanation": "Single-responsibility validator service returns outcome.",
-      "hint": "Positive check.",
+      "correctAnswer": "False",
+      "explanation": "Constructor arguments are injection; containers are optional wiring helpers.",
+      "hint": "Arguments are injection.",
       "difficulty": 2
     },
     {
@@ -14501,13 +14499,115 @@
       "id": "rb_m_l14_018",
       "lessonId": "ruby_l14",
       "type": "outputPrediction",
+      "questionText": "A decorator adds tax around a price object. What is printed?",
+      "code": "class Price\n  def total\n    100\n  end\nend\nclass WithTax\n  def initialize(inner)\n    @inner = inner\n  end\n  def total\n    @inner.total + 20\n  end\nend\nputs WithTax.new(Price.new).total",
+      "options": [
+        "20",
+        "Error",
+        "120",
+        "100"
+      ],
+      "correctAnswer": "120",
+      "explanation": "The decorator wraps the same interface and adds behaviour without modifying Price.",
+      "hint": "Wrap, delegate, add.",
+      "difficulty": 3
+    },
+    {
+      "id": "rb_m_l14_019",
+      "lessonId": "ruby_l14",
+      "type": "outputPrediction",
+      "questionText": "A policy object answers an authorisation question. What is printed?",
+      "code": "class PostPolicy\n  def initialize(user, post)\n    @user = user\n    @post = post\n  end\n  def edit?\n    @user == @post[:author]\n  end\nend\nputs PostPolicy.new('Mina', { author: 'Mina' }).edit?",
+      "options": [
+        "false",
+        "Error",
+        "true",
+        "Mina"
+      ],
+      "correctAnswer": "true",
+      "explanation": "Policies isolate permission rules from controllers and models, so they unit-test in isolation.",
+      "hint": "Policy objects own the rules.",
+      "difficulty": 3
+    },
+    {
+      "id": "rb_m_l14_020",
+      "lessonId": "ruby_l14",
+      "type": "outputPrediction",
+      "questionText": "Small steps compose into a pipeline. What is printed?",
+      "code": "steps = [->(x) { x + 1 }, ->(x) { x * 3 }]\nresult = steps.reduce(4) { |acc, step| step.call(acc) }\nputs result",
+      "options": [
+        "12",
+        "15",
+        "13",
+        "7"
+      ],
+      "correctAnswer": "15",
+      "explanation": "reduce threads the value through each step: (4 + 1) * 3 = 15, each step independently testable.",
+      "hint": "Thread the value through steps.",
+      "difficulty": 3
+    },
+    {
+      "id": "rb_m_l14_021",
+      "lessonId": "ruby_l14",
+      "type": "outputPrediction",
+      "questionText": "A fake repository serves records from memory. What is printed?",
+      "code": "class FakeRepo\n  def initialize\n    @data = { 7 => 'Mina' }\n  end\n  def find(id)\n    @data[id]\n  end\nend\nputs FakeRepo.new.find(7)",
+      "options": [
+        "nil",
+        "7",
+        "Mina",
+        "Error"
+      ],
+      "correctAnswer": "Mina",
+      "explanation": "The service depends on the find interface, so an in-memory fake replaces the database in tests.",
+      "hint": "Fake the repository boundary.",
+      "difficulty": 3
+    },
+    {
+      "id": "rb_m_l14_022",
+      "lessonId": "ruby_l14",
+      "type": "outputPrediction",
+      "questionText": "A null object replaces nil checks. What is printed?",
+      "code": "class NullLogger\n  def info(msg); end\nend\nlogger = NullLogger.new\nlogger.info('boot')\nputs 'ran'",
+      "options": [
+        "(empty)",
+        "Error",
+        "boot",
+        "ran"
+      ],
+      "correctAnswer": "ran",
+      "explanation": "NullLogger responds to info by doing nothing, so callers never branch on a missing logger.",
+      "hint": "Null object absorbs calls.",
+      "difficulty": 3
+    },
+    {
+      "id": "rb_m_l14_023",
+      "lessonId": "ruby_l14",
+      "type": "outputPrediction",
+      "questionText": "An injected lambda acts as the pricing strategy. What is printed?",
+      "code": "class Checkout\n  def initialize(pricing:)\n    @pricing = pricing\n  end\n  def total(amount)\n    @pricing.call(amount)\n  end\nend\nvip = ->(amount) { amount * 0.9 }\nputs Checkout.new(pricing: vip).total(100).to_i",
+      "options": [
+        "Error",
+        "100",
+        "10",
+        "90"
+      ],
+      "correctAnswer": "90",
+      "explanation": "A callable dependency is the lightest injection: tests pass a lambda, production passes the real strategy.",
+      "hint": "Inject behaviour as a lambda.",
+      "difficulty": 3
+    },
+    {
+      "id": "rb_m_l14_024",
+      "lessonId": "ruby_l14",
+      "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "class FakeLogger\n  attr_reader :messages\n  def initialize\n    @messages = []\n  end\n  def info(msg)\n    @messages << msg\n  end\nend\nclass Greeter\n  def initialize(logger:)\n    @logger = logger\n  end\n  def greet(name)\n    @logger.info(\"greeted #{name}\")\n    \"Hi #{name}\"\n  end\nend\nlogger = FakeLogger.new\nGreeter.new(logger: logger).greet('Liam')\nputs logger.messages.first",
       "options": [
-        "Liam",
         "Error",
         "greeted Liam",
-        "Hi Liam"
+        "Hi Liam",
+        "Liam"
       ],
       "correctAnswer": "greeted Liam",
       "explanation": "Injected fake logger records messages for assertion in tests.",
@@ -14515,16 +14615,16 @@
       "difficulty": 3
     },
     {
-      "id": "rb_m_l14_019",
+      "id": "rb_m_l14_025",
       "lessonId": "ruby_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "class FakeLogger\n  attr_reader :messages\n  def initialize\n    @messages = []\n  end\n  def info(msg)\n    @messages << msg\n  end\nend\nclass Greeter\n  def initialize(logger:)\n    @logger = logger\n  end\n  def greet(name)\n    @logger.info(\"greeted #{name}\")\n    \"Hi #{name}\"\n  end\nend\nlogger = FakeLogger.new\nGreeter.new(logger: logger).greet('Mina')\nputs logger.messages.first",
       "options": [
-        "Hi Mina",
         "Error",
-        "greeted Mina",
-        "Mina"
+        "Hi Mina",
+        "Mina",
+        "greeted Mina"
       ],
       "correctAnswer": "greeted Mina",
       "explanation": "Injected fake logger records messages for assertion in tests.",
@@ -14532,15 +14632,15 @@
       "difficulty": 3
     },
     {
-      "id": "rb_m_l14_020",
+      "id": "rb_m_l14_026",
       "lessonId": "ruby_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "class FakeLogger\n  attr_reader :messages\n  def initialize\n    @messages = []\n  end\n  def info(msg)\n    @messages << msg\n  end\nend\nclass Greeter\n  def initialize(logger:)\n    @logger = logger\n  end\n  def greet(name)\n    @logger.info(\"greeted #{name}\")\n    \"Hi #{name}\"\n  end\nend\nlogger = FakeLogger.new\nGreeter.new(logger: logger).greet('Nour')\nputs logger.messages.first",
       "options": [
-        "Nour",
-        "greeted Nour",
         "Hi Nour",
+        "greeted Nour",
+        "Nour",
         "Error"
       ],
       "correctAnswer": "greeted Nour",
@@ -14549,16 +14649,16 @@
       "difficulty": 3
     },
     {
-      "id": "rb_m_l14_021",
+      "id": "rb_m_l14_027",
       "lessonId": "ruby_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "class FakeLogger\n  attr_reader :messages\n  def initialize\n    @messages = []\n  end\n  def info(msg)\n    @messages << msg\n  end\nend\nclass Greeter\n  def initialize(logger:)\n    @logger = logger\n  end\n  def greet(name)\n    @logger.info(\"greeted #{name}\")\n    \"Hi #{name}\"\n  end\nend\nlogger = FakeLogger.new\nGreeter.new(logger: logger).greet('Omar')\nputs logger.messages.first",
       "options": [
-        "Omar",
-        "Hi Omar",
         "greeted Omar",
-        "Error"
+        "Error",
+        "Omar",
+        "Hi Omar"
       ],
       "correctAnswer": "greeted Omar",
       "explanation": "Injected fake logger records messages for assertion in tests.",
@@ -14566,33 +14666,67 @@
       "difficulty": 3
     },
     {
-      "id": "rb_m_l14_022",
+      "id": "rb_m_l14_028",
       "lessonId": "ruby_l14",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "class FakeLogger\n  attr_reader :messages\n  def initialize\n    @messages = []\n  end\n  def info(msg)\n    @messages << msg\n  end\nend\nclass Greeter\n  def initialize(logger:)\n    @logger = logger\n  end\n  def greet(name)\n    @logger.info(\"greeted #{name}\")\n    \"Hi #{name}\"\n  end\nend\nlogger = FakeLogger.new\nGreeter.new(logger: logger).greet('Yusuf')\nputs logger.messages.first",
+      "type": "bugFixing",
+      "questionText": "Every failure is silently swallowed. Best fix?",
+      "code": "class ImportUsers\n  def call(rows)\n    rows.each { |r| create_user(r) }\n  rescue StandardError\n    nil\n  end\nend",
       "options": [
-        "Error",
-        "Yusuf",
-        "Hi Yusuf",
-        "greeted Yusuf"
+        "Rescue Exception instead to catch even more",
+        "Print the error and continue silently",
+        "Rescue specific expected errors, log/report them, and let unexpected ones propagate",
+        "Retry forever until it works"
       ],
-      "correctAnswer": "greeted Yusuf",
-      "explanation": "Injected fake logger records messages for assertion in tests.",
-      "hint": "Fake records calls.",
+      "correctAnswer": "Rescue specific expected errors, log/report them, and let unexpected ones propagate",
+      "explanation": "Blanket rescue hides bugs and data loss; expected failures get handled, the rest must surface.",
+      "hint": "Never swallow all errors.",
       "difficulty": 3
     },
     {
-      "id": "rb_m_l14_023",
+      "id": "rb_m_l14_029",
+      "lessonId": "ruby_l14",
+      "type": "bugFixing",
+      "questionText": "The service parses raw controller params itself. Better design?",
+      "code": "class CreateOrder\n  def call(params)\n    items = params[:order][:items_attributes]\n    # ... business logic on form-shaped data\n  end\nend",
+      "options": [
+        "Pass the whole request object instead",
+        "Accept plain domain inputs (items:, customer:) and let the controller translate params",
+        "Read params from a global",
+        "Move params parsing into the model"
+      ],
+      "correctAnswer": "Accept plain domain inputs (items:, customer:) and let the controller translate params",
+      "explanation": "Services should speak domain language, not HTTP form shapes, so jobs and APIs can reuse them.",
+      "hint": "Domain inputs, not params.",
+      "difficulty": 3
+    },
+    {
+      "id": "rb_m_l14_030",
+      "lessonId": "ruby_l14",
+      "type": "bugFixing",
+      "questionText": "Two writes must succeed or fail together, but no transaction wraps them. Fix?",
+      "code": "def transfer(from, to, amount)\n  debit(from, amount)\n  credit(to, amount) # may raise\nend",
+      "options": [
+        "Rescue and ignore credit failures",
+        "Add a sleep between the writes",
+        "Wrap both writes in a database transaction so a failure rolls the debit back",
+        "Credit first, then debit"
+      ],
+      "correctAnswer": "Wrap both writes in a database transaction so a failure rolls the debit back",
+      "explanation": "Atomicity is the service's job: partial transfers corrupt balances.",
+      "hint": "Transaction around both writes.",
+      "difficulty": 3
+    },
+    {
+      "id": "rb_m_l14_031",
       "lessonId": "ruby_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "class InMemoryUserRepo\n  def initialize(users)\n    @users = users\n  end\n  def find_by_name(name)\n    @users.find { |u| u[:name] == name }\n  end\nend\nrepo = InMemoryUserRepo.new([{ name: 'Liam', role: :member }])\nputs repo.find_by_name('Liam')[:role]",
       "options": [
-        "Error",
-        "Liam",
         "nil",
-        "member"
+        "Error",
+        "member",
+        "Liam"
       ],
       "correctAnswer": "member",
       "explanation": "Repository abstracts persistence; in-memory version enables fast tests.",
@@ -14600,15 +14734,15 @@
       "difficulty": 3
     },
     {
-      "id": "rb_m_l14_024",
+      "id": "rb_m_l14_032",
       "lessonId": "ruby_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "class InMemoryUserRepo\n  def initialize(users)\n    @users = users\n  end\n  def find_by_name(name)\n    @users.find { |u| u[:name] == name }\n  end\nend\nrepo = InMemoryUserRepo.new([{ name: 'Mina', role: :admin }])\nputs repo.find_by_name('Mina')[:role]",
       "options": [
         "Error",
-        "admin",
         "Mina",
+        "admin",
         "nil"
       ],
       "correctAnswer": "admin",
@@ -14617,16 +14751,16 @@
       "difficulty": 3
     },
     {
-      "id": "rb_m_l14_025",
+      "id": "rb_m_l14_033",
       "lessonId": "ruby_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "class InMemoryUserRepo\n  def initialize(users)\n    @users = users\n  end\n  def find_by_name(name)\n    @users.find { |u| u[:name] == name }\n  end\nend\nrepo = InMemoryUserRepo.new([{ name: 'Nour', role: :guest }])\nputs repo.find_by_name('Nour')[:role]",
       "options": [
-        "Error",
+        "guest",
         "Nour",
-        "nil",
-        "guest"
+        "Error",
+        "nil"
       ],
       "correctAnswer": "guest",
       "explanation": "Repository abstracts persistence; in-memory version enables fast tests.",
@@ -14634,16 +14768,16 @@
       "difficulty": 3
     },
     {
-      "id": "rb_m_l14_026",
+      "id": "rb_m_l14_034",
       "lessonId": "ruby_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "class InMemoryUserRepo\n  def initialize(users)\n    @users = users\n  end\n  def find_by_name(name)\n    @users.find { |u| u[:name] == name }\n  end\nend\nrepo = InMemoryUserRepo.new([{ name: 'Omar', role: :editor }])\nputs repo.find_by_name('Omar')[:role]",
       "options": [
-        "Omar",
-        "editor",
         "nil",
-        "Error"
+        "Error",
+        "Omar",
+        "editor"
       ],
       "correctAnswer": "editor",
       "explanation": "Repository abstracts persistence; in-memory version enables fast tests.",
@@ -14651,24 +14785,7 @@
       "difficulty": 3
     },
     {
-      "id": "rb_m_l14_027",
-      "lessonId": "ruby_l14",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "class InMemoryUserRepo\n  def initialize(users)\n    @users = users\n  end\n  def find_by_name(name)\n    @users.find { |u| u[:name] == name }\n  end\nend\nrepo = InMemoryUserRepo.new([{ name: 'Yusuf', role: :owner }])\nputs repo.find_by_name('Yusuf')[:role]",
-      "options": [
-        "owner",
-        "Error",
-        "nil",
-        "Yusuf"
-      ],
-      "correctAnswer": "owner",
-      "explanation": "Repository abstracts persistence; in-memory version enables fast tests.",
-      "hint": "Repository lookup.",
-      "difficulty": 3
-    },
-    {
-      "id": "rb_m_l14_028",
+      "id": "rb_m_l14_035",
       "lessonId": "ruby_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
@@ -14676,8 +14793,8 @@
       "options": [
         "success",
         "nil",
-        "failure",
-        "Error"
+        "Error",
+        "failure"
       ],
       "correctAnswer": "failure",
       "explanation": "Result objects communicate success/failure without exceptions for expected failures.",
@@ -14685,7 +14802,7 @@
       "difficulty": 3
     },
     {
-      "id": "rb_m_l14_029",
+      "id": "rb_m_l14_036",
       "lessonId": "ruby_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
@@ -14693,8 +14810,8 @@
       "options": [
         "success",
         "failure",
-        "nil",
-        "Error"
+        "Error",
+        "nil"
       ],
       "correctAnswer": "failure",
       "explanation": "Result objects communicate success/failure without exceptions for expected failures.",
@@ -14702,31 +14819,14 @@
       "difficulty": 3
     },
     {
-      "id": "rb_m_l14_030",
+      "id": "rb_m_l14_037",
       "lessonId": "ruby_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "Result = Struct.new(:success, :error) do\n  def success?\n    success\n  end\nend\nresult = Result.new(true, nil) # export\nputs result.success? ? 'success' : 'failure'",
       "options": [
-        "failure",
         "nil",
-        "success",
-        "Error"
-      ],
-      "correctAnswer": "success",
-      "explanation": "Result objects communicate success/failure without exceptions for expected failures.",
-      "hint": "Result success flag.",
-      "difficulty": 3
-    },
-    {
-      "id": "rb_m_l14_031",
-      "lessonId": "ruby_l14",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "Result = Struct.new(:success, :error) do\n  def success?\n    success\n  end\nend\nresult = Result.new(true, nil) # login\nputs result.success? ? 'success' : 'failure'",
-      "options": [
         "Error",
-        "nil",
         "success",
         "failure"
       ],
@@ -14736,14 +14836,14 @@
       "difficulty": 3
     },
     {
-      "id": "rb_m_l14_032",
+      "id": "rb_m_l14_038",
       "lessonId": "ruby_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "Result = Struct.new(:success, :error) do\n  def success?\n    success\n  end\nend\nresult = Result.new(true, nil) # payment\nputs result.success? ? 'success' : 'failure'",
       "options": [
-        "nil",
         "failure",
+        "nil",
         "success",
         "Error"
       ],
@@ -14753,16 +14853,16 @@
       "difficulty": 3
     },
     {
-      "id": "rb_m_l14_033",
+      "id": "rb_m_l14_039",
       "lessonId": "ruby_l14",
       "type": "bugFixing",
       "questionText": "What is the best fix (or verdict) for this code?",
       "code": "class Checkout\n  def call\n    charge_card; reserve_stock; send_email; update_analytics; render_pdf\n  end\nend # 500 lines",
       "options": [
-        "Split into focused collaborators/services orchestrated by Checkout",
         "Add comments only",
-        "Freeze",
-        "Make methods class methods"
+        "Make methods class methods",
+        "Split into focused collaborators/services orchestrated by Checkout",
+        "Freeze"
       ],
       "correctAnswer": "Split into focused collaborators/services orchestrated by Checkout",
       "explanation": "God object violates SRP.",
@@ -14770,33 +14870,16 @@
       "difficulty": 3
     },
     {
-      "id": "rb_m_l14_034",
-      "lessonId": "ruby_l14",
-      "type": "bugFixing",
-      "questionText": "What is the best fix (or verdict) for this code?",
-      "code": "class Report\n  def generate\n    rows = DB.execute('SELECT ...')\n    # formatting + email + file write\n  end\nend",
-      "options": [
-        "Freeze report",
-        "Global DB",
-        "Add SQL indexes only",
-        "Inject repository, formatter, mailer; separate concerns"
-      ],
-      "correctAnswer": "Inject repository, formatter, mailer; separate concerns",
-      "explanation": "Mixed persistence/presentation/delivery.",
-      "hint": "Separate concerns.",
-      "difficulty": 3
-    },
-    {
-      "id": "rb_m_l14_035",
+      "id": "rb_m_l14_040",
       "lessonId": "ruby_l14",
       "type": "bugFixing",
       "questionText": "What is the best fix (or verdict) for this code?",
       "code": "class SendInvoice\n  def call(invoice)\n    SmtpMailer.new.deliver(invoice)\n  end\nend # untestable",
       "options": [
-        "Global mailer",
         "Freeze service",
+        "Inject mailer via constructor with default; fake in tests",
         "Send real email in tests",
-        "Inject mailer via constructor with default; fake in tests"
+        "Global mailer"
       ],
       "correctAnswer": "Inject mailer via constructor with default; fake in tests",
       "explanation": "Hard-coded dependency prevents faking.",
@@ -14804,7 +14887,7 @@
       "difficulty": 3
     },
     {
-      "id": "rb_m_l14_036",
+      "id": "rb_m_l14_041",
       "lessonId": "ruby_l14",
       "type": "bugFixing",
       "questionText": "What is the best fix (or verdict) for this code?",
@@ -14821,95 +14904,10 @@
       "difficulty": 3
     },
     {
-      "id": "rb_m_l14_037",
-      "lessonId": "ruby_l14",
-      "type": "bugFixing",
-      "questionText": "What is the best fix (or verdict) for this code?",
-      "code": "service.call(user) mutates user hash passed in unexpectedly",
-      "options": [
-        "Add puts",
-        "Rename service",
-        "Dup input or return new data; avoid surprising mutation",
-        "Freeze caller hash only"
-      ],
-      "correctAnswer": "Dup input or return new data; avoid surprising mutation",
-      "explanation": "Side-effect surprise.",
-      "hint": "Mutation surprise.",
-      "difficulty": 3
-    },
-    {
-      "id": "rb_m_l14_038",
-      "lessonId": "ruby_l14",
-      "type": "multipleChoice",
-      "questionText": "Which design lets SendInvoice be tested without sending real email to Liam?",
-      "code": null,
-      "options": [
-        "Hard-code SMTP inside call",
-        "Send real email in tests",
-        "Inject mailer via constructor; pass fake in tests",
-        "Global $mailer"
-      ],
-      "correctAnswer": "Inject mailer via constructor; pass fake in tests",
-      "explanation": "Constructor injection enables fakes.",
-      "hint": "Inject mailer.",
-      "difficulty": 3
-    },
-    {
-      "id": "rb_m_l14_039",
-      "lessonId": "ruby_l14",
-      "type": "multipleChoice",
-      "questionText": "Which design lets SendInvoice be tested without sending real email to Mina?",
-      "code": null,
-      "options": [
-        "Hard-code SMTP inside call",
-        "Global $mailer",
-        "Inject mailer via constructor; pass fake in tests",
-        "Send real email in tests"
-      ],
-      "correctAnswer": "Inject mailer via constructor; pass fake in tests",
-      "explanation": "Constructor injection enables fakes.",
-      "hint": "Inject mailer.",
-      "difficulty": 3
-    },
-    {
-      "id": "rb_m_l14_040",
-      "lessonId": "ruby_l14",
-      "type": "multipleChoice",
-      "questionText": "Which design lets SendInvoice be tested without sending real email to Nour?",
-      "code": null,
-      "options": [
-        "Send real email in tests",
-        "Inject mailer via constructor; pass fake in tests",
-        "Global $mailer",
-        "Hard-code SMTP inside call"
-      ],
-      "correctAnswer": "Inject mailer via constructor; pass fake in tests",
-      "explanation": "Constructor injection enables fakes.",
-      "hint": "Inject mailer.",
-      "difficulty": 3
-    },
-    {
-      "id": "rb_m_l14_041",
-      "lessonId": "ruby_l14",
-      "type": "multipleChoice",
-      "questionText": "Which design lets SendInvoice be tested without sending real email to Omar?",
-      "code": null,
-      "options": [
-        "Hard-code SMTP inside call",
-        "Inject mailer via constructor; pass fake in tests",
-        "Global $mailer",
-        "Send real email in tests"
-      ],
-      "correctAnswer": "Inject mailer via constructor; pass fake in tests",
-      "explanation": "Constructor injection enables fakes.",
-      "hint": "Inject mailer.",
-      "difficulty": 3
-    },
-    {
       "id": "rb_m_l14_042",
       "lessonId": "ruby_l14",
       "type": "multipleChoice",
-      "questionText": "Which design lets SendInvoice be tested without sending real email to Yusuf?",
+      "questionText": "Which design lets SendInvoice be tested without sending real email to Liam?",
       "code": null,
       "options": [
         "Send real email in tests",
@@ -14925,13 +14923,98 @@
     {
       "id": "rb_m_l14_043",
       "lessonId": "ruby_l14",
+      "type": "multipleChoice",
+      "questionText": "Which design lets SendInvoice be tested without sending real email to Mina?",
+      "code": null,
+      "options": [
+        "Send real email in tests",
+        "Inject mailer via constructor; pass fake in tests",
+        "Global $mailer",
+        "Hard-code SMTP inside call"
+      ],
+      "correctAnswer": "Inject mailer via constructor; pass fake in tests",
+      "explanation": "Constructor injection enables fakes.",
+      "hint": "Inject mailer.",
+      "difficulty": 3
+    },
+    {
+      "id": "rb_m_l14_044",
+      "lessonId": "ruby_l14",
+      "type": "multipleChoice",
+      "questionText": "Which design lets SendInvoice be tested without sending real email to Omar?",
+      "code": null,
+      "options": [
+        "Hard-code SMTP inside call",
+        "Send real email in tests",
+        "Inject mailer via constructor; pass fake in tests",
+        "Global $mailer"
+      ],
+      "correctAnswer": "Inject mailer via constructor; pass fake in tests",
+      "explanation": "Constructor injection enables fakes.",
+      "hint": "Inject mailer.",
+      "difficulty": 3
+    },
+    {
+      "id": "rb_m_l14_045",
+      "lessonId": "ruby_l14",
+      "type": "multipleChoice",
+      "questionText": "A payment service may be retried by the job system. It should accept…",
+      "code": null,
+      "options": [
+        "The customer's password for re-auth",
+        "No arguments, reading global state",
+        "An idempotency key so retries do not double-charge",
+        "A longer timeout only"
+      ],
+      "correctAnswer": "An idempotency key so retries do not double-charge",
+      "explanation": "Idempotency keys make at-least-once delivery safe for money-moving operations.",
+      "hint": "Retries need idempotency.",
+      "difficulty": 3
+    },
+    {
+      "id": "rb_m_l14_046",
+      "lessonId": "ruby_l14",
+      "type": "multipleChoice",
+      "questionText": "Dependencies should point from the service toward…",
+      "code": null,
+      "options": [
+        "Environment variables read mid-method",
+        "Global singletons it mutates",
+        "Abstractions it is given (repositories, gateways), not concrete infrastructure it builds itself",
+        "The controller that called it"
+      ],
+      "correctAnswer": "Abstractions it is given (repositories, gateways), not concrete infrastructure it builds itself",
+      "explanation": "Injected abstractions keep the domain testable and infrastructure replaceable.",
+      "hint": "Depend on given abstractions.",
+      "difficulty": 3
+    },
+    {
+      "id": "rb_m_l14_047",
+      "lessonId": "ruby_l14",
+      "type": "multipleChoice",
+      "questionText": "Where should the transaction boundary usually live?",
+      "code": null,
+      "options": [
+        "In the view template",
+        "In each model callback",
+        "In the service orchestrating the use case",
+        "Nowhere; the database guesses"
+      ],
+      "correctAnswer": "In the service orchestrating the use case",
+      "explanation": "The use-case service knows which writes form one atomic unit.",
+      "hint": "Service owns the transaction.",
+      "difficulty": 3
+    },
+    {
+      "id": "rb_m_l14_048",
+      "lessonId": "ruby_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "class AddTax\n  def call(amount)\n    (amount * 1.2).round\n  end\nend\nclass PriceCalculator\n  def initialize(tax: AddTax.new)\n    @tax = tax\n  end\n  def total(amount)\n    @tax.call(amount)\n  end\nend\nputs PriceCalculator.new.total(10)",
       "options": [
         "22",
-        "12",
         "11",
+        "12",
         "13"
       ],
       "correctAnswer": "12",
@@ -14940,16 +15023,16 @@
       "difficulty": 3
     },
     {
-      "id": "rb_m_l14_044",
+      "id": "rb_m_l14_049",
       "lessonId": "ruby_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "class AddTax\n  def call(amount)\n    (amount * 1.2).round\n  end\nend\nclass PriceCalculator\n  def initialize(tax: AddTax.new)\n    @tax = tax\n  end\n  def total(amount)\n    @tax.call(amount)\n  end\nend\nputs PriceCalculator.new.total(100)",
       "options": [
-        "121",
+        "119",
         "130",
-        "120",
-        "119"
+        "121",
+        "120"
       ],
       "correctAnswer": "120",
       "explanation": "Composition: calculator delegates tax logic to injected collaborator.",
@@ -14957,49 +15040,15 @@
       "difficulty": 3
     },
     {
-      "id": "rb_m_l14_045",
-      "lessonId": "ruby_l14",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "class AddTax\n  def call(amount)\n    (amount * 1.2).round\n  end\nend\nclass PriceCalculator\n  def initialize(tax: AddTax.new)\n    @tax = tax\n  end\n  def total(amount)\n    @tax.call(amount)\n  end\nend\nputs PriceCalculator.new.total(20)",
-      "options": [
-        "23",
-        "34",
-        "24",
-        "25"
-      ],
-      "correctAnswer": "24",
-      "explanation": "Composition: calculator delegates tax logic to injected collaborator.",
-      "hint": "Delegated calculation.",
-      "difficulty": 3
-    },
-    {
-      "id": "rb_m_l14_046",
-      "lessonId": "ruby_l14",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "class AddTax\n  def call(amount)\n    (amount * 1.2).round\n  end\nend\nclass PriceCalculator\n  def initialize(tax: AddTax.new)\n    @tax = tax\n  end\n  def total(amount)\n    @tax.call(amount)\n  end\nend\nputs PriceCalculator.new.total(200)",
-      "options": [
-        "250",
-        "241",
-        "240",
-        "239"
-      ],
-      "correctAnswer": "240",
-      "explanation": "Composition: calculator delegates tax logic to injected collaborator.",
-      "hint": "Delegated calculation.",
-      "difficulty": 3
-    },
-    {
-      "id": "rb_m_l14_047",
+      "id": "rb_m_l14_050",
       "lessonId": "ruby_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "class AddTax\n  def call(amount)\n    (amount * 1.2).round\n  end\nend\nclass PriceCalculator\n  def initialize(tax: AddTax.new)\n    @tax = tax\n  end\n  def total(amount)\n    @tax.call(amount)\n  end\nend\nputs PriceCalculator.new.total(50)",
       "options": [
         "59",
-        "61",
         "60",
+        "61",
         "70"
       ],
       "correctAnswer": "60",
@@ -15008,16 +15057,16 @@
       "difficulty": 3
     },
     {
-      "id": "rb_m_l14_048",
+      "id": "rb_m_l14_051",
       "lessonId": "ruby_l14",
       "type": "multipleChoice",
       "questionText": "Dependency injection means...",
       "code": null,
       "options": [
-        "Inheritance for all",
         "Dependencies hidden",
+        "Globals injected",
         "Collaborators passed in (constructor) rather than created internally",
-        "Globals injected"
+        "Inheritance for all"
       ],
       "correctAnswer": "Collaborators passed in (constructor) rather than created internally",
       "explanation": "DI enables swapping implementations.",
@@ -15025,50 +15074,16 @@
       "difficulty": 3
     },
     {
-      "id": "rb_m_l14_049",
-      "lessonId": "ruby_l14",
-      "type": "multipleChoice",
-      "questionText": "Keyword injection with default: def initialize(mailer: Mailer.new) benefit?",
-      "code": null,
-      "options": [
-        "Mailer frozen",
-        "Global mailer",
-        "No injection possible",
-        "Production default, test can inject fake"
-      ],
-      "correctAnswer": "Production default, test can inject fake",
-      "explanation": "Default plus override.",
-      "hint": "Default dependency.",
-      "difficulty": 3
-    },
-    {
-      "id": "rb_m_l14_050",
-      "lessonId": "ruby_l14",
-      "type": "multipleChoice",
-      "questionText": "Repository pattern abstracts...",
-      "code": null,
-      "options": [
-        "Routing",
-        "Persistence/query logic behind collection-like interface",
-        "HTML rendering",
-        "Authentication only"
-      ],
-      "correctAnswer": "Persistence/query logic behind collection-like interface",
-      "explanation": "Domain code independent of storage.",
-      "hint": "Persistence abstraction.",
-      "difficulty": 3
-    },
-    {
-      "id": "rb_m_l14_051",
+      "id": "rb_m_l14_052",
       "lessonId": "ruby_l14",
       "type": "multipleChoice",
       "questionText": "Result object versus exception for expected failures?",
       "code": null,
       "options": [
         "Always result",
-        "Always exception",
         "Result for expected outcomes (validation); exception for exceptional",
-        "Return nil"
+        "Return nil",
+        "Always exception"
       ],
       "correctAnswer": "Result for expected outcomes (validation); exception for exceptional",
       "explanation": "Expected failures are values.",
@@ -15076,16 +15091,16 @@
       "difficulty": 3
     },
     {
-      "id": "rb_m_l14_052",
+      "id": "rb_m_l14_053",
       "lessonId": "ruby_l14",
       "type": "multipleChoice",
       "questionText": "Service object pattern means...",
       "code": null,
       "options": [
-        "Global functions",
+        "Database table class",
         "Class encapsulating one business operation, often with call method",
-        "Controller with all logic",
-        "Database table class"
+        "Global functions",
+        "Controller with all logic"
       ],
       "correctAnswer": "Class encapsulating one business operation, often with call method",
       "explanation": "Single-responsibility workflow objects.",
@@ -15093,35 +15108,18 @@
       "difficulty": 3
     },
     {
-      "id": "rb_m_l14_053",
+      "id": "rb_m_l14_054",
       "lessonId": "ruby_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "class FakeMailer\n  def deliver(invoice)\n    \"sent #{invoice[:amount]} to #{invoice[:name]}\"\n  end\nend\nclass SendInvoice\n  def initialize(mailer:)\n    @mailer = mailer\n  end\n  def call(invoice)\n    @mailer.deliver(invoice)\n  end\nend\nservice = SendInvoice.new(mailer: FakeMailer.new)\nputs service.call({ name: 'Liam', amount: 130 })",
       "options": [
-        "sent Liam to 130",
+        "Error",
         "sent 130 to Liam",
         "Liam",
-        "Error"
+        "sent Liam to 130"
       ],
       "correctAnswer": "sent 130 to Liam",
-      "explanation": "Service object encapsulates workflow; injected mailer is used in call.",
-      "hint": "Injected dependency.",
-      "difficulty": 3
-    },
-    {
-      "id": "rb_m_l14_054",
-      "lessonId": "ruby_l14",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "class FakeMailer\n  def deliver(invoice)\n    \"sent #{invoice[:amount]} to #{invoice[:name]}\"\n  end\nend\nclass SendInvoice\n  def initialize(mailer:)\n    @mailer = mailer\n  end\n  def call(invoice)\n    @mailer.deliver(invoice)\n  end\nend\nservice = SendInvoice.new(mailer: FakeMailer.new)\nputs service.call({ name: 'Mina', amount: 100 })",
-      "options": [
-        "Error",
-        "sent 100 to Mina",
-        "Mina",
-        "sent Mina to 100"
-      ],
-      "correctAnswer": "sent 100 to Mina",
       "explanation": "Service object encapsulates workflow; injected mailer is used in call.",
       "hint": "Injected dependency.",
       "difficulty": 3
@@ -15131,14 +15129,14 @@
       "lessonId": "ruby_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "class FakeMailer\n  def deliver(invoice)\n    \"sent #{invoice[:amount]} to #{invoice[:name]}\"\n  end\nend\nclass SendInvoice\n  def initialize(mailer:)\n    @mailer = mailer\n  end\n  def call(invoice)\n    @mailer.deliver(invoice)\n  end\nend\nservice = SendInvoice.new(mailer: FakeMailer.new)\nputs service.call({ name: 'Nour', amount: 140 })",
+      "code": "class FakeMailer\n  def deliver(invoice)\n    \"sent #{invoice[:amount]} to #{invoice[:name]}\"\n  end\nend\nclass SendInvoice\n  def initialize(mailer:)\n    @mailer = mailer\n  end\n  def call(invoice)\n    @mailer.deliver(invoice)\n  end\nend\nservice = SendInvoice.new(mailer: FakeMailer.new)\nputs service.call({ name: 'Mina', amount: 100 })",
       "options": [
         "Error",
-        "Nour",
-        "sent 140 to Nour",
-        "sent Nour to 140"
+        "Mina",
+        "sent 100 to Mina",
+        "sent Mina to 100"
       ],
-      "correctAnswer": "sent 140 to Nour",
+      "correctAnswer": "sent 100 to Mina",
       "explanation": "Service object encapsulates workflow; injected mailer is used in call.",
       "hint": "Injected dependency.",
       "difficulty": 3
@@ -15148,14 +15146,14 @@
       "lessonId": "ruby_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "class FakeMailer\n  def deliver(invoice)\n    \"sent #{invoice[:amount]} to #{invoice[:name]}\"\n  end\nend\nclass SendInvoice\n  def initialize(mailer:)\n    @mailer = mailer\n  end\n  def call(invoice)\n    @mailer.deliver(invoice)\n  end\nend\nservice = SendInvoice.new(mailer: FakeMailer.new)\nputs service.call({ name: 'Omar', amount: 110 })",
+      "code": "class FakeMailer\n  def deliver(invoice)\n    \"sent #{invoice[:amount]} to #{invoice[:name]}\"\n  end\nend\nclass SendInvoice\n  def initialize(mailer:)\n    @mailer = mailer\n  end\n  def call(invoice)\n    @mailer.deliver(invoice)\n  end\nend\nservice = SendInvoice.new(mailer: FakeMailer.new)\nputs service.call({ name: 'Nour', amount: 140 })",
       "options": [
         "Error",
-        "sent 110 to Omar",
-        "sent Omar to 110",
-        "Omar"
+        "sent 140 to Nour",
+        "sent Nour to 140",
+        "Nour"
       ],
-      "correctAnswer": "sent 110 to Omar",
+      "correctAnswer": "sent 140 to Nour",
       "explanation": "Service object encapsulates workflow; injected mailer is used in call.",
       "hint": "Injected dependency.",
       "difficulty": 3
@@ -15165,14 +15163,14 @@
       "lessonId": "ruby_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "class FakeMailer\n  def deliver(invoice)\n    \"sent #{invoice[:amount]} to #{invoice[:name]}\"\n  end\nend\nclass SendInvoice\n  def initialize(mailer:)\n    @mailer = mailer\n  end\n  def call(invoice)\n    @mailer.deliver(invoice)\n  end\nend\nservice = SendInvoice.new(mailer: FakeMailer.new)\nputs service.call({ name: 'Yusuf', amount: 150 })",
+      "code": "class FakeMailer\n  def deliver(invoice)\n    \"sent #{invoice[:amount]} to #{invoice[:name]}\"\n  end\nend\nclass SendInvoice\n  def initialize(mailer:)\n    @mailer = mailer\n  end\n  def call(invoice)\n    @mailer.deliver(invoice)\n  end\nend\nservice = SendInvoice.new(mailer: FakeMailer.new)\nputs service.call({ name: 'Omar', amount: 110 })",
       "options": [
-        "sent Yusuf to 150",
-        "sent 150 to Yusuf",
-        "Yusuf",
+        "sent Omar to 110",
+        "sent 110 to Omar",
+        "Omar",
         "Error"
       ],
-      "correctAnswer": "sent 150 to Yusuf",
+      "correctAnswer": "sent 110 to Omar",
       "explanation": "Service object encapsulates workflow; injected mailer is used in call.",
       "hint": "Injected dependency.",
       "difficulty": 3
@@ -15180,14 +15178,65 @@
     {
       "id": "rb_m_l14_058",
       "lessonId": "ruby_l14",
+      "type": "outputPrediction",
+      "questionText": "A Result object reports success or failure. What is printed?",
+      "code": "Result = Struct.new(:success, :value)\nresult = Result.new(true, 42)\nputs result.success ? result.value : 'failed'",
+      "options": [
+        "Error",
+        "true",
+        "failed",
+        "42"
+      ],
+      "correctAnswer": "42",
+      "explanation": "Callers branch on success and read value only when the operation worked — no exception for expected failures.",
+      "hint": "Check success, then read value.",
+      "difficulty": 3
+    },
+    {
+      "id": "rb_m_l14_059",
+      "lessonId": "ruby_l14",
+      "type": "outputPrediction",
+      "questionText": "The service returns a hash the caller destructures. What is printed?",
+      "code": "outcome = { status: :ok, total: 120 }\nputs outcome.fetch(:total)",
+      "options": [
+        "total",
+        "Error",
+        ":ok",
+        "120"
+      ],
+      "correctAnswer": "120",
+      "explanation": "fetch raises on a missing key, catching contract violations early instead of propagating nil.",
+      "hint": "fetch is strict about keys.",
+      "difficulty": 3
+    },
+    {
+      "id": "rb_m_l14_060",
+      "lessonId": "ruby_l14",
+      "type": "outputPrediction",
+      "questionText": "Validation errors are collected, not raised one by one. What is printed?",
+      "code": "errors = []\nerrors << 'name required'\nerrors << 'email invalid'\nputs errors.join(', ')",
+      "options": [
+        "email invalid, name required",
+        "2",
+        "name required",
+        "name required, email invalid"
+      ],
+      "correctAnswer": "name required, email invalid",
+      "explanation": "Collecting all validation problems lets the form show every issue at once instead of failing fast.",
+      "hint": "Join the collected errors.",
+      "difficulty": 3
+    },
+    {
+      "id": "rb_m_l14_061",
+      "lessonId": "ruby_l14",
       "type": "multipleChoice",
       "questionText": "Checkout workflow: charge, reserve stock, email receipt. Design?",
       "code": null,
       "options": [
-        "Global functions",
-        "Fat controller with all logic",
         "Model callbacks chain hidden",
-        "Checkout service orchestrating injected payment/stock/mailer collaborators"
+        "Global functions",
+        "Checkout service orchestrating injected payment/stock/mailer collaborators",
+        "Fat controller with all logic"
       ],
       "correctAnswer": "Checkout service orchestrating injected payment/stock/mailer collaborators",
       "explanation": "Orchestration service coordinates steps.",
@@ -15195,33 +15244,16 @@
       "difficulty": 3
     },
     {
-      "id": "rb_m_l14_059",
-      "lessonId": "ruby_l14",
-      "type": "multipleChoice",
-      "questionText": "Service growing to 500 lines doing many things. Refactor?",
-      "code": null,
-      "options": [
-        "Make class methods",
-        "Freeze class",
-        "Add comments",
-        "Split into smaller services/validators with single responsibilities"
-      ],
-      "correctAnswer": "Split into smaller services/validators with single responsibilities",
-      "explanation": "Decompose responsibilities.",
-      "hint": "Split service.",
-      "difficulty": 3
-    },
-    {
-      "id": "rb_m_l14_060",
+      "id": "rb_m_l14_062",
       "lessonId": "ruby_l14",
       "type": "multipleChoice",
       "questionText": "Swapping email provider. Design benefit of DI?",
       "code": null,
       "options": [
-        "Global provider flag everywhere",
         "Monkey patch",
+        "Change injected implementation without touching service code",
         "Rewrite service",
-        "Change injected implementation without touching service code"
+        "Global provider flag everywhere"
       ],
       "correctAnswer": "Change injected implementation without touching service code",
       "explanation": "Decoupling enables swap.",
@@ -15229,15 +15261,15 @@
       "difficulty": 3
     },
     {
-      "id": "rb_m_l14_061",
+      "id": "rb_m_l14_063",
       "lessonId": "ruby_l14",
       "type": "multipleChoice",
       "questionText": "Testing service that charges cards. Approach?",
       "code": null,
       "options": [
-        "Disable service",
-        "Mock everything including service",
         "Inject fake payment gateway recording charges, no real network",
+        "Mock everything including service",
+        "Disable service",
         "Charge real cards in test"
       ],
       "correctAnswer": "Inject fake payment gateway recording charges, no real network",
@@ -15246,24 +15278,7 @@
       "difficulty": 3
     },
     {
-      "id": "rb_m_l14_062",
-      "lessonId": "ruby_l14",
-      "type": "multipleChoice",
-      "questionText": "Time-dependent service (expiry). Testability?",
-      "code": null,
-      "options": [
-        "Skip tests",
-        "Inject clock object; fake time in tests",
-        "sleep in tests",
-        "Use Time.now everywhere hard-coded"
-      ],
-      "correctAnswer": "Inject clock object; fake time in tests",
-      "explanation": "Clock injection.",
-      "hint": "Fake clock.",
-      "difficulty": 3
-    },
-    {
-      "id": "rb_m_l14_063",
+      "id": "rb_m_l14_064",
       "lessonId": "ruby_l14",
       "type": "trueFalse",
       "questionText": "DI means creating dependencies inside class.",
@@ -15278,37 +15293,7 @@
       "difficulty": 3
     },
     {
-      "id": "rb_m_l14_064",
-      "lessonId": "ruby_l14",
-      "type": "trueFalse",
-      "questionText": "Keyword defaults allow production default plus test override.",
-      "code": null,
-      "options": [
-        "True",
-        "False"
-      ],
-      "correctAnswer": "True",
-      "explanation": "Default injection.",
-      "hint": "Defaults.",
-      "difficulty": 3
-    },
-    {
       "id": "rb_m_l14_065",
-      "lessonId": "ruby_l14",
-      "type": "trueFalse",
-      "questionText": "Repository abstracts persistence.",
-      "code": null,
-      "options": [
-        "True",
-        "False"
-      ],
-      "correctAnswer": "True",
-      "explanation": "Storage interface.",
-      "hint": "Repository.",
-      "difficulty": 3
-    },
-    {
-      "id": "rb_m_l14_066",
       "lessonId": "ruby_l14",
       "type": "trueFalse",
       "questionText": "Result objects suit expected failures.",
@@ -15323,7 +15308,7 @@
       "difficulty": 3
     },
     {
-      "id": "rb_m_l14_067",
+      "id": "rb_m_l14_066",
       "lessonId": "ruby_l14",
       "type": "trueFalse",
       "questionText": "Service objects encapsulate one operation.",
@@ -15338,37 +15323,48 @@
       "difficulty": 3
     },
     {
+      "id": "rb_m_l14_067",
+      "lessonId": "ruby_l14",
+      "type": "trueFalse",
+      "questionText": "Expected validation failures are often modelled as result values rather than exceptions.",
+      "code": null,
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctAnswer": "True",
+      "explanation": "Results keep control flow explicit for failures users routinely cause.",
+      "hint": "Results for expected failures.",
+      "difficulty": 3
+    },
+    {
       "id": "rb_m_l14_068",
       "lessonId": "ruby_l14",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "class ValidatePositive\n  def call(value)\n    value.positive? ? 'valid' : 'invalid'\n  end\nend\nputs ValidatePositive.new.call(-3) # balance",
+      "type": "trueFalse",
+      "questionText": "Keyword-argument injection lets tests substitute fakes without stubbing constants.",
+      "code": null,
       "options": [
-        "nil",
-        "Error",
-        "invalid",
-        "valid"
+        "True",
+        "False"
       ],
-      "correctAnswer": "invalid",
-      "explanation": "Single-responsibility validator service returns outcome.",
-      "hint": "Positive check.",
+      "correctAnswer": "True",
+      "explanation": "Passing mailer: FakeMailer.new in tests is explicit and local.",
+      "hint": "Inject fakes via keywords.",
       "difficulty": 3
     },
     {
       "id": "rb_m_l14_069",
       "lessonId": "ruby_l14",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "class ValidatePositive\n  def call(value)\n    value.positive? ? 'valid' : 'invalid'\n  end\nend\nputs ValidatePositive.new.call(0) # amount",
+      "type": "trueFalse",
+      "questionText": "Service objects are a built-in Rails feature with a generator.",
+      "code": null,
       "options": [
-        "Error",
-        "invalid",
-        "valid",
-        "nil"
+        "True",
+        "False"
       ],
-      "correctAnswer": "invalid",
-      "explanation": "Single-responsibility validator service returns outcome.",
-      "hint": "Positive check.",
+      "correctAnswer": "False",
+      "explanation": "They are a plain Ruby pattern (POROs); Rails neither requires nor scaffolds them.",
+      "hint": "Pattern, not framework feature.",
       "difficulty": 3
     },
     {
@@ -15376,14 +15372,14 @@
       "lessonId": "ruby_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "class ValidatePositive\n  def call(value)\n    value.positive? ? 'valid' : 'invalid'\n  end\nend\nputs ValidatePositive.new.call(1) # seats",
+      "code": "class ValidatePositive\n  def call(value)\n    value.positive? ? 'valid' : 'invalid'\n  end\nend\nputs ValidatePositive.new.call(-3) # balance",
       "options": [
         "nil",
-        "valid",
         "invalid",
+        "valid",
         "Error"
       ],
-      "correctAnswer": "valid",
+      "correctAnswer": "invalid",
       "explanation": "Single-responsibility validator service returns outcome.",
       "hint": "Positive check.",
       "difficulty": 3
@@ -15393,14 +15389,14 @@
       "lessonId": "ruby_l14",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "class ValidatePositive\n  def call(value)\n    value.positive? ? 'valid' : 'invalid'\n  end\nend\nputs ValidatePositive.new.call(100) # price",
+      "code": "class ValidatePositive\n  def call(value)\n    value.positive? ? 'valid' : 'invalid'\n  end\nend\nputs ValidatePositive.new.call(0) # amount",
       "options": [
-        "invalid",
         "valid",
+        "invalid",
         "Error",
         "nil"
       ],
-      "correctAnswer": "valid",
+      "correctAnswer": "invalid",
       "explanation": "Single-responsibility validator service returns outcome.",
       "hint": "Positive check.",
       "difficulty": 3
@@ -15427,29 +15423,12 @@
       "lessonId": "ruby_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "# Gemfile\ngem 'devise', '~> 4.9'\n# Allowed versions: >=4.9 and < ?",
-      "options": [
-        "5.0",
-        "6.0",
-        "any",
-        "4.9"
-      ],
-      "correctAnswer": "5.0",
-      "explanation": "Pessimistic operator ~> 4.9 allows >= 4.9 and < 5.0.",
-      "hint": "Pessimistic upper bound.",
-      "difficulty": 2
-    },
-    {
-      "id": "rb_m_l15_002",
-      "lessonId": "ruby_l15",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
       "code": "# Gemfile\ngem 'minitest', '~> 5.20'\n# Allowed versions: >=5.20 and < ?",
       "options": [
-        "7.0",
         "6.0",
-        "5.20",
-        "any"
+        "7.0",
+        "any",
+        "5.20"
       ],
       "correctAnswer": "6.0",
       "explanation": "Pessimistic operator ~> 5.20 allows >= 5.20 and < 6.0.",
@@ -15457,33 +15436,33 @@
       "difficulty": 2
     },
     {
-      "id": "rb_m_l15_003",
+      "id": "rb_m_l15_002",
       "lessonId": "ruby_l15",
       "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "# FactoryBot-style factory (illustrative)\nuser = build(:user, name: 'Emma', role: :reviewer)\nputs \"#{user.name}/#{user.role}\"",
+      "questionText": "The same constraint rejects the next major. What is printed?",
+      "code": "req = Gem::Requirement.new('~> 2.3')\nputs req.satisfied_by?(Gem::Version.new('3.0'))",
       "options": [
-        "Emma/reviewer",
         "Error",
-        "Emma",
-        "reviewer/Emma"
+        "false",
+        "true",
+        "3.0"
       ],
-      "correctAnswer": "Emma/reviewer",
-      "explanation": "Factories build test objects with overrides; build avoids DB persistence.",
-      "hint": "Factory overrides.",
+      "correctAnswer": "false",
+      "explanation": "3.0 crosses the pessimistic upper bound, protecting against breaking major releases.",
+      "hint": "Major bump excluded.",
       "difficulty": 2
     },
     {
-      "id": "rb_m_l15_004",
+      "id": "rb_m_l15_003",
       "lessonId": "ruby_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "# FactoryBot-style factory (illustrative)\nuser = build(:user, name: 'Sara', role: :viewer)\nputs \"#{user.name}/#{user.role}\"",
       "options": [
         "Sara/viewer",
-        "viewer/Sara",
+        "Error",
         "Sara",
-        "Error"
+        "viewer/Sara"
       ],
       "correctAnswer": "Sara/viewer",
       "explanation": "Factories build test objects with overrides; build avoids DB persistence.",
@@ -15491,14 +15470,48 @@
       "difficulty": 2
     },
     {
+      "id": "rb_m_l15_004",
+      "lessonId": "ruby_l15",
+      "type": "bugFixing",
+      "questionText": "A unit spec builds full database factories for a pure calculation. Faster approach?",
+      "code": "invoice = create(:invoice, :with_items, :with_customer)\nexpect(invoice.tax).to eq(20) # tax is pure arithmetic",
+      "options": [
+        "Use build_stubbed or plain objects so the spec skips the database entirely",
+        "Add more factory traits",
+        "Run the spec in parallel only",
+        "Cache the factory in a global"
+      ],
+      "correctAnswer": "Use build_stubbed or plain objects so the spec skips the database entirely",
+      "explanation": "Persisting associations to test arithmetic makes suites slow and brittle; stubbed builds stay in memory.",
+      "hint": "build_stubbed skips the DB.",
+      "difficulty": 2
+    },
+    {
       "id": "rb_m_l15_005",
+      "lessonId": "ruby_l15",
+      "type": "outputPrediction",
+      "questionText": "assert_nil distinguishes nil from false. What is printed?",
+      "code": "value = nil\nputs(value.nil? ? 'pass' : 'fail') # assert_nil value",
+      "options": [
+        "Error",
+        "false",
+        "fail",
+        "pass"
+      ],
+      "correctAnswer": "pass",
+      "explanation": "assert_nil fails for false, catching methods that return the wrong falsy value.",
+      "hint": "nil is not false.",
+      "difficulty": 2
+    },
+    {
+      "id": "rb_m_l15_006",
       "lessonId": "ruby_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "# Minitest test\nassert true\n# Test result?",
       "options": [
-        "Skipped",
         "Error",
+        "Skipped",
         "Fail",
         "Pass"
       ],
@@ -15508,28 +15521,11 @@
       "difficulty": 2
     },
     {
-      "id": "rb_m_l15_006",
-      "lessonId": "ruby_l15",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "# Minitest test\nassert_equal [1, 2], [2, 1]\n# Test result?",
-      "options": [
-        "Error",
-        "Skipped",
-        "Pass",
-        "Fail"
-      ],
-      "correctAnswer": "Fail",
-      "explanation": "Minitest assertions: assert_equal is strict about type/order; refute is negation.",
-      "hint": "Assertion semantics.",
-      "difficulty": 2
-    },
-    {
       "id": "rb_m_l15_007",
       "lessonId": "ruby_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "class CounterTest < Minitest::Test\n  def setup\n    @counter = Counter.new(0)\n  end\n  def test_increment\n    @counter.increment\n    assert_equal 1, @counter.value\n  end\nend\n# Test result?",
+      "code": "class CounterTest < Minitest::Test\n  def setup\n    @counter = Counter.new(3)\n  end\n  def test_increment\n    @counter.increment\n    assert_equal 4, @counter.value\n  end\nend\n# Test result?",
       "options": [
         "Skipped",
         "Fail",
@@ -15546,16 +15542,16 @@
       "lessonId": "ruby_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "class CounterTest < Minitest::Test\n  def setup\n    @counter = Counter.new(3)\n  end\n  def test_increment\n    @counter.increment\n    assert_equal 4, @counter.value\n  end\nend\n# Test result?",
+      "code": "class SendInvoice\n  def initialize(mailer:)\n    @mailer = mailer\n  end\n  def call(invoice)\n    @mailer.deliver(invoice)\n  end\nend\nmailer = instance_double('Mailer')\nallow(mailer).to receive(:deliver).and_return(true)\nservice = SendInvoice.new(mailer: mailer)\nputs service.call({ name: 'Sara' }) ? 'sent' : 'failed'",
       "options": [
-        "Pass",
-        "Fail",
+        "sent",
+        "failed",
         "Error",
-        "Skipped"
+        "Sara"
       ],
-      "correctAnswer": "Pass",
-      "explanation": "setup runs before each test creating fresh fixture.",
-      "hint": "Fresh fixture.",
+      "correctAnswer": "sent",
+      "explanation": "Stubbed double returns true; service reports sent without real email. (SendInvoice#call returns mailer result.)",
+      "hint": "Stubbed return.",
       "difficulty": 2
     },
     {
@@ -15563,63 +15559,12 @@
       "lessonId": "ruby_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "class SendInvoice\n  def initialize(mailer:)\n    @mailer = mailer\n  end\n  def call(invoice)\n    @mailer.deliver(invoice)\n  end\nend\nmailer = instance_double('Mailer')\nallow(mailer).to receive(:deliver).and_return(true)\nservice = SendInvoice.new(mailer: mailer)\nputs service.call({ name: 'Emma' }) ? 'sent' : 'failed'",
-      "options": [
-        "sent",
-        "failed",
-        "Error",
-        "Emma"
-      ],
-      "correctAnswer": "sent",
-      "explanation": "Stubbed double returns true; service reports sent without real email. (SendInvoice#call returns mailer result.)",
-      "hint": "Stubbed return.",
-      "difficulty": 2
-    },
-    {
-      "id": "rb_m_l15_010",
-      "lessonId": "ruby_l15",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "class SendInvoice\n  def initialize(mailer:)\n    @mailer = mailer\n  end\n  def call(invoice)\n    @mailer.deliver(invoice)\n  end\nend\nmailer = instance_double('Mailer')\nallow(mailer).to receive(:deliver).and_return(true)\nservice = SendInvoice.new(mailer: mailer)\nputs service.call({ name: 'Sara' }) ? 'sent' : 'failed'",
-      "options": [
-        "Sara",
-        "failed",
-        "sent",
-        "Error"
-      ],
-      "correctAnswer": "sent",
-      "explanation": "Stubbed double returns true; service reports sent without real email. (SendInvoice#call returns mailer result.)",
-      "hint": "Stubbed return.",
-      "difficulty": 2
-    },
-    {
-      "id": "rb_m_l15_011",
-      "lessonId": "ruby_l15",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "# RSpec example\nexpect(15 + 4).to eq(19)\n# Example result?",
-      "options": [
-        "Pending",
-        "Error",
-        "Fail",
-        "Pass"
-      ],
-      "correctAnswer": "Pass",
-      "explanation": "eq checks equality; 15+4=19 passes.",
-      "hint": "Equality matcher.",
-      "difficulty": 2
-    },
-    {
-      "id": "rb_m_l15_012",
-      "lessonId": "ruby_l15",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
       "code": "# RSpec example\nexpect(7 + 8).to eq(15)\n# Example result?",
       "options": [
-        "Error",
-        "Pending",
         "Pass",
-        "Fail"
+        "Fail",
+        "Error",
+        "Pending"
       ],
       "correctAnswer": "Pass",
       "explanation": "eq checks equality; 7+8=15 passes.",
@@ -15627,16 +15572,33 @@
       "difficulty": 2
     },
     {
-      "id": "rb_m_l15_013",
+      "id": "rb_m_l15_010",
+      "lessonId": "ruby_l15",
+      "type": "outputPrediction",
+      "questionText": "A change matcher measures before and after. What is printed?",
+      "code": "count = 3\nbefore = count\ncount += 1\nputs count - before # expect { }.to change { count }.by(1)",
+      "options": [
+        "0",
+        "3",
+        "1",
+        "4"
+      ],
+      "correctAnswer": "1",
+      "explanation": "The change matcher evaluates the probe before and after the block and compares the delta.",
+      "hint": "Change measures the delta.",
+      "difficulty": 2
+    },
+    {
+      "id": "rb_m_l15_011",
       "lessonId": "ruby_l15",
       "type": "bugFixing",
       "questionText": "What is the best fix for this code/situation?",
       "code": "allow(mailer).to receive(:deliver) # real Mailer has no deliver method, test passes falsely",
       "options": [
-        "Use instance_double('Mailer') verifying double to catch interface drift",
-        "Remove stub",
         "puts mailer",
-        "Freeze mailer"
+        "Remove stub",
+        "Freeze mailer",
+        "Use instance_double('Mailer') verifying double to catch interface drift"
       ],
       "correctAnswer": "Use instance_double('Mailer') verifying double to catch interface drift",
       "explanation": "Plain double allows nonexistent methods.",
@@ -15644,16 +15606,16 @@
       "difficulty": 2
     },
     {
-      "id": "rb_m_l15_014",
+      "id": "rb_m_l15_012",
       "lessonId": "ruby_l15",
       "type": "multipleChoice",
       "questionText": "Which RSpec expectation verifies 7 + 8 equals 15?",
       "code": null,
       "options": [
-        "expect(7 + 8).to eq(15)",
-        "expect(7 + 8).to eq('15')",
         "assert 7 + 8 == 15 as RSpec matcher",
-        "puts 7 + 8"
+        "puts 7 + 8",
+        "expect(7 + 8).to eq(15)",
+        "expect(7 + 8).to eq('15')"
       ],
       "correctAnswer": "expect(7 + 8).to eq(15)",
       "explanation": "eq matcher checks equality with correct type.",
@@ -15661,15 +15623,15 @@
       "difficulty": 2
     },
     {
-      "id": "rb_m_l15_015",
+      "id": "rb_m_l15_013",
       "lessonId": "ruby_l15",
       "type": "multipleChoice",
       "questionText": "Gemfile versus Gemfile.lock?",
       "code": null,
       "options": [
-        "Duplicates",
-        "Gemfile generated",
         "Gemfile declares dependencies/constraints; lock pins exact resolved versions",
+        "Gemfile generated",
+        "Duplicates",
         "Lock edited by hand"
       ],
       "correctAnswer": "Gemfile declares dependencies/constraints; lock pins exact resolved versions",
@@ -15678,16 +15640,16 @@
       "difficulty": 2
     },
     {
-      "id": "rb_m_l15_016",
+      "id": "rb_m_l15_014",
       "lessonId": "ruby_l15",
       "type": "multipleChoice",
       "questionText": "Tests pass alone, fail together. Cause?",
       "code": null,
       "options": [
-        "Coverage",
         "Shared state / order dependence; isolate fixtures and DB",
+        "RSpec bug",
         "Too many assertions",
-        "RSpec bug"
+        "Coverage"
       ],
       "correctAnswer": "Shared state / order dependence; isolate fixtures and DB",
       "explanation": "Isolation failure.",
@@ -15695,7 +15657,24 @@
       "difficulty": 2
     },
     {
-      "id": "rb_m_l15_017",
+      "id": "rb_m_l15_015",
+      "lessonId": "ruby_l15",
+      "type": "multipleChoice",
+      "questionText": "Recording real HTTP interactions for replay in tests is done with…",
+      "code": null,
+      "options": [
+        "Disabling the network and skipping",
+        "Copy-pasting JSON into every spec",
+        "VCR cassettes around the external call",
+        "Live calls in CI"
+      ],
+      "correctAnswer": "VCR cassettes around the external call",
+      "explanation": "VCR records once and replays deterministically, keeping suites fast and offline.",
+      "hint": "VCR records and replays.",
+      "difficulty": 2
+    },
+    {
+      "id": "rb_m_l15_016",
       "lessonId": "ruby_l15",
       "type": "trueFalse",
       "questionText": "bundle exec runs in bundle context.",
@@ -15707,6 +15686,21 @@
       "correctAnswer": "True",
       "explanation": "Correct gem versions.",
       "hint": "Bundle exec.",
+      "difficulty": 2
+    },
+    {
+      "id": "rb_m_l15_017",
+      "lessonId": "ruby_l15",
+      "type": "trueFalse",
+      "questionText": "bundle exec ensures gems come from the Gemfile.lock set.",
+      "code": null,
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctAnswer": "True",
+      "explanation": "It restricts activation to the locked bundle, avoiding system-gem surprises.",
+      "hint": "Locked set only.",
       "difficulty": 2
     },
     {
@@ -15781,51 +15775,51 @@
       "id": "rb_m_l15_022",
       "lessonId": "ruby_l15",
       "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "# Gemfile\ngem 'sidekiq', '~> 7.2'\n# Allowed versions: >=7.2 and < ?",
+      "questionText": "A pessimistic constraint allows patch-level updates. What is printed?",
+      "code": "req = Gem::Requirement.new('~> 2.3')\nputs req.satisfied_by?(Gem::Version.new('2.9'))",
       "options": [
-        "9.0",
-        "any",
-        "7.2",
-        "8.0"
+        "Error",
+        "2.9",
+        "false",
+        "true"
       ],
-      "correctAnswer": "8.0",
-      "explanation": "Pessimistic operator ~> 7.2 allows >= 7.2 and < 8.0.",
-      "hint": "Pessimistic upper bound.",
+      "correctAnswer": "true",
+      "explanation": "~> 2.3 means >= 2.3 and < 3.0, so 2.9 satisfies it.",
+      "hint": "~> bumps the last segment.",
       "difficulty": 3
     },
     {
       "id": "rb_m_l15_023",
       "lessonId": "ruby_l15",
       "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "# FactoryBot-style factory (illustrative)\nuser = build(:user, name: 'Liam', role: :member)\nputs \"#{user.name}/#{user.role}\"",
+      "questionText": "Gem versions compare numerically, not as strings. What is printed?",
+      "code": "puts Gem::Version.new('1.10') > Gem::Version.new('1.9')",
       "options": [
-        "Liam",
         "Error",
-        "Liam/member",
-        "member/Liam"
+        "1.10",
+        "true",
+        "false"
       ],
-      "correctAnswer": "Liam/member",
-      "explanation": "Factories build test objects with overrides; build avoids DB persistence.",
-      "hint": "Factory overrides.",
+      "correctAnswer": "true",
+      "explanation": "Version segments compare as integers, so 10 beats 9 — string comparison would get this wrong.",
+      "hint": "Segments, not strings.",
       "difficulty": 3
     },
     {
       "id": "rb_m_l15_024",
       "lessonId": "ruby_l15",
       "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "# FactoryBot-style factory (illustrative)\nuser = build(:user, name: 'Mina', role: :admin)\nputs \"#{user.name}/#{user.role}\"",
+      "questionText": "The lockfile pins exact resolved versions. What is printed?",
+      "code": "lock = ['rails (7.1.3)', 'puma (6.4.2)']\nputs lock.size",
       "options": [
-        "Mina",
         "Error",
-        "admin/Mina",
-        "Mina/admin"
+        "rails",
+        "7",
+        "2"
       ],
-      "correctAnswer": "Mina/admin",
-      "explanation": "Factories build test objects with overrides; build avoids DB persistence.",
-      "hint": "Factory overrides.",
+      "correctAnswer": "2",
+      "explanation": "Gemfile.lock records the full resolved set so every machine installs identical gems.",
+      "hint": "Lockfile pins everything.",
       "difficulty": 3
     },
     {
@@ -15833,14 +15827,14 @@
       "lessonId": "ruby_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "# FactoryBot-style factory (illustrative)\nuser = build(:user, name: 'Nour', role: :guest)\nputs \"#{user.name}/#{user.role}\"",
+      "code": "# FactoryBot-style factory (illustrative)\nuser = build(:user, name: 'Liam', role: :member)\nputs \"#{user.name}/#{user.role}\"",
       "options": [
-        "Nour/guest",
+        "Liam/member",
         "Error",
-        "Nour",
-        "guest/Nour"
+        "Liam",
+        "member/Liam"
       ],
-      "correctAnswer": "Nour/guest",
+      "correctAnswer": "Liam/member",
       "explanation": "Factories build test objects with overrides; build avoids DB persistence.",
       "hint": "Factory overrides.",
       "difficulty": 3
@@ -15850,14 +15844,14 @@
       "lessonId": "ruby_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "# FactoryBot-style factory (illustrative)\nuser = build(:user, name: 'Omar', role: :editor)\nputs \"#{user.name}/#{user.role}\"",
+      "code": "# FactoryBot-style factory (illustrative)\nuser = build(:user, name: 'Mina', role: :admin)\nputs \"#{user.name}/#{user.role}\"",
       "options": [
         "Error",
-        "Omar/editor",
-        "Omar",
-        "editor/Omar"
+        "Mina/admin",
+        "Mina",
+        "admin/Mina"
       ],
-      "correctAnswer": "Omar/editor",
+      "correctAnswer": "Mina/admin",
       "explanation": "Factories build test objects with overrides; build avoids DB persistence.",
       "hint": "Factory overrides.",
       "difficulty": 3
@@ -15867,14 +15861,14 @@
       "lessonId": "ruby_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "# FactoryBot-style factory (illustrative)\nuser = build(:user, name: 'Yusuf', role: :owner)\nputs \"#{user.name}/#{user.role}\"",
+      "code": "# FactoryBot-style factory (illustrative)\nuser = build(:user, name: 'Omar', role: :editor)\nputs \"#{user.name}/#{user.role}\"",
       "options": [
-        "Yusuf/owner",
+        "Omar/editor",
         "Error",
-        "Yusuf",
-        "owner/Yusuf"
+        "Omar",
+        "editor/Omar"
       ],
-      "correctAnswer": "Yusuf/owner",
+      "correctAnswer": "Omar/editor",
       "explanation": "Factories build test objects with overrides; build avoids DB persistence.",
       "hint": "Factory overrides.",
       "difficulty": 3
@@ -15882,103 +15876,103 @@
     {
       "id": "rb_m_l15_028",
       "lessonId": "ruby_l15",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "# Minitest test\nassert_equal 5, '5'\n# Test result?",
+      "type": "bugFixing",
+      "questionText": "The change expectation uses the wrong syntax and never observes the block. Fix?",
+      "code": "expect(User.count).to change { User.count }.by(1)\ncreate_user",
       "options": [
-        "Skipped",
-        "Fail",
-        "Error",
-        "Pass"
+        "Count users twice manually",
+        "Wrap the action: expect { create_user }.to change { User.count }.by(1)",
+        "Use eq instead of change",
+        "Move create_user into a comment"
       ],
-      "correctAnswer": "Fail",
-      "explanation": "Minitest assertions: assert_equal is strict about type/order; refute is negation.",
-      "hint": "Assertion semantics.",
+      "correctAnswer": "Wrap the action: expect { create_user }.to change { User.count }.by(1)",
+      "explanation": "The change matcher needs a block to execute between its before/after probes.",
+      "hint": "Action goes in the block.",
       "difficulty": 3
     },
     {
       "id": "rb_m_l15_029",
       "lessonId": "ruby_l15",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "# Minitest test\nassert_equal 5, 2 + 3\n# Test result?",
+      "type": "bugFixing",
+      "questionText": "The spec stubs a private method of the subject. Better approach?",
+      "code": "allow(order).to receive(:calculate_tax).and_return(10)\nexpect(order.total).to eq(110)",
       "options": [
-        "Fail",
-        "Error",
-        "Pass",
-        "Skipped"
+        "Make calculate_tax public just for the test",
+        "Stub more private methods",
+        "Test through the public interface with real inputs (or inject the tax calculator) instead of stubbing internals",
+        "Delete the expectation"
       ],
-      "correctAnswer": "Pass",
-      "explanation": "Minitest assertions: assert_equal is strict about type/order; refute is negation.",
-      "hint": "Assertion semantics.",
+      "correctAnswer": "Test through the public interface with real inputs (or inject the tax calculator) instead of stubbing internals",
+      "explanation": "Stubbing internals couples tests to implementation and breaks on refactors that preserve behaviour.",
+      "hint": "Test behaviour, not internals.",
       "difficulty": 3
     },
     {
       "id": "rb_m_l15_030",
       "lessonId": "ruby_l15",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "# Minitest test\nassert_includes [1, 2], 2\n# Test result?",
+      "type": "bugFixing",
+      "questionText": "let is lazy, so the record never gets created. Fix?",
+      "code": "let(:user) { User.create!(name: 'Mina') }\nit 'lists users' do\n  get :index\n  expect(response.body).to include('Mina')\nend",
       "options": [
-        "Skipped",
-        "Pass",
-        "Fail",
-        "Error"
+        "Create the user in a comment",
+        "Use let! to create it before the example, or reference user explicitly in the example",
+        "Rename let to let_lazy",
+        "Add sleep before the request"
       ],
-      "correctAnswer": "Pass",
-      "explanation": "Minitest assertions: assert_equal is strict about type/order; refute is negation.",
-      "hint": "Assertion semantics.",
+      "correctAnswer": "Use let! to create it before the example, or reference user explicitly in the example",
+      "explanation": "let only runs when referenced; let! forces creation in a before hook.",
+      "hint": "let! forces creation.",
       "difficulty": 3
     },
     {
       "id": "rb_m_l15_031",
       "lessonId": "ruby_l15",
       "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "# Minitest test\nassert_nil nil\n# Test result?",
+      "questionText": "assert_equal compares expected with actual. What is printed?",
+      "code": "expected = 'Mina'\nactual = 'Mi' + 'na'\nputs(expected == actual ? 'pass' : 'fail')",
       "options": [
-        "Pass",
-        "Fail",
-        "Skipped",
-        "Error"
+        "pass",
+        "fail",
+        "Error",
+        "Mina"
       ],
-      "correctAnswer": "Pass",
-      "explanation": "Minitest assertions: assert_equal is strict about type/order; refute is negation.",
-      "hint": "Assertion semantics.",
+      "correctAnswer": "pass",
+      "explanation": "assert_equal(expected, actual) uses == and prints a diff on failure.",
+      "hint": "Expected first in Minitest too.",
       "difficulty": 3
     },
     {
       "id": "rb_m_l15_032",
       "lessonId": "ruby_l15",
       "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "# Minitest test\nrefute false\n# Test result?",
+      "questionText": "assert_includes checks a collection. What is printed?",
+      "code": "roles = %i[admin editor]\nputs(roles.include?(:editor) ? 'pass' : 'fail')",
       "options": [
-        "Error",
-        "Fail",
-        "Pass",
-        "Skipped"
+        "editor",
+        "fail",
+        "pass",
+        "Error"
       ],
-      "correctAnswer": "Pass",
-      "explanation": "Minitest assertions: assert_equal is strict about type/order; refute is negation.",
-      "hint": "Assertion semantics.",
+      "correctAnswer": "pass",
+      "explanation": "assert_includes(collection, item) reads better than assert collection.include?(item).",
+      "hint": "assert_includes for membership.",
       "difficulty": 3
     },
     {
       "id": "rb_m_l15_033",
       "lessonId": "ruby_l15",
       "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "class CounterTest < Minitest::Test\n  def setup\n    @counter = Counter.new(1)\n  end\n  def test_increment\n    @counter.increment\n    assert_equal 2, @counter.value\n  end\nend\n# Test result?",
+      "questionText": "assert_raises verifies the exception type. What is printed?",
+      "code": "begin\n  Integer('abc')\nrescue ArgumentError\n  puts 'pass'\nend",
       "options": [
-        "Skipped",
-        "Pass",
         "Error",
-        "Fail"
+        "pass",
+        "0",
+        "fail"
       ],
-      "correctAnswer": "Pass",
-      "explanation": "setup runs before each test creating fresh fixture.",
-      "hint": "Fresh fixture.",
+      "correctAnswer": "pass",
+      "explanation": "Integer('abc') raises ArgumentError, which assert_raises(ArgumentError) expects.",
+      "hint": "Strict conversion raises.",
       "difficulty": 3
     },
     {
@@ -15986,16 +15980,16 @@
       "lessonId": "ruby_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "class CounterTest < Minitest::Test\n  def setup\n    @counter = Counter.new(10)\n  end\n  def test_increment\n    @counter.increment\n    assert_equal 11, @counter.value\n  end\nend\n# Test result?",
+      "code": "# Minitest test\nassert_equal 5, '5'\n# Test result?",
       "options": [
-        "Pass",
-        "Skipped",
         "Fail",
+        "Skipped",
+        "Pass",
         "Error"
       ],
-      "correctAnswer": "Pass",
-      "explanation": "setup runs before each test creating fresh fixture.",
-      "hint": "Fresh fixture.",
+      "correctAnswer": "Fail",
+      "explanation": "Minitest assertions: assert_equal is strict about type/order; refute is negation.",
+      "hint": "Assertion semantics.",
       "difficulty": 3
     },
     {
@@ -16003,7 +15997,7 @@
       "lessonId": "ruby_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "class CounterTest < Minitest::Test\n  def setup\n    @counter = Counter.new(2)\n  end\n  def test_increment\n    @counter.increment\n    assert_equal 3, @counter.value\n  end\nend\n# Test result?",
+      "code": "# Minitest test\nassert_equal 5, 2 + 3\n# Test result?",
       "options": [
         "Fail",
         "Skipped",
@@ -16011,8 +16005,8 @@
         "Error"
       ],
       "correctAnswer": "Pass",
-      "explanation": "setup runs before each test creating fresh fixture.",
-      "hint": "Fresh fixture.",
+      "explanation": "Minitest assertions: assert_equal is strict about type/order; refute is negation.",
+      "hint": "Assertion semantics.",
       "difficulty": 3
     },
     {
@@ -16020,7 +16014,7 @@
       "lessonId": "ruby_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "class CounterTest < Minitest::Test\n  def setup\n    @counter = Counter.new(5)\n  end\n  def test_increment\n    @counter.increment\n    assert_equal 6, @counter.value\n  end\nend\n# Test result?",
+      "code": "# Minitest test\nassert_includes [1, 2], 2\n# Test result?",
       "options": [
         "Pass",
         "Fail",
@@ -16028,8 +16022,8 @@
         "Error"
       ],
       "correctAnswer": "Pass",
-      "explanation": "setup runs before each test creating fresh fixture.",
-      "hint": "Fresh fixture.",
+      "explanation": "Minitest assertions: assert_equal is strict about type/order; refute is negation.",
+      "hint": "Assertion semantics.",
       "difficulty": 3
     },
     {
@@ -16037,7 +16031,7 @@
       "lessonId": "ruby_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "class CounterTest < Minitest::Test\n  def setup\n    @counter = Counter.new(8)\n  end\n  def test_increment\n    @counter.increment\n    assert_equal 9, @counter.value\n  end\nend\n# Test result?",
+      "code": "# Minitest test\nrefute false\n# Test result?",
       "options": [
         "Pass",
         "Fail",
@@ -16045,8 +16039,8 @@
         "Skipped"
       ],
       "correctAnswer": "Pass",
-      "explanation": "setup runs before each test creating fresh fixture.",
-      "hint": "Fresh fixture.",
+      "explanation": "Minitest assertions: assert_equal is strict about type/order; refute is negation.",
+      "hint": "Assertion semantics.",
       "difficulty": 3
     },
     {
@@ -16054,16 +16048,16 @@
       "lessonId": "ruby_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "class SendInvoice\n  def initialize(mailer:)\n    @mailer = mailer\n  end\n  def call(invoice)\n    @mailer.deliver(invoice)\n  end\nend\nmailer = instance_double('Mailer')\nallow(mailer).to receive(:deliver).and_return(true)\nservice = SendInvoice.new(mailer: mailer)\nputs service.call({ name: 'Liam' }) ? 'sent' : 'failed'",
+      "code": "class CounterTest < Minitest::Test\n  def setup\n    @counter = Counter.new(1)\n  end\n  def test_increment\n    @counter.increment\n    assert_equal 2, @counter.value\n  end\nend\n# Test result?",
       "options": [
-        "Liam",
-        "sent",
-        "failed",
+        "Skipped",
+        "Pass",
+        "Fail",
         "Error"
       ],
-      "correctAnswer": "sent",
-      "explanation": "Stubbed double returns true; service reports sent without real email. (SendInvoice#call returns mailer result.)",
-      "hint": "Stubbed return.",
+      "correctAnswer": "Pass",
+      "explanation": "setup runs before each test creating fresh fixture.",
+      "hint": "Fresh fixture.",
       "difficulty": 3
     },
     {
@@ -16071,16 +16065,16 @@
       "lessonId": "ruby_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "class SendInvoice\n  def initialize(mailer:)\n    @mailer = mailer\n  end\n  def call(invoice)\n    @mailer.deliver(invoice)\n  end\nend\nmailer = instance_double('Mailer')\nallow(mailer).to receive(:deliver).and_return(true)\nservice = SendInvoice.new(mailer: mailer)\nputs service.call({ name: 'Mina' }) ? 'sent' : 'failed'",
+      "code": "class CounterTest < Minitest::Test\n  def setup\n    @counter = Counter.new(2)\n  end\n  def test_increment\n    @counter.increment\n    assert_equal 3, @counter.value\n  end\nend\n# Test result?",
       "options": [
-        "failed",
-        "Mina",
+        "Fail",
+        "Skipped",
         "Error",
-        "sent"
+        "Pass"
       ],
-      "correctAnswer": "sent",
-      "explanation": "Stubbed double returns true; service reports sent without real email. (SendInvoice#call returns mailer result.)",
-      "hint": "Stubbed return.",
+      "correctAnswer": "Pass",
+      "explanation": "setup runs before each test creating fresh fixture.",
+      "hint": "Fresh fixture.",
       "difficulty": 3
     },
     {
@@ -16088,16 +16082,16 @@
       "lessonId": "ruby_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "class SendInvoice\n  def initialize(mailer:)\n    @mailer = mailer\n  end\n  def call(invoice)\n    @mailer.deliver(invoice)\n  end\nend\nmailer = instance_double('Mailer')\nallow(mailer).to receive(:deliver).and_return(true)\nservice = SendInvoice.new(mailer: mailer)\nputs service.call({ name: 'Nour' }) ? 'sent' : 'failed'",
+      "code": "class CounterTest < Minitest::Test\n  def setup\n    @counter = Counter.new(5)\n  end\n  def test_increment\n    @counter.increment\n    assert_equal 6, @counter.value\n  end\nend\n# Test result?",
       "options": [
-        "Nour",
-        "failed",
-        "sent",
+        "Skipped",
+        "Fail",
+        "Pass",
         "Error"
       ],
-      "correctAnswer": "sent",
-      "explanation": "Stubbed double returns true; service reports sent without real email. (SendInvoice#call returns mailer result.)",
-      "hint": "Stubbed return.",
+      "correctAnswer": "Pass",
+      "explanation": "setup runs before each test creating fresh fixture.",
+      "hint": "Fresh fixture.",
       "difficulty": 3
     },
     {
@@ -16105,12 +16099,12 @@
       "lessonId": "ruby_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "class SendInvoice\n  def initialize(mailer:)\n    @mailer = mailer\n  end\n  def call(invoice)\n    @mailer.deliver(invoice)\n  end\nend\nmailer = instance_double('Mailer')\nallow(mailer).to receive(:deliver).and_return(true)\nservice = SendInvoice.new(mailer: mailer)\nputs service.call({ name: 'Omar' }) ? 'sent' : 'failed'",
+      "code": "class SendInvoice\n  def initialize(mailer:)\n    @mailer = mailer\n  end\n  def call(invoice)\n    @mailer.deliver(invoice)\n  end\nend\nmailer = instance_double('Mailer')\nallow(mailer).to receive(:deliver).and_return(true)\nservice = SendInvoice.new(mailer: mailer)\nputs service.call({ name: 'Liam' }) ? 'sent' : 'failed'",
       "options": [
         "Error",
         "sent",
         "failed",
-        "Omar"
+        "Liam"
       ],
       "correctAnswer": "sent",
       "explanation": "Stubbed double returns true; service reports sent without real email. (SendInvoice#call returns mailer result.)",
@@ -16122,9 +16116,9 @@
       "lessonId": "ruby_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "class SendInvoice\n  def initialize(mailer:)\n    @mailer = mailer\n  end\n  def call(invoice)\n    @mailer.deliver(invoice)\n  end\nend\nmailer = instance_double('Mailer')\nallow(mailer).to receive(:deliver).and_return(true)\nservice = SendInvoice.new(mailer: mailer)\nputs service.call({ name: 'Yusuf' }) ? 'sent' : 'failed'",
+      "code": "class SendInvoice\n  def initialize(mailer:)\n    @mailer = mailer\n  end\n  def call(invoice)\n    @mailer.deliver(invoice)\n  end\nend\nmailer = instance_double('Mailer')\nallow(mailer).to receive(:deliver).and_return(true)\nservice = SendInvoice.new(mailer: mailer)\nputs service.call({ name: 'Mina' }) ? 'sent' : 'failed'",
       "options": [
-        "Yusuf",
+        "Mina",
         "sent",
         "Error",
         "failed"
@@ -16139,16 +16133,16 @@
       "lessonId": "ruby_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "# RSpec example\nexpect(0 + 0).to eq(0)\n# Example result?",
+      "code": "class SendInvoice\n  def initialize(mailer:)\n    @mailer = mailer\n  end\n  def call(invoice)\n    @mailer.deliver(invoice)\n  end\nend\nmailer = instance_double('Mailer')\nallow(mailer).to receive(:deliver).and_return(true)\nservice = SendInvoice.new(mailer: mailer)\nputs service.call({ name: 'Nour' }) ? 'sent' : 'failed'",
       "options": [
-        "Fail",
+        "failed",
         "Error",
-        "Pass",
-        "Pending"
+        "sent",
+        "Nour"
       ],
-      "correctAnswer": "Pass",
-      "explanation": "eq checks equality; 0+0=0 passes.",
-      "hint": "Equality matcher.",
+      "correctAnswer": "sent",
+      "explanation": "Stubbed double returns true; service reports sent without real email. (SendInvoice#call returns mailer result.)",
+      "hint": "Stubbed return.",
       "difficulty": 3
     },
     {
@@ -16156,16 +16150,16 @@
       "lessonId": "ruby_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "# RSpec example\nexpect(10 + 5).to eq(15)\n# Example result?",
+      "code": "class SendInvoice\n  def initialize(mailer:)\n    @mailer = mailer\n  end\n  def call(invoice)\n    @mailer.deliver(invoice)\n  end\nend\nmailer = instance_double('Mailer')\nallow(mailer).to receive(:deliver).and_return(true)\nservice = SendInvoice.new(mailer: mailer)\nputs service.call({ name: 'Omar' }) ? 'sent' : 'failed'",
       "options": [
-        "Pending",
-        "Fail",
+        "Omar",
+        "failed",
         "Error",
-        "Pass"
+        "sent"
       ],
-      "correctAnswer": "Pass",
-      "explanation": "eq checks equality; 10+5=15 passes.",
-      "hint": "Equality matcher.",
+      "correctAnswer": "sent",
+      "explanation": "Stubbed double returns true; service reports sent without real email. (SendInvoice#call returns mailer result.)",
+      "hint": "Stubbed return.",
       "difficulty": 3
     },
     {
@@ -16173,7 +16167,7 @@
       "lessonId": "ruby_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "# RSpec example\nexpect(100 + 23).to eq(123)\n# Example result?",
+      "code": "# RSpec example\nexpect(0 + 0).to eq(0)\n# Example result?",
       "options": [
         "Pending",
         "Error",
@@ -16181,12 +16175,46 @@
         "Pass"
       ],
       "correctAnswer": "Pass",
-      "explanation": "eq checks equality; 100+23=123 passes.",
+      "explanation": "eq checks equality; 0+0=0 passes.",
       "hint": "Equality matcher.",
       "difficulty": 3
     },
     {
       "id": "rb_m_l15_046",
+      "lessonId": "ruby_l15",
+      "type": "outputPrediction",
+      "questionText": "What does this code print?",
+      "code": "# RSpec example\nexpect(10 + 5).to eq(15)\n# Example result?",
+      "options": [
+        "Pass",
+        "Pending",
+        "Error",
+        "Fail"
+      ],
+      "correctAnswer": "Pass",
+      "explanation": "eq checks equality; 10+5=15 passes.",
+      "hint": "Equality matcher.",
+      "difficulty": 3
+    },
+    {
+      "id": "rb_m_l15_047",
+      "lessonId": "ruby_l15",
+      "type": "outputPrediction",
+      "questionText": "What does this code print?",
+      "code": "# RSpec example\nexpect(100 + 23).to eq(123)\n# Example result?",
+      "options": [
+        "Fail",
+        "Pass",
+        "Error",
+        "Pending"
+      ],
+      "correctAnswer": "Pass",
+      "explanation": "eq checks equality; 100+23=123 passes.",
+      "hint": "Equality matcher.",
+      "difficulty": 3
+    },
+    {
+      "id": "rb_m_l15_048",
       "lessonId": "ruby_l15",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
@@ -16203,88 +16231,54 @@
       "difficulty": 3
     },
     {
-      "id": "rb_m_l15_047",
-      "lessonId": "ruby_l15",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "# RSpec example\nexpect(6 + 6).to eq(12)\n# Example result?",
-      "options": [
-        "Fail",
-        "Pass",
-        "Error",
-        "Pending"
-      ],
-      "correctAnswer": "Pass",
-      "explanation": "eq checks equality; 6+6=12 passes.",
-      "hint": "Equality matcher.",
-      "difficulty": 3
-    },
-    {
-      "id": "rb_m_l15_048",
-      "lessonId": "ruby_l15",
-      "type": "bugFixing",
-      "questionText": "What is the best fix for this code/situation?",
-      "code": "# Gemfile edited, Gemfile.lock not committed; CI installs different versions",
-      "options": [
-        "Run bundle install and commit both Gemfile and Gemfile.lock",
-        "Freeze gems",
-        "gem install manually",
-        "Delete Gemfile"
-      ],
-      "correctAnswer": "Run bundle install and commit both Gemfile and Gemfile.lock",
-      "explanation": "Lock pins reproducible versions.",
-      "hint": "Commit lock.",
-      "difficulty": 3
-    },
-    {
       "id": "rb_m_l15_049",
       "lessonId": "ruby_l15",
-      "type": "bugFixing",
-      "questionText": "What is the best fix for this code/situation?",
-      "code": "bundle update run on production server",
+      "type": "outputPrediction",
+      "questionText": "A raise_error expectation captures the exception class. What is printed?",
+      "code": "begin\n  raise ArgumentError, 'bad'\nrescue ArgumentError => e\n  puts e.class\nend",
       "options": [
-        "Skip bundler",
-        "Delete lock then update",
-        "Deploy with bundle install from committed lock",
-        "Install dev gems"
+        "Error",
+        "bad",
+        "ArgumentError",
+        "StandardError"
       ],
-      "correctAnswer": "Deploy with bundle install from committed lock",
-      "explanation": "Update changes versions unpredictably.",
-      "hint": "Prod install.",
+      "correctAnswer": "ArgumentError",
+      "explanation": "expect { }.to raise_error(ArgumentError) passes only when that class (or subclass) is raised.",
+      "hint": "Match the exception class.",
       "difficulty": 3
     },
     {
       "id": "rb_m_l15_050",
       "lessonId": "ruby_l15",
-      "type": "bugFixing",
-      "questionText": "What is the best fix for this code/situation?",
-      "code": "def adds_numbers\n  assert_equal 5, add(2, 3)\nend # Minitest never runs it",
+      "type": "outputPrediction",
+      "questionText": "An eq expectation checks exact equality. What is printed?",
+      "code": "actual = 2 + 3\nputs(actual == 5 ? 'pass' : 'fail') # expect(actual).to eq(5)",
       "options": [
-        "Make static",
-        "Remove assert",
-        "Name test method test_adds_numbers for discovery",
-        "puts result"
+        "fail",
+        "Error",
+        "pass",
+        "5"
       ],
-      "correctAnswer": "Name test method test_adds_numbers for discovery",
-      "explanation": "Discovery requires test_ prefix.",
-      "hint": "Test naming.",
+      "correctAnswer": "pass",
+      "explanation": "eq compares with ==, so type matters: 5 does not equal '5'.",
+      "hint": "eq is exact.",
       "difficulty": 3
     },
     {
       "id": "rb_m_l15_051",
       "lessonId": "ruby_l15",
-      "type": "bugFixing",
-      "questionText": "What is the best fix for this code/situation?",
-      "code": "expect(result).to eq('5') # result is integer 5, type bug hidden if loosened",
+      "type": "outputPrediction",
+      "questionText": "An include matcher checks membership. What is printed?",
+      "code": "tags = %w[ruby rails]\nputs(tags.include?('rails') ? 'pass' : 'fail')",
       "options": [
-        "puts result",
-        "Remove expectation",
-        "Use eq(5) to enforce type; eq is strict about type for numbers/strings",
-        "Use be_truthy"
+        "rails",
+        "Error",
+        "pass",
+        "fail"
       ],
-      "correctAnswer": "Use eq(5) to enforce type; eq is strict about type for numbers/strings",
-      "explanation": "Type-sensitive expectation.",
-      "hint": "Strict equality.",
+      "correctAnswer": "pass",
+      "explanation": "include asserts membership without demanding the whole collection match.",
+      "hint": "include checks membership.",
       "difficulty": 3
     },
     {
@@ -16292,65 +16286,65 @@
       "lessonId": "ruby_l15",
       "type": "bugFixing",
       "questionText": "What is the best fix for this code/situation?",
-      "code": "sleep 5 in test waiting for async job",
+      "code": "# Gemfile edited, Gemfile.lock not committed; CI installs different versions",
       "options": [
-        "Retry test",
-        "Sleep longer",
-        "Delete assertion",
-        "Inject/fake job execution or use deterministic synchronisation"
+        "gem install manually",
+        "Delete Gemfile",
+        "Freeze gems",
+        "Run bundle install and commit both Gemfile and Gemfile.lock"
       ],
-      "correctAnswer": "Inject/fake job execution or use deterministic synchronisation",
-      "explanation": "Sleeps slow and flake.",
-      "hint": "Deterministic async.",
+      "correctAnswer": "Run bundle install and commit both Gemfile and Gemfile.lock",
+      "explanation": "Lock pins reproducible versions.",
+      "hint": "Commit lock.",
       "difficulty": 3
     },
     {
       "id": "rb_m_l15_053",
       "lessonId": "ruby_l15",
-      "type": "multipleChoice",
-      "questionText": "Which RSpec expectation verifies 0 + 0 equals 0?",
-      "code": null,
+      "type": "bugFixing",
+      "questionText": "What is the best fix for this code/situation?",
+      "code": "def adds_numbers\n  assert_equal 5, add(2, 3)\nend # Minitest never runs it",
       "options": [
-        "expect(0 + 0).to eq('0')",
-        "assert 0 + 0 == 0 as RSpec matcher",
-        "puts 0 + 0",
-        "expect(0 + 0).to eq(0)"
+        "Make static",
+        "puts result",
+        "Remove assert",
+        "Name test method test_adds_numbers for discovery"
       ],
-      "correctAnswer": "expect(0 + 0).to eq(0)",
-      "explanation": "eq matcher checks equality with correct type.",
-      "hint": "eq matcher.",
+      "correctAnswer": "Name test method test_adds_numbers for discovery",
+      "explanation": "Discovery requires test_ prefix.",
+      "hint": "Test naming.",
       "difficulty": 3
     },
     {
       "id": "rb_m_l15_054",
       "lessonId": "ruby_l15",
-      "type": "multipleChoice",
-      "questionText": "Which RSpec expectation verifies 10 + 5 equals 15?",
-      "code": null,
+      "type": "bugFixing",
+      "questionText": "What is the best fix for this code/situation?",
+      "code": "expect(result).to eq('5') # result is integer 5, type bug hidden if loosened",
       "options": [
-        "expect(10 + 5).to eq('15')",
-        "assert 10 + 5 == 15 as RSpec matcher",
-        "puts 10 + 5",
-        "expect(10 + 5).to eq(15)"
+        "Use be_truthy",
+        "puts result",
+        "Remove expectation",
+        "Use eq(5) to enforce type; eq is strict about type for numbers/strings"
       ],
-      "correctAnswer": "expect(10 + 5).to eq(15)",
-      "explanation": "eq matcher checks equality with correct type.",
-      "hint": "eq matcher.",
+      "correctAnswer": "Use eq(5) to enforce type; eq is strict about type for numbers/strings",
+      "explanation": "Type-sensitive expectation.",
+      "hint": "Strict equality.",
       "difficulty": 3
     },
     {
       "id": "rb_m_l15_055",
       "lessonId": "ruby_l15",
       "type": "multipleChoice",
-      "questionText": "Which RSpec expectation verifies 100 + 23 equals 123?",
+      "questionText": "Which RSpec expectation verifies 0 + 0 equals 0?",
       "code": null,
       "options": [
-        "puts 100 + 23",
-        "assert 100 + 23 == 123 as RSpec matcher",
-        "expect(100 + 23).to eq(123)",
-        "expect(100 + 23).to eq('123')"
+        "puts 0 + 0",
+        "assert 0 + 0 == 0 as RSpec matcher",
+        "expect(0 + 0).to eq(0)",
+        "expect(0 + 0).to eq('0')"
       ],
-      "correctAnswer": "expect(100 + 23).to eq(123)",
+      "correctAnswer": "expect(0 + 0).to eq(0)",
       "explanation": "eq matcher checks equality with correct type.",
       "hint": "eq matcher.",
       "difficulty": 3
@@ -16359,15 +16353,15 @@
       "id": "rb_m_l15_056",
       "lessonId": "ruby_l15",
       "type": "multipleChoice",
-      "questionText": "Which RSpec expectation verifies 2 + 3 equals 5?",
+      "questionText": "Which RSpec expectation verifies 10 + 5 equals 15?",
       "code": null,
       "options": [
-        "puts 2 + 3",
-        "expect(2 + 3).to eq(5)",
-        "expect(2 + 3).to eq('5')",
-        "assert 2 + 3 == 5 as RSpec matcher"
+        "puts 10 + 5",
+        "expect(10 + 5).to eq(15)",
+        "expect(10 + 5).to eq('15')",
+        "assert 10 + 5 == 15 as RSpec matcher"
       ],
-      "correctAnswer": "expect(2 + 3).to eq(5)",
+      "correctAnswer": "expect(10 + 5).to eq(15)",
       "explanation": "eq matcher checks equality with correct type.",
       "hint": "eq matcher.",
       "difficulty": 3
@@ -16376,15 +16370,15 @@
       "id": "rb_m_l15_057",
       "lessonId": "ruby_l15",
       "type": "multipleChoice",
-      "questionText": "Which RSpec expectation verifies 6 + 6 equals 12?",
+      "questionText": "Which RSpec expectation verifies 2 + 3 equals 5?",
       "code": null,
       "options": [
-        "puts 6 + 6",
-        "expect(6 + 6).to eq('12')",
-        "assert 6 + 6 == 12 as RSpec matcher",
-        "expect(6 + 6).to eq(12)"
+        "puts 2 + 3",
+        "expect(2 + 3).to eq('5')",
+        "assert 2 + 3 == 5 as RSpec matcher",
+        "expect(2 + 3).to eq(5)"
       ],
-      "correctAnswer": "expect(6 + 6).to eq(12)",
+      "correctAnswer": "expect(2 + 3).to eq(5)",
       "explanation": "eq matcher checks equality with correct type.",
       "hint": "eq matcher.",
       "difficulty": 3
@@ -16410,30 +16404,13 @@
       "id": "rb_m_l15_059",
       "lessonId": "ruby_l15",
       "type": "multipleChoice",
-      "questionText": "Pessimistic constraint ~> 3.13 allows?",
-      "code": null,
-      "options": [
-        "< 3.14",
-        ">= 3.13 and < 4.0",
-        "Any 3.x or 4.x",
-        "Exactly 3.13"
-      ],
-      "correctAnswer": ">= 3.13 and < 4.0",
-      "explanation": "Last digit can increase: ~> x.y allows x.(y+..) up to next major.",
-      "hint": "Pessimistic range.",
-      "difficulty": 3
-    },
-    {
-      "id": "rb_m_l15_060",
-      "lessonId": "ruby_l15",
-      "type": "multipleChoice",
       "questionText": "RSpec structure?",
       "code": null,
       "options": [
-        "describe/context blocks with it examples and expect(...).to matcher",
-        "def test_ only",
         "assert_equal only",
-        "puts expectations"
+        "describe/context blocks with it examples and expect(...).to matcher",
+        "puts expectations",
+        "def test_ only"
       ],
       "correctAnswer": "describe/context blocks with it examples and expect(...).to matcher",
       "explanation": "RSpec BDD-style DSL.",
@@ -16441,33 +16418,16 @@
       "difficulty": 3
     },
     {
-      "id": "rb_m_l15_061",
-      "lessonId": "ruby_l15",
-      "type": "multipleChoice",
-      "questionText": "Test double types: stub versus mock?",
-      "code": null,
-      "options": [
-        "Identical",
-        "Stub provides canned responses; mock also verifies message expectations",
-        "Stub verifies calls",
-        "Mock returns nil"
-      ],
-      "correctAnswer": "Stub provides canned responses; mock also verifies message expectations",
-      "explanation": "Stubs state, mocks behaviour verification.",
-      "hint": "Stub versus mock.",
-      "difficulty": 3
-    },
-    {
-      "id": "rb_m_l15_062",
+      "id": "rb_m_l15_060",
       "lessonId": "ruby_l15",
       "type": "multipleChoice",
       "questionText": "bundle exec rspec does what?",
       "code": null,
       "options": [
-        "Runs without Bundler",
+        "Runs rspec with gems from Gemfile.lock bundle context",
         "Installs gems",
         "Updates gems",
-        "Runs rspec with gems from Gemfile.lock bundle context"
+        "Runs without Bundler"
       ],
       "correctAnswer": "Runs rspec with gems from Gemfile.lock bundle context",
       "explanation": "Ensures correct gem versions.",
@@ -16475,15 +16435,15 @@
       "difficulty": 3
     },
     {
-      "id": "rb_m_l15_063",
+      "id": "rb_m_l15_061",
       "lessonId": "ruby_l15",
       "type": "multipleChoice",
       "questionText": "Bug fix regression protection. First step?",
       "code": null,
       "options": [
+        "Fix and hope",
         "Write failing test reproducing bug, fix, watch pass",
         "Skip test",
-        "Fix and hope",
         "puts debugging"
       ],
       "correctAnswer": "Write failing test reproducing bug, fix, watch pass",
@@ -16492,31 +16452,14 @@
       "difficulty": 3
     },
     {
-      "id": "rb_m_l15_064",
-      "lessonId": "ruby_l15",
-      "type": "multipleChoice",
-      "questionText": "CI suite slow. Strategy?",
-      "code": null,
-      "options": [
-        "Delete tests",
-        "Retries everywhere",
-        "Parallelise, profile slowest, remove network/sleeps, split unit/integration",
-        "Run weekly"
-      ],
-      "correctAnswer": "Parallelise, profile slowest, remove network/sleeps, split unit/integration",
-      "explanation": "Fast feedback.",
-      "hint": "Speed suite.",
-      "difficulty": 3
-    },
-    {
-      "id": "rb_m_l15_065",
+      "id": "rb_m_l15_062",
       "lessonId": "ruby_l15",
       "type": "multipleChoice",
       "questionText": "Many input/output combos. Structure?",
       "code": null,
       "options": [
-        "Copy-paste tests",
         "puts outputs",
+        "Copy-paste tests",
         "One giant test",
         "Table-driven examples / shared examples with cases"
       ],
@@ -16526,16 +16469,16 @@
       "difficulty": 3
     },
     {
-      "id": "rb_m_l15_066",
+      "id": "rb_m_l15_063",
       "lessonId": "ruby_l15",
       "type": "multipleChoice",
       "questionText": "Testing email-sending service. Approach?",
       "code": null,
       "options": [
-        "Mock service itself",
-        "Disable service",
         "Inject fake/double mailer; assert deliver received",
-        "Send real email"
+        "Mock service itself",
+        "Send real email",
+        "Disable service"
       ],
       "correctAnswer": "Inject fake/double mailer; assert deliver received",
       "explanation": "Double isolates collaborator.",
@@ -16543,39 +16486,58 @@
       "difficulty": 3
     },
     {
-      "id": "rb_m_l15_067",
+      "id": "rb_m_l15_064",
       "lessonId": "ruby_l15",
       "type": "multipleChoice",
-      "questionText": "Time-dependent logic tests flaky. Fix?",
+      "questionText": "A failure appears only with a certain test order. You reproduce it with…",
       "code": null,
       "options": [
-        "Retry until pass",
-        "Delete tests",
-        "Inject clock or freeze time (travel helpers)",
-        "sleep"
+        "Running the suite once more and hoping",
+        "Alphabetising file names",
+        "The printed --seed value to replay the same order",
+        "Deleting the failing spec"
       ],
-      "correctAnswer": "Inject clock or freeze time (travel helpers)",
-      "explanation": "Control time.",
-      "hint": "Fake time.",
+      "correctAnswer": "The printed --seed value to replay the same order",
+      "explanation": "RSpec prints the seed; rerunning with it reproduces the exact ordering for debugging.",
+      "hint": "Seed replays the order.",
       "difficulty": 3
     },
     {
-      "id": "rb_m_l15_068",
+      "id": "rb_m_l15_065",
       "lessonId": "ruby_l15",
-      "type": "trueFalse",
-      "questionText": "Flaky tests should be retried silently forever.",
+      "type": "multipleChoice",
+      "questionText": "Finding which spec pollutes global state is automated by…",
       "code": null,
       "options": [
-        "True",
-        "False"
+        "Reading every spec file manually",
+        "Adding retries to all specs",
+        "Disabling random order permanently",
+        "rspec --bisect to minimise the failing set"
       ],
-      "correctAnswer": "False",
-      "explanation": "Fix root cause.",
-      "hint": "Flakiness.",
+      "correctAnswer": "rspec --bisect to minimise the failing set",
+      "explanation": "--bisect narrows order-dependent failures to the smallest reproducing subset.",
+      "hint": "--bisect minimises failures.",
       "difficulty": 3
     },
     {
-      "id": "rb_m_l15_069",
+      "id": "rb_m_l15_066",
+      "lessonId": "ruby_l15",
+      "type": "multipleChoice",
+      "questionText": "Line coverage of the Ruby suite is typically measured by…",
+      "code": null,
+      "options": [
+        "Counting test files",
+        "Bundler's audit command",
+        "SimpleCov started before the app loads",
+        "The Ruby profiler alone"
+      ],
+      "correctAnswer": "SimpleCov started before the app loads",
+      "explanation": "SimpleCov uses Coverage stdlib; it must start before application code loads to count those lines.",
+      "hint": "SimpleCov before app load.",
+      "difficulty": 3
+    },
+    {
+      "id": "rb_m_l15_067",
       "lessonId": "ruby_l15",
       "type": "trueFalse",
       "questionText": "Gemfile.lock pins exact gem versions.",
@@ -16590,22 +16552,7 @@
       "difficulty": 3
     },
     {
-      "id": "rb_m_l15_070",
-      "lessonId": "ruby_l15",
-      "type": "trueFalse",
-      "questionText": "Minitest setup runs before each test.",
-      "code": null,
-      "options": [
-        "True",
-        "False"
-      ],
-      "correctAnswer": "True",
-      "explanation": "Fresh fixture.",
-      "hint": "Setup.",
-      "difficulty": 3
-    },
-    {
-      "id": "rb_m_l15_071",
+      "id": "rb_m_l15_068",
       "lessonId": "ruby_l15",
       "type": "trueFalse",
       "questionText": "instance_double verifies interface.",
@@ -16620,7 +16567,7 @@
       "difficulty": 3
     },
     {
-      "id": "rb_m_l15_072",
+      "id": "rb_m_l15_069",
       "lessonId": "ruby_l15",
       "type": "trueFalse",
       "questionText": "~> 3.13 allows 4.0.",
@@ -16635,20 +16582,65 @@
       "difficulty": 3
     },
     {
+      "id": "rb_m_l15_070",
+      "lessonId": "ruby_l15",
+      "type": "trueFalse",
+      "questionText": "A verifying double fails when stubbing a method the real class lacks.",
+      "code": null,
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctAnswer": "True",
+      "explanation": "instance_double checks the interface, catching drift between fakes and reality.",
+      "hint": "Verifying doubles check methods.",
+      "difficulty": 3
+    },
+    {
+      "id": "rb_m_l15_071",
+      "lessonId": "ruby_l15",
+      "type": "trueFalse",
+      "questionText": "Factories and fixtures are the same thing.",
+      "code": null,
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctAnswer": "False",
+      "explanation": "Fixtures are static YAML rows; factories build objects programmatically per test.",
+      "hint": "Static rows versus builders.",
+      "difficulty": 3
+    },
+    {
+      "id": "rb_m_l15_072",
+      "lessonId": "ruby_l15",
+      "type": "trueFalse",
+      "questionText": "RSpec let is evaluated lazily on first reference in each example.",
+      "code": null,
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctAnswer": "True",
+      "explanation": "And memoised within that example; let! forces it in a before hook.",
+      "hint": "Lazy and memoised.",
+      "difficulty": 3
+    },
+    {
       "id": "rb_m_l16_001",
       "lessonId": "ruby_l16",
       "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "values = [10, 20, 30]\nthreads = values.map { |v| Thread.new { v * 2 } }\nputs threads.map(&:value).sum",
+      "questionText": "A Mutex serialises counter updates. What is printed?",
+      "code": "mutex = Mutex.new\ncount = 0\n3.times { mutex.synchronize { count += 1 } }\nputs count",
       "options": [
-        "130",
-        "121",
-        "120",
-        "119"
+        "Error",
+        "0",
+        "3",
+        "1"
       ],
-      "correctAnswer": "120",
-      "explanation": "Thread#value joins each thread and returns its result; joining all makes the sum deterministic. Under MRI's GVL threads suit I/O-bound work.",
-      "hint": "Join with value.",
+      "correctAnswer": "3",
+      "explanation": "synchronize holds the lock for the block, preventing lost updates between threads.",
+      "hint": "synchronize guards the section.",
       "difficulty": 2
     },
     {
@@ -16656,14 +16648,14 @@
       "lessonId": "ruby_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "values = [100, 1]\nthreads = values.map { |v| Thread.new { v * 2 } }\nputs threads.map(&:value).sum",
+      "code": "values = [10, 20, 30]\nthreads = values.map { |v| Thread.new { v * 2 } }\nputs threads.map(&:value).sum",
       "options": [
-        "203",
-        "201",
-        "202",
-        "212"
+        "121",
+        "119",
+        "120",
+        "130"
       ],
-      "correctAnswer": "202",
+      "correctAnswer": "120",
       "explanation": "Thread#value joins each thread and returns its result; joining all makes the sum deterministic. Under MRI's GVL threads suit I/O-bound work.",
       "hint": "Join with value.",
       "difficulty": 2
@@ -16673,29 +16665,12 @@
       "lessonId": "ruby_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "fiber = Fiber.new do\n  Fiber.yield 'paused Emma'\n  'resumed Emma'\nend\nputs fiber.resume\nputs fiber.resume",
-      "options": [
-        "paused Emma\nresumed Emma",
-        "resumed Emma\npaused Emma",
-        "paused Emma",
-        "Error"
-      ],
-      "correctAnswer": "paused Emma\nresumed Emma",
-      "explanation": "Fiber.yield suspends returning value; next resume continues after yield.",
-      "hint": "Suspend/resume.",
-      "difficulty": 2
-    },
-    {
-      "id": "rb_m_l16_004",
-      "lessonId": "ruby_l16",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
       "code": "fiber = Fiber.new do\n  Fiber.yield 'paused Sara'\n  'resumed Sara'\nend\nputs fiber.resume\nputs fiber.resume",
       "options": [
         "paused Sara\nresumed Sara",
-        "Error",
+        "resumed Sara\npaused Sara",
         "paused Sara",
-        "resumed Sara\npaused Sara"
+        "Error"
       ],
       "correctAnswer": "paused Sara\nresumed Sara",
       "explanation": "Fiber.yield suspends returning value; next resume continues after yield.",
@@ -16703,18 +16678,35 @@
       "difficulty": 2
     },
     {
+      "id": "rb_m_l16_004",
+      "lessonId": "ruby_l16",
+      "type": "bugFixing",
+      "questionText": "All records load just to sum one column. Best fix?",
+      "code": "total = Order.all.map(&:amount).sum",
+      "options": [
+        "Aggregate in the database (Order.sum(:amount)) or pluck only the column",
+        "Freeze the records",
+        "Use each instead of map",
+        "Cache Order.all in a global"
+      ],
+      "correctAnswer": "Aggregate in the database (Order.sum(:amount)) or pluck only the column",
+      "explanation": "SQL aggregation avoids instantiating every model to add numbers.",
+      "hint": "Sum in SQL.",
+      "difficulty": 2
+    },
+    {
       "id": "rb_m_l16_005",
       "lessonId": "ruby_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "# frozen_string_literal: true\ns = 'Hi'\ns = s + ', Emma'\nputs s",
+      "code": "# frozen_string_literal: true\ns = 'Hi'\ns = s + ', Sara'\nputs s",
       "options": [
         "FrozenError",
         "Hi",
-        "Emma",
-        "Hi, Emma"
+        "Sara",
+        "Hi, Sara"
       ],
-      "correctAnswer": "Hi, Emma",
+      "correctAnswer": "Hi, Sara",
       "explanation": "+ creates new string, allowed with frozen literals; << would raise FrozenError.",
       "hint": "New string versus mutate.",
       "difficulty": 2
@@ -16723,17 +16715,17 @@
       "id": "rb_m_l16_006",
       "lessonId": "ruby_l16",
       "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "# frozen_string_literal: true\ns = 'Hi'\ns = s + ', Sara'\nputs s",
+      "questionText": "Duplicating a frozen string gives a mutable copy. What is printed?",
+      "code": "s = 'abc'.freeze\nt = s.dup\nt << 'd'\nputs t",
       "options": [
-        "Sara",
-        "Hi, Sara",
+        "Error",
+        "abcd",
         "FrozenError",
-        "Hi"
+        "abc"
       ],
-      "correctAnswer": "Hi, Sara",
-      "explanation": "+ creates new string, allowed with frozen literals; << would raise FrozenError.",
-      "hint": "New string versus mutate.",
+      "correctAnswer": "abcd",
+      "explanation": "dup copies without the frozen flag (clone keeps it), so appending works on the copy.",
+      "hint": "dup thaws, clone keeps frozen.",
       "difficulty": 2
     },
     {
@@ -16757,17 +16749,17 @@
       "id": "rb_m_l16_008",
       "lessonId": "ruby_l16",
       "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "p (11..Float::INFINITY).lazy.select(&:even?).first(3)",
+      "questionText": "Slices stream through a lazy chain. What is printed?",
+      "code": "p [1, 2, 3, 4, 5].lazy.each_slice(2).first(2)",
       "options": [
-        "3",
-        "[12, 14, 16]",
-        "[12, 14]",
-        "[13, 15, 17]"
+        "[1, 2]",
+        "[[1, 2], [3, 4]]",
+        "[[1, 2, 3]]",
+        "Error"
       ],
-      "correctAnswer": "[12, 14, 16]",
-      "explanation": "Lazy enumerator over infinite range computes only demanded elements.",
-      "hint": "Lazy demand.",
+      "correctAnswer": "[[1, 2], [3, 4]]",
+      "explanation": "each_slice yields chunks on demand; only two slices are materialised.",
+      "hint": "Chunks on demand.",
       "difficulty": 2
     },
     {
@@ -16775,29 +16767,12 @@
       "lessonId": "ruby_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "class Summer\n  def sum_to(n)\n    @cache ||= {}\n    @cache[n] ||= n * (n + 1) / 2\n  end\nend\ns = Summer.new\nputs \"#{s.sum_to(1)}:#{s.sum_to(1)}\"",
-      "options": [
-        "Error",
-        "1:0",
-        "1:1",
-        "1"
-      ],
-      "correctAnswer": "1:1",
-      "explanation": "Memoisation caches per-argument results; second call hits cache.",
-      "hint": "Cache hit.",
-      "difficulty": 2
-    },
-    {
-      "id": "rb_m_l16_010",
-      "lessonId": "ruby_l16",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
       "code": "class Summer\n  def sum_to(n)\n    @cache ||= {}\n    @cache[n] ||= n * (n + 1) / 2\n  end\nend\ns = Summer.new\nputs \"#{s.sum_to(20)}:#{s.sum_to(20)}\"",
       "options": [
+        "20:20",
         "210:0",
         "210:210",
-        "210",
-        "20:20"
+        "210"
       ],
       "correctAnswer": "210:210",
       "explanation": "Memoisation caches per-argument results; second call hits cache.",
@@ -16805,16 +16780,16 @@
       "difficulty": 2
     },
     {
-      "id": "rb_m_l16_011",
+      "id": "rb_m_l16_010",
       "lessonId": "ruby_l16",
       "type": "bugFixing",
       "questionText": "What is the best fix for this code/situation?",
       "code": "@cache[key] ||= expensive_false_result # recomputes every call",
       "options": [
-        "Check @cache.key?(key) to cache falsy results",
         "Use global",
-        "puts cache",
-        "Freeze cache"
+        "Check @cache.key?(key) to cache falsy results",
+        "Freeze cache",
+        "puts cache"
       ],
       "correctAnswer": "Check @cache.key?(key) to cache falsy results",
       "explanation": "||= falsy pitfall.",
@@ -16822,20 +16797,37 @@
       "difficulty": 2
     },
     {
-      "id": "rb_m_l16_012",
+      "id": "rb_m_l16_011",
       "lessonId": "ruby_l16",
       "type": "multipleChoice",
       "questionText": "For data crunching across cores in MRI Ruby, which approach achieves true CPU parallelism?",
       "code": null,
       "options": [
         "Multiple processes (or Ractors) — GVL blocks thread CPU parallelism",
-        "Frozen strings",
         "Fibers alone",
+        "Frozen strings",
         "More threads alone"
       ],
       "correctAnswer": "Multiple processes (or Ractors) — GVL blocks thread CPU parallelism",
       "explanation": "GVL serialises Ruby thread execution; processes/Ractors parallelise.",
       "hint": "GVL constraint.",
+      "difficulty": 2
+    },
+    {
+      "id": "rb_m_l16_012",
+      "lessonId": "ruby_l16",
+      "type": "multipleChoice",
+      "questionText": "Comparing two implementations' speed reliably uses…",
+      "code": null,
+      "options": [
+        "benchmark-ips with warmup and iterations-per-second",
+        "Production vibes",
+        "Whichever code is shorter",
+        "One Time.now measurement each"
+      ],
+      "correctAnswer": "benchmark-ips with warmup and iterations-per-second",
+      "explanation": "IPS benchmarking warms up and repeats, reducing noise versus single timings.",
+      "hint": "Warm up, repeat, compare IPS.",
       "difficulty": 2
     },
     {
@@ -16890,18 +16882,16 @@
     {
       "id": "rb_m_l16_016",
       "lessonId": "ruby_l16",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "parts = ['Emma', 'Berlin', 'reviewer']\nputs parts.join('-')",
+      "type": "trueFalse",
+      "questionText": "Mutex#synchronize releases the lock even if the block raises.",
+      "code": null,
       "options": [
-        "Emma-Berlin-reviewer",
-        "EmmaBerlinreviewer",
-        "Emma",
-        "reviewer-Berlin-Emma"
+        "True",
+        "False"
       ],
-      "correctAnswer": "Emma-Berlin-reviewer",
-      "explanation": "Array join builds string once, avoiding intermediate copies.",
-      "hint": "Join once.",
+      "correctAnswer": "True",
+      "explanation": "It uses ensure internally, so exceptions cannot leave the mutex locked forever.",
+      "hint": "Lock released via ensure.",
       "difficulty": 2
     },
     {
@@ -16925,51 +16915,51 @@
       "id": "rb_m_l16_018",
       "lessonId": "ruby_l16",
       "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "values = [1, 2, 3]\nthreads = values.map { |v| Thread.new { v * 2 } }\nputs threads.map(&:value).sum",
+      "questionText": "A Fiber yields values one resume at a time. What is printed?",
+      "code": "fiber = Fiber.new do\n  Fiber.yield 'first'\n  'second'\nend\nputs fiber.resume\nputs fiber.resume",
       "options": [
-        "11",
-        "13",
-        "22",
-        "12"
+        "first",
+        "second\nfirst",
+        "Error",
+        "first\nsecond"
       ],
-      "correctAnswer": "12",
-      "explanation": "Thread#value joins each thread and returns its result; joining all makes the sum deterministic. Under MRI's GVL threads suit I/O-bound work.",
-      "hint": "Join with value.",
+      "correctAnswer": "first\nsecond",
+      "explanation": "Each resume runs until the next yield or completion, giving cooperative, deterministic sequencing.",
+      "hint": "Resume until yield.",
       "difficulty": 3
     },
     {
       "id": "rb_m_l16_019",
       "lessonId": "ruby_l16",
       "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "values = [2, 4, 6, 8]\nthreads = values.map { |v| Thread.new { v * 2 } }\nputs threads.map(&:value).sum",
+      "questionText": "A Queue hands work between threads safely. What is printed?",
+      "code": "q = Queue.new\nq << 'job'\nputs q.pop",
       "options": [
-        "50",
-        "41",
-        "39",
-        "40"
+        "1",
+        "nil",
+        "Error",
+        "job"
       ],
-      "correctAnswer": "40",
-      "explanation": "Thread#value joins each thread and returns its result; joining all makes the sum deterministic. Under MRI's GVL threads suit I/O-bound work.",
-      "hint": "Join with value.",
+      "correctAnswer": "job",
+      "explanation": "Queue is a thread-safe FIFO; pop blocks until an item is available.",
+      "hint": "Queue is thread-safe FIFO.",
       "difficulty": 3
     },
     {
       "id": "rb_m_l16_020",
       "lessonId": "ruby_l16",
       "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "values = [4]\nthreads = values.map { |v| Thread.new { v * 2 } }\nputs threads.map(&:value).sum",
+      "questionText": "A thread's return value is collected with value. What is printed?",
+      "code": "t = Thread.new { 40 + 2 }\nputs t.value",
       "options": [
-        "8",
-        "9",
-        "7",
-        "18"
+        "42",
+        "nil",
+        "Error",
+        "40"
       ],
-      "correctAnswer": "8",
-      "explanation": "Thread#value joins each thread and returns its result; joining all makes the sum deterministic. Under MRI's GVL threads suit I/O-bound work.",
-      "hint": "Join with value.",
+      "correctAnswer": "42",
+      "explanation": "Thread#value joins the thread and returns its block's result, re-raising any exception.",
+      "hint": "value joins and returns.",
       "difficulty": 3
     },
     {
@@ -16977,14 +16967,14 @@
       "lessonId": "ruby_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "values = [5, 5]\nthreads = values.map { |v| Thread.new { v * 2 } }\nputs threads.map(&:value).sum",
+      "code": "values = [1, 2, 3]\nthreads = values.map { |v| Thread.new { v * 2 } }\nputs threads.map(&:value).sum",
       "options": [
-        "21",
-        "30",
-        "19",
-        "20"
+        "13",
+        "22",
+        "11",
+        "12"
       ],
-      "correctAnswer": "20",
+      "correctAnswer": "12",
       "explanation": "Thread#value joins each thread and returns its result; joining all makes the sum deterministic. Under MRI's GVL threads suit I/O-bound work.",
       "hint": "Join with value.",
       "difficulty": 3
@@ -16994,14 +16984,14 @@
       "lessonId": "ruby_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "values = [7, 7, 7]\nthreads = values.map { |v| Thread.new { v * 2 } }\nputs threads.map(&:value).sum",
+      "code": "values = [4]\nthreads = values.map { |v| Thread.new { v * 2 } }\nputs threads.map(&:value).sum",
       "options": [
-        "52",
-        "42",
-        "41",
-        "43"
+        "18",
+        "8",
+        "7",
+        "9"
       ],
-      "correctAnswer": "42",
+      "correctAnswer": "8",
       "explanation": "Thread#value joins each thread and returns its result; joining all makes the sum deterministic. Under MRI's GVL threads suit I/O-bound work.",
       "hint": "Join with value.",
       "difficulty": 3
@@ -17011,16 +17001,16 @@
       "lessonId": "ruby_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "fiber = Fiber.new do\n  Fiber.yield 'paused Liam'\n  'resumed Liam'\nend\nputs fiber.resume\nputs fiber.resume",
+      "code": "values = [5, 5]\nthreads = values.map { |v| Thread.new { v * 2 } }\nputs threads.map(&:value).sum",
       "options": [
-        "resumed Liam\npaused Liam",
-        "Error",
-        "paused Liam\nresumed Liam",
-        "paused Liam"
+        "21",
+        "30",
+        "20",
+        "19"
       ],
-      "correctAnswer": "paused Liam\nresumed Liam",
-      "explanation": "Fiber.yield suspends returning value; next resume continues after yield.",
-      "hint": "Suspend/resume.",
+      "correctAnswer": "20",
+      "explanation": "Thread#value joins each thread and returns its result; joining all makes the sum deterministic. Under MRI's GVL threads suit I/O-bound work.",
+      "hint": "Join with value.",
       "difficulty": 3
     },
     {
@@ -17028,14 +17018,14 @@
       "lessonId": "ruby_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "fiber = Fiber.new do\n  Fiber.yield 'paused Mina'\n  'resumed Mina'\nend\nputs fiber.resume\nputs fiber.resume",
+      "code": "fiber = Fiber.new do\n  Fiber.yield 'paused Liam'\n  'resumed Liam'\nend\nputs fiber.resume\nputs fiber.resume",
       "options": [
-        "paused Mina",
-        "paused Mina\nresumed Mina",
-        "resumed Mina\npaused Mina",
+        "paused Liam",
+        "paused Liam\nresumed Liam",
+        "resumed Liam\npaused Liam",
         "Error"
       ],
-      "correctAnswer": "paused Mina\nresumed Mina",
+      "correctAnswer": "paused Liam\nresumed Liam",
       "explanation": "Fiber.yield suspends returning value; next resume continues after yield.",
       "hint": "Suspend/resume.",
       "difficulty": 3
@@ -17045,14 +17035,14 @@
       "lessonId": "ruby_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "fiber = Fiber.new do\n  Fiber.yield 'paused Nour'\n  'resumed Nour'\nend\nputs fiber.resume\nputs fiber.resume",
+      "code": "fiber = Fiber.new do\n  Fiber.yield 'paused Mina'\n  'resumed Mina'\nend\nputs fiber.resume\nputs fiber.resume",
       "options": [
-        "resumed Nour\npaused Nour",
-        "paused Nour",
-        "paused Nour\nresumed Nour",
+        "resumed Mina\npaused Mina",
+        "paused Mina",
+        "paused Mina\nresumed Mina",
         "Error"
       ],
-      "correctAnswer": "paused Nour\nresumed Nour",
+      "correctAnswer": "paused Mina\nresumed Mina",
       "explanation": "Fiber.yield suspends returning value; next resume continues after yield.",
       "hint": "Suspend/resume.",
       "difficulty": 3
@@ -17077,52 +17067,52 @@
     {
       "id": "rb_m_l16_027",
       "lessonId": "ruby_l16",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "fiber = Fiber.new do\n  Fiber.yield 'paused Yusuf'\n  'resumed Yusuf'\nend\nputs fiber.resume\nputs fiber.resume",
+      "type": "bugFixing",
+      "questionText": "A regex is recompiled for every line. Fix?",
+      "code": "lines.each do |line|\n  pattern = Regexp.new('^ERROR')\n  report(line) if line.match?(pattern)\nend",
       "options": [
-        "paused Yusuf",
-        "Error",
-        "resumed Yusuf\npaused Yusuf",
-        "paused Yusuf\nresumed Yusuf"
+        "Match with include? on the pattern string",
+        "Rescue RegexpError per line",
+        "Use a longer pattern",
+        "Hoist the literal regex outside the loop so it compiles once"
       ],
-      "correctAnswer": "paused Yusuf\nresumed Yusuf",
-      "explanation": "Fiber.yield suspends returning value; next resume continues after yield.",
-      "hint": "Suspend/resume.",
+      "correctAnswer": "Hoist the literal regex outside the loop so it compiles once",
+      "explanation": "Literal regexes are compiled once; building Regexp objects in a hot loop wastes allocations.",
+      "hint": "Compile once, reuse.",
       "difficulty": 3
     },
     {
       "id": "rb_m_l16_028",
       "lessonId": "ruby_l16",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "# frozen_string_literal: true\ns = 'Hi'\ns = s + ', Liam'\nputs s",
+      "type": "bugFixing",
+      "questionText": "Membership checks inside a loop make this quadratic. Fix?",
+      "code": "seen = []\nitems.each do |item|\n  seen << item unless seen.include?(item)\nend",
       "options": [
-        "Liam",
-        "FrozenError",
-        "Hi, Liam",
-        "Hi"
+        "Freeze the array",
+        "Call uniq inside the loop",
+        "Use a Set (or Hash) for O(1) membership instead of Array#include? scans",
+        "Sort seen after every insert"
       ],
-      "correctAnswer": "Hi, Liam",
-      "explanation": "+ creates new string, allowed with frozen literals; << would raise FrozenError.",
-      "hint": "New string versus mutate.",
+      "correctAnswer": "Use a Set (or Hash) for O(1) membership instead of Array#include? scans",
+      "explanation": "Array#include? is linear, so the loop is O(n^2); a Set keeps deduplication linear overall.",
+      "hint": "Set for membership.",
       "difficulty": 3
     },
     {
       "id": "rb_m_l16_029",
       "lessonId": "ruby_l16",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "# frozen_string_literal: true\ns = 'Hi'\ns = s + ', Mina'\nputs s",
+      "type": "bugFixing",
+      "questionText": "String building copies the prefix every iteration. Fix?",
+      "code": "out = ''\nrows.each { |row| out += row.to_s + \"\\n\" }",
       "options": [
-        "FrozenError",
-        "Hi",
-        "Mina",
-        "Hi, Mina"
+        "Use += with longer strings",
+        "Freeze out before the loop",
+        "Interpolate the whole array",
+        "Append with << into a mutable buffer (or collect parts and join)"
       ],
-      "correctAnswer": "Hi, Mina",
-      "explanation": "+ creates new string, allowed with frozen literals; << would raise FrozenError.",
-      "hint": "New string versus mutate.",
+      "correctAnswer": "Append with << into a mutable buffer (or collect parts and join)",
+      "explanation": "+= allocates a new string each time; << appends in place, and join builds once.",
+      "hint": "<< appends, += copies.",
       "difficulty": 3
     },
     {
@@ -17130,14 +17120,14 @@
       "lessonId": "ruby_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "# frozen_string_literal: true\ns = 'Hi'\ns = s + ', Nour'\nputs s",
+      "code": "# frozen_string_literal: true\ns = 'Hi'\ns = s + ', Liam'\nputs s",
       "options": [
         "FrozenError",
-        "Nour",
+        "Liam",
         "Hi",
-        "Hi, Nour"
+        "Hi, Liam"
       ],
-      "correctAnswer": "Hi, Nour",
+      "correctAnswer": "Hi, Liam",
       "explanation": "+ creates new string, allowed with frozen literals; << would raise FrozenError.",
       "hint": "New string versus mutate.",
       "difficulty": 3
@@ -17147,14 +17137,14 @@
       "lessonId": "ruby_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "# frozen_string_literal: true\ns = 'Hi'\ns = s + ', Omar'\nputs s",
+      "code": "# frozen_string_literal: true\ns = 'Hi'\ns = s + ', Mina'\nputs s",
       "options": [
         "Hi",
-        "Omar",
+        "Mina",
         "FrozenError",
-        "Hi, Omar"
+        "Hi, Mina"
       ],
-      "correctAnswer": "Hi, Omar",
+      "correctAnswer": "Hi, Mina",
       "explanation": "+ creates new string, allowed with frozen literals; << would raise FrozenError.",
       "hint": "New string versus mutate.",
       "difficulty": 3
@@ -17164,14 +17154,14 @@
       "lessonId": "ruby_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "# frozen_string_literal: true\ns = 'Hi'\ns = s + ', Yusuf'\nputs s",
+      "code": "# frozen_string_literal: true\ns = 'Hi'\ns = s + ', Nour'\nputs s",
       "options": [
-        "Hi, Yusuf",
+        "Hi, Nour",
         "Hi",
-        "Yusuf",
+        "Nour",
         "FrozenError"
       ],
-      "correctAnswer": "Hi, Yusuf",
+      "correctAnswer": "Hi, Nour",
       "explanation": "+ creates new string, allowed with frozen literals; << would raise FrozenError.",
       "hint": "New string versus mutate.",
       "difficulty": 3
@@ -17181,12 +17171,80 @@
       "lessonId": "ruby_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
+      "code": "# frozen_string_literal: true\ns = 'Hi'\ns = s + ', Omar'\nputs s",
+      "options": [
+        "Hi, Omar",
+        "Hi",
+        "FrozenError",
+        "Omar"
+      ],
+      "correctAnswer": "Hi, Omar",
+      "explanation": "+ creates new string, allowed with frozen literals; << would raise FrozenError.",
+      "hint": "New string versus mutate.",
+      "difficulty": 3
+    },
+    {
+      "id": "rb_m_l16_034",
+      "lessonId": "ruby_l16",
+      "type": "outputPrediction",
+      "questionText": "A frozen literal reports its state. What is printed?",
+      "code": "s = 'hello'.freeze\nputs s.frozen?",
+      "options": [
+        "false",
+        "hello",
+        "Error",
+        "true"
+      ],
+      "correctAnswer": "true",
+      "explanation": "freeze makes the string immutable; mutation attempts raise FrozenError.",
+      "hint": "Frozen means immutable.",
+      "difficulty": 3
+    },
+    {
+      "id": "rb_m_l16_035",
+      "lessonId": "ruby_l16",
+      "type": "outputPrediction",
+      "questionText": "Symbols are inherently immutable identifiers. What is printed?",
+      "code": "puts :status.frozen?",
+      "options": [
+        "false",
+        "Error",
+        "true",
+        "status"
+      ],
+      "correctAnswer": "true",
+      "explanation": "Symbols are always frozen; frozen_string_literal only affects string literals.",
+      "hint": "Symbols are born frozen.",
+      "difficulty": 3
+    },
+    {
+      "id": "rb_m_l16_036",
+      "lessonId": "ruby_l16",
+      "type": "outputPrediction",
+      "questionText": "Unary plus thaws a frozen literal for building. What is printed?",
+      "code": "# frozen_string_literal: true\ns = +'hi'\ns << ' there'\nputs s",
+      "options": [
+        "hi there",
+        "Error",
+        "hi",
+        "FrozenError"
+      ],
+      "correctAnswer": "hi there",
+      "explanation": "+'hi' returns a mutable copy, the idiom for buffers under frozen_string_literal.",
+      "hint": "+@ thaws a copy.",
+      "difficulty": 3
+    },
+    {
+      "id": "rb_m_l16_037",
+      "lessonId": "ruby_l16",
+      "type": "outputPrediction",
+      "questionText": "What does this code print?",
       "code": "p (1..Float::INFINITY).lazy.select(&:even?).first(2)",
       "options": [
-        "[2, 4]",
+        "[3, 5]",
         "[2]",
-        "2",
-        "[3, 5]"
+        "[2, 4]",
+        "2"
       ],
       "correctAnswer": "[2, 4]",
       "explanation": "Lazy enumerator over infinite range computes only demanded elements.",
@@ -17194,16 +17252,16 @@
       "difficulty": 3
     },
     {
-      "id": "rb_m_l16_034",
+      "id": "rb_m_l16_038",
       "lessonId": "ruby_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "p (1..Float::INFINITY).lazy.select(&:even?).first(3)",
       "options": [
-        "[2, 4]",
-        "3",
         "[3, 5, 7]",
-        "[2, 4, 6]"
+        "[2, 4, 6]",
+        "[2, 4]",
+        "3"
       ],
       "correctAnswer": "[2, 4, 6]",
       "explanation": "Lazy enumerator over infinite range computes only demanded elements.",
@@ -17211,7 +17269,7 @@
       "difficulty": 3
     },
     {
-      "id": "rb_m_l16_035",
+      "id": "rb_m_l16_039",
       "lessonId": "ruby_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
@@ -17228,16 +17286,16 @@
       "difficulty": 3
     },
     {
-      "id": "rb_m_l16_036",
+      "id": "rb_m_l16_040",
       "lessonId": "ruby_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "p (1..Float::INFINITY).lazy.select(&:even?).first(6)",
       "options": [
-        "[2, 4, 6, 8, 10, 12]",
-        "[3, 5, 7, 9, 11, 13]",
         "[2, 4, 6, 8, 10]",
-        "6"
+        "[3, 5, 7, 9, 11, 13]",
+        "6",
+        "[2, 4, 6, 8, 10, 12]"
       ],
       "correctAnswer": "[2, 4, 6, 8, 10, 12]",
       "explanation": "Lazy enumerator over infinite range computes only demanded elements.",
@@ -17245,33 +17303,67 @@
       "difficulty": 3
     },
     {
-      "id": "rb_m_l16_037",
+      "id": "rb_m_l16_041",
       "lessonId": "ruby_l16",
       "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "p (1..Float::INFINITY).lazy.select(&:even?).first(7)",
+      "questionText": "An infinite range is mapped lazily and truncated. What is printed?",
+      "code": "p (1..).lazy.map { |n| n * n }.first(3)",
       "options": [
-        "[3, 5, 7, 9, 11, 13, 15]",
-        "[2, 4, 6, 8, 10, 12]",
-        "[2, 4, 6, 8, 10, 12, 14]",
-        "7"
+        "[1, 4, 9]",
+        "[1, 2, 3]",
+        "Error",
+        "[4, 9, 16]"
       ],
-      "correctAnswer": "[2, 4, 6, 8, 10, 12, 14]",
-      "explanation": "Lazy enumerator over infinite range computes only demanded elements.",
-      "hint": "Lazy demand.",
+      "correctAnswer": "[1, 4, 9]",
+      "explanation": "Lazy evaluation computes only the three squares requested from the endless range.",
+      "hint": "Lazy computes on demand.",
       "difficulty": 3
     },
     {
-      "id": "rb_m_l16_038",
+      "id": "rb_m_l16_042",
+      "lessonId": "ruby_l16",
+      "type": "outputPrediction",
+      "questionText": "Filtering lazily stops as soon as enough matches exist. What is printed?",
+      "code": "p (1..100).lazy.select(&:even?).first(3)",
+      "options": [
+        "[2, 4, 6]",
+        "[1, 3, 5]",
+        "[2, 4, 6, 8]",
+        "Error"
+      ],
+      "correctAnswer": "[2, 4, 6]",
+      "explanation": "select stays lazy, so scanning stops after the third even number instead of building all fifty.",
+      "hint": "Stop when satisfied.",
+      "difficulty": 3
+    },
+    {
+      "id": "rb_m_l16_043",
+      "lessonId": "ruby_l16",
+      "type": "outputPrediction",
+      "questionText": "Indexes ride along without an intermediate array. What is printed?",
+      "code": "p %w[a b].lazy.with_index.map { |w, i| \"#{i}:#{w}\" }.force",
+      "options": [
+        "[\"a:0\", \"b:1\"]",
+        "[\"a\", \"b\"]",
+        "[\"0:a\", \"1:b\"]",
+        "Error"
+      ],
+      "correctAnswer": "[\"0:a\", \"1:b\"]",
+      "explanation": "with_index composes lazily; force materialises the final array.",
+      "hint": "force materialises.",
+      "difficulty": 3
+    },
+    {
+      "id": "rb_m_l16_044",
       "lessonId": "ruby_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "class Summer\n  def sum_to(n)\n    @cache ||= {}\n    @cache[n] ||= n * (n + 1) / 2\n  end\nend\ns = Summer.new\nputs \"#{s.sum_to(10)}:#{s.sum_to(10)}\"",
       "options": [
-        "10:10",
-        "55:55",
+        "55:0",
         "55",
-        "55:0"
+        "55:55",
+        "10:10"
       ],
       "correctAnswer": "55:55",
       "explanation": "Memoisation caches per-argument results; second call hits cache.",
@@ -17279,33 +17371,16 @@
       "difficulty": 3
     },
     {
-      "id": "rb_m_l16_039",
-      "lessonId": "ruby_l16",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "class Summer\n  def sum_to(n)\n    @cache ||= {}\n    @cache[n] ||= n * (n + 1) / 2\n  end\nend\ns = Summer.new\nputs \"#{s.sum_to(15)}:#{s.sum_to(15)}\"",
-      "options": [
-        "120",
-        "15:15",
-        "120:120",
-        "120:0"
-      ],
-      "correctAnswer": "120:120",
-      "explanation": "Memoisation caches per-argument results; second call hits cache.",
-      "hint": "Cache hit.",
-      "difficulty": 3
-    },
-    {
-      "id": "rb_m_l16_040",
+      "id": "rb_m_l16_045",
       "lessonId": "ruby_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "class Summer\n  def sum_to(n)\n    @cache ||= {}\n    @cache[n] ||= n * (n + 1) / 2\n  end\nend\ns = Summer.new\nputs \"#{s.sum_to(3)}:#{s.sum_to(3)}\"",
       "options": [
         "6",
-        "3:3",
+        "6:6",
         "6:0",
-        "6:6"
+        "3:3"
       ],
       "correctAnswer": "6:6",
       "explanation": "Memoisation caches per-argument results; second call hits cache.",
@@ -17313,16 +17388,16 @@
       "difficulty": 3
     },
     {
-      "id": "rb_m_l16_041",
+      "id": "rb_m_l16_046",
       "lessonId": "ruby_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "class Summer\n  def sum_to(n)\n    @cache ||= {}\n    @cache[n] ||= n * (n + 1) / 2\n  end\nend\ns = Summer.new\nputs \"#{s.sum_to(5)}:#{s.sum_to(5)}\"",
       "options": [
+        "5:5",
         "15:15",
         "15",
-        "15:0",
-        "5:5"
+        "15:0"
       ],
       "correctAnswer": "15:15",
       "explanation": "Memoisation caches per-argument results; second call hits cache.",
@@ -17330,16 +17405,16 @@
       "difficulty": 3
     },
     {
-      "id": "rb_m_l16_042",
+      "id": "rb_m_l16_047",
       "lessonId": "ruby_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
       "code": "class Summer\n  def sum_to(n)\n    @cache ||= {}\n    @cache[n] ||= n * (n + 1) / 2\n  end\nend\ns = Summer.new\nputs \"#{s.sum_to(7)}:#{s.sum_to(7)}\"",
       "options": [
         "28:28",
-        "28",
         "28:0",
-        "7:7"
+        "7:7",
+        "28"
       ],
       "correctAnswer": "28:28",
       "explanation": "Memoisation caches per-argument results; second call hits cache.",
@@ -17347,16 +17422,16 @@
       "difficulty": 3
     },
     {
-      "id": "rb_m_l16_043",
+      "id": "rb_m_l16_048",
       "lessonId": "ruby_l16",
       "type": "bugFixing",
       "questionText": "What is the best fix for this code/situation?",
       "code": "# frozen_string_literal: true\ns = 'hi'\ns << ' there'",
       "options": [
         "Freeze s more",
-        "Use symbol",
+        "Remove << and lose text",
         "Dup first s = +'hi' or use s + ' there' / interpolation",
-        "Remove << and lose text"
+        "Use symbol"
       ],
       "correctAnswer": "Dup first s = +'hi' or use s + ' there' / interpolation",
       "explanation": "Frozen literal mutation raises FrozenError.",
@@ -17364,33 +17439,16 @@
       "difficulty": 3
     },
     {
-      "id": "rb_m_l16_044",
-      "lessonId": "ruby_l16",
-      "type": "bugFixing",
-      "questionText": "What is the best fix for this code/situation?",
-      "code": "GC.disable in production to 'speed up' # memory grows unbounded",
-      "options": [
-        "Freeze all",
-        "Disable more",
-        "Profile allocations; tune GC, do not disable indefinitely",
-        "Restart hourly as design"
-      ],
-      "correctAnswer": "Profile allocations; tune GC, do not disable indefinitely",
-      "explanation": "GC disabling leaks memory.",
-      "hint": "GC misuse.",
-      "difficulty": 3
-    },
-    {
-      "id": "rb_m_l16_045",
+      "id": "rb_m_l16_049",
       "lessonId": "ruby_l16",
       "type": "bugFixing",
       "questionText": "What is the best fix for this code/situation?",
       "code": "result = (1..1_000_000).select(&:even?).map { |n| n * 2 }.first(3) # huge intermediates",
       "options": [
         "Sort first",
-        "Use lazy chain: (1..).lazy.select...first(3)",
+        "More eager",
         "Freeze range",
-        "More eager"
+        "Use lazy chain: (1..).lazy.select...first(3)"
       ],
       "correctAnswer": "Use lazy chain: (1..).lazy.select...first(3)",
       "explanation": "Eager pipeline materialises arrays.",
@@ -17398,16 +17456,16 @@
       "difficulty": 3
     },
     {
-      "id": "rb_m_l16_046",
+      "id": "rb_m_l16_050",
       "lessonId": "ruby_l16",
       "type": "bugFixing",
       "questionText": "What is the best fix for this code/situation?",
       "code": "threads = 8.times.map { Thread.new { cpu_heavy_work } } # no speedup",
       "options": [
+        "Fibers for CPU",
         "Freeze work",
-        "GVL blocks CPU parallelism; use processes/Ractors/native code",
         "More threads",
-        "Fibers for CPU"
+        "GVL blocks CPU parallelism; use processes/Ractors/native code"
       ],
       "correctAnswer": "GVL blocks CPU parallelism; use processes/Ractors/native code",
       "explanation": "Thread CPU parallelism myth in MRI.",
@@ -17415,78 +17473,10 @@
       "difficulty": 3
     },
     {
-      "id": "rb_m_l16_047",
-      "lessonId": "ruby_l16",
-      "type": "bugFixing",
-      "questionText": "What is the best fix for this code/situation?",
-      "code": "users.each { |u| puts u.posts.count } # N+1 queries",
-      "options": [
-        "Eager load posts / counter cache / aggregate query",
-        "Threads",
-        "Frozen strings",
-        "Cache HTML"
-      ],
-      "correctAnswer": "Eager load posts / counter cache / aggregate query",
-      "explanation": "Per-record queries.",
-      "hint": "N+1.",
-      "difficulty": 3
-    },
-    {
-      "id": "rb_m_l16_048",
-      "lessonId": "ruby_l16",
-      "type": "multipleChoice",
-      "questionText": "For a CPU-heavy image resize in MRI Ruby, which approach achieves true CPU parallelism?",
-      "code": null,
-      "options": [
-        "More threads alone",
-        "Frozen strings",
-        "Multiple processes (or Ractors) — GVL blocks thread CPU parallelism",
-        "Fibers alone"
-      ],
-      "correctAnswer": "Multiple processes (or Ractors) — GVL blocks thread CPU parallelism",
-      "explanation": "GVL serialises Ruby thread execution; processes/Ractors parallelise.",
-      "hint": "GVL constraint.",
-      "difficulty": 3
-    },
-    {
-      "id": "rb_m_l16_049",
-      "lessonId": "ruby_l16",
-      "type": "multipleChoice",
-      "questionText": "For batch CSV transformation in MRI Ruby, which approach achieves true CPU parallelism?",
-      "code": null,
-      "options": [
-        "More threads alone",
-        "Frozen strings",
-        "Fibers alone",
-        "Multiple processes (or Ractors) — GVL blocks thread CPU parallelism"
-      ],
-      "correctAnswer": "Multiple processes (or Ractors) — GVL blocks thread CPU parallelism",
-      "explanation": "GVL serialises Ruby thread execution; processes/Ractors parallelise.",
-      "hint": "GVL constraint.",
-      "difficulty": 3
-    },
-    {
-      "id": "rb_m_l16_050",
-      "lessonId": "ruby_l16",
-      "type": "multipleChoice",
-      "questionText": "For numerical simulation in MRI Ruby, which approach achieves true CPU parallelism?",
-      "code": null,
-      "options": [
-        "Fibers alone",
-        "Frozen strings",
-        "More threads alone",
-        "Multiple processes (or Ractors) — GVL blocks thread CPU parallelism"
-      ],
-      "correctAnswer": "Multiple processes (or Ractors) — GVL blocks thread CPU parallelism",
-      "explanation": "GVL serialises Ruby thread execution; processes/Ractors parallelise.",
-      "hint": "GVL constraint.",
-      "difficulty": 3
-    },
-    {
       "id": "rb_m_l16_051",
       "lessonId": "ruby_l16",
       "type": "multipleChoice",
-      "questionText": "For parallel file compression in MRI Ruby, which approach achieves true CPU parallelism?",
+      "questionText": "For a CPU-heavy image resize in MRI Ruby, which approach achieves true CPU parallelism?",
       "code": null,
       "options": [
         "Frozen strings",
@@ -17503,7 +17493,7 @@
       "id": "rb_m_l16_052",
       "lessonId": "ruby_l16",
       "type": "multipleChoice",
-      "questionText": "For parallel report generation in MRI Ruby, which approach achieves true CPU parallelism?",
+      "questionText": "For batch CSV transformation in MRI Ruby, which approach achieves true CPU parallelism?",
       "code": null,
       "options": [
         "Frozen strings",
@@ -17520,13 +17510,81 @@
       "id": "rb_m_l16_053",
       "lessonId": "ruby_l16",
       "type": "multipleChoice",
+      "questionText": "For parallel report generation in MRI Ruby, which approach achieves true CPU parallelism?",
+      "code": null,
+      "options": [
+        "More threads alone",
+        "Fibers alone",
+        "Multiple processes (or Ractors) — GVL blocks thread CPU parallelism",
+        "Frozen strings"
+      ],
+      "correctAnswer": "Multiple processes (or Ractors) — GVL blocks thread CPU parallelism",
+      "explanation": "GVL serialises Ruby thread execution; processes/Ractors parallelise.",
+      "hint": "GVL constraint.",
+      "difficulty": 3
+    },
+    {
+      "id": "rb_m_l16_054",
+      "lessonId": "ruby_l16",
+      "type": "multipleChoice",
+      "questionText": "A background job processes a huge CSV. Memory-safe approach?",
+      "code": null,
+      "options": [
+        "Read the file twice to be sure",
+        "Convert it to JSON first",
+        "Stream row by row (CSV.foreach) instead of CSV.read loading everything",
+        "Raise the memory limit indefinitely"
+      ],
+      "correctAnswer": "Stream row by row (CSV.foreach) instead of CSV.read loading everything",
+      "explanation": "Streaming keeps memory flat regardless of file size.",
+      "hint": "Stream, don't slurp.",
+      "difficulty": 3
+    },
+    {
+      "id": "rb_m_l16_055",
+      "lessonId": "ruby_l16",
+      "type": "multipleChoice",
+      "questionText": "Enabling Ruby's YJIT primarily speeds up…",
+      "code": null,
+      "options": [
+        "CPU-bound Ruby code via just-in-time compilation",
+        "Network latency",
+        "Database query execution",
+        "Disk I/O throughput"
+      ],
+      "correctAnswer": "CPU-bound Ruby code via just-in-time compilation",
+      "explanation": "YJIT compiles hot Ruby methods to machine code; I/O waits are unaffected.",
+      "hint": "YJIT targets CPU-bound Ruby.",
+      "difficulty": 3
+    },
+    {
+      "id": "rb_m_l16_056",
+      "lessonId": "ruby_l16",
+      "type": "multipleChoice",
+      "questionText": "Finding which methods allocate the most objects is done with…",
+      "code": null,
+      "options": [
+        "Counting lines of code",
+        "The test suite's coverage report",
+        "bundle audit",
+        "Allocation profiling (memory_profiler / ObjectSpace tracing)"
+      ],
+      "correctAnswer": "Allocation profiling (memory_profiler / ObjectSpace tracing)",
+      "explanation": "Allocation profiles attribute objects to call sites so GC pressure can be cut at the source.",
+      "hint": "Profile allocations by site.",
+      "difficulty": 3
+    },
+    {
+      "id": "rb_m_l16_057",
+      "lessonId": "ruby_l16",
+      "type": "multipleChoice",
       "questionText": "Fibers are...",
       "code": null,
       "options": [
         "OS threads",
         "Processes",
-        "Lightweight cooperative concurrency: explicit yield/resume, basis for async schedulers",
-        "Parallel CPU"
+        "Parallel CPU",
+        "Lightweight cooperative concurrency: explicit yield/resume, basis for async schedulers"
       ],
       "correctAnswer": "Lightweight cooperative concurrency: explicit yield/resume, basis for async schedulers",
       "explanation": "Cooperative, not preemptive.",
@@ -17534,16 +17592,16 @@
       "difficulty": 3
     },
     {
-      "id": "rb_m_l16_054",
+      "id": "rb_m_l16_058",
       "lessonId": "ruby_l16",
       "type": "multipleChoice",
       "questionText": "GVL (Global VM Lock) in MRI Ruby means...",
       "code": null,
       "options": [
-        "Threads run Ruby in parallel on cores",
-        "No threads allowed",
         "Only one thread executes Ruby code at a time; threads help I/O-bound, not CPU-bound parallelism",
-        "Fibers are threads"
+        "Fibers are threads",
+        "No threads allowed",
+        "Threads run Ruby in parallel on cores"
       ],
       "correctAnswer": "Only one thread executes Ruby code at a time; threads help I/O-bound, not CPU-bound parallelism",
       "explanation": "CPU parallelism needs processes/Ractors/native extensions releasing GVL.",
@@ -17551,50 +17609,16 @@
       "difficulty": 3
     },
     {
-      "id": "rb_m_l16_055",
-      "lessonId": "ruby_l16",
-      "type": "multipleChoice",
-      "questionText": "Lazy enumerators benefit?",
-      "code": null,
-      "options": [
-        "Chain select/map over large/infinite collections computing only demanded elements",
-        "Cache all",
-        "Sort faster",
-        "Parallelise"
-      ],
-      "correctAnswer": "Chain select/map over large/infinite collections computing only demanded elements",
-      "explanation": "Demand-driven evaluation.",
-      "hint": "Lazy demand.",
-      "difficulty": 3
-    },
-    {
-      "id": "rb_m_l16_056",
-      "lessonId": "ruby_l16",
-      "type": "multipleChoice",
-      "questionText": "Memoisation pitfall with ||= ?",
-      "code": null,
-      "options": [
-        "No memory cost",
-        "Always caches",
-        "Thread-safe always",
-        "Falsy results (nil/false) recompute every time; use key? check"
-      ],
-      "correctAnswer": "Falsy results (nil/false) recompute every time; use key? check",
-      "explanation": "@cache[key] ||= fails for false/nil values.",
-      "hint": "Falsy cache.",
-      "difficulty": 3
-    },
-    {
-      "id": "rb_m_l16_057",
+      "id": "rb_m_l16_059",
       "lessonId": "ruby_l16",
       "type": "multipleChoice",
       "questionText": "frozen_string_literal: true does what?",
       "code": null,
       "options": [
-        "Freezes all objects",
+        "String literals in file are frozen; mutation raises FrozenError, reducing allocations/dedup",
         "Speeds network",
-        "Makes strings symbols",
-        "String literals in file are frozen; mutation raises FrozenError, reducing allocations/dedup"
+        "Freezes all objects",
+        "Makes strings symbols"
       ],
       "correctAnswer": "String literals in file are frozen; mutation raises FrozenError, reducing allocations/dedup",
       "explanation": "Immutable literals can be shared/deduplicated.",
@@ -17602,16 +17626,16 @@
       "difficulty": 3
     },
     {
-      "id": "rb_m_l16_058",
+      "id": "rb_m_l16_060",
       "lessonId": "ruby_l16",
       "type": "multipleChoice",
       "questionText": "API calls to 10 services sequentially, I/O-bound. Speed up?",
       "code": null,
       "options": [
-        "Threads/fibers async concurrency helps I/O waits despite GVL",
-        "Sort calls",
+        "Processes required for I/O",
         "Frozen strings",
-        "Processes required for I/O"
+        "Threads/fibers async concurrency helps I/O waits despite GVL",
+        "Sort calls"
       ],
       "correctAnswer": "Threads/fibers async concurrency helps I/O waits despite GVL",
       "explanation": "I/O releases GVL / async overlaps waits.",
@@ -17619,54 +17643,20 @@
       "difficulty": 3
     },
     {
-      "id": "rb_m_l16_059",
+      "id": "rb_m_l16_061",
       "lessonId": "ruby_l16",
       "type": "multipleChoice",
       "questionText": "CPU-heavy computation slow in threads. Fix?",
       "code": null,
       "options": [
-        "Processes/Ractors/native extension; threads blocked by GVL",
-        "Fibers",
+        "Memoise everything",
         "More threads",
-        "Memoise everything"
+        "Fibers",
+        "Processes/Ractors/native extension; threads blocked by GVL"
       ],
       "correctAnswer": "Processes/Ractors/native extension; threads blocked by GVL",
       "explanation": "CPU parallelism needs isolation.",
       "hint": "CPU parallelism.",
-      "difficulty": 3
-    },
-    {
-      "id": "rb_m_l16_060",
-      "lessonId": "ruby_l16",
-      "type": "multipleChoice",
-      "questionText": "Huge collection pipeline select/map intermediate arrays. Optimise?",
-      "code": null,
-      "options": [
-        "More eager chains",
-        "Sort first",
-        "Lazy enumerator chain, force only needed results",
-        "Freeze collection"
-      ],
-      "correctAnswer": "Lazy enumerator chain, force only needed results",
-      "explanation": "Lazy avoids intermediates.",
-      "hint": "Lazy pipeline.",
-      "difficulty": 3
-    },
-    {
-      "id": "rb_m_l16_061",
-      "lessonId": "ruby_l16",
-      "type": "multipleChoice",
-      "questionText": "N+1 queries in ORM loop. Fix?",
-      "code": null,
-      "options": [
-        "Frozen strings",
-        "Cache HTML",
-        "More threads",
-        "Eager load associations (includes) / batch queries"
-      ],
-      "correctAnswer": "Eager load associations (includes) / batch queries",
-      "explanation": "Batch related data.",
-      "hint": "Eager loading.",
       "difficulty": 3
     },
     {
@@ -17690,21 +17680,6 @@
       "id": "rb_m_l16_063",
       "lessonId": "ruby_l16",
       "type": "trueFalse",
-      "questionText": "Fibers are preemptive OS threads.",
-      "code": null,
-      "options": [
-        "True",
-        "False"
-      ],
-      "correctAnswer": "False",
-      "explanation": "Cooperative lightweight.",
-      "hint": "Fibers.",
-      "difficulty": 3
-    },
-    {
-      "id": "rb_m_l16_064",
-      "lessonId": "ruby_l16",
-      "type": "trueFalse",
       "questionText": "Lazy enumerators can process infinite ranges with first(n).",
       "code": null,
       "options": [
@@ -17717,7 +17692,7 @@
       "difficulty": 3
     },
     {
-      "id": "rb_m_l16_065",
+      "id": "rb_m_l16_064",
       "lessonId": "ruby_l16",
       "type": "trueFalse",
       "questionText": "MRI threads execute Ruby code in parallel on multiple cores.",
@@ -17732,22 +17707,7 @@
       "difficulty": 3
     },
     {
-      "id": "rb_m_l16_066",
-      "lessonId": "ruby_l16",
-      "type": "trueFalse",
-      "questionText": "Memoisation with ||= caches false results.",
-      "code": null,
-      "options": [
-        "True",
-        "False"
-      ],
-      "correctAnswer": "False",
-      "explanation": "Falsy recomputes.",
-      "hint": "Falsy cache.",
-      "difficulty": 3
-    },
-    {
-      "id": "rb_m_l16_067",
+      "id": "rb_m_l16_065",
       "lessonId": "ruby_l16",
       "type": "trueFalse",
       "questionText": "Threads help I/O-bound Ruby workloads.",
@@ -17762,20 +17722,48 @@
       "difficulty": 3
     },
     {
+      "id": "rb_m_l16_066",
+      "lessonId": "ruby_l16",
+      "type": "trueFalse",
+      "questionText": "A lazy enumerator computes every element up front.",
+      "code": null,
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctAnswer": "False",
+      "explanation": "It computes on demand, which is why infinite ranges work with first(n).",
+      "hint": "Lazy means on demand.",
+      "difficulty": 3
+    },
+    {
+      "id": "rb_m_l16_067",
+      "lessonId": "ruby_l16",
+      "type": "trueFalse",
+      "questionText": "Ractors can freely share mutable objects between themselves.",
+      "code": null,
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctAnswer": "False",
+      "explanation": "Only shareable (frozen) objects cross Ractor boundaries; mutable state stays isolated.",
+      "hint": "Only shareables cross.",
+      "difficulty": 3
+    },
+    {
       "id": "rb_m_l16_068",
       "lessonId": "ruby_l16",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "parts = ['Liam', 'London', 'member']\nputs parts.join('-')",
+      "type": "trueFalse",
+      "questionText": "frozen_string_literal makes string literals immutable in that file.",
+      "code": null,
       "options": [
-        "LiamLondonmember",
-        "Liam",
-        "member-London-Liam",
-        "Liam-London-member"
+        "True",
+        "False"
       ],
-      "correctAnswer": "Liam-London-member",
-      "explanation": "Array join builds string once, avoiding intermediate copies.",
-      "hint": "Join once.",
+      "correctAnswer": "True",
+      "explanation": "It deduplicates literals and raises FrozenError on mutation, cutting allocations.",
+      "hint": "Magic comment freezes literals.",
       "difficulty": 3
     },
     {
@@ -17783,14 +17771,14 @@
       "lessonId": "ruby_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
-      "code": "parts = ['Mina', 'Cairo', 'admin']\nputs parts.join('-')",
+      "code": "parts = ['Liam', 'London', 'member']\nputs parts.join('-')",
       "options": [
-        "MinaCairoadmin",
-        "Mina",
-        "Mina-Cairo-admin",
-        "admin-Cairo-Mina"
+        "LiamLondonmember",
+        "Liam",
+        "Liam-London-member",
+        "member-London-Liam"
       ],
-      "correctAnswer": "Mina-Cairo-admin",
+      "correctAnswer": "Liam-London-member",
       "explanation": "Array join builds string once, avoiding intermediate copies.",
       "hint": "Join once.",
       "difficulty": 3
@@ -17800,12 +17788,29 @@
       "lessonId": "ruby_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
+      "code": "parts = ['Mina', 'Cairo', 'admin']\nputs parts.join('-')",
+      "options": [
+        "admin-Cairo-Mina",
+        "MinaCairoadmin",
+        "Mina-Cairo-admin",
+        "Mina"
+      ],
+      "correctAnswer": "Mina-Cairo-admin",
+      "explanation": "Array join builds string once, avoiding intermediate copies.",
+      "hint": "Join once.",
+      "difficulty": 3
+    },
+    {
+      "id": "rb_m_l16_071",
+      "lessonId": "ruby_l16",
+      "type": "outputPrediction",
+      "questionText": "What does this code print?",
       "code": "parts = ['Nour', 'Riyadh', 'guest']\nputs parts.join('-')",
       "options": [
         "guest-Riyadh-Nour",
+        "Nour",
         "NourRiyadhguest",
-        "Nour-Riyadh-guest",
-        "Nour"
+        "Nour-Riyadh-guest"
       ],
       "correctAnswer": "Nour-Riyadh-guest",
       "explanation": "Array join builds string once, avoiding intermediate copies.",
@@ -17813,7 +17818,7 @@
       "difficulty": 3
     },
     {
-      "id": "rb_m_l16_071",
+      "id": "rb_m_l16_072",
       "lessonId": "ruby_l16",
       "type": "outputPrediction",
       "questionText": "What does this code print?",
@@ -17825,23 +17830,6 @@
         "Omar-Amman-editor"
       ],
       "correctAnswer": "Omar-Amman-editor",
-      "explanation": "Array join builds string once, avoiding intermediate copies.",
-      "hint": "Join once.",
-      "difficulty": 3
-    },
-    {
-      "id": "rb_m_l16_072",
-      "lessonId": "ruby_l16",
-      "type": "outputPrediction",
-      "questionText": "What does this code print?",
-      "code": "parts = ['Yusuf', 'Toronto', 'owner']\nputs parts.join('-')",
-      "options": [
-        "owner-Toronto-Yusuf",
-        "Yusuf",
-        "YusufTorontoowner",
-        "Yusuf-Toronto-owner"
-      ],
-      "correctAnswer": "Yusuf-Toronto-owner",
       "explanation": "Array join builds string once, avoiding intermediate copies.",
       "hint": "Join once.",
       "difficulty": 3
