@@ -6,8 +6,8 @@
   "color": "#DEA584",
   "category": "systems",
   "difficulty": "beginner",
-  "totalLessons": 16,
-  "totalXP": 475,
+  "totalLessons": 20,
+  "totalXP": 555,
   "skills": [
     "println!",
     "let",
@@ -1770,6 +1770,370 @@
               "difficulty": 2
             }
           ]
+        },
+        {
+          "exampleCode": "fn count_warnings(lines: &[&str]) -> usize {\n    lines.iter().filter(|line| line.starts_with(\"WARN:\")).count()\n}\n\nfn main() {\n    let logs = [\"INFO: started\", \"WARN: slow\", \"WARN: retry\"];\n    println!(\"{}\", count_warnings(&logs));\n}",
+          "id": "rust_l17",
+          "introduction": "Trace a small log-processing function from its input slice through a filter to its final count. Follow each record and see how Rust's borrowed data can be inspected without consuming the collection.",
+          "introductionAr": "تتبّع دالة صغيرة لمعالجة سجلّ الأحداث من الشريحة التي تستقبلها، مرورًا بترشيح السطور، وصولًا إلى العدد النهائي. افحص كل سجل ولاحظ كيف يمكن قراءة البيانات المستعارة دون استهلاك المجموعة.",
+          "keyTakeaway": "Trace the input records one by one: iter() borrows them, filter() keeps matching warnings, and count() returns the number of matches.",
+          "keyTakeawayAr": "تتبّع السجلات واحدًا واحدًا: تستعير iter() عناصرها، وتُبقي filter() التحذيرات المطابقة، ثم تعيد count() عددها.",
+          "name": "Trace a Log Summary",
+          "nameAr": "تتبّع ملخّص سجلّ الأحداث",
+          "questions": [
+            {
+              "code": "fn count_warnings(lines: &[&str]) -> usize {\n    lines.iter().filter(|line| line.starts_with(\"WARN:\")).count()\n}\nfn main() {\n    let logs = [\"INFO: started\", \"WARN: slow\", \"WARN: retry\"];\n    println!(\"{}\", count_warnings(&logs));\n}",
+              "correctAnswer": "2",
+              "difficulty": 1,
+              "explanation": "Two of the three records begin with WARN:, so filter keeps two and count returns 2.",
+              "hint": "Count only the strings whose first characters are WARN:.",
+              "id": "rust_q17_1",
+              "options": [
+                "2",
+                "1",
+                "3",
+                "0"
+              ],
+              "questionText": "What does this program print?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": "fn count_warnings(lines: &[&str]) -> usize {\n    lines.iter().filter(|line| line.starts_with(\"WARN:\")).count()\n}",
+              "correctAnswer": "1",
+              "difficulty": 1,
+              "explanation": "Only the second record begins with WARN:, so exactly one item passes the filter.",
+              "hint": "The function counts warnings, not all records or errors.",
+              "id": "rust_q17_2",
+              "options": [
+                "1",
+                "0",
+                "2",
+                "3"
+              ],
+              "questionText": "After processing [\"INFO: ready\", \"WARN: hot\", \"ERROR: stop\"], what value does count_warnings return?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": "fn count_warnings(lines: &[&str]) -> usize {\n    lines.iter().filter(|line| line.starts_with(\"WARN:\")).count()\n}\nfn main() {\n    let logs = [\"INFO: ready\", \"ERROR: disk\"];\n    println!(\"{}\", count_warnings(&logs));\n}",
+              "correctAnswer": "0",
+              "difficulty": 2,
+              "explanation": "Neither record begins with WARN:, so the filtered iterator has no elements and count returns 0.",
+              "hint": "INFO and ERROR do not match the prefix being checked.",
+              "id": "rust_q17_3",
+              "options": [
+                "0",
+                "1",
+                "2",
+                "The function does not compile"
+              ],
+              "questionText": "What does this call return?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": "fn count_warnings(lines: &[&str]) -> usize {\n    lines.iter().filter(|line| line.starts_with(\"WARN:\")).count()\n}",
+              "correctAnswer": "True",
+              "difficulty": 2,
+              "explanation": "The function receives a shared slice reference, and iter() yields shared references to its items; it does not consume the caller's collection.",
+              "hint": "Look at the ampersand in the parameter type and the borrowed iterator.",
+              "id": "rust_q17_4",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "True or False: iter() lets this function inspect the records without taking ownership of the input slice.",
+              "type": "trueFalse"
+            },
+            {
+              "code": null,
+              "correctAnswer": "It can read a borrowed sequence without taking ownership of a particular Vec",
+              "difficulty": 2,
+              "explanation": "A slice parameter accepts a borrowed view of a sequence and leaves ownership with the caller.",
+              "hint": "Focus on what the leading & means for the input collection.",
+              "id": "rust_q17_5",
+              "options": [
+                "It can read a borrowed sequence without taking ownership of a particular Vec",
+                "It guarantees every record starts with WARN:",
+                "It changes each record into an owned String",
+                "It makes count() return a signed integer"
+              ],
+              "questionText": "Why does count_warnings accept &[&str] rather than Vec<&str>?",
+              "type": "multipleChoice"
+            }
+          ],
+          "xpReward": 20
+        },
+        {
+          "exampleCode": "fn is_error(line: &str) -> bool {\n    line.trim_start().starts_with(\"ERROR:\")\n}\n\nfn main() {\n    println!(\"{}\", is_error(\"  ERROR: disk full\"));\n}",
+          "id": "rust_l18",
+          "introduction": "Debug realistic log-processing mistakes by comparing intended behavior with the exact string checks and return types in the code. Make small Rust changes that handle ordinary input variations and invalid data deliberately.",
+          "introductionAr": "اكتشف أخطاء واقعية في معالجة السجلات بمقارنة السلوك المطلوب بفحوص النصوص وأنواع الإرجاع في الشيفرة. أجرِ تعديلات صغيرة في Rust للتعامل المقصود مع اختلافات الإدخال المعتادة والبيانات غير الصالحة.",
+          "keyTakeaway": "Match the fix to the intended input contract: normalize permitted whitespace, use the correct boundary comparison, and return errors instead of panicking on untrusted text.",
+          "keyTakeawayAr": "اختر الإصلاح وفق شكل الإدخال المقبول: عالج المسافات المسموح بها، واستخدم مقارنة الحد الصحيحة، وأعد الأخطاء بدلًا من التوقف عند نص غير موثوق.",
+          "name": "Fix a Log-Parsing Bug",
+          "nameAr": "إصلاح خلل في تحليل السجل",
+          "questions": [
+            {
+              "code": "fn is_error(line: &str) -> bool {\n    line.starts_with(\"ERROR:\")\n}",
+              "correctAnswer": "line.trim_start().starts_with(\"ERROR:\")",
+              "difficulty": 2,
+              "explanation": "trim_start removes leading whitespace before starts_with checks the required ERROR: prefix. The other choices test a different position or a different log level.",
+              "hint": "Remove only the leading whitespace before testing the prefix.",
+              "id": "rust_q18_1",
+              "options": [
+                "line.trim_start().starts_with(\"ERROR:\")",
+                "line.ends_with(\"ERROR:\")",
+                "line.starts_with(\"WARN:\")",
+                "line.trim_start().starts_with(\"INFO:\")"
+              ],
+              "questionText": "The log format permits leading spaces, but this function misses a valid error record. Which expression fixes the bug while preserving the prefix check?",
+              "type": "bugFixing"
+            },
+            {
+              "code": "fn needs_alert(value: i32, limit: i32) -> bool {\n    value >= limit\n}",
+              "correctAnswer": "fn needs_alert(value: i32, limit: i32) -> bool { value > limit }",
+              "difficulty": 2,
+              "explanation": "A value equal to the limit is not greater than it, so the strict comparison > matches the stated rule.",
+              "hint": "Check what should happen when value and limit are equal.",
+              "id": "rust_q18_2",
+              "options": [
+                "fn needs_alert(value: i32, limit: i32) -> bool { value > limit }",
+                "fn needs_alert(value: i32, limit: i32) -> bool { value < limit }",
+                "fn needs_alert(value: i32, limit: i32) -> bool { value == limit }",
+                "fn needs_alert(value: i32, limit: i32) -> bool { value >= limit }"
+              ],
+              "questionText": "The rule says an alert is needed only when a reading is greater than the limit. Which implementation corrects the boundary bug?",
+              "type": "bugFixing"
+            },
+            {
+              "code": "fn is_error(line: &str) -> bool {\n    line.trim_start().starts_with(\"ERROR:\")\n}\nfn main() {\n    println!(\"{}\", is_error(\"  ERROR: disk full\"));\n}",
+              "correctAnswer": "true",
+              "difficulty": 1,
+              "explanation": "trim_start removes the two leading spaces; the remaining string begins with ERROR:.",
+              "hint": "Apply trim_start before checking the first characters.",
+              "id": "rust_q18_3",
+              "options": [
+                "true",
+                "false",
+                "The function panics",
+                "It returns the original line"
+              ],
+              "questionText": "What does this corrected check return for a line with two leading spaces?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": null,
+              "correctAnswer": "fn parse_level(text: &str) -> Result<u8, std::num::ParseIntError>",
+              "difficulty": 2,
+              "explanation": "Parsing text into u8 can fail, and Result expresses either a parsed value or a ParseIntError to the caller.",
+              "hint": "Choose a return type with a success case and an error case.",
+              "id": "rust_q18_4",
+              "options": [
+                "fn parse_level(text: &str) -> Result<u8, std::num::ParseIntError>",
+                "fn parse_level(text: &str) -> u8",
+                "fn parse_level(text: &str) -> bool",
+                "fn parse_level(text: &str) -> String"
+              ],
+              "questionText": "A log level comes from user-provided text and may not be a valid u8. Which function signature communicates that parsing can fail without panicking?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": "let level = \"high\".parse::<u8>().unwrap();",
+              "correctAnswer": "True",
+              "difficulty": 1,
+              "explanation": "The text \"high\" cannot be parsed as u8, so parse returns Err; unwrap on Err panics.",
+              "hint": "Consider what unwrap does when its Result is Err.",
+              "id": "rust_q18_5",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "True or False: calling unwrap() on a failed integer parse can panic at runtime.",
+              "type": "trueFalse"
+            }
+          ],
+          "xpReward": 20
+        },
+        {
+          "exampleCode": "fn parse_count(text: &str) -> Result<u32, std::num::ParseIntError> {\n    text.parse()\n}\n\n#[cfg(test)]\nmod tests {\n    use super::*;\n\n    #[test]\n    fn accepts_zero() {\n        assert_eq!(parse_count(\"0\").unwrap(), 0);\n    }\n\n    #[test]\n    fn rejects_words() {\n        assert!(parse_count(\"many\").is_err());\n    }\n}",
+          "id": "rust_l19",
+          "introduction": "Strengthen a small parser by checking successful and rejected inputs, including boundary values. Use Rust's test assertions to verify the behavior the function promises rather than testing only a typical case.",
+          "introductionAr": "عزّز محلّلًا بسيطًا بفحص المدخلات المقبولة والمرفوضة، بما فيها القيم الحدّية. استخدم تأكيدات الاختبار في Rust للتحقق من السلوك الذي تعد به الدالة، لا من حالة اعتيادية واحدة فقط.",
+          "keyTakeaway": "Test both sides of the input contract: assert the expected value for valid boundary input and assert an error for invalid input.",
+          "keyTakeawayAr": "اختبر جانبي عقد الإدخال: أكّد القيمة المتوقعة للمدخل الحدّي الصحيح، وأكّد ظهور خطأ للمدخل غير الصالح.",
+          "name": "Validate Parsing with Tests",
+          "nameAr": "التحقق من التحليل بالاختبارات",
+          "questions": [
+            {
+              "code": "fn parse_count(text: &str) -> Result<u32, std::num::ParseIntError> {\n    text.parse()\n}\nassert!(parse_count(\"0\").is_ok());",
+              "correctAnswer": "The text \"0\" parses successfully",
+              "difficulty": 1,
+              "explanation": "Zero is a valid u32, so parsing \"0\" produces Ok(0) and is_ok() is true.",
+              "hint": "A u32 may contain zero; inspect the Result variant produced by parsing.",
+              "id": "rust_q19_1",
+              "options": [
+                "The text \"0\" parses successfully",
+                "The text \"0\" causes a parse error",
+                "The parser returns the number 1",
+                "The assertion always fails"
+              ],
+              "questionText": "What does this assertion check?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": "fn parse_count(text: &str) -> Result<u32, std::num::ParseIntError> {\n    text.parse()\n}",
+              "correctAnswer": "assert!(parse_count(\"many\").is_err());",
+              "difficulty": 2,
+              "explanation": "The input \"many\" is not an unsigned integer, so the parser should return Err and is_err() checks that outcome.",
+              "hint": "The test should succeed when parsing the invalid text produces an error.",
+              "id": "rust_q19_2",
+              "options": [
+                "assert!(parse_count(\"many\").is_err());",
+                "assert_eq!(parse_count(\"many\").unwrap(), 0);",
+                "assert!(parse_count(\"many\").is_ok());",
+                "assert_eq!(parse_count(\"many\"), Ok(1));"
+              ],
+              "questionText": "Which assertion best verifies that non-numeric input is rejected by parse_count?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": "#[test]\nfn rejects_words() {\n    assert!(parse_count(\"many\").is_ok());\n}",
+              "correctAnswer": "assert!(parse_count(\"many\").is_err());",
+              "difficulty": 2,
+              "explanation": "The test is named rejects_words, so it should pass only when the parser returns Err for non-numeric text.",
+              "hint": "Use the Result check that is true for a failed parse.",
+              "id": "rust_q19_3",
+              "options": [
+                "assert!(parse_count(\"many\").is_err());",
+                "assert!(parse_count(\"many\").is_ok());",
+                "assert_eq!(parse_count(\"many\").unwrap(), 0);",
+                "assert_eq!(parse_count(\"many\"), Ok(1));"
+              ],
+              "questionText": "This test passes when invalid text is accepted, which reverses the intended check. Choose the corrected assertion so the test verifies rejection.",
+              "type": "bugFixing"
+            },
+            {
+              "code": null,
+              "correctAnswer": "True",
+              "difficulty": 2,
+              "explanation": "Zero is a valid boundary value for u32, while \"many\" is not a valid integer and should be rejected.",
+              "hint": "Classify each input according to the u32 parser's contract.",
+              "id": "rust_q19_4",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "True or False: testing both \"0\" and \"many\" checks a valid boundary value as well as a rejected input.",
+              "type": "trueFalse"
+            },
+            {
+              "code": null,
+              "correctAnswer": "\"100\"",
+              "difficulty": 1,
+              "explanation": "100 is the greatest value in the stated valid range, so it directly checks the upper valid boundary.",
+              "hint": "Pick the greatest value that is still allowed by the contract.",
+              "id": "rust_q19_5",
+              "options": [
+                "\"100\"",
+                "\"101\"",
+                "\"-1\"",
+                "\"abc\""
+              ],
+              "questionText": "For a parser that accepts values from 0 through 100, which added test input best checks the upper valid boundary?",
+              "type": "multipleChoice"
+            }
+          ],
+          "xpReward": 20
+        },
+        {
+          "exampleCode": "fn average(readings: &[i32]) -> Option<f64> {\n    if readings.is_empty() {\n        None\n    } else {\n        let total: i32 = readings.iter().sum();\n        Some(total as f64 / readings.len() as f64)\n    }\n}\n\nfn count_high(readings: &[i32], limit: i32) -> usize {\n    readings.iter().filter(|&&value| value > limit).count()\n}\n\nfn main() {\n    let readings = vec![18, 24, 27];\n    match average(&readings) {\n        Some(avg) => println!(\"average: {avg:.1}, high: {}\", count_high(&readings, 23)),\n        None => println!(\"no readings\"),\n    }\n}",
+          "id": "rust_l20",
+          "introduction": "Combine familiar Rust building blocks into a compact sensor summary: borrow a vector as a slice, compute an average safely with Option, and count readings above a threshold. The small feature also handles the empty-input case explicitly.",
+          "introductionAr": "اجمع لبنات Rust المألوفة في ملخّص صغير لقراءات مستشعر: استعر متجهًا على هيئة شريحة، واحسب المتوسط بأمان باستخدام Option، وعدّ القراءات التي تتجاوز حدًا معينًا. وتعالج الميزة أيضًا حالة خلو الإدخال بوضوح.",
+          "keyTakeaway": "Compose small functions around borrowed slices, return None when an average is undefined, and keep the threshold rule explicit when counting readings.",
+          "keyTakeawayAr": "ركّب دوالًا صغيرة تستقبل شرائح مستعارة، وأعد None عندما لا يكون المتوسط معرّفًا، واجعل شرط الحد واضحًا عند عدّ القراءات.",
+          "name": "Build a Sensor Summary",
+          "nameAr": "إنشاء ملخّص لقراءات المستشعر",
+          "questions": [
+            {
+              "code": "fn average(readings: &[i32]) -> Option<f64> {\n    if readings.is_empty() { None } else {\n        let total: i32 = readings.iter().sum();\n        Some(total as f64 / readings.len() as f64)\n    }\n}\nfn count_high(readings: &[i32], limit: i32) -> usize {\n    readings.iter().filter(|&&value| value > limit).count()\n}\nfn main() {\n    let readings = vec![18, 24, 27];\n    match average(&readings) {\n        Some(avg) => println!(\"average: {avg:.1}, high: {}\", count_high(&readings, 23)),\n        None => println!(\"no readings\"),\n    }\n}",
+              "correctAnswer": "average: 23.0, high: 2",
+              "difficulty": 2,
+              "explanation": "The sum is 69, giving an average of 23.0. Only 24 and 27 are greater than 23, so high is 2.",
+              "hint": "Compute the mean, then count values strictly greater than the limit.",
+              "id": "rust_q20_1",
+              "options": [
+                "average: 23.0, high: 2",
+                "average: 23, high: 3",
+                "average: 24.0, high: 1",
+                "no readings"
+              ],
+              "questionText": "What does the sensor summary print for these three readings?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": null,
+              "correctAnswer": "They can read the readings without taking ownership of the vector",
+              "difficulty": 2,
+              "explanation": "A shared slice lets each function inspect the values while the caller retains ownership and can use the vector again.",
+              "hint": "Consider what passing &readings does to ownership.",
+              "id": "rust_q20_2",
+              "options": [
+                "They can read the readings without taking ownership of the vector",
+                "They automatically sort the readings",
+                "They can change the vector without mutability",
+                "They ensure the vector is never empty"
+              ],
+              "questionText": "Why do average and count_high take &[i32] instead of Vec<i32>?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": "fn average(readings: &[i32]) -> Option<f64> {\n    if readings.is_empty() {\n        None\n    } else {\n        let total: i32 = readings.iter().sum();\n        Some(total as f64 / readings.len() as f64)\n    }\n}\nfn main() {\n    println!(\"{:?}\", average(&[]));\n}",
+              "correctAnswer": "None",
+              "difficulty": 2,
+              "explanation": "The empty-slice branch returns None before any division is attempted, because an average is undefined with no readings.",
+              "hint": "Follow the is_empty() branch before the sum or division.",
+              "id": "rust_q20_3",
+              "options": [
+                "None",
+                "Some(0.0)",
+                "Some(NaN)",
+                "The function panics"
+              ],
+              "questionText": "What does average return for an empty slice?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": "fn count_high(readings: &[i32], limit: i32) -> usize {\n    readings.iter().filter(|&&value| value >= limit).count()\n}",
+              "correctAnswer": "fn count_high(readings: &[i32], limit: i32) -> usize { readings.iter().filter(|&&value| value > limit).count() }",
+              "difficulty": 2,
+              "explanation": "The >= comparison incorrectly includes readings equal to the limit; > matches the feature's strict rule.",
+              "hint": "Check whether a reading exactly equal to the limit should be counted.",
+              "id": "rust_q20_4",
+              "options": [
+                "fn count_high(readings: &[i32], limit: i32) -> usize { readings.iter().filter(|&&value| value > limit).count() }",
+                "fn count_high(readings: &[i32], limit: i32) -> usize { readings.iter().filter(|&&value| value < limit).count() }",
+                "fn count_high(readings: &[i32], limit: i32) -> usize { readings.iter().filter(|&&value| value == limit).count() }",
+                "fn count_high(readings: &[i32], limit: i32) -> usize { readings.iter().filter(|&&value| value >= limit).count() }"
+              ],
+              "questionText": "The feature should count only readings strictly above the limit. Which implementation fixes the boundary bug?",
+              "type": "bugFixing"
+            },
+            {
+              "code": "let readings = vec![18, 24, 27];\nlet mean = average(&readings);\nlet high_count = count_high(&readings, 23);",
+              "correctAnswer": "True",
+              "difficulty": 2,
+              "explanation": "Both functions accept shared slice references and do not take ownership of or mutate the vector, so the caller may borrow it for both calls.",
+              "hint": "Check the function parameters: they use shared references, not owned Vec values.",
+              "id": "rust_q20_5",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "True or False: after calling average(&readings), the caller can still pass &readings to count_high because average only borrows the vector.",
+              "type": "trueFalse"
+            }
+          ],
+          "xpReward": 20
         }
       ],
       "checkpoint": {

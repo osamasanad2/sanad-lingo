@@ -6,8 +6,8 @@
   "color": "#3178C6",
   "category": "web",
   "difficulty": "beginner",
-  "totalLessons": 16,
-  "totalXP": 475,
+  "totalLessons": 20,
+  "totalXP": 555,
   "skills": [
     "console.log",
     "const",
@@ -1772,6 +1772,370 @@
               "difficulty": 2
             }
           ]
+        },
+        {
+          "exampleCode": "type Task = { title: string; done: boolean };\nconst tasks: Task[] = [\n  { title: \"Draft\", done: false },\n  { title: \"Review\", done: true }\n];\nconst finished = tasks.filter(task => task.done);\nconsole.log(finished[0]?.title);",
+          "id": "typescript_l17",
+          "introduction": "Trace how a small typed task queue changes as items are updated and filtered. Follow the values through each step to understand the program's final state.",
+          "introductionAr": "تتبّع تغيّر قائمة مهام مكتوبة الأنواع عند تحديث عناصرها وتصفيتها. اتبع القيم خطوة بخطوة لتحديد الحالة النهائية للبرنامج.",
+          "keyTakeaway": "Read each transformation in order: `filter` creates a new array containing only matching tasks, while the original array remains unchanged.",
+          "keyTakeawayAr": "اقرأ التحويلات بالترتيب: تنشئ filter مصفوفة جديدة بالعناصر المطابقة، ولا تغيّر المصفوفة الأصلية.",
+          "name": "Tracing a Task Queue",
+          "nameAr": "تتبّع حالة قائمة مهام",
+          "questions": [
+            {
+              "code": "type Task = { title: string; done: boolean };\nconst tasks: Task[] = [\n  { title: \"Draft\", done: false },\n  { title: \"Review\", done: true },\n  { title: \"Ship\", done: true }\n];\nconst finished = tasks.filter(task => task.done);\nconsole.log(finished.length);",
+              "correctAnswer": "2",
+              "difficulty": 1,
+              "explanation": "The filter keeps Review and Ship because both have done set to true, so the resulting array has two items.",
+              "hint": "Count only the entries whose `done` value is true.",
+              "id": "typescript_q17_1",
+              "options": [
+                "2",
+                "1",
+                "3",
+                "0"
+              ],
+              "questionText": "What does this program print?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": "type Task = { title: string; done: boolean };\nconst tasks: Task[] = [\n  { title: \"Draft\", done: false },\n  { title: \"Review\", done: true }\n];\nconst pending = tasks.map(task =>\n  task.title === \"Draft\" ? { ...task, done: true } : task\n).filter(task => !task.done);",
+              "correctAnswer": "No task titles",
+              "difficulty": 2,
+              "explanation": "The map creates an updated Draft task with done set to true; Review was already done. The following filter keeps only tasks that are not done, so none remain.",
+              "hint": "First apply the map update, then apply the filter condition.",
+              "id": "typescript_q17_2",
+              "options": [
+                "No task titles",
+                "Draft",
+                "Review",
+                "Draft and Review"
+              ],
+              "questionText": "After this update, which task titles are in `pending`?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": "const tasks = [1, 2];\nconst doubled = tasks.map(value => value * 2);",
+              "correctAnswer": "False",
+              "difficulty": 1,
+              "explanation": "Array `map` returns a new array and leaves the original array unchanged.",
+              "hint": "Compare the purpose of creating `doubled` with modifying `tasks` itself.",
+              "id": "typescript_q17_3",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "In this code, `map` changes the original `tasks` array in place.",
+              "type": "trueFalse"
+            },
+            {
+              "code": "type Task = { title: string; done: boolean };\nconst tasks: Task[] = [\n  { title: \"Plan\", done: false },\n  { title: \"Build\", done: true }\n];\nconst next = tasks.map(task => ({ ...task, done: true }));\nconsole.log(tasks[0].done, next[0].done);",
+              "correctAnswer": "false true",
+              "difficulty": 2,
+              "explanation": "The map callback creates a new object with done set to true. It does not change the first object in `tasks`, whose done value remains false.",
+              "hint": "The spread creates a replacement object for `next`; it does not mutate the source task.",
+              "id": "typescript_q17_4",
+              "options": [
+                "false true",
+                "true true",
+                "false false",
+                "true false"
+              ],
+              "questionText": "What is logged by this program?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": "type Task = { title: string; done: boolean };\nconst tasks: Task[] = [];\ntasks.filter(task => task.done);",
+              "correctAnswer": "The array element type declares `done` as a boolean property",
+              "difficulty": 1,
+              "explanation": "The `Task[]` annotation tells TypeScript that each array element has `title` and `done` properties, so the callback parameter is typed as `Task`.",
+              "hint": "Look at the declared type of the array's elements.",
+              "id": "typescript_q17_5",
+              "options": [
+                "The array element type declares `done` as a boolean property",
+                "`filter` makes every property a string",
+                "The callback parameter is automatically `any`",
+                "The property is created by `console.log`"
+              ],
+              "questionText": "Why does TypeScript accept `task.done` inside the callback below?",
+              "type": "multipleChoice"
+            }
+          ],
+          "xpReward": 20
+        },
+        {
+          "exampleCode": "function removeTask(tasks: string[], indexToRemove: number): string[] {\n  return tasks.filter((_, index) => index !== indexToRemove);\n}\n\nconsole.log(removeTask([\"Plan\", \"Build\", \"Ship\"], 1));",
+          "id": "typescript_l18",
+          "introduction": "Debug a realistic task-list helper by checking what its code does for each array index. Then choose a small, type-safe correction that preserves every task except the one requested for removal.",
+          "introductionAr": "شخّص خللاً واقعياً في دالة لقائمة مهام عبر تتبّع ما تفعله لكل فهرس في المصفوفة. ثم اختر إصلاحاً صغيراً وآمناً بالأنواع يُبقي كل المهام عدا المهمة المطلوب حذفها.",
+          "keyTakeaway": "When removing an item by index, compare each current index with the requested index and return a filtered array rather than changing the array unexpectedly.",
+          "keyTakeawayAr": "عند حذف عنصر بحسب فهرسه، قارن فهرس كل عنصر بالفهرس المطلوب، وأعد مصفوفة مصفّاة بدلاً من تغيير المصفوفة على نحو غير مقصود.",
+          "name": "Fixing a Task Removal Bug",
+          "nameAr": "إصلاح خلل في حذف مهمة",
+          "questions": [
+            {
+              "code": "function removeTask(tasks: string[], indexToRemove: number): string[] {\n  return tasks.filter((_, index) => index === indexToRemove);\n}",
+              "correctAnswer": "return tasks.filter((_, index) => index !== indexToRemove);",
+              "difficulty": 2,
+              "explanation": "To remove the selected position, keep every item whose index differs from `indexToRemove`. The other choices drop additional items or keep the selected item.",
+              "hint": "The filter callback must return true for every item that should stay.",
+              "id": "typescript_q18_1",
+              "options": [
+                "return tasks.filter((_, index) => index !== indexToRemove);",
+                "return tasks.filter((_, index) => index > indexToRemove);",
+                "return tasks.filter((_, index) => index < indexToRemove);",
+                "return tasks.filter((_, index) => index === 0);"
+              ],
+              "questionText": "This helper removes the wrong task: it keeps only the item at `indexToRemove`. Which replacement fixes the logic so all other tasks remain?",
+              "type": "bugFixing"
+            },
+            {
+              "code": "function removeTask(tasks: string[], indexToRemove: number): string[] {\n  return tasks.filter((_, index) => index !== indexToRemove);\n}\nconsole.log(removeTask([\"Plan\", \"Build\", \"Ship\"], 1));",
+              "correctAnswer": "[\"Plan\", \"Ship\"]",
+              "difficulty": 1,
+              "explanation": "Array indexes start at zero, so index 1 is Build. The filter removes that element and keeps Plan and Ship.",
+              "hint": "Identify which title is at index 1 before applying the filter.",
+              "id": "typescript_q18_2",
+              "options": [
+                "[\"Plan\", \"Ship\"]",
+                "[\"Build\"]",
+                "[\"Plan\", \"Build\", \"Ship\"]",
+                "[\"Plan\"]"
+              ],
+              "questionText": "What does the corrected helper return for this call?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": "function getTask(tasks: string[], index: number) {\n  return tasks[index];\n}",
+              "correctAnswer": "string | undefined",
+              "difficulty": 2,
+              "explanation": "An array lookup can be outside the valid range. With strict indexed-access checking, the result is modeled as `string | undefined`.",
+              "hint": "Consider what JavaScript returns when the requested array position is absent.",
+              "id": "typescript_q18_3",
+              "options": [
+                "string | undefined",
+                "string[]",
+                "boolean",
+                "never"
+              ],
+              "questionText": "A caller may pass an index outside the task list. Which return type best communicates that the selected task may not exist?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": "function removeTask(tasks: string[], indexToRemove: number): string[] {\n  return tasks.filter(() => false);\n}",
+              "correctAnswer": "return tasks.filter((_, index) => index !== indexToRemove);",
+              "difficulty": 2,
+              "explanation": "A filter callback must decide separately for each element. Keeping indexes unequal to the requested index removes exactly the requested position.",
+              "hint": "Use the callback's index parameter and keep all nonmatching positions.",
+              "id": "typescript_q18_4",
+              "options": [
+                "return tasks.filter((_, index) => index !== indexToRemove);",
+                "return tasks.filter((_, index) => index === indexToRemove);",
+                "return tasks.filter(() => true);",
+                "return tasks.filter((_, index) => index < 0);"
+              ],
+              "questionText": "This code accidentally removes every task because the callback never checks the index. Which replacement keeps all tasks except the one at `indexToRemove`?",
+              "type": "bugFixing"
+            },
+            {
+              "code": "const names = [\"A\", \"B\"];\nconst withoutFirst = names.filter((_, index) => index !== 0);",
+              "correctAnswer": "True",
+              "difficulty": 1,
+              "explanation": "`filter` creates and returns a new array containing the elements accepted by its callback; `names` remains unchanged.",
+              "hint": "The filtered result is assigned to a different variable.",
+              "id": "typescript_q18_5",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "The `filter` method returns a new array and does not remove elements from the original array in place.",
+              "type": "trueFalse"
+            }
+          ],
+          "xpReward": 20
+        },
+        {
+          "exampleCode": "function setPageSize(size: number): number {\n  return Math.min(Math.max(size, 1), 100);\n}\n\nsetPageSize(25);\n// @ts-expect-error Page size must be a number.\nsetPageSize(\"large\");",
+          "id": "typescript_l19",
+          "introduction": "Use TypeScript's `@ts-expect-error` directive to document an intentionally rejected call and make the compiler flag a future change that accidentally allows it. This compile-time check complements ordinary behavior tests.",
+          "introductionAr": "استخدم التوجيه `@ts-expect-error` لتوثيق استدعاء يجب رفضه عمداً، ولجعل المترجم ينبهك إذا سمح به تغيير لاحق عن طريق الخطأ. يكمل هذا الفحص وقت الترجمة اختبارات السلوك المعتادة.",
+          "keyTakeaway": "`@ts-expect-error` is a regression guard: TypeScript reports an error if the following line stops producing a type error.",
+          "keyTakeawayAr": "يعمل `@ts-expect-error` كحارس للتراجعات: يبلغ TypeScript عن خطأ إذا لم يعد السطر التالي ينتج خطأً نوعياً.",
+          "name": "Type-Safe Regression Checks",
+          "nameAr": "فحوصات تراجعية آمنة بالأنواع",
+          "questions": [
+            {
+              "code": null,
+              "correctAnswer": "It expects a type error on the next line and reports if none occurs",
+              "difficulty": 2,
+              "explanation": "The directive suppresses the expected diagnostic for the next line, but TypeScript reports an unused directive if that line no longer has an error.",
+              "hint": "It guards against a future change that makes an invalid call compile.",
+              "id": "typescript_q19_1",
+              "options": [
+                "It expects a type error on the next line and reports if none occurs",
+                "It disables type checking for the entire file",
+                "It changes the program's runtime result",
+                "It automatically fixes the next line"
+              ],
+              "questionText": "What does TypeScript do with `@ts-expect-error` on the line before a statement?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": null,
+              "correctAnswer": "False",
+              "difficulty": 1,
+              "explanation": "This directive affects compiler diagnostics only. It does not add runtime checks to the generated JavaScript.",
+              "hint": "The directive's name refers to a TypeScript diagnostic, not a runtime operation.",
+              "id": "typescript_q19_2",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "A `@ts-expect-error` comment validates a value at runtime when the program runs.",
+              "type": "trueFalse"
+            },
+            {
+              "code": "function acceptCount(value: number): void {}\n// @ts-expect-error A string is not a count.\nacceptCount(\"many\");",
+              "correctAnswer": "TypeScript reports the directive as unused because the call no longer has a type error",
+              "difficulty": 3,
+              "explanation": "If the function accepts strings, that call stops producing a type error. The `@ts-expect-error` directive is then unused, which TypeScript reports.",
+              "hint": "Ask whether the next line still produces the error the directive expects.",
+              "id": "typescript_q19_3",
+              "options": [
+                "TypeScript reports the directive as unused because the call no longer has a type error",
+                "The call throws before the program starts",
+                "TypeScript silently changes the string to a number",
+                "The directive prevents the function from being declared"
+              ],
+              "questionText": "Assuming the code is checked by TypeScript, what happens if `acceptCount` is later changed to accept a `string`?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": "function setLimit(limit: any): void {\n  console.log(limit);\n}",
+              "correctAnswer": "function setLimit(limit: number): void { console.log(limit); }",
+              "difficulty": 2,
+              "explanation": "A `number` parameter expresses the intended contract, so passing a string causes a compile-time type error. `any` accepts the string, while the other signatures do not express the desired numeric input.",
+              "hint": "Choose the parameter type that matches the allowed input value.",
+              "id": "typescript_q19_4",
+              "options": [
+                "function setLimit(limit: number): void { console.log(limit); }",
+                "function setLimit(limit: unknown): void { console.log(limit); }",
+                "function setLimit(limit: string): void { console.log(limit); }",
+                "function setLimit(): void { console.log(0); }"
+              ],
+              "questionText": "The intended contract is that `setLimit` accepts a number, but the current parameter is too broad. Which change makes the compiler reject a string argument?",
+              "type": "bugFixing"
+            },
+            {
+              "code": null,
+              "correctAnswer": "tsc --noEmit",
+              "difficulty": 2,
+              "explanation": "The `--noEmit` compiler option performs type checking without emitting output files.",
+              "hint": "Look for the compiler option whose name means 'do not emit'.",
+              "id": "typescript_q19_5",
+              "options": [
+                "tsc --noEmit",
+                "tsc --watch --preserveWatchOutput",
+                "node app.ts",
+                "npm install typescript"
+              ],
+              "questionText": "Which command asks the TypeScript compiler to check types without writing compiled JavaScript files?",
+              "type": "multipleChoice"
+            }
+          ],
+          "xpReward": 20
+        },
+        {
+          "exampleCode": "type Status = \"open\" | \"done\";\ntype Task = { title: string; status: Status };\n\nfunction summarize(tasks: Task[]): { openTitles: string[]; doneCount: number } {\n  return {\n    openTitles: tasks.filter(task => task.status === \"open\").map(task => task.title),\n    doneCount: tasks.filter(task => task.status === \"done\").length\n  };\n}\n\nconsole.log(summarize([{ title: \"Plan\", status: \"open\" }]));",
+          "id": "typescript_l20",
+          "introduction": "Build a small task-summary feature that combines typed object data, a literal union for status, and array filtering. Then inspect how the returned summary reflects the input tasks.",
+          "introductionAr": "ابنِ ميزة صغيرة لتلخيص المهام تجمع بين بيانات كائنات محددة الأنواع واتحاد حرفي للحالة وتصفية المصفوفات. ثم تتبّع كيف يعكس الملخص المهام المدخلة.",
+          "keyTakeaway": "A small feature becomes easier to reason about when its input, allowed states, transformation, and output shape are all described with TypeScript types.",
+          "keyTakeawayAr": "يسهل فهم الميزة الصغيرة عندما تصف أنواع TypeScript مدخلاتها وحالاتها المسموح بها وتحويلاتها وشكل مخرجاتها.",
+          "name": "Mini Feature: Typed Task Summary",
+          "nameAr": "ميزة مصغّرة: ملخص مهام مكتوب الأنواع",
+          "questions": [
+            {
+              "code": "type Status = \"open\" | \"done\";\ntype Task = { title: string; status: Status };\nfunction summarize(tasks: Task[]) {\n  return {\n    openTitles: tasks.filter(task => task.status === \"open\").map(task => task.title),\n    doneCount: tasks.filter(task => task.status === \"done\").length\n  };\n}\nconsole.log(summarize([\n  { title: \"Plan\", status: \"open\" },\n  { title: \"Build\", status: \"done\" },\n  { title: \"Ship\", status: \"open\" }\n]));",
+              "correctAnswer": "{ openTitles: [\"Plan\", \"Ship\"], doneCount: 1 }",
+              "difficulty": 2,
+              "explanation": "Plan and Ship have open status, so their titles appear in `openTitles`. Build is the only done task, so `doneCount` is 1.",
+              "hint": "Separate the tasks by status, then count the done tasks.",
+              "id": "typescript_q20_1",
+              "options": [
+                "{ openTitles: [\"Plan\", \"Ship\"], doneCount: 1 }",
+                "{ openTitles: [\"Build\"], doneCount: 2 }",
+                "{ openTitles: [], doneCount: 3 }",
+                "{ openTitles: [\"Plan\"], doneCount: 0 }"
+              ],
+              "questionText": "What values are in the object logged by this call?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": "type Status = \"open\" | \"done\";\ntype Task = { title: string; status: Status };",
+              "correctAnswer": "\"open\"",
+              "difficulty": 1,
+              "explanation": "The `Status` union allows exactly the string literals `\"open\"` and `\"done\"`.",
+              "hint": "Choose one of the two literal strings in the union.",
+              "id": "typescript_q20_2",
+              "options": [
+                "\"open\"",
+                "\"blocked\"",
+                "1",
+                "true"
+              ],
+              "questionText": "Which value is valid for the `status` property of a `Task`?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": "const openTitles = tasks\n  .filter(task => task.status === \"done\")\n  .map(task => task.title);",
+              "correctAnswer": ".filter(task => task.status === \"open\")",
+              "difficulty": 2,
+              "explanation": "The filter must select tasks whose status is exactly `open` before mapping those tasks to their titles.",
+              "hint": "Compare the status property to the literal that describes an unfinished task.",
+              "id": "typescript_q20_3",
+              "options": [
+                ".filter(task => task.status === \"open\")",
+                ".filter(task => task.title === \"open\")",
+                ".filter(task => task.status !== \"done\")",
+                ".map(task => task.status === \"open\")"
+              ],
+              "questionText": "The summary should contain the titles of open tasks, but this filter selects done tasks. Which replacement fixes it?",
+              "type": "bugFixing"
+            },
+            {
+              "code": "type Status = \"open\" | \"done\";\ntype Task = { title: string; status: Status };",
+              "correctAnswer": "False",
+              "difficulty": 1,
+              "explanation": "Only `\"open\"` and `\"done\"` are members of `Status`; `\"blocked\"` is not assignable to it.",
+              "hint": "Check whether `\"blocked\"` appears among the union's allowed values.",
+              "id": "typescript_q20_4",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "The `Task` type permits a status value of `\"blocked\"` without changing the `Status` union.",
+              "type": "trueFalse"
+            },
+            {
+              "code": "type Task = { title: string; status: \"open\" | \"done\" };\nfunction summarize(tasks: Task[]): { openTitles: string[]; doneCount: number } {\n  return { openTitles: [], doneCount: 0 };\n}",
+              "correctAnswer": "An object with `openTitles: string[]` and `doneCount: number`",
+              "difficulty": 2,
+              "explanation": "The annotation after the parameter list explicitly describes an object containing a string array named `openTitles` and a numeric `doneCount`.",
+              "hint": "Read the return type after the closing parenthesis of the function signature.",
+              "id": "typescript_q20_5",
+              "options": [
+                "An object with `openTitles: string[]` and `doneCount: number`",
+                "A `Task[]` array",
+                "A `string`",
+                "A `boolean`"
+              ],
+              "questionText": "What return type describes the `summarize` function's result shape?",
+              "type": "multipleChoice"
+            }
+          ],
+          "xpReward": 20
         }
       ],
       "checkpoint": {

@@ -6,8 +6,8 @@
   "color": "#1572B6",
   "category": "web",
   "difficulty": "beginner",
-  "totalLessons": 16,
-  "totalXP": 475,
+  "totalLessons": 20,
+  "totalXP": 555,
   "skills": [
     "selectors",
     "colors",
@@ -1769,6 +1769,370 @@
               "difficulty": 3
             }
           ]
+        },
+        {
+          "exampleCode": ".consent:checked + .consent__label {\n  color: #166534;\n}\n.submit:disabled {\n  opacity: 0.5;\n  cursor: not-allowed;\n}",
+          "id": "css_l17",
+          "introduction": "Trace how a real form's checked and disabled states affect its appearance. CSS pseudo-classes match the current state of elements, while sibling selectors can style nearby content without JavaScript.",
+          "introductionAr": "تتبّع أثر حالتي التحديد والتعطيل في مظهر نموذج واقعي. تطابق أشباه المحددات حالة العنصر الحالية، ويمكن لمحددات الأشقاء تنسيق العناصر المجاورة دون JavaScript.",
+          "keyTakeaway": "Use state pseudo-classes such as `:checked` and `:disabled` to reflect form state in the interface, and `+` to target the immediately following sibling.",
+          "keyTakeawayAr": "استخدم أشباه المحددات مثل `:checked` و`:disabled` لإظهار حالة النموذج، واستخدم `+` لاستهداف الشقيق التالي مباشرة.",
+          "name": "Tracing Form States with CSS Pseudo-classes",
+          "nameAr": "تتبّع حالات النماذج باستخدام أشباه المحددات في CSS",
+          "questions": [
+            {
+              "code": ".consent:checked + .consent__label { color: #166534; }\n/* HTML: <input class=\"consent\" type=\"checkbox\" checked>\n   <label class=\"consent__label\">I agree</label> */",
+              "correctAnswer": "#166534",
+              "difficulty": 2,
+              "explanation": "The checked input matches `.consent:checked`, and the adjacent label matches `.consent__label`, so the rule sets its text color to `#166534`.",
+              "hint": "Check both parts of the selector: the input state and the immediately following sibling.",
+              "id": "css_q17_1",
+              "options": [
+                "#166534",
+                "The browser's default label color",
+                "#fff",
+                "The label is hidden"
+              ],
+              "questionText": "The checkbox is checked, and the label immediately after it has class `consent__label`. What color does the label receive?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": null,
+              "correctAnswer": "Form controls that are disabled",
+              "difficulty": 1,
+              "explanation": "`:disabled` is a state pseudo-class that matches disabled form controls, letting CSS style their disabled state.",
+              "hint": "It describes an element's availability state, not its color or focus.",
+              "id": "css_q17_2",
+              "options": [
+                "Form controls that are disabled",
+                "Every control currently focused",
+                "Only checked checkboxes",
+                "Any element with a gray background"
+              ],
+              "questionText": "What does `:disabled` match in a form?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": null,
+              "correctAnswer": "True",
+              "difficulty": 1,
+              "explanation": "The `:checked` pseudo-class matches checked checkboxes and radio buttons; CSS can apply styles to matching elements and related selectors.",
+              "hint": "Consider whether the pseudo-class names a state that a checkbox can have.",
+              "id": "css_q17_3",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "True or False: `:checked` can match a checkbox while it is checked, so its appearance can reflect that state.",
+              "type": "trueFalse"
+            },
+            {
+              "code": ".submit:disabled { cursor: not-allowed; }",
+              "correctAnswer": "not-allowed",
+              "difficulty": 1,
+              "explanation": "The matching disabled button receives the `cursor: not-allowed` declaration.",
+              "hint": "Read the value assigned to `cursor` in the matching rule.",
+              "id": "css_q17_4",
+              "options": [
+                "not-allowed",
+                "pointer",
+                "text",
+                "wait"
+              ],
+              "questionText": "A submit button matches `.submit:disabled`. Which cursor value does the rule request?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": null,
+              "correctAnswer": "An element with class `consent__label` immediately after the checked `.consent` sibling",
+              "difficulty": 2,
+              "explanation": "The adjacent-sibling combinator `+` matches the next sibling only, not any later sibling or descendant.",
+              "hint": "The plus sign means adjacent sibling, not descendant.",
+              "id": "css_q17_5",
+              "options": [
+                "An element with class `consent__label` immediately after the checked `.consent` sibling",
+                "Any descendant label at any depth",
+                "Every label later in the document",
+                "The parent of the checked element"
+              ],
+              "questionText": "In `.consent:checked + .consent__label`, what does the `+` combinator select?",
+              "type": "multipleChoice"
+            }
+          ],
+          "xpReward": 20
+        },
+        {
+          "exampleCode": ".search-input:focus-visible {\n  outline: 3px solid #2563eb;\n  outline-offset: 2px;\n}",
+          "id": "css_l18",
+          "introduction": "Diagnose a practical accessibility bug: a form control loses its visible keyboard focus indicator. Restore a clear outline for keyboard navigation without removing the browser's focus feedback globally.",
+          "introductionAr": "شخّص خللًا واقعيًا في إمكانية الوصول: يختفي مؤشر التركيز المرئي عن أحد حقول النموذج. أعد إظهار إطار واضح عند التنقل بلوحة المفاتيح دون إزالة تغذية المتصفح الراجعة للتركيز عمومًا.",
+          "keyTakeaway": "Do not remove focus outlines without a visible replacement; `:focus-visible` can provide a clear indicator when keyboard users need it.",
+          "keyTakeawayAr": "لا تزل إطار التركيز من دون بديل مرئي؛ إذ يتيح `:focus-visible` إظهار مؤشر واضح عند حاجة مستخدمي لوحة المفاتيح إليه.",
+          "name": "Fixing Invisible Keyboard Focus",
+          "nameAr": "إصلاح اختفاء مؤشر التركيز بلوحة المفاتيح",
+          "questions": [
+            {
+              "code": ".search-input { outline: none; }",
+              "correctAnswer": ".search-input:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }",
+              "difficulty": 2,
+              "explanation": "A visible outline on `:focus-visible` gives keyboard users a clear focus indicator; changing text color alone does not restore the missing outline.",
+              "hint": "Target the keyboard-visible focus state and provide an actual outline style.",
+              "id": "css_q18_1",
+              "options": [
+                ".search-input:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }",
+                ".search-input:hover { outline: none; }",
+                ".search-input:disabled { outline: none; }",
+                ".search-input { color: #2563eb; }"
+              ],
+              "questionText": "A keyboard user cannot tell which search field is focused because its outline was removed. Which rule restores a visible indicator for keyboard navigation?",
+              "type": "bugFixing"
+            },
+            {
+              "code": ".search-input:focus-visible { outline: 3px #2563eb; }",
+              "correctAnswer": "outline: 3px solid #2563eb;",
+              "difficulty": 2,
+              "explanation": "The `outline` shorthand needs an outline style such as `solid`; without a non-`none` style, the outline is not visibly rendered.",
+              "hint": "Include a valid line style between the width and color in the shorthand.",
+              "id": "css_q18_2",
+              "options": [
+                "outline: 3px solid #2563eb;",
+                "outline: 3px #2563eb;",
+                "outline-color: 3px solid;",
+                "outline-style: 3px #2563eb;"
+              ],
+              "questionText": "The selector matches, but the focus outline is not drawn because its shorthand has no outline style. Which declaration fixes it?",
+              "type": "bugFixing"
+            },
+            {
+              "code": null,
+              "correctAnswer": "It can show a focus indicator when the browser determines it is needed, including keyboard navigation",
+              "difficulty": 2,
+              "explanation": "`:focus-visible` lets authors style visible focus feedback, commonly shown during keyboard navigation, without asserting that the field itself receives focus automatically.",
+              "hint": "Think about visible feedback for keyboard users rather than changing the control's behavior.",
+              "id": "css_q18_3",
+              "options": [
+                "It can show a focus indicator when the browser determines it is needed, including keyboard navigation",
+                "It permanently disables the search field",
+                "It styles the field only when its value is empty",
+                "It makes the field receive focus automatically"
+              ],
+              "questionText": "Why is `:focus-visible` useful for the repaired search field?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": null,
+              "correctAnswer": "False",
+              "difficulty": 1,
+              "explanation": "Without another visible focus indicator, keyboard users may lose track of which control is focused.",
+              "hint": "Ask whether the user can still see the current focus location.",
+              "id": "css_q18_4",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "True or False: Removing an input's outline is safe for keyboard users even when no other focus indicator is provided.",
+              "type": "trueFalse"
+            },
+            {
+              "code": ".search-input:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }",
+              "correctAnswer": "A 3px solid blue outline offset by 2px",
+              "difficulty": 2,
+              "explanation": "The rule sets a 3px solid outline in `#2563eb` and separates it from the field by 2px.",
+              "hint": "Distinguish the outline from a border, then read its width, color, and offset.",
+              "id": "css_q18_5",
+              "options": [
+                "A 3px solid blue outline offset by 2px",
+                "A 2px blue border inside the field",
+                "A blue background with no outline",
+                "No visible change because `outline-offset` hides the outline"
+              ],
+              "questionText": "When the search field matches `:focus-visible`, what does this rule draw?",
+              "type": "outputPrediction"
+            }
+          ],
+          "xpReward": 20
+        },
+        {
+          "exampleCode": ".panel { padding: 16px; }\n@media (max-width: 640px) {\n  .panel { padding: 8px; }\n}",
+          "id": "css_l19",
+          "introduction": "Validate CSS quality by checking parsed styles, computed values, responsive breakpoints, and text contrast in a browser. A stylesheet that parses successfully can still produce an inaccessible or unintended result.",
+          "introductionAr": "تحقّق من جودة CSS بمراجعة الأنماط المحللة والقيم المحسوبة ونقاط الاستجابة وتباين النص في المتصفح. قد تكون ورقة الأنماط سليمة نحويًا ومع ذلك تنتج مظهرًا غير مقصود أو يصعب الوصول إليه.",
+          "keyTakeaway": "Test the rendered result at and around each breakpoint, inspect computed styles, and verify text contrast instead of relying on syntax checks alone.",
+          "keyTakeawayAr": "اختبر النتيجة المعروضة عند نقاط التوقف وحولها، وافحص القيم المحسوبة وتباين النص بدل الاعتماد على فحص الصياغة وحده.",
+          "name": "Testing CSS Behavior and Contrast",
+          "nameAr": "اختبار سلوك CSS والتباين",
+          "questions": [
+            {
+              "code": null,
+              "correctAnswer": "Inspect the element's computed styles and matched rules in browser developer tools",
+              "difficulty": 2,
+              "explanation": "Computed styles and matched rules show which declarations actually apply and can reveal overrides, unmatched selectors, or unexpected values.",
+              "hint": "Check the browser's final applied styles rather than only the source text.",
+              "id": "css_q19_1",
+              "options": [
+                "Inspect the element's computed styles and matched rules in browser developer tools",
+                "Rename the CSS file without inspecting the page",
+                "Assume every declaration in the file won the cascade",
+                "Delete all media queries"
+              ],
+              "questionText": "A rule parses without errors, but a component looks wrong in the browser. What is the most useful next check for the style actually applied to that element?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": null,
+              "correctAnswer": "False",
+              "difficulty": 1,
+              "explanation": "Syntax validation checks whether CSS is parsed, not whether a color combination meets an accessibility contrast threshold; contrast must be evaluated separately.",
+              "hint": "Separate syntactic validity from visual accessibility.",
+              "id": "css_q19_2",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "True or False: A CSS syntax check by itself proves that text and background colors have sufficient accessibility contrast.",
+              "type": "trueFalse"
+            },
+            {
+              "code": ".notice { color: #aaa; background-color: #fff; }",
+              "correctAnswer": ".notice { color: #595959; background-color: #fff; }",
+              "difficulty": 3,
+              "explanation": "`#595959` on white has strong contrast (about 7:1), exceeding the 4.5:1 AA threshold for normal text; the lighter gray alternatives do not.",
+              "hint": "Choose the darkest offered text color while keeping the white background.",
+              "id": "css_q19_3",
+              "options": [
+                ".notice { color: #595959; background-color: #fff; }",
+                ".notice { color: #ddd; background-color: #fff; }",
+                ".notice { color: #eee; background-color: #fff; }",
+                ".notice { color: #ccc; background-color: #fff; }"
+              ],
+              "questionText": "This notice uses very light gray text on white. For normal-sized text, which replacement gives a clearly stronger contrast and meets the common 4.5:1 WCAG AA contrast threshold against white?",
+              "type": "bugFixing"
+            },
+            {
+              "code": ".panel { padding: 16px; }\n@media (max-width: 640px) {\n  .panel { padding: 8px; }\n}",
+              "correctAnswer": "8px",
+              "difficulty": 2,
+              "explanation": "At 600px, the `max-width: 640px` condition matches, so its later `.panel` declaration sets padding to 8px.",
+              "hint": "Compare 600px with the media query's maximum width, then apply the matching rule.",
+              "id": "css_q19_4",
+              "options": [
+                "8px",
+                "16px",
+                "24px",
+                "The media query is invalid"
+              ],
+              "questionText": "The viewport is 600px wide. What padding does `.panel` receive, assuming this stylesheet is active?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": null,
+              "correctAnswer": "Test the rendered page at widths on both sides of the breakpoint and at the breakpoint",
+              "difficulty": 2,
+              "explanation": "Testing below, at, and above a breakpoint helps catch boundary conditions and confirms the rendered layout changes as intended.",
+              "hint": "The rule changes behavior at a width boundary, so check around that boundary.",
+              "id": "css_q19_5",
+              "options": [
+                "Test the rendered page at widths on both sides of the breakpoint and at the breakpoint",
+                "Check only one very wide viewport",
+                "Run a syntax checker and skip browser testing",
+                "Inspect the CSS file name"
+              ],
+              "questionText": "Which practical check best verifies a responsive rule near its breakpoint?",
+              "type": "multipleChoice"
+            }
+          ],
+          "xpReward": 20
+        },
+        {
+          "exampleCode": ":root {\n  --notice-bg: #eff6ff;\n  --notice-text: #1e3a8a;\n}\n.notice {\n  display: grid;\n  grid-template-columns: auto 1fr;\n  gap: 0.75rem;\n  padding: 1rem;\n  border-inline-start: 4px solid #2563eb;\n  color: var(--notice-text);\n  background: var(--notice-bg);\n}\n.notice__link:focus-visible {\n  outline: 2px solid currentColor;\n  outline-offset: 2px;\n}\n@media (max-width: 30rem) {\n  .notice { grid-template-columns: 1fr; }\n}",
+          "id": "css_l20",
+          "introduction": "Build a compact notice component by combining design tokens, CSS Grid, a logical border, a keyboard focus style, and a narrow-screen layout. The example demonstrates how familiar CSS features work together in a small reusable feature.",
+          "introductionAr": "أنشئ مكوّن إشعار صغيرًا يجمع رموز التصميم وCSS Grid وحدًا منطقيًا ونمط تركيز للوحة المفاتيح وتخطيطًا للشاشات الضيقة. يوضح المثال كيف تتكامل مفاهيم CSS المألوفة لبناء ميزة قابلة لإعادة الاستخدام.",
+          "keyTakeaway": "Combine tokens, Grid, logical properties, focus feedback, and a media query to create a small responsive component that adapts to context and supports keyboard use.",
+          "keyTakeawayAr": "اجمع رموز التصميم وGrid والخصائص المنطقية ومؤشر التركيز واستعلام الوسائط لبناء مكوّن صغير متجاوب يدعم استخدام لوحة المفاتيح.",
+          "name": "Build a Responsive Notice Panel",
+          "nameAr": "إنشاء لوحة إشعار متجاوبة",
+          "questions": [
+            {
+              "code": ":root { --notice-text: #1e3a8a; }\n.notice { color: var(--notice-text); }",
+              "correctAnswer": "#1e3a8a",
+              "difficulty": 2,
+              "explanation": "The `var(--notice-text)` reference resolves to the custom property declared on `:root`, which is `#1e3a8a`.",
+              "hint": "Follow the custom property name from its declaration to the `color` value.",
+              "id": "css_q20_1",
+              "options": [
+                "#1e3a8a",
+                "#eff6ff",
+                "#2563eb",
+                "The color is always black"
+              ],
+              "questionText": "What text color does `.notice` receive from the custom property in this component?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": null,
+              "correctAnswer": "The border follows the start of the inline direction and adapts to writing direction",
+              "difficulty": 2,
+              "explanation": "Logical inline-start maps to the appropriate side for the writing direction, which supports both LTR and RTL layouts.",
+              "hint": "Think about how the start side changes between left-to-right and right-to-left text.",
+              "id": "css_q20_2",
+              "options": [
+                "The border follows the start of the inline direction and adapts to writing direction",
+                "It always draws both vertical borders",
+                "It sets the panel's text color",
+                "It turns the panel into a grid"
+              ],
+              "questionText": "Why does the component use `border-inline-start` instead of `border-left`?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": "@media (max-width: 30rem) {\n  .notice { grid-template-columns: 1fr; }\n}",
+              "correctAnswer": "True",
+              "difficulty": 2,
+              "explanation": "The media query applies at widths up to 30rem and sets the grid to a single `1fr` column.",
+              "hint": "Read the condition and count the column tracks in the matching declaration.",
+              "id": "css_q20_3",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "True or False: When the viewport is narrower than `30rem`, this component changes the notice grid to one column.",
+              "type": "trueFalse"
+            },
+            {
+              "code": ".notice { color: var(notice-text, #1e3a8a); }",
+              "correctAnswer": "color: var(--notice-text, #1e3a8a);",
+              "difficulty": 2,
+              "explanation": "A CSS custom property name passed to `var()` begins with `--`, and a comma separates the optional fallback value.",
+              "hint": "Restore the two leading hyphens and keep the fallback comma.",
+              "id": "css_q20_4",
+              "options": [
+                "color: var(--notice-text, #1e3a8a);",
+                "color: var(notice-text, #1e3a8a);",
+                "color: var($notice-text, #1e3a8a);",
+                "color: var(--notice-text #1e3a8a);"
+              ],
+              "questionText": "The notice's fallback color is not working because the custom property name in `var()` is missing its required prefix. Which corrected declaration fixes it?",
+              "type": "bugFixing"
+            },
+            {
+              "code": null,
+              "correctAnswer": ".notice__link:focus-visible",
+              "difficulty": 2,
+              "explanation": "`:focus-visible` matches the link when it has focus and the browser determines a visible focus indicator is appropriate.",
+              "hint": "Choose the pseudo-class that represents visible focus, not disabled or checked state.",
+              "id": "css_q20_5",
+              "options": [
+                ".notice__link:focus-visible",
+                ".notice__link:disabled",
+                ".notice__link:checked",
+                ".notice__link:hover-only"
+              ],
+              "questionText": "Which selector adds a visible outline when the notice link matches keyboard-visible focus?",
+              "type": "multipleChoice"
+            }
+          ],
+          "xpReward": 20
         }
       ],
       "checkpoint": {

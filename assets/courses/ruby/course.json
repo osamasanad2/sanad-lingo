@@ -6,8 +6,8 @@
   "color": "#CC342D",
   "category": "scripting",
   "difficulty": "beginner",
-  "totalLessons": 16,
-  "totalXP": 475,
+  "totalLessons": 20,
+  "totalXP": 555,
   "skills": [
     "puts",
     "variables",
@@ -1768,6 +1768,370 @@
               "difficulty": 3
             }
           ]
+        },
+        {
+          "exampleCode": "requests = [\n  { name: \"Ari\", seats: 2 },\n  { name: \"Bo\", seats: 4 },\n  { name: \"Cy\", seats: 3 }\n]\nremaining = 5\nconfirmed = []\n\nrequests.each do |request|\n  if request[:seats] <= remaining\n    remaining -= request[:seats]\n    confirmed << request[:name]\n  end\nend\n\nputs confirmed.inspect\nputs remaining",
+          "id": "ruby_l17",
+          "introduction": "Trace how each reservation changes the remaining seat count. Follow the requests in order and track which ones fit the available capacity.",
+          "introductionAr": "تتبّع أثر كل حجز في عدد المقاعد المتبقية. اتبع الطلبات بالترتيب وحدّد أيّها يتسع للسعة المتاحة.",
+          "keyTakeaway": "Trace state changes in order: accept a request only when it fits, then update the remaining capacity.",
+          "keyTakeawayAr": "تتبّع تغيّر الحالة بالترتيب: اقبل الطلب إذا اتسع، ثم حدّث السعة المتبقية.",
+          "name": "Tracing a Reservation Queue",
+          "nameAr": "تتبّع قائمة الحجوزات",
+          "questions": [
+            {
+              "code": "requests = [\n  { name: \"Ari\", seats: 2 },\n  { name: \"Bo\", seats: 4 },\n  { name: \"Cy\", seats: 3 }\n]\nremaining = 5\nconfirmed = []\nrequests.each do |request|\n  if request[:seats] <= remaining\n    remaining -= request[:seats]\n    confirmed << request[:name]\n  end\nend\nputs confirmed.inspect",
+              "correctAnswer": "[\"Ari\", \"Cy\"]",
+              "difficulty": 2,
+              "explanation": "Ari's two seats leave three. Bo needs four and is skipped. Cy's three seats fit, so the confirmed names are Ari and Cy.",
+              "hint": "After accepting Ari, compare Bo's request with the updated remaining count.",
+              "id": "ruby_q17_1",
+              "options": [
+                "[\"Ari\", \"Cy\"]",
+                "[\"Ari\", \"Bo\"]",
+                "[\"Bo\", \"Cy\"]",
+                "[\"Ari\", \"Bo\", \"Cy\"]"
+              ],
+              "questionText": "What does the program print for the confirmed reservations?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": "remaining = 5\nrequest = { name: \"Ari\", seats: 2 }\nif request[:seats] <= remaining\n  remaining -= request[:seats]\nend\nputs remaining",
+              "correctAnswer": "3",
+              "difficulty": 1,
+              "explanation": "The request fits, so Ruby subtracts two seats from the initial five.",
+              "hint": "Evaluate the subtraction: 5 minus Ari's 2 seats.",
+              "id": "ruby_q17_2",
+              "options": [
+                "3",
+                "2",
+                "5",
+                "0"
+              ],
+              "questionText": "What is the value of `remaining` immediately after Ari's request is accepted?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": null,
+              "correctAnswer": "Bo needs 4 seats but only 3 remain",
+              "difficulty": 2,
+              "explanation": "Ari's accepted request reduces the available seats from five to three before Bo is checked.",
+              "hint": "Compare Bo's seat count with the value of `remaining` at that point.",
+              "id": "ruby_q17_3",
+              "options": [
+                "Bo needs 4 seats but only 3 remain",
+                "Bo's name is not a Symbol",
+                "The loop skips every second request",
+                "The array cannot store names"
+              ],
+              "questionText": "Why is Bo's request not added to `confirmed` in the example?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": null,
+              "correctAnswer": "True",
+              "difficulty": 1,
+              "explanation": "`each` visits the array elements in order, and the program updates `remaining` after each accepted reservation.",
+              "hint": "Follow the sequence from Ari to Bo to Cy.",
+              "id": "ruby_q17_4",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "True or False: The requests are considered in their array order, so an earlier accepted request can affect whether a later request fits.",
+              "type": "trueFalse"
+            },
+            {
+              "code": null,
+              "correctAnswer": "remaining -= request[:seats]",
+              "difficulty": 1,
+              "explanation": "The subtraction assignment stores the reduced seat count back in `remaining`.",
+              "hint": "Find the statement that subtracts the request size from the current count.",
+              "id": "ruby_q17_5",
+              "options": [
+                "remaining -= request[:seats]",
+                "confirmed << request[:name]",
+                "requests.each do |request|",
+                "puts remaining"
+              ],
+              "questionText": "Which statement changes the available seat count after an accepted request?",
+              "type": "multipleChoice"
+            }
+          ],
+          "xpReward": 20
+        },
+        {
+          "exampleCode": "def shipping_fee(subtotal)\n  subtotal >= 50 ? 0 : 5\nend\n\nputs shipping_fee(50)",
+          "id": "ruby_l18",
+          "introduction": "A small comparison mistake can charge a customer incorrectly at the free-shipping threshold. Inspect the boundary case, identify the defect, and correct the condition.",
+          "introductionAr": "قد يؤدي خطأ بسيط في المقارنة إلى احتساب رسوم الشحن عند الحدّ المجاني. افحص حالة الحدّ، واكتشف الخلل، وصحّح الشرط.",
+          "keyTakeaway": "Match comparison operators to the exact boundary in the requirement; `>=` includes the threshold itself.",
+          "keyTakeawayAr": "طابق عامل المقارنة مع الحدّ المحدد في المتطلب؛ فالعامل `>=` يشمل قيمة الحدّ نفسها.",
+          "name": "Fixing a Shipping Threshold Bug",
+          "nameAr": "إصلاح خلل في حدّ الشحن",
+          "questions": [
+            {
+              "code": "def shipping_fee(subtotal)\n  subtotal > 50 ? 0 : 5\nend",
+              "correctAnswer": "def shipping_fee(subtotal)\n  subtotal >= 50 ? 0 : 5\nend",
+              "difficulty": 2,
+              "explanation": "The `>=` operator includes a subtotal exactly equal to 50, and the true branch returns the free-shipping fee of zero.",
+              "hint": "The requirement says 50 or more, not strictly more than 50.",
+              "id": "ruby_q18_1",
+              "options": [
+                "def shipping_fee(subtotal)\n  subtotal >= 50 ? 0 : 5\nend",
+                "def shipping_fee(subtotal)\n  subtotal < 50 ? 0 : 5\nend",
+                "def shipping_fee(subtotal)\n  subtotal == 50 ? 5 : 0\nend",
+                "def shipping_fee(subtotal)\n  subtotal >= 50 ? 5 : 0\nend"
+              ],
+              "questionText": "Free shipping should apply when the subtotal is $50 or more. Which repair fixes the boundary bug?",
+              "type": "bugFixing"
+            },
+            {
+              "code": "def shipping_fee(subtotal)\n  subtotal > 50 ? 0 : 5\nend\nputs shipping_fee(50)",
+              "correctAnswer": "5",
+              "difficulty": 2,
+              "explanation": "At exactly 50, `subtotal > 50` is false, so the method takes the other branch and returns 5.",
+              "hint": "Check whether 50 is greater than 50; then follow the false branch.",
+              "id": "ruby_q18_2",
+              "options": [
+                "5",
+                "0",
+                "50",
+                "nil"
+              ],
+              "questionText": "With the buggy method below, what does `shipping_fee(50)` return?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": null,
+              "correctAnswer": "subtotal >= 50",
+              "difficulty": 1,
+              "explanation": "`>=` is true for 50 and for every value above 50.",
+              "hint": "Choose the comparison that includes equality as well as larger values.",
+              "id": "ruby_q18_3",
+              "options": [
+                "subtotal >= 50",
+                "subtotal > 50",
+                "subtotal < 50",
+                "subtotal == 49"
+              ],
+              "questionText": "For the requirement ‘free shipping at $50 or more,’ which comparison expresses the boundary correctly?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": null,
+              "correctAnswer": "False",
+              "difficulty": 1,
+              "explanation": "The strict greater-than comparison excludes equality; 50 is not greater than 50.",
+              "hint": "Distinguish `>` from `>=` at the exact boundary.",
+              "id": "ruby_q18_4",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "True or False: `subtotal > 50` evaluates to true when `subtotal` is exactly 50.",
+              "type": "trueFalse"
+            },
+            {
+              "code": "def shipping_fee(subtotal)\n  subtotal >= 50 ? 0 : 5\nend\nputs shipping_fee(51)",
+              "correctAnswer": "0",
+              "difficulty": 1,
+              "explanation": "51 is greater than or equal to 50, so the method returns zero for free shipping.",
+              "hint": "Evaluate the condition first, then read the value before the colon.",
+              "id": "ruby_q18_5",
+              "options": [
+                "0",
+                "5",
+                "51",
+                "false"
+              ],
+              "questionText": "What does the corrected method print for a subtotal of 51?",
+              "type": "outputPrediction"
+            }
+          ],
+          "xpReward": 20
+        },
+        {
+          "exampleCode": "require \"minitest/autorun\"\n\nclass ShippingFeeTest < Minitest::Test\n  def shipping_fee(subtotal)\n    subtotal >= 50 ? 0 : 5\n  end\n\n  def test_free_shipping_at_threshold\n    assert_equal 0, shipping_fee(50)\n  end\n\n  def test_paid_shipping_below_threshold\n    assert_equal 5, shipping_fee(49)\n  end\nend",
+          "id": "ruby_l19",
+          "introduction": "Use Ruby's Minitest to verify both sides of a business-rule boundary. A test at the exact threshold and one just below it can catch mistakes that an ordinary example may miss.",
+          "introductionAr": "استخدم Minitest في Ruby للتحقق من جانبي حدّ قاعدة العمل. يساعد اختبار قيمة الحدّ نفسها وأخرى أدنى منها بقليل على كشف أخطاء قد لا تظهر في مثال عادي.",
+          "keyTakeaway": "Test important boundaries on both sides, and use `assert_equal expected, actual` to make failures informative.",
+          "keyTakeawayAr": "اختبر الحدود المهمة من جانبيها، واستخدم `assert_equal expected, actual` لتكون نتيجة الإخفاق واضحة.",
+          "name": "Checking Boundary Cases with Minitest",
+          "nameAr": "اختبار الحالات الحدّية باستخدام Minitest",
+          "questions": [
+            {
+              "code": null,
+              "correctAnswer": "Expected value first, actual value second",
+              "difficulty": 1,
+              "explanation": "Minitest's `assert_equal` takes the expected result first and the actual expression second.",
+              "hint": "Read the lesson example: the expected fee comes before the method call.",
+              "id": "ruby_q19_1",
+              "options": [
+                "Expected value first, actual value second",
+                "Actual value first, expected value second",
+                "The test name first, then the value",
+                "Only one value is allowed"
+              ],
+              "questionText": "In Minitest, what is the argument order for `assert_equal`?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": "def shipping_fee(subtotal)\n  subtotal >= 50 ? 0 : 5\nend\nassert_equal 0, shipping_fee(50)",
+              "correctAnswer": "It passes",
+              "difficulty": 2,
+              "explanation": "At 50 the condition is true, so `shipping_fee(50)` returns zero, matching the expected value.",
+              "hint": "Evaluate the method at the exact threshold before comparing the two values.",
+              "id": "ruby_q19_2",
+              "options": [
+                "It passes",
+                "It fails because the actual value is 5",
+                "It raises a syntax error",
+                "It skips the assertion"
+              ],
+              "questionText": "Does this assertion pass or fail with the given method?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": null,
+              "correctAnswer": "False",
+              "difficulty": 1,
+              "explanation": "A test at 50 checks the threshold case, but a separate below-threshold case is needed to verify the other branch.",
+              "hint": "Consider what happens for a subtotal such as 49.",
+              "id": "ruby_q19_3",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "True or False: Testing only a subtotal of 50 checks whether the fee is correct below the free-shipping threshold too.",
+              "type": "trueFalse"
+            },
+            {
+              "code": null,
+              "correctAnswer": "test_paid_shipping_below_threshold",
+              "difficulty": 1,
+              "explanation": "Minitest discovers test methods whose names begin with `test_`.",
+              "hint": "Look at the method names in the lesson example.",
+              "id": "ruby_q19_4",
+              "options": [
+                "test_paid_shipping_below_threshold",
+                "paid_shipping_below_threshold",
+                "check_paid_shipping",
+                "run_paid_shipping_test"
+              ],
+              "questionText": "Which method name follows Minitest's conventional naming pattern for an automatically discovered test?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": "def test_paid_shipping_below_threshold\n  assert_equal 0, shipping_fee(49)\nend",
+              "correctAnswer": "def test_paid_shipping_below_threshold\n  assert_equal 5, shipping_fee(49)\nend",
+              "difficulty": 2,
+              "explanation": "A subtotal of 49 is below the threshold, so the method returns 5; the test should expect 5.",
+              "hint": "Keep the tested input at 49 and make the expected value match its fee.",
+              "id": "ruby_q19_5",
+              "options": [
+                "def test_paid_shipping_below_threshold\n  assert_equal 5, shipping_fee(49)\nend",
+                "def test_paid_shipping_below_threshold\n  assert_equal 49, shipping_fee(5)\nend",
+                "def test_paid_shipping_below_threshold\n  assert_equal 0, shipping_fee(50)\nend",
+                "def paid_shipping_below_threshold\n  assert_equal 5, shipping_fee(49)\nend"
+              ],
+              "questionText": "The fee for a subtotal of 49 should be 5. Which change fixes this test's incorrect expected value?",
+              "type": "bugFixing"
+            }
+          ],
+          "xpReward": 20
+        },
+        {
+          "exampleCode": "prices = { tea: 3, cake: 5 }\ncart = { tea: 2, cake: 1 }\nsubtotal = cart.sum do |item, quantity|\n  prices.fetch(item) * quantity\nend\ndiscount = subtotal >= 10 ? 2 : 0\ntotal = subtotal - discount\nputs \"Total: $#{total}\"",
+          "id": "ruby_l20",
+          "introduction": "Build a compact cart total from a price catalog and item quantities. Combine Ruby hashes, iteration, arithmetic, a threshold rule, and string interpolation in one small feature.",
+          "introductionAr": "أنشئ حسابًا موجزًا لإجمالي سلة اعتمادًا على قائمة أسعار وكميات المنتجات. اجمع بين الجداول الترابطية والتكرار والحساب وقاعدة حدّية وإدراج القيم في النصوص.",
+          "keyTakeaway": "Combine small Ruby operations into a feature: look up each price, multiply by its quantity, apply the rule, and report the final total.",
+          "keyTakeawayAr": "اجمع عمليات Ruby الصغيرة في ميزة واحدة: ابحث عن سعر كل منتج، واضربه في كميته، وطبّق القاعدة، ثم اعرض الإجمالي النهائي.",
+          "name": "Mini Feature: A Cart Total",
+          "nameAr": "ميزة مصغّرة: حساب إجمالي السلة",
+          "questions": [
+            {
+              "code": "prices = { tea: 3, cake: 5 }\ncart = { tea: 2, cake: 1 }\nsubtotal = cart.sum do |item, quantity|\n  prices.fetch(item) * quantity\nend\ndiscount = subtotal >= 10 ? 2 : 0\ntotal = subtotal - discount\nputs \"Total: $#{total}\"",
+              "correctAnswer": "Total: $9",
+              "difficulty": 3,
+              "explanation": "Tea costs 3 times 2 and cake costs 5 times 1, making a subtotal of 11. The discount is 2, so the total is 9.",
+              "hint": "Calculate both line totals, check whether the subtotal reaches 10, then subtract the discount.",
+              "id": "ruby_q20_1",
+              "options": [
+                "Total: $9",
+                "Total: $11",
+                "Total: $2",
+                "Total: $10"
+              ],
+              "questionText": "What does the complete cart feature print?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": "prices = { tea: 3, cake: 5 }\ncart = { tea: 2, cake: 1 }\nsubtotal = cart.sum do |item, quantity|\n  prices.fetch(item) * quantity\nend\nputs subtotal",
+              "correctAnswer": "11",
+              "difficulty": 2,
+              "explanation": "The cart contains two teas at 3 each (6) and one cake at 5, for a subtotal of 11.",
+              "hint": "Multiply each item's price by its quantity, then add the line totals.",
+              "id": "ruby_q20_2",
+              "options": [
+                "11",
+                "10",
+                "9",
+                "13"
+              ],
+              "questionText": "What is the value of `subtotal` before the discount is applied?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": null,
+              "correctAnswer": "Its subtotal is at least 10",
+              "difficulty": 1,
+              "explanation": "The discount condition is `subtotal >= 10`, and the cart subtotal is 11.",
+              "hint": "Compare the pre-discount subtotal with the condition in the example.",
+              "id": "ruby_q20_3",
+              "options": [
+                "Its subtotal is at least 10",
+                "It contains exactly two kinds of products",
+                "Its total is greater than 20",
+                "The cart has one cake"
+              ],
+              "questionText": "Why does this cart receive a discount?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": "subtotal = cart.sum do |item, quantity|\n  prices.fetch(item) + quantity\nend",
+              "correctAnswer": "subtotal = cart.sum do |item, quantity|\n  prices.fetch(item) * quantity\nend",
+              "difficulty": 2,
+              "explanation": "Each line cost is the unit price multiplied by the number of units; adding the price and quantity does not calculate a line total.",
+              "hint": "Use the arithmetic operation that counts the same price once per unit.",
+              "id": "ruby_q20_4",
+              "options": [
+                "subtotal = cart.sum do |item, quantity|\n  prices.fetch(item) * quantity\nend",
+                "subtotal = cart.sum do |item, quantity|\n  prices.fetch(item) - quantity\nend",
+                "subtotal = cart.sum do |item, quantity|\n  prices.fetch(item) / quantity\nend",
+                "subtotal = cart.sum do |item, quantity|\n  prices.fetch(quantity) * item\nend"
+              ],
+              "questionText": "The line total must be price multiplied by quantity. Which repair fixes the incorrect addition?",
+              "type": "bugFixing"
+            },
+            {
+              "code": null,
+              "correctAnswer": "True",
+              "difficulty": 1,
+              "explanation": "The conditional assigns a discount of 2 only when the subtotal is at least 10; otherwise it assigns zero.",
+              "hint": "Follow the false branch of `subtotal >= 10 ? 2 : 0`.",
+              "id": "ruby_q20_5",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "True or False: If the cart subtotal is less than 10, this feature applies no discount.",
+              "type": "trueFalse"
+            }
+          ],
+          "xpReward": 20
         }
       ],
       "checkpoint": {

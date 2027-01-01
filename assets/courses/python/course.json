@@ -6,8 +6,8 @@
   "color": "#3776AB",
   "category": "scripting",
   "difficulty": "beginner",
-  "totalLessons": 16,
-  "totalXP": 475,
+  "totalLessons": 20,
+  "totalXP": 555,
   "skills": [
     "print",
     "variables",
@@ -1775,6 +1775,370 @@
               "difficulty": 3
             }
           ]
+        },
+        {
+          "exampleCode": "events = [{'user': 'Ali', 'minutes': 3}, {'user': 'Noor', 'minutes': 2}, {'user': 'Ali', 'minutes': 4}]\ntotals = {}\nfor event in events:\n    user = event['user']\n    totals[user] = totals.get(user, 0) + event['minutes']\nprint(totals)",
+          "id": "python_l17",
+          "introduction": "Follow how a small usage-report program updates its dictionary as it processes each event. Practice tracking state one line at a time, as you would when checking a real script.",
+          "introductionAr": "تتبّع كيف يحدّث برنامج صغير لتقرير الاستخدام قاموسه أثناء معالجة الأحداث. تدرب على متابعة الحالة سطراً بعد سطر عند مراجعة برنامج حقيقي.",
+          "keyTakeaway": "Trace each loop iteration in order: a dictionary assignment can update an existing total or create a new one.",
+          "keyTakeawayAr": "تابع كل دورة من الحلقة بالترتيب: فقد يحدّث الإسناد إلى القاموس مجموعاً موجوداً أو ينشئ مجموعاً جديداً.",
+          "name": "Trace a Usage Report",
+          "nameAr": "تتبّع تقرير الاستخدام",
+          "questions": [
+            {
+              "code": "events = [{'user': 'Ali', 'minutes': 3}, {'user': 'Noor', 'minutes': 2}, {'user': 'Ali', 'minutes': 4}]\ntotals = {}\nfor event in events:\n    user = event['user']\n    totals[user] = totals.get(user, 0) + event['minutes']\nprint(totals)",
+              "correctAnswer": "{'Ali': 7, 'Noor': 2}",
+              "difficulty": 2,
+              "explanation": "Ali's two events add to 7 minutes, while Noor's event adds 2. A dictionary keeps one entry per user.",
+              "hint": "Track the first event for each user, then add the later Ali event to Ali's existing value.",
+              "id": "python_q17_1",
+              "options": [
+                "{'Ali': 7, 'Noor': 2}",
+                "{'Ali': 4, 'Noor': 2}",
+                "{'Ali': 7}",
+                "{'Ali': 3, 'Noor': 2, 'Ali': 4}"
+              ],
+              "questionText": "What does this usage report print after processing all three events?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": "totals = {}\ntotals['Ali'] = totals.get('Ali', 0) + 3\ntotals['Ali'] = totals.get('Ali', 0) + 4\nprint(totals['Ali'])",
+              "correctAnswer": "7",
+              "difficulty": 2,
+              "explanation": "The first update stores 3; the second retrieves 3 and adds 4, so the final value is 7.",
+              "hint": "The second get() reads the value stored by the first update.",
+              "id": "python_q17_2",
+              "options": [
+                "7",
+                "4",
+                "3",
+                "0"
+              ],
+              "questionText": "What value is printed for Ali after these two updates?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": "events = [{'status': 'open', 'minutes': 5}, {'status': 'closed', 'minutes': 8}, {'status': 'open', 'minutes': 2}]\ntotal = 0\nfor event in events:\n    if event['status'] == 'open':\n        total += event['minutes']\nprint(total)",
+              "correctAnswer": "7",
+              "difficulty": 2,
+              "explanation": "Only the first and third events have status 'open', so the program adds 5 and 2.",
+              "hint": "Skip the closed event; add the minutes from the other two.",
+              "id": "python_q17_3",
+              "options": [
+                "7",
+                "15",
+                "8",
+                "2"
+              ],
+              "questionText": "What is the final total of minutes for open events?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": "totals[user] = totals.get(user, 0) + event['minutes']",
+              "correctAnswer": "The default value 0",
+              "difficulty": 1,
+              "explanation": "dict.get(key, default) returns the default when the key is absent, allowing a new user's total to start at zero.",
+              "hint": "Read the second argument to get().",
+              "id": "python_q17_4",
+              "options": [
+                "The default value 0",
+                "A KeyError",
+                "The user's name",
+                "The number of keys in totals"
+              ],
+              "questionText": "In the report loop, what does totals.get(user, 0) provide when that user is not yet a key?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": null,
+              "correctAnswer": "True",
+              "difficulty": 2,
+              "explanation": "get() returns the existing value 3, and the expression adds 4 before assigning the result back to the same key.",
+              "hint": "The default is used only if the key is missing; here the key already exists.",
+              "id": "python_q17_5",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "If totals['Ali'] is 3, then assigning totals['Ali'] = totals.get('Ali', 0) + 4 changes it to 7.",
+              "type": "trueFalse"
+            }
+          ],
+          "xpReward": 20
+        },
+        {
+          "exampleCode": "def count_open(records):\n    count = 0\n    for record in records:\n        if record['status'] == 'open':\n            count += 1\n    return count\n\nprint(count_open([{'status': 'open'}, {'status': 'closed'}]))",
+          "id": "python_l18",
+          "introduction": "A small placement mistake can make a report silently count only the last record. Inspect a realistic loop, identify where its state should live, and choose a safe correction.",
+          "introductionAr": "قد يجعل خطأ بسيط في موضع التعليمة تقريراً يحصي السجل الأخير فقط من دون تنبيه. افحص حلقة واقعية، وحدد موضع الحالة الصحيح، ثم اختر الإصلاح المناسب.",
+          "keyTakeaway": "Initialize an accumulator before the loop so each matching record contributes to the same running result.",
+          "keyTakeawayAr": "هيّئ متغير التجميع قبل الحلقة كي يضيف كل سجل مطابق إلى النتيجة التراكمية نفسها.",
+          "name": "Repair a Miscounted Report",
+          "nameAr": "إصلاح خطأ في عدّ التقرير",
+          "questions": [
+            {
+              "code": "for record in records:\n    count = 0\n    if record['status'] == 'open':\n        count += 1",
+              "correctAnswer": "Move count = 0 before the for loop",
+              "difficulty": 2,
+              "explanation": "Initialize count once before the loop, then increment it for each open record. Resetting inside the loop loses the previous count.",
+              "hint": "The running counter must not be reset for each record.",
+              "id": "python_q18_1",
+              "options": [
+                "Move count = 0 before the for loop",
+                "Change count = 0 to count = 1",
+                "Change count += 1 to count = 0",
+                "Change 'open' to 'closed'"
+              ],
+              "questionText": "This report resets its counter on every record, so it cannot count all open records. Which single change fixes the bug?",
+              "type": "bugFixing"
+            },
+            {
+              "code": "def count_open(records):\n    count = 0\n    for record in records:\n        if record['status'] == 'open':\n            count += 1\n    return count\n\nrecords = [{'status': 'open'}, {'status': 'closed'}, {'status': 'open'}]\nprint(count_open(records))",
+              "correctAnswer": "2",
+              "difficulty": 1,
+              "explanation": "The function increments count for the first and third records, both of which are open.",
+              "hint": "Count the records whose status value is exactly 'open'.",
+              "id": "python_q18_2",
+              "options": [
+                "2",
+                "1",
+                "3",
+                "0"
+              ],
+              "questionText": "What does this function return for the three records?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": null,
+              "correctAnswer": "if record['active'] is True:",
+              "difficulty": 2,
+              "explanation": "The condition checks the boolean value True directly; the string 'True' is a different value and type.",
+              "hint": "The data field contains a boolean, not text.",
+              "id": "python_q18_3",
+              "options": [
+                "if record['active'] is True:",
+                "if record['active'] is False:",
+                "if record['active'] == 'True':",
+                "if record['active'] is None:"
+              ],
+              "questionText": "A report should count records whose active value is the boolean True. Which condition checks that requirement directly?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": null,
+              "correctAnswer": "False",
+              "difficulty": 2,
+              "explanation": "A return statement exits the function immediately, so placing it inside the loop would stop after the first record.",
+              "hint": "Ask whether Python continues the function after executing return.",
+              "id": "python_q18_4",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "Putting return count inside the loop would let the function inspect every record before returning.",
+              "type": "trueFalse"
+            },
+            {
+              "code": "for record in records:\n    if record['status'] == 'closed':\n        count += 1",
+              "correctAnswer": "if record['status'] == 'open':",
+              "difficulty": 1,
+              "explanation": "The report's requirement is to include open records, so the condition must compare the status to the string 'open'.",
+              "hint": "Use the exact status named in the report requirement.",
+              "id": "python_q18_5",
+              "options": [
+                "if record['status'] == 'open':",
+                "if record['status'] == 'closed':",
+                "if record['status'] != 'open':",
+                "if record['status'] is None:"
+              ],
+              "questionText": "The function should count only records with status 'open'. Which condition corrects the bug?",
+              "type": "bugFixing"
+            }
+          ],
+          "xpReward": 20
+        },
+        {
+          "exampleCode": "def shipping_fee(weight):\n    if weight <= 1:\n        return 5\n    return 5 + (weight - 1) * 2\n\ndef test_one_kilogram_costs_five():\n    assert shipping_fee(1) == 5",
+          "id": "python_l19",
+          "introduction": "Good tests check expected behavior at meaningful boundaries, not merely that code runs. Use a small shipping-fee rule to practice precise, repeatable checks of ordinary and edge-case inputs.",
+          "introductionAr": "تتحقق الاختبارات الجيدة من السلوك المتوقع عند الحدود المهمة، لا من مجرد عمل البرنامج. استخدم قاعدة بسيطة لرسوم الشحن لتتدرب على فحوص دقيقة قابلة للتكرار للمدخلات المعتادة والحرجة.",
+          "keyTakeaway": "Choose test inputs that exercise branch boundaries, and assert the specific result the function promises.",
+          "keyTakeawayAr": "اختر مدخلات تختبر حدود الفروع، واكتب تأكيداً للنتيجة المحددة التي تعد بها الدالة.",
+          "name": "Test the Boundary, Not Just the Happy Path",
+          "nameAr": "اختبر الحدود لا الحالة السهلة فقط",
+          "questions": [
+            {
+              "code": "def shipping_fee(weight):\n    if weight <= 1:\n        return 5\n    return 5 + (weight - 1) * 2\n\nprint(shipping_fee(2))",
+              "correctAnswer": "7",
+              "difficulty": 2,
+              "explanation": "A weight of 2 is above 1, so the function returns 5 + (2 - 1) * 2, which is 7.",
+              "hint": "Use the second return expression and substitute 2 for weight.",
+              "id": "python_q19_1",
+              "options": [
+                "7",
+                "5",
+                "9",
+                "4"
+              ],
+              "questionText": "What value does this fee rule return for a 2-kilogram parcel?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": "if weight <= 1:\n    return 5\nreturn 5 + (weight - 1) * 2",
+              "correctAnswer": "1 and 1.01",
+              "difficulty": 2,
+              "explanation": "The values 1 and 1.01 sit on opposite sides of the boundary, so tests can detect mistakes in the comparison.",
+              "hint": "Test the exact cutoff and a value just above it.",
+              "id": "python_q19_2",
+              "options": [
+                "1 and 1.01",
+                "2 and 3",
+                "0 and 0.5",
+                "10 and 20"
+              ],
+              "questionText": "Which pair of inputs best checks both sides of the branch boundary in weight <= 1?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": null,
+              "correctAnswer": "True",
+              "difficulty": 1,
+              "explanation": "At weight 1, the condition weight <= 1 is true, and the function returns 5.",
+              "hint": "Substitute 1 into the condition before evaluating the function.",
+              "id": "python_q19_3",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "assert shipping_fee(1) == 5 checks the exact boundary included by the weight <= 1 branch.",
+              "type": "trueFalse"
+            },
+            {
+              "code": "def test_two_kilograms():\n    assert shipping_fee(2) >= 0",
+              "correctAnswer": "assert shipping_fee(2) == 7",
+              "difficulty": 2,
+              "explanation": "An equality assertion checks the exact expected fee. A nonnegative check could pass even if the function returned the wrong positive amount.",
+              "hint": "Replace the broad condition with the exact value calculated by the rule.",
+              "id": "python_q19_4",
+              "options": [
+                "assert shipping_fee(2) == 7",
+                "assert shipping_fee(2) >= 0",
+                "assert shipping_fee(2) != 7",
+                "assert shipping_fee(2) is None"
+              ],
+              "questionText": "This test is too weak: it passes for many incorrect fee values. Which assertion checks the promised result for a 2-kilogram parcel?",
+              "type": "bugFixing"
+            },
+            {
+              "code": null,
+              "correctAnswer": "Fixed inputs make the result repeatable and isolate the fee rule",
+              "difficulty": 2,
+              "explanation": "Deterministic inputs make a test dependable and help it focus on the function's own logic rather than external changes.",
+              "hint": "A useful unit test should give the same result when rerun unchanged.",
+              "id": "python_q19_5",
+              "options": [
+                "Fixed inputs make the result repeatable and isolate the fee rule",
+                "A live service makes every unit test run faster",
+                "The current time is always the same during a test",
+                "Fixed inputs automatically test every possible weight"
+              ],
+              "questionText": "Why should a unit test for shipping_fee use fixed numeric inputs instead of depending on the current time or a live service?",
+              "type": "multipleChoice"
+            }
+          ],
+          "xpReward": 20
+        },
+        {
+          "exampleCode": "def open_counts(tickets: list[dict[str, str]]) -> dict[str, int]:\n    counts = {}\n    for ticket in tickets:\n        if ticket['status'] == 'open':\n            category = ticket['category'].strip().lower()\n            counts[category] = counts.get(category, 0) + 1\n    return counts\n\ntickets = [{'status': 'open', 'category': ' Billing '}, {'status': 'closed', 'category': 'billing'}]\nprint(open_counts(tickets))",
+          "id": "python_l20",
+          "introduction": "Bring together functions, loops, dictionaries, string cleanup, and type hints in a compact support-report feature. The function will count open tickets by normalized category, ready for a caller or a focused test.",
+          "introductionAr": "اجمع بين الدوال والحلقات والقواميس وتنظيف النصوص وتلميحات الأنواع في ميزة موجزة لتقرير الدعم. ستحصي الدالة التذاكر المفتوحة حسب الفئة بعد توحيد كتابتها، لتكون جاهزة للاستدعاء أو لاختبار مركز.",
+          "keyTakeaway": "A small feature becomes dependable when its function has a clear contract, normalizes input consistently, and updates one accumulator per matching record.",
+          "keyTakeawayAr": "تصبح الميزة الصغيرة موثوقة حين يكون للدالة عقد واضح، وتوحّد المدخلات باستمرار، وتحدّث متغير تجميع واحداً لكل سجل مطابق.",
+          "name": "Build an Open-Ticket Summary",
+          "nameAr": "أنشئ ملخصاً للتذاكر المفتوحة",
+          "questions": [
+            {
+              "code": "def open_counts(tickets):\n    counts = {}\n    for ticket in tickets:\n        if ticket['status'] == 'open':\n            category = ticket['category'].strip().lower()\n            counts[category] = counts.get(category, 0) + 1\n    return counts\n\ntickets = [{'status': 'open', 'category': ' Billing '}, {'status': 'closed', 'category': 'billing'}, {'status': 'open', 'category': 'BILLING'}]\nprint(open_counts(tickets))",
+              "correctAnswer": "{'billing': 2}",
+              "difficulty": 3,
+              "explanation": "The closed ticket is skipped. Both open category strings are stripped and lowercased to 'billing', so they share a count of 2.",
+              "hint": "Ignore the closed record, then normalize each remaining category before using it as a key.",
+              "id": "python_q20_1",
+              "options": [
+                "{'billing': 2}",
+                "{' Billing ': 1, 'BILLING': 1}",
+                "{'billing': 3}",
+                "{}"
+              ],
+              "questionText": "What dictionary does the function return for these tickets?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": "counts[category] = counts.get(category, 0) + 1",
+              "correctAnswer": "It starts a missing category at 1 and increments an existing count",
+              "difficulty": 2,
+              "explanation": "For a new key, get() supplies 0 before adding 1. For an existing key, it retrieves and increments that category's current count.",
+              "hint": "Consider what get() returns both for a new key and for a key already in the dictionary.",
+              "id": "python_q20_2",
+              "options": [
+                "It starts a missing category at 1 and increments an existing count",
+                "It sorts categories alphabetically",
+                "It removes duplicate tickets from the input",
+                "It converts the category name to lowercase"
+              ],
+              "questionText": "Why does the summary use counts.get(category, 0) + 1?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": null,
+              "correctAnswer": "True",
+              "difficulty": 1,
+              "explanation": "strip() removes surrounding whitespace and lower() converts letters to lowercase, yielding 'billing' for both strings.",
+              "hint": "Apply whitespace removal first, then consider letter case.",
+              "id": "python_q20_3",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "Calling .strip().lower() makes ' Billing ' and 'BILLING' produce the same category key.",
+              "type": "trueFalse"
+            },
+            {
+              "code": "for ticket in tickets:\n    if ticket['status'] != 'open':\n        continue\n    category = ticket['category'].strip().lower()\n    counts[category] = counts.get(category, 0) + 1",
+              "correctAnswer": "if ticket['status'] == 'open':",
+              "difficulty": 2,
+              "explanation": "The body should process a record only when its status is exactly 'open'; the incorrect not-equal check skips open tickets instead.",
+              "hint": "The condition guarding the count must match the status named in the feature requirement.",
+              "id": "python_q20_4",
+              "options": [
+                "if ticket['status'] == 'open':",
+                "if ticket['status'] != 'open':",
+                "if ticket['status'] == 'closed':",
+                "if ticket['status'] is None:"
+              ],
+              "questionText": "This report currently skips open tickets. Which condition should replace the incorrect check so only open tickets are counted?",
+              "type": "bugFixing"
+            },
+            {
+              "code": "def open_counts(tickets):\n    counts = {}\n    for ticket in tickets:\n        if ticket['status'] == 'open':\n            category = ticket['category'].strip().lower()\n            counts[category] = counts.get(category, 0) + 1\n    return counts\n\nprint(open_counts([{'status': 'closed', 'category': 'account'}]))",
+              "correctAnswer": "{}",
+              "difficulty": 2,
+              "explanation": "The only ticket is closed, so the loop never updates counts. The function returns the initially empty dictionary.",
+              "hint": "The category is added only inside the branch for open tickets.",
+              "id": "python_q20_5",
+              "options": [
+                "{}",
+                "{'account': 0}",
+                "None",
+                "{'account': 1}"
+              ],
+              "questionText": "What summary is returned when there are no open tickets?",
+              "type": "outputPrediction"
+            }
+          ],
+          "xpReward": 20
         }
       ],
       "checkpoint": {

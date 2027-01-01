@@ -6,8 +6,8 @@
   "color": "#FA7343",
   "category": "mobile",
   "difficulty": "beginner",
-  "totalLessons": 16,
-  "totalXP": 475,
+  "totalLessons": 20,
+  "totalXP": 555,
   "skills": [
     "print",
     "constants",
@@ -1764,6 +1764,370 @@
               "difficulty": 3
             }
           ]
+        },
+        {
+          "exampleCode": "struct PlaybackState {\n  var isPlaying = false\n  var skips = 0\n}\nvar state = PlaybackState()\nstate.isPlaying.toggle()\nif state.isPlaying { state.skips += 1 }\nstate.isPlaying.toggle()\nprint(\"\\(state.isPlaying),\\(state.skips)\")",
+          "id": "swift_l18",
+          "introduction": "Trace how a small playback state changes as each statement runs. Follow mutations in order and use the condition to determine which update occurs.",
+          "introductionAr": "تتبّع تغيّر حالة تشغيل صغيرة مع تنفيذ كل تعليمة. راقب التعديلات بالترتيب واستخدم الشرط لتحديد التحديث الذي يحدث.",
+          "keyTakeaway": "To trace state accurately, apply each mutation in sequence and evaluate a condition using the value at that exact point.",
+          "keyTakeawayAr": "لتتبّع الحالة بدقة، طبّق كل تعديل بالتسلسل وقيّم الشرط باستخدام القيمة في لحظتها.",
+          "name": "Tracing Program State",
+          "nameAr": "تتبّع حالة البرنامج",
+          "questions": [
+            {
+              "code": "var isPlaying = false\nisPlaying.toggle()\nprint(isPlaying)",
+              "correctAnswer": "true",
+              "difficulty": 1,
+              "explanation": "toggle() changes false to true.",
+              "hint": "A Boolean toggle switches to the opposite value.",
+              "id": "swift_q17_1",
+              "options": [
+                "true",
+                "false",
+                "nil",
+                "Error"
+              ],
+              "questionText": "After the first toggle, what is the value of `state.isPlaying`?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": "struct PlaybackState { var isPlaying = false; var skips = 0 }\nvar state = PlaybackState()\nstate.isPlaying.toggle()\nif state.isPlaying { state.skips += 1 }\nstate.isPlaying.toggle()\nprint(\"\\(state.isPlaying),\\(state.skips)\")",
+              "correctAnswer": "false,1",
+              "difficulty": 2,
+              "explanation": "The first toggle makes isPlaying true, so skips increases once. The second toggle makes isPlaying false; skips stays 1.",
+              "hint": "Track the first toggle, the if body, and the second toggle separately.",
+              "id": "swift_q17_2",
+              "options": [
+                "false,1",
+                "true,1",
+                "false,0",
+                "true,0"
+              ],
+              "questionText": "What does the complete playback-state example print?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": "state.isPlaying.toggle()\nif state.isPlaying { state.skips += 1 }",
+              "correctAnswer": "The condition is true after the toggle",
+              "difficulty": 2,
+              "explanation": "isPlaying starts false and becomes true before the condition is evaluated, so the if body runs.",
+              "hint": "Evaluate the Boolean condition after the toggle statement.",
+              "id": "swift_q17_3",
+              "options": [
+                "The condition is true after the toggle",
+                "The integer starts at 1",
+                "toggle() increments skips directly",
+                "The if body runs whenever isPlaying is false"
+              ],
+              "questionText": "In the example, why does `skips` increase?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": null,
+              "correctAnswer": "True",
+              "difficulty": 2,
+              "explanation": "The only statement that updates skips is inside the earlier if body. The final toggle changes only isPlaying.",
+              "hint": "Look for every statement that assigns to skips.",
+              "id": "swift_q17_4",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "In the full example, the second toggle changes `isPlaying` but does not change `skips`.",
+              "type": "trueFalse"
+            },
+            {
+              "code": "var isPlaying = false\nvar skips = 0\nisPlaying.toggle()\nif isPlaying { skips += 1 }",
+              "correctAnswer": "1",
+              "difficulty": 2,
+              "explanation": "The toggle makes isPlaying true, and the condition increments skips from 0 to 1.",
+              "hint": "Check the state when the if condition is evaluated.",
+              "id": "swift_q17_5",
+              "options": [
+                "1",
+                "0",
+                "2",
+                "false"
+              ],
+              "questionText": "What is the value of `skips` just before the final toggle?",
+              "type": "multipleChoice"
+            }
+          ],
+          "xpReward": 20
+        },
+        {
+          "exampleCode": "func average(_ readings: [Double]) -> Double? {\n  guard !readings.isEmpty else { return nil }\n  return readings.reduce(0, +) / Double(readings.count)\n}",
+          "id": "swift_l19",
+          "introduction": "A measurement summary must handle the case where no readings arrive. Make the empty-input behavior explicit before calculating an average, so the feature does not report a misleading value.",
+          "introductionAr": "يجب أن يتعامل ملخّص القياسات مع حالة عدم وصول أي قراءة. حدّد سلوك المدخلات الفارغة قبل حساب المتوسط حتى لا تعرض الميزة قيمة مضللة.",
+          "keyTakeaway": "Check for an empty collection before calculating its average; returning an optional makes the missing result explicit.",
+          "keyTakeawayAr": "تحقّق من أن المجموعة غير فارغة قبل حساب متوسطها؛ فإرجاع قيمة اختيارية يوضّح غياب النتيجة.",
+          "name": "Fixing an Empty-Input Average",
+          "nameAr": "إصلاح حساب المتوسط عند غياب المدخلات",
+          "questions": [
+            {
+              "code": "func average(_ readings: [Double]) -> Double {\n  readings.reduce(0, +) / Double(readings.count)\n}",
+              "correctAnswer": "func average(_ readings: [Double]) -> Double? {\n  guard !readings.isEmpty else { return nil }\n  return readings.reduce(0, +) / Double(readings.count)\n}",
+              "difficulty": 2,
+              "explanation": "The guard returns nil for empty input before division. For nonempty input, the sum is divided by the number of readings.",
+              "hint": "Represent the absence of an average with an optional and exit before dividing when the array is empty.",
+              "id": "swift_q18_1",
+              "options": [
+                "func average(_ readings: [Double]) -> Double? {\n  guard !readings.isEmpty else { return nil }\n  return readings.reduce(0, +) / Double(readings.count)\n}",
+                "func average(_ readings: [Double]) -> Double {\n  return readings.reduce(0, +)\n}",
+                "func average(_ readings: [Double]) -> Double {\n  return readings.reduce(0, +) / Double(readings.count - 1)\n}",
+                "func average(_ readings: [Double]) -> Double? {\n  return readings.reduce(0, +) / Double(readings.count)\n}"
+              ],
+              "questionText": "Fix this average function so an empty readings array produces no average instead of a misleading numeric result.",
+              "type": "bugFixing"
+            },
+            {
+              "code": "func average(_ readings: [Double]) -> Double? {\n  guard !readings.isEmpty else { return nil }\n  return readings.reduce(0, +) / Double(readings.count)\n}\nprint(average([10, 14])!)",
+              "correctAnswer": "12.0",
+              "difficulty": 1,
+              "explanation": "The sum is 24 and there are two readings, so the average is 12.0.",
+              "hint": "Add the readings, then divide by their count.",
+              "id": "swift_q18_2",
+              "options": [
+                "12.0",
+                "24.0",
+                "10.0",
+                "nil"
+              ],
+              "questionText": "What average does this function return?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": null,
+              "correctAnswer": "It can represent either an average or no result",
+              "difficulty": 2,
+              "explanation": "An optional Double can hold a computed average or nil when no readings were supplied.",
+              "hint": "Consider how the function represents an empty input.",
+              "id": "swift_q18_3",
+              "options": [
+                "It can represent either an average or no result",
+                "It prevents the input array from being empty",
+                "It converts every reading to an integer",
+                "It guarantees that the average is zero"
+              ],
+              "questionText": "Why is `Double?` a suitable return type for this average function?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": null,
+              "correctAnswer": "False",
+              "difficulty": 1,
+              "explanation": "With no measurements there is no arithmetic mean; reporting nil makes that absence explicit instead of confusing it with a measured zero.",
+              "hint": "Distinguish a real reading of zero from having no readings.",
+              "id": "swift_q18_4",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "An empty array has a meaningful arithmetic average that the function should report as 0.0.",
+              "type": "trueFalse"
+            },
+            {
+              "code": "func average(_ readings: [Double]) -> Double? {\n  // Add an early exit here.\n  return readings.reduce(0, +) / Double(readings.count)\n}",
+              "correctAnswer": "guard !readings.isEmpty else { return nil }",
+              "difficulty": 2,
+              "explanation": "When readings is empty, !readings.isEmpty is false and the guard exits with nil. Nonempty arrays continue to the calculation.",
+              "hint": "The function should exit only when the array has no readings.",
+              "id": "swift_q18_5",
+              "options": [
+                "guard !readings.isEmpty else { return nil }",
+                "guard readings.isEmpty else { return nil }",
+                "guard readings.count > 1 else { return nil }",
+                "guard readings.first != nil else { return 0 }"
+              ],
+              "questionText": "Choose the guard that correctly prevents an empty-input average calculation.",
+              "type": "bugFixing"
+            }
+          ],
+          "xpReward": 20
+        },
+        {
+          "exampleCode": "import Testing\n\nfunc canAdvance(to progress: Int) -> Bool {\n  progress >= 100\n}\n\n@Test func progressBelowThresholdDoesNotAdvance() {\n  #expect(canAdvance(to: 99) == false)\n}\n\n@Test func progressAtThresholdCanAdvance() {\n  #expect(canAdvance(to: 100) == true)\n}",
+          "id": "swift_l20",
+          "introduction": "Good tests check behavior at important boundaries, not only ordinary inputs. Small, focused Swift Testing cases can verify both sides of a completion threshold without relying on external services or changing data.",
+          "introductionAr": "تتحقق الاختبارات الجيدة من السلوك عند الحدود المهمة، لا من المدخلات المعتادة فحسب. تستطيع حالات Swift Testing الصغيرة والمركّزة التحقق من جانبي حدّ الإكمال دون الاعتماد على خدمات خارجية أو تغيير البيانات.",
+          "keyTakeaway": "Test values just below and at a rule's boundary to catch off-by-one mistakes with deterministic, focused checks.",
+          "keyTakeawayAr": "اختبر قيمة أدنى مباشرة من حدّ القاعدة وقيمته نفسها لاكتشاف أخطاء الحدود بفحوص حتمية ومركّزة.",
+          "name": "Testing Boundary Cases",
+          "nameAr": "اختبار الحالات الحدّية",
+          "questions": [
+            {
+              "code": null,
+              "correctAnswer": "99 and 100",
+              "difficulty": 1,
+              "explanation": "Testing immediately below the boundary and exactly at it verifies both sides of the >= 100 rule.",
+              "hint": "Choose one value just below the threshold and one on it.",
+              "id": "swift_q19_1",
+              "options": [
+                "99 and 100",
+                "0 and 10",
+                "100 and 200",
+                "50 and 75"
+              ],
+              "questionText": "For a rule that permits advancing at progress 100 or more, which pair best checks the threshold boundary?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": "func canAdvance(to progress: Int) -> Bool { progress >= 100 }\nlet result = canAdvance(to: 100)\nprint(result == true)",
+              "correctAnswer": "true",
+              "difficulty": 1,
+              "explanation": "At 100 the comparison progress >= 100 is true, so the equality check prints true.",
+              "hint": "Evaluate the threshold comparison first.",
+              "id": "swift_q19_2",
+              "options": [
+                "true",
+                "false",
+                "100",
+                "Error"
+              ],
+              "questionText": "Does this test pass?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": null,
+              "correctAnswer": "True",
+              "difficulty": 2,
+              "explanation": "Fixed inputs and isolated logic make the result repeatable, assuming the function does not depend on changing external state.",
+              "hint": "Ask whether the same input can produce different results from outside influences.",
+              "id": "swift_q19_3",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "A focused test using fixed input values and no network request is deterministic when the tested function has no external state.",
+              "type": "trueFalse"
+            },
+            {
+              "code": null,
+              "correctAnswer": "The exact threshold value 100",
+              "difficulty": 2,
+              "explanation": "The exact boundary confirms whether the threshold itself is included by the rule.",
+              "hint": "The operator includes equality; test that exact value.",
+              "id": "swift_q19_4",
+              "options": [
+                "The exact threshold value 100",
+                "A negative array index",
+                "An asynchronous network response",
+                "A JSON decoding error"
+              ],
+              "questionText": "A test checks progress 99 and 101 but never 100. What important case is missing for a >= 100 rule?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": "func canAdvance(to progress: Int) -> Bool { progress >= 100 }\nprint(canAdvance(to: 99) == false)",
+              "correctAnswer": "true",
+              "difficulty": 2,
+              "explanation": "99 is below 100, so canAdvance returns false and the comparison to false is true.",
+              "hint": "First evaluate 99 >= 100, then compare that result with false.",
+              "id": "swift_q19_5",
+              "options": [
+                "true",
+                "false",
+                "99",
+                "nil"
+              ],
+              "questionText": "What does the expectation evaluate to for progress 99?",
+              "type": "outputPrediction"
+            }
+          ],
+          "xpReward": 20
+        },
+        {
+          "exampleCode": "struct Lesson: Codable {\n  let title: String\n  let completed: Bool\n}\nfunc nextLesson(from lessons: [Lesson]) -> String {\n  lessons.first(where: { !$0.completed })?.title ?? \"All done\"\n}\nlet roadmap = [\n  Lesson(title: \"Decoding\", completed: true),\n  Lesson(title: \"Review\", completed: false)\n]\nprint(nextLesson(from: roadmap))",
+          "id": "swift_l21",
+          "introduction": "Build a small roadmap helper that picks the next unfinished lesson. The feature combines a Codable model, an array lookup, a function, and a fallback for the case when the roadmap is complete.",
+          "introductionAr": "أنشئ مساعدًا صغيرًا لخطة التعلّم يختار الدرس التالي غير المكتمل. تجمع الميزة نموذجًا متوافقًا مع Codable والبحث في مصفوفة ودالة وقيمة بديلة عند اكتمال الخطة.",
+          "keyTakeaway": "Combine a small model and a focused collection lookup with an explicit fallback to create a useful feature for both populated and completed plans.",
+          "keyTakeawayAr": "اجمع نموذجًا صغيرًا وبحثًا مركّزًا في مجموعة مع قيمة بديلة واضحة لبناء ميزة نافعة للخطة التي ما زالت تتضمن دروسًا وللخطة المكتملة.",
+          "name": "Mini-Feature: Next Lesson Picker",
+          "nameAr": "ميزة مصغّرة: اختيار الدرس التالي",
+          "questions": [
+            {
+              "code": "struct Lesson { let title: String; let completed: Bool }\nfunc nextLesson(from lessons: [Lesson]) -> String {\n  lessons.first(where: { !$0.completed })?.title ?? \"All done\"\n}\nlet roadmap = [Lesson(title: \"Decoding\", completed: true), Lesson(title: \"Review\", completed: false)]\nprint(nextLesson(from: roadmap))",
+              "correctAnswer": "Review",
+              "difficulty": 2,
+              "explanation": "Decoding is completed, so first(where:) finds the next lesson whose completed value is false: Review.",
+              "hint": "Find the first item for which !$0.completed is true.",
+              "id": "swift_q20_1",
+              "options": [
+                "Review",
+                "Decoding",
+                "All done",
+                "nil"
+              ],
+              "questionText": "What does the mini-feature print for the given roadmap?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": "struct Lesson { let title: String; let completed: Bool }\nfunc nextLesson(from lessons: [Lesson]) -> String {\n  lessons.first(where: { !$0.completed })?.title ?? \"All done\"\n}\nprint(nextLesson(from: [Lesson(title: \"Review\", completed: true)]))",
+              "correctAnswer": "All done",
+              "difficulty": 2,
+              "explanation": "No unfinished lesson is found, so optional chaining produces nil and ?? supplies the fallback string.",
+              "hint": "Follow the fallback when first(where:) finds no match.",
+              "id": "swift_q20_2",
+              "options": [
+                "All done",
+                "Review",
+                "nil",
+                "Error"
+              ],
+              "questionText": "What is returned when every lesson in the roadmap is complete?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": null,
+              "correctAnswer": "There may be no element matching the condition",
+              "difficulty": 2,
+              "explanation": "A search may find no unfinished lesson, so first(where:) represents the result as an optional.",
+              "hint": "Consider the case where all lessons are already complete.",
+              "id": "swift_q20_3",
+              "options": [
+                "There may be no element matching the condition",
+                "Every lesson title is optional",
+                "The array can contain only one element",
+                "Codable always returns nil"
+              ],
+              "questionText": "Why does `first(where:)` return an optional lesson?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": null,
+              "correctAnswer": "False",
+              "difficulty": 2,
+              "explanation": "Codable makes a type eligible for encoding and decoding, but decoding occurs only when code calls a decoder.",
+              "hint": "A conformance enables an operation; check whether the example actually invokes a decoder.",
+              "id": "swift_q20_4",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "The `Codable` conformance in the model by itself performs JSON decoding in this example.",
+              "type": "trueFalse"
+            },
+            {
+              "code": "func nextLesson(from lessons: [Lesson]) -> String {\n  lessons.first(where: { $0.completed })?.title ?? \"All done\"\n}",
+              "correctAnswer": "func nextLesson(from lessons: [Lesson]) -> String {\n  lessons.first(where: { !$0.completed })?.title ?? \"All done\"\n}",
+              "difficulty": 2,
+              "explanation": "Negating completed makes the predicate match an unfinished lesson. first(where:) then returns the earliest such lesson.",
+              "hint": "The predicate must be true when completed is false.",
+              "id": "swift_q20_5",
+              "options": [
+                "func nextLesson(from lessons: [Lesson]) -> String {\n  lessons.first(where: { !$0.completed })?.title ?? \"All done\"\n}",
+                "func nextLesson(from lessons: [Lesson]) -> String {\n  lessons.first(where: { $0.completed })?.title ?? \"All done\"\n}",
+                "func nextLesson(from lessons: [Lesson]) -> String {\n  lessons.first(where: { $0.title.isEmpty })?.title ?? \"All done\"\n}",
+                "func nextLesson(from lessons: [Lesson]) -> String {\n  lessons.last(where: { !$0.completed })?.title ?? \"All done\"\n}"
+              ],
+              "questionText": "Fix the predicate so the picker selects an unfinished lesson rather than a completed one.",
+              "type": "bugFixing"
+            }
+          ],
+          "xpReward": 20
         }
       ],
       "checkpoint": {

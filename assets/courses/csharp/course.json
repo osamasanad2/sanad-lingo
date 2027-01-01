@@ -6,8 +6,8 @@
   "color": "#68217A",
   "category": "desktop",
   "difficulty": "beginner",
-  "totalLessons": 16,
-  "totalXP": 475,
+  "totalLessons": 20,
+  "totalXP": 555,
   "skills": [
     "Console.WriteLine",
     "variables",
@@ -1765,6 +1765,370 @@
               "difficulty": 2
             }
           ]
+        },
+        {
+          "exampleCode": "int stock = 5;\nstock -= 2;\nstock += 1;\nbool needsRestock = stock < 5;\nConsole.WriteLine($\"{stock}:{needsRestock}\");",
+          "id": "csharp_l17",
+          "introduction": "Trace how a small inventory program changes its state across several statements, then connect the final value to a condition and its console output.",
+          "introductionAr": "تتبّع كيف يغيّر برنامج بسيط للمخزون قيمته عبر عدة تعليمات، ثم اربط القيمة النهائية بشرط والنتيجة المعروضة في وحدة التحكم.",
+          "keyTakeaway": "When tracing a program, apply each assignment in order before evaluating conditions or reading the final output.",
+          "keyTakeawayAr": "عند تتبّع البرنامج، طبّق كل عملية إسناد بالترتيب قبل تقييم الشروط أو قراءة الناتج النهائي.",
+          "name": "Trace Inventory State",
+          "nameAr": "تتبّع حالة المخزون",
+          "questions": [
+            {
+              "code": "int stock = 5;\nstock -= 2;\nstock += 1;\nbool needsRestock = stock < 5;\nConsole.WriteLine($\"{stock}:{needsRestock}\");",
+              "correctAnswer": "4:True",
+              "difficulty": 2,
+              "explanation": "The stock changes from 5 to 3 and then to 4. Since 4 is less than 5, needsRestock is True.",
+              "hint": "Apply both updates first, then compare the resulting stock with 5.",
+              "id": "csharp_q17_1",
+              "options": [
+                "4:True",
+                "4:False",
+                "5:True",
+                "3:True"
+              ],
+              "questionText": "What does the complete example print?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": "int stock = 5;\nstock -= 2;",
+              "correctAnswer": "3",
+              "difficulty": 1,
+              "explanation": "The compound subtraction assignment subtracts 2 from the current value 5.",
+              "hint": "Treat `stock -= 2` as assigning `stock - 2` back to stock.",
+              "id": "csharp_q17_2",
+              "options": [
+                "3",
+                "2",
+                "5",
+                "7"
+              ],
+              "questionText": "What is the value of stock immediately after `stock -= 2;`?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": "int stock = 5;\nstock -= 2;\nstock += 1;\nbool needsRestock = stock < 5;",
+              "correctAnswer": "True",
+              "difficulty": 2,
+              "explanation": "After the updates stock is 4, and the comparison 4 < 5 evaluates to True.",
+              "hint": "Evaluate the comparison only after calculating the updated stock value.",
+              "id": "csharp_q17_3",
+              "options": [
+                "True",
+                "False",
+                "4",
+                "5"
+              ],
+              "questionText": "What value is assigned to needsRestock after the two stock updates?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": "int stock = 5;\nstock -= 2;\nstock += 1;",
+              "correctAnswer": "True",
+              "difficulty": 1,
+              "explanation": "Subtracting 2 gives 3, and adding 1 gives 4.",
+              "hint": "Follow the two assignment statements from top to bottom.",
+              "id": "csharp_q17_4",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "After `stock -= 2; stock += 1;`, stock is 4 when it started at 5.",
+              "type": "trueFalse"
+            },
+            {
+              "code": "bool needsRestock = stock < 5;",
+              "correctAnswer": "stock < 5",
+              "difficulty": 1,
+              "explanation": "The comparison `stock < 5` supplies the Boolean value stored in needsRestock.",
+              "hint": "Look for the expression that compares stock with a threshold.",
+              "id": "csharp_q17_5",
+              "options": [
+                "stock < 5",
+                "stock += 1",
+                "stock -= 2",
+                "Console.WriteLine"
+              ],
+              "questionText": "Which statement determines whether the program requests a restock?",
+              "type": "multipleChoice"
+            }
+          ],
+          "xpReward": 20
+        },
+        {
+          "exampleCode": "int[] readings = { 9, 7, 8 };\nfor (int i = 0; i <= readings.Length; i++)\n{\n    Console.WriteLine(readings[i]);\n}",
+          "id": "csharp_l18",
+          "introduction": "A loop that uses an inclusive upper bound can try to read beyond an array's last index. Diagnose the runtime failure and choose a safe boundary condition.",
+          "introductionAr": "قد تحاول حلقة تستخدم حدًا أعلى شاملًا قراءة عنصر يتجاوز آخر فهرس في المصفوفة. اكتشف سبب العطل واختر شرطًا آمنًا للحدود.",
+          "keyTakeaway": "Array indexes run from zero through Length - 1, so a loop over every element should continue while the index is less than Length.",
+          "keyTakeawayAr": "تبدأ فهارس المصفوفة من الصفر وتنتهي عند Length - 1؛ لذلك ينبغي أن تستمر الحلقة ما دام الفهرس أصغر من Length.",
+          "name": "Fix an Off-by-One Loop",
+          "nameAr": "إصلاح خطأ تجاوز حدود الحلقة",
+          "questions": [
+            {
+              "code": "int[] readings = { 9, 7, 8 };\nfor (int i = 0; i <= readings.Length; i++)\n{\n    Console.WriteLine(readings[i]);\n}",
+              "correctAnswer": "Change `i <= readings.Length` to `i < readings.Length`.",
+              "difficulty": 2,
+              "explanation": "The valid indexes are 0, 1, and 2. Using `< readings.Length` stops when i reaches 3, before the invalid access.",
+              "hint": "Length is the number of elements, not the final valid index.",
+              "id": "csharp_q18_1",
+              "options": [
+                "Change `i <= readings.Length` to `i < readings.Length`.",
+                "Change `i <= readings.Length` to `i < readings.Length - 1`.",
+                "Change `int i = 0` to `int i = 1`.",
+                "Change `i++` to `i += 2`."
+              ],
+              "questionText": "Which change fixes the out-of-range error while still visiting every array element?",
+              "type": "bugFixing"
+            },
+            {
+              "code": "int[] readings = { 9, 7, 8 };\nfor (int i = 0; i < readings.Length; i++)\n{\n    Console.WriteLine(readings[i]);\n}",
+              "correctAnswer": "9, then 7, then 8",
+              "difficulty": 2,
+              "explanation": "The loop visits indexes 0, 1, and 2, which contain 9, 7, and 8.",
+              "hint": "Start at index 0 and stop before the index becomes equal to Length.",
+              "id": "csharp_q18_2",
+              "options": [
+                "9, then 7, then 8",
+                "7, then 8",
+                "9, then 7, then 8, then 0",
+                "The program prints nothing"
+              ],
+              "questionText": "After correcting the loop condition to `i < readings.Length`, what values are printed, in order?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": null,
+              "correctAnswer": "2",
+              "difficulty": 1,
+              "explanation": "For an array of length 3, indexes are 0, 1, and 2; the last index is Length - 1.",
+              "hint": "Remember that array indexing starts at zero.",
+              "id": "csharp_q18_3",
+              "options": [
+                "2",
+                "3",
+                "1",
+                "-1"
+              ],
+              "questionText": "What is the last valid index of an array whose Length is 3?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": "int[] readings = { 9, 7, 8 };",
+              "correctAnswer": "False",
+              "difficulty": 1,
+              "explanation": "The third element is at index 2. Index 3 is outside the array's valid range.",
+              "hint": "Translate the human position 'third' to a zero-based index.",
+              "id": "csharp_q18_4",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "For an array with three elements, `readings[3]` is a valid way to read the third element.",
+              "type": "trueFalse"
+            },
+            {
+              "code": "int[] readings = { 9, 7, 8 };\nfor (int i = 0; i < readings.Length - 1; i++)\n{\n    Console.WriteLine(readings[i]);\n}",
+              "correctAnswer": "Use `i < readings.Length`.",
+              "difficulty": 2,
+              "explanation": "The current bound stops at index 1. Using `i < readings.Length` includes valid index 2 and still stops before index 3.",
+              "hint": "The condition should allow every valid index, but not the first invalid index.",
+              "id": "csharp_q18_5",
+              "options": [
+                "Use `i < readings.Length`.",
+                "Use `i <= readings.Length`.",
+                "Use `i < readings.Length - 2`.",
+                "Use `i > readings.Length`."
+              ],
+              "questionText": "The loop below skips the last element. Which condition change makes it visit all three values exactly once?",
+              "type": "bugFixing"
+            }
+          ],
+          "xpReward": 20
+        },
+        {
+          "exampleCode": "using System;\n\nstatic int ValidateQuantity(int quantity)\n{\n    if (quantity < 0)\n        throw new ArgumentOutOfRangeException(nameof(quantity));\n    return quantity;\n}",
+          "id": "csharp_l19",
+          "introduction": "Good C# quality checks verify meaningful boundaries, not only typical inputs. Use focused xUnit tests to confirm accepted values and the exception raised for invalid input.",
+          "introductionAr": "تتحقق اختبارات الجودة الجيدة في C# من الحدود المهمة، لا من المدخلات المعتادة فحسب. استخدم اختبارات xUnit مركزة للتأكد من القيم المقبولة والاستثناء الناتج عن الإدخال غير الصالح.",
+          "keyTakeaway": "Test the boundary value and the invalid case explicitly so a validation rule remains correct as the code changes.",
+          "keyTakeawayAr": "اختبر القيمة الحدّية والحالة غير الصالحة صراحةً كي تظل قاعدة التحقق صحيحة مع تغيّر الشيفرة.",
+          "name": "Test Validation Boundaries",
+          "nameAr": "اختبار حدود التحقق من المدخلات",
+          "questions": [
+            {
+              "code": "if (quantity < 0)\n    throw new ArgumentOutOfRangeException(nameof(quantity));",
+              "correctAnswer": "0",
+              "difficulty": 2,
+              "explanation": "Zero is exactly at the accepted boundary; verifying it prevents accidentally rejecting a valid quantity.",
+              "hint": "Test the value directly on the allowed side of the condition's threshold.",
+              "id": "csharp_q19_1",
+              "options": [
+                "0",
+                "-1",
+                "10",
+                "100"
+              ],
+              "questionText": "Which input is the most useful boundary case to test for this rule, which rejects only negative quantities?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": null,
+              "correctAnswer": "Assert.Throws<ArgumentOutOfRangeException>(() => ValidateQuantity(-1));",
+              "difficulty": 2,
+              "explanation": "Assert.Throws executes the delegate and verifies that the expected exception type is thrown.",
+              "hint": "Choose the assertion intended to check an exception from an action.",
+              "id": "csharp_q19_2",
+              "options": [
+                "Assert.Throws<ArgumentOutOfRangeException>(() => ValidateQuantity(-1));",
+                "Assert.Equal<ArgumentOutOfRangeException>(() => ValidateQuantity(-1));",
+                "Assert.True(ValidateQuantity(-1));",
+                "Assert.Null(ValidateQuantity(-1));"
+              ],
+              "questionText": "Which xUnit assertion checks that ValidateQuantity throws for a negative value?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": "static int ValidateQuantity(int quantity)\n{\n    if (quantity < 0)\n        throw new ArgumentOutOfRangeException(nameof(quantity));\n    return quantity;\n}\n\nConsole.WriteLine(ValidateQuantity(0));",
+              "correctAnswer": "0",
+              "difficulty": 2,
+              "explanation": "Zero is not less than zero, so execution reaches `return quantity` and prints 0.",
+              "hint": "Check whether zero satisfies the rejection condition.",
+              "id": "csharp_q19_3",
+              "options": [
+                "0",
+                "-1",
+                "An exception is thrown",
+                "No value is returned"
+              ],
+              "questionText": "What value does ValidateQuantity return for an accepted input of zero?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": null,
+              "correctAnswer": "False",
+              "difficulty": 1,
+              "explanation": "A positive case verifies acceptance, but it does not exercise the branch that rejects a negative quantity.",
+              "hint": "A test can only verify behavior on paths it actually exercises.",
+              "id": "csharp_q19_4",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "A test that checks only a typical positive quantity proves that the negative-input validation works.",
+              "type": "trueFalse"
+            },
+            {
+              "code": "[Fact]\npublic void ZeroIsAccepted()\n{\n    Assert.Equal(1, ValidateQuantity(0));\n}",
+              "correctAnswer": "Assert.Equal(0, ValidateQuantity(0));",
+              "difficulty": 2,
+              "explanation": "The method returns the same valid quantity it receives, so input zero should produce zero.",
+              "hint": "Compare the expected value with the method's return statement for a valid input.",
+              "id": "csharp_q19_5",
+              "options": [
+                "Assert.Equal(0, ValidateQuantity(0));",
+                "Assert.Equal(-1, ValidateQuantity(0));",
+                "Assert.Throws<ArgumentOutOfRangeException>(() => ValidateQuantity(0));",
+                "Assert.Null(ValidateQuantity(0));"
+              ],
+              "questionText": "A test intended to verify that zero is accepted currently expects a different value. Which assertion is correct?",
+              "type": "bugFixing"
+            }
+          ],
+          "xpReward": 20
+        },
+        {
+          "exampleCode": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\n\nvar minutes = new List<int> { 20, 35, 15 };\nint total = minutes.Sum();\nstring status = total >= 60 ? \"Goal met\" : \"Keep going\";\nConsole.WriteLine($\"{total} - {status}\");",
+          "id": "csharp_l20",
+          "introduction": "Combine a list, a LINQ aggregate, a threshold check, and clear console output in a small daily reading-goal feature. The program totals reading minutes and reports whether the goal was met.",
+          "introductionAr": "اجمع بين قائمة وتجميع باستخدام LINQ وفحص حدّ معيّن وعرض واضح في وحدة التحكم ضمن ميزة صغيرة لهدف القراءة اليومي. يحسب البرنامج مجموع دقائق القراءة ويبيّن ما إذا تحقق الهدف.",
+          "keyTakeaway": "Small features become easier to reason about when collection processing, a clear decision, and output are connected in a readable sequence.",
+          "keyTakeawayAr": "يسهل فهم الميزات الصغيرة عندما تُربط معالجة المجموعة بقرار واضح ثم بعرض النتيجة في تسلسل مقروء.",
+          "name": "Build a Daily Reading Goal",
+          "nameAr": "إنشاء ميزة هدف القراءة اليومي",
+          "questions": [
+            {
+              "code": "var minutes = new List<int> { 20, 35, 15 };\nint total = minutes.Sum();\nstring status = total >= 60 ? \"Goal met\" : \"Keep going\";\nConsole.WriteLine($\"{total} - {status}\");",
+              "correctAnswer": "70 - Goal met",
+              "difficulty": 2,
+              "explanation": "The minutes sum to 70, which is at least 60, so the status is Goal met.",
+              "hint": "Add all three entries before evaluating the threshold.",
+              "id": "csharp_q20_1",
+              "options": [
+                "70 - Goal met",
+                "60 - Goal met",
+                "70 - Keep going",
+                "20 - Goal met"
+              ],
+              "questionText": "What does the complete reading-goal example print?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": "int total = minutes.Sum();",
+              "correctAnswer": "minutes.Sum()",
+              "difficulty": 1,
+              "explanation": "LINQ Sum adds the numeric values in the sequence and returns their total.",
+              "hint": "Choose the operation that adds values, rather than counting or filtering them.",
+              "id": "csharp_q20_2",
+              "options": [
+                "minutes.Sum()",
+                "minutes.Count()",
+                "minutes.Where(m => m >= 20)",
+                "minutes.First()"
+              ],
+              "questionText": "Which expression calculates the total of all values in the minutes list?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": "string status = total >= 60 ? \"Goal met\" : \"Keep going\";",
+              "correctAnswer": "True",
+              "difficulty": 1,
+              "explanation": "59 is less than 60, so the conditional expression selects its false branch, Keep going.",
+              "hint": "Compare 59 with the threshold of 60.",
+              "id": "csharp_q20_3",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "If total is 59, the example assigns `Keep going` to status.",
+              "type": "trueFalse"
+            },
+            {
+              "code": "string status = total > 60 ? \"Goal met\" : \"Keep going\";",
+              "correctAnswer": "Change `total > 60` to `total >= 60`.",
+              "difficulty": 2,
+              "explanation": "The inclusive threshold '60 or more' requires greater-than-or-equal comparison.",
+              "hint": "The comparison must include the threshold value itself.",
+              "id": "csharp_q20_4",
+              "options": [
+                "Change `total > 60` to `total >= 60`.",
+                "Change `total > 60` to `total <= 60`.",
+                "Change `total > 60` to `total == 60`.",
+                "Change `total > 60` to `total < 60`."
+              ],
+              "questionText": "The goal should be met at 60 minutes or more, but this condition omits exactly 60. Which correction matches the requirement?",
+              "type": "bugFixing"
+            },
+            {
+              "code": "string status = total >= 60 ? \"Goal met\" : \"Keep going\";",
+              "correctAnswer": "90",
+              "difficulty": 1,
+              "explanation": "The number on the right side of the comparison is the goal threshold, so changing it to 90 sets the new goal.",
+              "hint": "Find the constant that total is compared against.",
+              "id": "csharp_q20_5",
+              "options": [
+                "90",
+                "60",
+                "0",
+                "total"
+              ],
+              "questionText": "Which value should replace 60 to set the daily reading goal to 90 minutes?",
+              "type": "multipleChoice"
+            }
+          ],
+          "xpReward": 20
         }
       ],
       "checkpoint": {

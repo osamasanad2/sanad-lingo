@@ -92,20 +92,42 @@ class _QuizScreenState extends State<QuizScreen>
       listener: (context, state) {
         if (state is QuizCompleted) {
           Navigator.of(context).pushReplacement(
-            MaterialPageRoute(
-              builder: (_) => QuizCompleteScreen(
+            PageRouteBuilder<void>(
+              transitionDuration: const Duration(milliseconds: 420),
+              reverseTransitionDuration: const Duration(milliseconds: 260),
+              pageBuilder: (_, animation, secondaryAnimation) =>
+                  QuizCompleteScreen(
                 xpEarned: state.xpEarned,
                 crownsEarned: state.crownsEarned,
                 correctAnswers: state.correctAnswers,
                 totalQuestions: state.totalQuestions,
                 mode: state.mode,
                 passed: state.passed,
-                courseId: state.courseId,
+                courseId: state.courseId ?? widget.courseId,
+                lessonId: widget.lessonId,
+                unitId: widget.unitId,
                 courseName: state.courseName,
                 learnerName: state.learnerName,
                 completionCode: state.completionCode,
                 completedAt: state.completedAt,
               ),
+              transitionsBuilder:
+                  (context, animation, secondaryAnimation, child) {
+                    final curved = CurvedAnimation(
+                      parent: animation,
+                      curve: Curves.easeOutCubic,
+                    );
+                    return FadeTransition(
+                      opacity: curved,
+                      child: SlideTransition(
+                        position: Tween<Offset>(
+                          begin: const Offset(0, 0.06),
+                          end: Offset.zero,
+                        ).animate(curved),
+                        child: child,
+                      ),
+                    );
+                  },
             ),
           );
         } else if (state is QuizFailed) {
@@ -361,13 +383,22 @@ class _QuizScreenState extends State<QuizScreen>
 
     switch (question.type) {
       case QuestionType.multipleChoice:
-        return MultipleChoiceWidget(
-          question: question,
-          selectedAnswer: state.selectedAnswer,
-          onAnswerSelected: (answer) {
-            context.read<QuizBloc>().add(QuizAnswerSubmitted(answer));
-          },
-          isEnabled: !state.isAnswerChecked,
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (question.code != null) ...[
+              CodeBlockWidget(code: question.code!, language: 'code'),
+              const SizedBox(height: AppConstants.largePadding),
+            ],
+            MultipleChoiceWidget(
+              question: question,
+              selectedAnswer: state.selectedAnswer,
+              onAnswerSelected: (answer) {
+                context.read<QuizBloc>().add(QuizAnswerSubmitted(answer));
+              },
+              isEnabled: !state.isAnswerChecked,
+            ),
+          ],
         );
 
       case QuestionType.fillInBlank:
@@ -380,13 +411,22 @@ class _QuizScreenState extends State<QuizScreen>
         );
 
       case QuestionType.trueFalse:
-        return TrueFalseWidget(
-          question: question,
-          selectedAnswer: state.selectedAnswer,
-          onAnswerSelected: (answer) {
-            context.read<QuizBloc>().add(QuizAnswerSubmitted(answer));
-          },
-          isEnabled: !state.isAnswerChecked,
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (question.code != null) ...[
+              CodeBlockWidget(code: question.code!, language: 'code'),
+              const SizedBox(height: AppConstants.largePadding),
+            ],
+            TrueFalseWidget(
+              question: question,
+              selectedAnswer: state.selectedAnswer,
+              onAnswerSelected: (answer) {
+                context.read<QuizBloc>().add(QuizAnswerSubmitted(answer));
+              },
+              isEnabled: !state.isAnswerChecked,
+            ),
+          ],
         );
 
       case QuestionType.outputPrediction:

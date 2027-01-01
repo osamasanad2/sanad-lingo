@@ -6,8 +6,8 @@
   "color": "#00ADD8",
   "category": "systems",
   "difficulty": "beginner",
-  "totalLessons": 16,
-  "totalXP": 475,
+  "totalLessons": 20,
+  "totalXP": 555,
   "skills": [
     "fmt.Println",
     "variables",
@@ -1770,6 +1770,370 @@
               "difficulty": 3
             }
           ]
+        },
+        {
+          "exampleCode": "prices := []int{12, 8, 5}\ntotal := 0\nfor _, price := range prices {\n    total += price\n}\nfmt.Println(total)",
+          "id": "go_l17",
+          "introduction": "Follow how a real cart total changes as each price is processed. Trace the loop state, then check the final result.",
+          "introductionAr": "تتبّع كيف يتغير مجموع سلة التسوق عند معالجة كل سعر. راقب حالة المجموع داخل الحلقة ثم تحقّق من النتيجة النهائية.",
+          "keyTakeaway": "When accumulating values in a slice, initialize a total and update it for each item in range.",
+          "keyTakeawayAr": "عند جمع قيم شريحة، ابدأ المجموع من الصفر وحدّثه مع كل عنصر أثناء المرور عليها.",
+          "name": "Trace a Cart Total",
+          "nameAr": "تتبّع مجموع سلة التسوق",
+          "questions": [
+            {
+              "code": "prices := []int{12, 8, 5}\ntotal := 0\nfor _, price := range prices {\n    total += price\n}\nfmt.Println(total)",
+              "correctAnswer": "25",
+              "difficulty": 1,
+              "explanation": "The loop adds all three prices: 12 + 8 + 5 = 25.",
+              "hint": "Track total after each price: 12, then 20, then the final value.",
+              "id": "go_q17_1",
+              "options": [
+                "25",
+                "20",
+                "12",
+                "0"
+              ],
+              "questionText": "What does this cart calculation print?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": "total := 0\nfor _, price := range []int{12, 8, 5} {\n    total += price\n    fmt.Println(total)\n}",
+              "correctAnswer": "12\n20\n25",
+              "difficulty": 2,
+              "explanation": "Each iteration adds its price before printing the running total.",
+              "hint": "The print happens inside the loop, after the addition.",
+              "id": "go_q17_2",
+              "options": [
+                "12\n20\n25",
+                "12\n8\n5",
+                "25\n20\n12",
+                "12\n20\n20"
+              ],
+              "questionText": "Which values are printed, in order, by this trace?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": null,
+              "correctAnswer": "The current element value",
+              "difficulty": 1,
+              "explanation": "With the index discarded using `_`, the second range value is the current element.",
+              "hint": "For a slice, range provides an index first and an element value second.",
+              "id": "go_q17_3",
+              "options": [
+                "The current element value",
+                "The slice capacity",
+                "The current index",
+                "The final total"
+              ],
+              "questionText": "In `for _, price := range prices`, what does `price` hold on each iteration?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": null,
+              "correctAnswer": "True",
+              "difficulty": 1,
+              "explanation": "Range over a slice visits elements from the first index to the last.",
+              "hint": "Unlike map iteration, slice order is defined.",
+              "id": "go_q17_4",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "True or False: A slice loop using range visits its elements in index order.",
+              "type": "trueFalse"
+            },
+            {
+              "code": "total := 0\nfor _, price := range []int{12, 8, 5} {\n    total += price\n}",
+              "correctAnswer": "20",
+              "difficulty": 2,
+              "explanation": "After the first two iterations, total is 12 + 8, which equals 20.",
+              "hint": "Stop the trace after the second loop iteration.",
+              "id": "go_q17_5",
+              "options": [
+                "20",
+                "25",
+                "8",
+                "0"
+              ],
+              "questionText": "After processing the first two prices, what is the value of `total`?",
+              "type": "multipleChoice"
+            }
+          ],
+          "xpReward": 20
+        },
+        {
+          "exampleCode": "func cartTotal(prices []int) int {\n    total := 0\n    for _, price := range prices {\n        total += price\n    }\n    return total\n}",
+          "id": "go_l18",
+          "introduction": "A cart total may look plausible while silently keeping only the last price. Inspect the state update and repair the accumulation bug.",
+          "introductionAr": "قد يبدو مجموع السلة معقولاً رغم أنه يحتفظ بالسعر الأخير فقط. افحص تحديث الحالة وأصلح خلل الجمع التراكمي.",
+          "keyTakeaway": "Use `+=` to preserve the running total; plain assignment replaces it with the current item.",
+          "keyTakeawayAr": "استخدم `+=` للحفاظ على المجموع الجاري؛ فالإسناد العادي يستبدله بقيمة العنصر الحالي.",
+          "name": "Fix a Cart Total Bug",
+          "nameAr": "إصلاح خلل في مجموع السلة",
+          "questions": [
+            {
+              "code": "func cartTotal(prices []int) int {\n    total := 0\n    for _, price := range prices {\n        total = price\n    }\n    return total\n}",
+              "correctAnswer": "Replace `total = price` with `total += price`",
+              "difficulty": 2,
+              "explanation": "The addition-assignment retains the previous total and adds the current price.",
+              "hint": "The update must combine the old total with this iteration's price.",
+              "id": "go_q18_1",
+              "options": [
+                "Replace `total = price` with `total += price`",
+                "Replace `total = price` with `total++`",
+                "Replace `total = price` with `price += total`",
+                "Replace `total = price` with `total := price`"
+              ],
+              "questionText": "This cart total keeps only the last price. Which change fixes the bug?",
+              "type": "bugFixing"
+            },
+            {
+              "code": "prices := []int{4, 2, 7}\ntotal := 0\nfor _, price := range prices {\n    total = price\n}\nfmt.Println(total)",
+              "correctAnswer": "7",
+              "difficulty": 1,
+              "explanation": "Each iteration overwrites total, so after the final item it contains 7.",
+              "hint": "Follow the assignment through all three iterations; it does not add.",
+              "id": "go_q18_2",
+              "options": [
+                "7",
+                "13",
+                "4",
+                "0"
+              ],
+              "questionText": "What does the buggy function return for these prices?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": null,
+              "correctAnswer": "Adding zero leaves the first price unchanged",
+              "difficulty": 1,
+              "explanation": "Zero is the additive identity, so it is a neutral starting value for a sum.",
+              "hint": "Consider what happens when the first price is added to zero.",
+              "id": "go_q18_3",
+              "options": [
+                "Adding zero leaves the first price unchanged",
+                "It makes range visit the slice backward",
+                "It sets the slice length to zero",
+                "It prevents integer values from changing"
+              ],
+              "questionText": "Why is `total := 0` a suitable starting state for summing integer prices?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": null,
+              "correctAnswer": "False",
+              "difficulty": 2,
+              "explanation": "The assignment replaces total each time, so the returned value is the last price, 7.",
+              "hint": "The faulty line overwrites rather than accumulates.",
+              "id": "go_q18_4",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "True or False: With `total = price` inside the loop, prices `{4, 0, 7}` produce 11.",
+              "type": "trueFalse"
+            },
+            {
+              "code": "func cartTotal(prices []int) int {\n    total := 0\n    for _, price := range prices {\n        total += price\n    }\n    return price\n}",
+              "correctAnswer": "Change `return price` to `return total`",
+              "difficulty": 2,
+              "explanation": "`price` is scoped to the loop and is unavailable after it; `total` is declared in the function and is zero when the slice is empty.",
+              "hint": "Return the variable that holds the accumulated result and exists after the loop.",
+              "id": "go_q18_5",
+              "options": [
+                "Change `return price` to `return total`",
+                "Change `return price` to `return len(prices)`",
+                "Change `return price` to `return prices[0]`",
+                "Change `return price` to `return total + price`"
+              ],
+              "questionText": "The function should return zero for an empty cart, but the shown version does not compile. Which repair is correct?",
+              "type": "bugFixing"
+            }
+          ],
+          "xpReward": 20
+        },
+        {
+          "exampleCode": "package pricing\n\nimport \"testing\"\n\nfunc Discount(price int) int {\n    if price < 0 {\n        return 0\n    }\n    return price\n}\n\nfunc TestDiscountZero(t *testing.T) {\n    got := Discount(0)\n    if got != 0 {\n        t.Fatalf(\"got %d, want 0\", got)\n    }\n}",
+          "id": "go_l19",
+          "introduction": "A focused Go test checks a meaningful boundary and compares actual behavior with an explicit expectation. Use the test command to run the package checks.",
+          "introductionAr": "يفحص اختبار Go محدد حالة حدّية مهمة ويقارن السلوك الفعلي بتوقع واضح. استخدم أمر الاختبار لتشغيل فحوصات الحزمة.",
+          "keyTakeaway": "Test important boundaries, state the expected result clearly, and run package tests with `go test ./...`.",
+          "keyTakeawayAr": "اختبر الحالات الحدّية المهمة، وصرّح بالنتيجة المتوقعة بوضوح، وشغّل اختبارات الحزم بالأمر `go test ./...`.",
+          "name": "Test Boundaries and Quality",
+          "nameAr": "اختبار الحالات الحدّية وجودة الكود",
+          "questions": [
+            {
+              "code": null,
+              "correctAnswer": "go test ./...",
+              "difficulty": 1,
+              "explanation": "The `go test` command runs tests, and `./...` selects packages recursively.",
+              "hint": "Choose the command whose name matches the task: running tests.",
+              "id": "go_q19_1",
+              "options": [
+                "go test ./...",
+                "go build ./...",
+                "go fmt ./...",
+                "go run ./..."
+              ],
+              "questionText": "Which command runs Go tests for all packages beneath the current module?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": null,
+              "correctAnswer": "True",
+              "difficulty": 1,
+              "explanation": "Zero is a boundary value for this function's nonnegative price inputs, so it is useful to test explicitly.",
+              "hint": "A boundary test focuses on an edge of the expected input range.",
+              "id": "go_q19_2",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "True or False: Testing a zero-price input can check a boundary case for `Discount`.",
+              "type": "trueFalse"
+            },
+            {
+              "code": "got := 0\nif got != 0 {\n    t.Fatalf(\"unexpected value\")\n}\nfmt.Println(\"check passed\")",
+              "correctAnswer": "No; it prints check passed",
+              "difficulty": 2,
+              "explanation": "`got != 0` is false, so the failure branch is skipped and the print runs.",
+              "hint": "Evaluate the comparison before deciding whether the failure branch runs.",
+              "id": "go_q19_3",
+              "options": [
+                "No; it prints check passed",
+                "Yes; it stops before the print",
+                "It prints unexpected value",
+                "It does not compile because got is zero"
+              ],
+              "questionText": "Does this test condition call `t.Fatalf`?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": "if got == want {\n    t.Fatalf(\"got %d, want %d\", got, want)\n}",
+              "correctAnswer": "Change `got == want` to `got != want`",
+              "difficulty": 2,
+              "explanation": "A test should fail when actual and expected values differ, so the failure condition is `got != want`.",
+              "hint": "The failure branch should run for a mismatch, not for equality.",
+              "id": "go_q19_4",
+              "options": [
+                "Change `got == want` to `got != want`",
+                "Change `got == want` to `got < want`",
+                "Change `got == want` to `got <= want`",
+                "Change `got == want` to `got > want`"
+              ],
+              "questionText": "This test fails when the actual and expected values match. Which condition fixes the assertion?",
+              "type": "bugFixing"
+            },
+            {
+              "code": null,
+              "correctAnswer": "It checks a specific edge input and its expected result",
+              "difficulty": 1,
+              "explanation": "A focused test gives a concrete input and verifies the behavior expected for that case.",
+              "hint": "Look at the input passed to Discount and the expected value checked.",
+              "id": "go_q19_5",
+              "options": [
+                "It checks a specific edge input and its expected result",
+                "It benchmarks every possible price",
+                "It verifies that map iteration is ordered",
+                "It proves the function works for every integer"
+              ],
+              "questionText": "Why is `TestDiscountZero` a useful focused test?",
+              "type": "multipleChoice"
+            }
+          ],
+          "xpReward": 20
+        },
+        {
+          "exampleCode": "package main\n\nimport (\n    \"errors\"\n    \"fmt\"\n)\n\ntype Cart struct {\n    Prices []int\n}\n\nfunc (c *Cart) AddPrice(price int) error {\n    if price <= 0 {\n        return errors.New(\"price must be positive\")\n    }\n    c.Prices = append(c.Prices, price)\n    return nil\n}\n\nfunc (c Cart) Total() int {\n    total := 0\n    for _, price := range c.Prices {\n        total += price\n    }\n    return total\n}\n\nfunc main() {\n    cart := Cart{}\n    if err := cart.AddPrice(12); err != nil {\n        fmt.Println(err)\n        return\n    }\n    fmt.Println(cart.Total())\n}",
+          "id": "go_l20",
+          "introduction": "Combine Go structs, slices, pointer receivers, loops, and explicit errors to build a tiny cart that accepts valid prices and reports its total.",
+          "introductionAr": "اجمع بين البنى والشرائح ومستقبلات المؤشر والحلقات والأخطاء الصريحة لبناء سلة صغيرة تقبل الأسعار الصحيحة وتعرض مجموعها.",
+          "keyTakeaway": "Use a pointer receiver when a method must update the cart, return errors for invalid input, and keep total calculation separate.",
+          "keyTakeawayAr": "استخدم مستقبل مؤشر عندما تحتاج الدالة إلى تعديل السلة، وأعِد خطأً للمدخل غير الصحيح، وافصل حساب المجموع.",
+          "name": "Build a Small Cart Feature",
+          "nameAr": "إنشاء ميزة صغيرة لسلة التسوق",
+          "questions": [
+            {
+              "code": "cart := Cart{}\n_ = cart.AddPrice(12)\n_ = cart.AddPrice(8)\nfmt.Println(cart.Total())",
+              "correctAnswer": "20",
+              "difficulty": 2,
+              "explanation": "Both positive prices are appended, and Total adds 12 and 8.",
+              "hint": "The cart retains both accepted prices before calculating the sum.",
+              "id": "go_q20_1",
+              "options": [
+                "20",
+                "12",
+                "8",
+                "0"
+              ],
+              "questionText": "What does this program print after both valid prices are added?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": null,
+              "correctAnswer": "True",
+              "difficulty": 1,
+              "explanation": "The method checks `price <= 0` and returns before reaching append.",
+              "hint": "Follow the early-return branch for a zero price.",
+              "id": "go_q20_2",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "True or False: `AddPrice(0)` returns an error and does not append zero to the cart.",
+              "type": "trueFalse"
+            },
+            {
+              "code": null,
+              "correctAnswer": "So appending can update the cart's slice header",
+              "difficulty": 2,
+              "explanation": "Appending may change the slice length or backing array, so the method must update the Cart stored by the caller.",
+              "hint": "The method changes the Prices field of the original cart.",
+              "id": "go_q20_3",
+              "options": [
+                "So appending can update the cart's slice header",
+                "So the method can return two values",
+                "So Cart becomes an interface",
+                "So the method runs in a goroutine"
+              ],
+              "questionText": "Why does `AddPrice` use a pointer receiver `*Cart`?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": "func (c Cart) AddPrice(price int) error {\n    c.Prices = append(c.Prices, price)\n    return nil\n}",
+              "correctAnswer": "Change the receiver to `(c *Cart)`",
+              "difficulty": 3,
+              "explanation": "A pointer receiver lets the method update the caller's Cart, including the slice header resulting from append.",
+              "hint": "The receiver must refer to the original Cart, not a value copy.",
+              "id": "go_q20_4",
+              "options": [
+                "Change the receiver to `(c *Cart)`",
+                "Change the receiver to `(c []Cart)`",
+                "Change the receiver to `(c int)`",
+                "Remove the receiver and use `(Cart)` as a parameter"
+              ],
+              "questionText": "This method appends to a copy of the Cart, so the caller may not retain the updated slice length. Which signature fixes the issue?",
+              "type": "bugFixing"
+            },
+            {
+              "code": null,
+              "correctAnswer": "Handle an invalid price before continuing",
+              "difficulty": 1,
+              "explanation": "AddPrice returns a non-nil error for nonpositive prices, so the caller can handle that failure explicitly.",
+              "hint": "The method can reject input; inspect the returned error before using the result.",
+              "id": "go_q20_5",
+              "options": [
+                "Handle an invalid price before continuing",
+                "Sort the cart prices",
+                "Make the method run concurrently",
+                "Convert the error into a price"
+              ],
+              "questionText": "What is the purpose of checking `err != nil` after calling `AddPrice`?",
+              "type": "multipleChoice"
+            }
+          ],
+          "xpReward": 20
         }
       ],
       "checkpoint": {

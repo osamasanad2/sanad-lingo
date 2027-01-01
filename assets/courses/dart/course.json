@@ -6,8 +6,8 @@
   "color": "#0175C2",
   "category": "mobile",
   "difficulty": "beginner",
-  "totalLessons": 16,
-  "totalXP": 475,
+  "totalLessons": 20,
+  "totalXP": 555,
   "skills": [
     "print",
     "final",
@@ -1775,6 +1775,370 @@
               "difficulty": 2
             }
           ]
+        },
+        {
+          "exampleCode": "class ReadingLog {\n  final List<int> values = [];\n  void add(int value) { values.add(value); }\n  int get total => values.fold(0, (sum, value) => sum + value);\n}\n\nvoid main() {\n  final log = ReadingLog();\n  log.add(18);\n  log.add(22);\n  print(log.total);\n}",
+          "id": "dart_l17",
+          "introduction": "Trace how a small Dart object changes over time as methods update its data, then reason about a computed getter from the current state.",
+          "introductionAr": "تتبّع كيف يغيّر كائن صغير في Dart بياناته مع استدعاء الدوال، ثم استنتج قيمة خاصية محسوبة انطلاقًا من حالته الحالية.",
+          "keyTakeaway": "Follow each state-changing method call in order; a getter such as `total` reflects the object's current data when it is read.",
+          "keyTakeawayAr": "تتبّع استدعاءات الدوال التي تغيّر الحالة بالترتيب؛ فالخاصية المحسوبة مثل total تعكس بيانات الكائن الحالية عند قراءتها.",
+          "name": "Tracing Mutable Program State",
+          "nameAr": "تتبّع حالة البرنامج المتغيرة",
+          "questions": [
+            {
+              "code": "final log = ReadingLog();\nlog.add(18);\nlog.add(22);\nprint(log.total);",
+              "correctAnswer": "40",
+              "difficulty": 1,
+              "explanation": "The log contains 18 and 22, and the total getter sums both values: 18 + 22 = 40.",
+              "hint": "Track the two values stored in the list, then add them.",
+              "id": "dart_q17_1",
+              "options": [
+                "40",
+                "22",
+                "18",
+                "0"
+              ],
+              "questionText": "What does this program print after both readings have been added?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": "final log = ReadingLog();\nlog.add(18);\nlog.add(22);",
+              "correctAnswer": "2",
+              "difficulty": 1,
+              "explanation": "Each call to `add` appends exactly one value to the list, so two calls leave two values in it.",
+              "hint": "Count the calls that append a value.",
+              "id": "dart_q17_2",
+              "options": [
+                "2",
+                "1",
+                "18",
+                "22"
+              ],
+              "questionText": "After `log.add(18); log.add(22);`, how many values are in `log.values`?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": "final log = ReadingLog();\nlog.add(5);\nlog.add(7);\nlog.add(3);\nprint(log.total);",
+              "correctAnswer": "15",
+              "difficulty": 2,
+              "explanation": "The getter folds over all three stored values, producing 5 + 7 + 3 = 15.",
+              "hint": "The getter sums every value, not only the last one.",
+              "id": "dart_q17_3",
+              "options": [
+                "15",
+                "12",
+                "10",
+                "3"
+              ],
+              "questionText": "What does `log.total` evaluate to after adding 5, 7, and 3, in that order?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": null,
+              "correctAnswer": "True",
+              "difficulty": 2,
+              "explanation": "A final variable cannot refer to a different list later, but the list object itself can still be mutated.",
+              "hint": "Distinguish changing the list object from assigning a new list to the variable.",
+              "id": "dart_q17_4",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "Because `values` is declared `final`, calling `values.add(9)` is allowed; `final` prevents reassignment of the list variable, not changes to the list contents.",
+              "type": "trueFalse"
+            },
+            {
+              "code": null,
+              "correctAnswer": "It calculates the sum from the list each time it is read",
+              "difficulty": 2,
+              "explanation": "The getter runs its fold over the current list whenever `total` is accessed, so it sees added values.",
+              "hint": "Look at the getter's expression and when it reads `values`.",
+              "id": "dart_q17_5",
+              "options": [
+                "It calculates the sum from the list each time it is read",
+                "It saves the first sum permanently",
+                "It removes the newest value before summing",
+                "It changes the list into a fixed-length list"
+              ],
+              "questionText": "Why does the `total` getter return an updated value after another call to `add`?",
+              "type": "multipleChoice"
+            }
+          ],
+          "xpReward": 20
+        },
+        {
+          "exampleCode": "class StockItem {\n  int stock;\n  StockItem(this.stock);\n\n  bool sell(int quantity) {\n    if (quantity <= 0 || quantity > stock) return false;\n    stock -= quantity;\n    return true;\n  }\n}",
+          "id": "dart_l18",
+          "introduction": "Debug a realistic inventory method by checking validation and mutation order. Reject invalid or unavailable quantities before changing the stored stock.",
+          "introductionAr": "شخّص خللًا واقعيًا في دالة للمخزون عبر مراجعة ترتيب التحقق والتغيير. ارفض الكميات غير الصالحة أو غير المتاحة قبل تعديل المخزون.",
+          "keyTakeaway": "Validate the requested quantity before mutating stock; rejected operations should leave the original state unchanged.",
+          "keyTakeawayAr": "تحقّق من الكمية المطلوبة قبل تعديل المخزون؛ فالعملية المرفوضة يجب ألا تغيّر الحالة الأصلية.",
+          "name": "Fixing an Inventory Update Bug",
+          "nameAr": "إصلاح خلل في تحديث المخزون",
+          "questions": [
+            {
+              "code": "bool sell(int quantity) {\n  stock -= quantity;\n  if (quantity > stock) return false;\n  return true;\n}",
+              "correctAnswer": "bool sell(int quantity) {\n  if (quantity <= 0 || quantity > stock) return false;\n  stock -= quantity;\n  return true;\n}",
+              "difficulty": 3,
+              "explanation": "The method first rejects zero, negative, or greater-than-stock quantities. Only a valid sale changes stock, and it then returns true.",
+              "hint": "Put every rejection check before `stock -= quantity`.",
+              "id": "dart_q18_1",
+              "options": [
+                "bool sell(int quantity) {\n  if (quantity <= 0 || quantity > stock) return false;\n  stock -= quantity;\n  return true;\n}",
+                "bool sell(int quantity) {\n  stock -= quantity;\n  if (quantity <= 0 || quantity > stock) return false;\n  return true;\n}",
+                "bool sell(int quantity) {\n  if (quantity > stock) stock -= quantity;\n  return true;\n}",
+                "bool sell(int quantity) {\n  if (quantity <= 0) return true;\n  stock -= quantity;\n  return quantity <= stock;\n}"
+              ],
+              "questionText": "This method subtracts stock before deciding whether a sale is possible. Which replacement body rejects non-positive or unavailable quantities without changing stock?",
+              "type": "bugFixing"
+            },
+            {
+              "code": "class StockItem {\n  int stock;\n  StockItem(this.stock);\n  bool sell(int quantity) {\n    stock -= quantity;\n    if (quantity > stock) return false;\n    return true;\n  }\n}\nvoid main() {\n  final item = StockItem(5);\n  print(item.sell(7));\n  print(item.stock);\n}",
+              "correctAnswer": "false\n-2",
+              "difficulty": 3,
+              "explanation": "The method first subtracts 7 from 5, leaving -2. Since 7 > -2, it returns false, but the invalid mutation has already happened.",
+              "hint": "Execute the subtraction before checking the condition, just as the code is written.",
+              "id": "dart_q18_2",
+              "options": [
+                "false\n-2",
+                "false\n5",
+                "true\n-2",
+                "true\n5"
+              ],
+              "questionText": "Using the buggy method below, what is printed when stock is 5 and the program tries to sell 7?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": null,
+              "correctAnswer": "Leave it unchanged",
+              "difficulty": 1,
+              "explanation": "A rejected operation should not partially mutate the inventory; only a valid sale should reduce stock.",
+              "hint": "Think about what state should remain after an operation reports failure.",
+              "id": "dart_q18_3",
+              "options": [
+                "Leave it unchanged",
+                "Set it to zero",
+                "Subtract the requested quantity anyway",
+                "Increase it by the requested quantity"
+              ],
+              "questionText": "What should a rejected sale do to the item's stock value?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": null,
+              "correctAnswer": "False",
+              "difficulty": 2,
+              "explanation": "A return value does not undo mutations. The method must validate before changing stock, or explicitly restore state.",
+              "hint": "A return statement reports a result; it does not automatically reverse earlier statements.",
+              "id": "dart_q18_4",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "If a sale method returns `false` after already reducing stock, its failure result alone guarantees that the item state is unchanged.",
+              "type": "trueFalse"
+            },
+            {
+              "code": "bool sell(int quantity) {\n  if (quantity < 0) return false;\n  stock -= quantity;\n  return true;\n}",
+              "correctAnswer": "if (quantity <= 0) return false;",
+              "difficulty": 2,
+              "explanation": "The `<= 0` condition rejects both zero and negative quantities. It should be evaluated before stock is reduced.",
+              "hint": "Zero must be included in the rejected range.",
+              "id": "dart_q18_5",
+              "options": [
+                "if (quantity <= 0) return false;",
+                "if (quantity >= 0) return false;",
+                "if (quantity == 0 && quantity < 0) return false;",
+                "if (quantity < 0 || quantity > stock) return true;"
+              ],
+              "questionText": "A sale of zero items should be rejected. Which condition correctly rejects zero and negative quantities?",
+              "type": "bugFixing"
+            }
+          ],
+          "xpReward": 20
+        },
+        {
+          "exampleCode": "import \"package:test/test.dart\";\n\nint shippingFee(int itemCount) {\n  if (itemCount < 0) throw ArgumentError();\n  return itemCount == 0 ? 0 : 5;\n}\n\nvoid main() {\n  test(\"zero items have no fee\", () {\n    expect(shippingFee(0), equals(0));\n  });\n  test(\"negative count is rejected\", () {\n    expect(() => shippingFee(-1), throwsA(isA<ArgumentError>()));\n  });\n}",
+          "id": "dart_l19",
+          "introduction": "Strengthen Dart tests by checking boundary inputs and invalid data, not only typical values. A focused test verifies observable behavior at the edges of a function's contract.",
+          "introductionAr": "عزّز اختبارات Dart بفحص المدخلات الحدّية والبيانات غير الصالحة، لا القيم المعتادة فقط. يتحقق الاختبار المركّز من السلوك الملحوظ عند حدود عقد الدالة.",
+          "keyTakeaway": "Test meaningful boundaries such as zero and invalid negative inputs; assert the contract's behavior rather than internal implementation details.",
+          "keyTakeawayAr": "اختبر الحدود المهمة مثل الصفر والمدخلات السالبة غير الصالحة، وتحقّق من سلوك العقد بدلًا من تفاصيل التنفيذ الداخلية.",
+          "name": "Testing Boundary Cases",
+          "nameAr": "اختبار الحالات الحدّية",
+          "questions": [
+            {
+              "code": null,
+              "correctAnswer": "0 and -1",
+              "difficulty": 2,
+              "explanation": "Zero is the boundary for the no-fee case, while -1 checks that invalid negative counts are rejected.",
+              "hint": "Choose one value at the zero boundary and one just outside the valid range.",
+              "id": "dart_q19_1",
+              "options": [
+                "0 and -1",
+                "4 and 5",
+                "10 and 20",
+                "1 and 2"
+              ],
+              "questionText": "For `shippingFee`, which pair is the most useful boundary coverage for its item-count rules?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": "expect(shippingFee(0), equals(0));",
+              "correctAnswer": "That the fee for zero items is 0",
+              "difficulty": 1,
+              "explanation": "The function returns 0 for an item count of zero, and `equals(0)` expresses that expected value.",
+              "hint": "Read the actual argument and the expected matcher value.",
+              "id": "dart_q19_2",
+              "options": [
+                "That the fee for zero items is 0",
+                "That the fee for zero items is 5",
+                "That zero items throw an ArgumentError",
+                "That shippingFee returns a Future"
+              ],
+              "questionText": "What does the assertion check when this test runs?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": null,
+              "correctAnswer": "expect(() => shippingFee(-1), throwsA(isA<ArgumentError>()));",
+              "difficulty": 3,
+              "explanation": "The callback lets the matcher observe the thrown exception, while `throwsA(isA<ArgumentError>())` checks its type.",
+              "hint": "The function call must be deferred so the matcher can capture the exception.",
+              "id": "dart_q19_3",
+              "options": [
+                "expect(() => shippingFee(-1), throwsA(isA<ArgumentError>()));",
+                "expect(shippingFee(-1), equals(0));",
+                "expect(() => shippingFee(-1), equals(ArgumentError));",
+                "expect(shippingFee(-1), isA<ArgumentError>());"
+              ],
+              "questionText": "Which assertion checks that a negative item count throws an `ArgumentError`?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": null,
+              "correctAnswer": "True",
+              "difficulty": 2,
+              "explanation": "Tests based on the public behavior are less brittle when implementation details change but the contract stays the same.",
+              "hint": "Separate the promised outcome from the private steps used to produce it.",
+              "id": "dart_q19_4",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "A useful behavior test can check the function's result or error without depending on how the function internally computes it.",
+              "type": "trueFalse"
+            },
+            {
+              "code": "expect(shippingFee(0), equals(5));",
+              "correctAnswer": "expect(shippingFee(0), equals(0));",
+              "difficulty": 2,
+              "explanation": "The function explicitly returns zero when itemCount is zero, so the assertion should expect zero for that input.",
+              "hint": "Follow the zero-item branch in the function and use its returned value as the expectation.",
+              "id": "dart_q19_5",
+              "options": [
+                "expect(shippingFee(0), equals(0));",
+                "expect(shippingFee(0), equals(1));",
+                "expect(() => shippingFee(0), throwsA(isA<ArgumentError>()));",
+                "expect(shippingFee(-1), equals(0));"
+              ],
+              "questionText": "The zero-item test has the wrong expected fee. Which replacement assertion matches `shippingFee`'s contract?",
+              "type": "bugFixing"
+            }
+          ],
+          "xpReward": 20
+        },
+        {
+          "exampleCode": "class Cart {\n  final List<int> prices = [];\n  void addPrice(int price) { prices.add(price); }\n  int get total => prices.fold(0, (sum, price) => sum + price);\n  int get finalTotal => total >= 20 ? total - 2 : total;\n}\n\nvoid main() {\n  final cart = Cart();\n  cart.addPrice(12);\n  cart.addPrice(10);\n  print(cart.finalTotal);\n}",
+          "id": "dart_l20",
+          "introduction": "Combine Dart classes, a list, methods, and a computed getter to build a tiny shopping cart. Add item prices, calculate the total, and apply a simple threshold discount.",
+          "introductionAr": "اجمع بين الفئات والقائمة والدوال والخاصية المحسوبة في Dart لبناء سلة مشتريات صغيرة. أضف أسعار العناصر، واحسب المجموع، وطبّق خصمًا بسيطًا عند بلوغ حد معين.",
+          "keyTakeaway": "Keep the cart's item data in one list, derive totals from that data, and apply the discount only when the total meets the documented threshold.",
+          "keyTakeawayAr": "احتفظ ببيانات العناصر في قائمة واحدة، واستخرج المجاميع من بياناتها، وطبّق الخصم فقط عندما يبلغ المجموع الحد المحدد.",
+          "name": "Mini Feature: A Discounted Cart",
+          "nameAr": "ميزة مصغّرة: سلة بخصم",
+          "questions": [
+            {
+              "code": "final cart = Cart();\ncart.addPrice(12);\ncart.addPrice(10);\nprint(cart.finalTotal);",
+              "correctAnswer": "20",
+              "difficulty": 2,
+              "explanation": "The total is 22. Since it is at least 20, the cart subtracts a discount of 2 and prints 20.",
+              "hint": "Calculate the sum first, then apply the threshold discount.",
+              "id": "dart_q20_1",
+              "options": [
+                "20",
+                "22",
+                "10",
+                "2"
+              ],
+              "questionText": "What does the example print after adding prices 12 and 10?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": "final cart = Cart();\ncart.addPrice(15);\nprint(cart.finalTotal);",
+              "correctAnswer": "15",
+              "difficulty": 1,
+              "explanation": "The total is below 20, so the conditional getter returns the undiscounted total.",
+              "hint": "Check whether 15 meets the `total >= 20` condition.",
+              "id": "dart_q20_2",
+              "options": [
+                "15",
+                "13",
+                "20",
+                "2"
+              ],
+              "questionText": "What is `finalTotal` when the cart contains only one item priced at 15?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": null,
+              "correctAnswer": "True",
+              "difficulty": 2,
+              "explanation": "The condition uses `>= 20`, so a total equal to 20 qualifies for the discount.",
+              "hint": "The threshold includes equality, not only values greater than 20.",
+              "id": "dart_q20_3",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "With item prices 8 and 12, the cart applies the discount because their total is exactly 20.",
+              "type": "trueFalse"
+            },
+            {
+              "code": "int get finalTotal => total > 20 ? total - 2 : total;",
+              "correctAnswer": "int get finalTotal => total >= 20 ? total - 2 : total;",
+              "difficulty": 3,
+              "explanation": "Changing `>` to `>=` includes a total of exactly 20 in the discount condition while preserving the existing behavior otherwise.",
+              "hint": "The condition must include equality at the threshold.",
+              "id": "dart_q20_4",
+              "options": [
+                "int get finalTotal => total >= 20 ? total - 2 : total;",
+                "int get finalTotal => total < 20 ? total - 2 : total;",
+                "int get finalTotal => total == 20 ? total : total - 2;",
+                "int get finalTotal => total >= 20 ? total + 2 : total;"
+              ],
+              "questionText": "A revised cart should give the discount at exactly 20, but this getter misses that boundary. Which replacement fixes it?",
+              "type": "bugFixing"
+            },
+            {
+              "code": "final cart = Cart();\ncart.addPrice(6);\ncart.addPrice(9);\nprint(cart.prices);",
+              "correctAnswer": "[6, 9]",
+              "difficulty": 1,
+              "explanation": "Each `addPrice` call appends its argument to the list, preserving insertion order.",
+              "hint": "Track each value appended and keep their order.",
+              "id": "dart_q20_5",
+              "options": [
+                "[6, 9]",
+                "[15]",
+                "[9, 6]",
+                "[]"
+              ],
+              "questionText": "What list is stored in `prices` after these calls?",
+              "type": "outputPrediction"
+            }
+          ],
+          "xpReward": 20
         }
       ],
       "checkpoint": {

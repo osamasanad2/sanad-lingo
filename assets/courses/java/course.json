@@ -6,8 +6,8 @@
   "color": "#ED8B00",
   "category": "desktop",
   "difficulty": "beginner",
-  "totalLessons": 16,
-  "totalXP": 475,
+  "totalLessons": 20,
+  "totalXP": 555,
   "skills": [
     "System.out.println",
     "variables",
@@ -1762,6 +1762,370 @@
               "difficulty": 2
             }
           ]
+        },
+        {
+          "exampleCode": "class ReadingProgress {\n  private int page = 0;\n  void advance(int pages) {\n    if (pages > 0) page += pages;\n  }\n  int currentPage() { return page; }\n}\n\nclass Main {\n  public static void main(String[] args) {\n    ReadingProgress progress = new ReadingProgress();\n    progress.advance(12);\n    System.out.println(progress.currentPage());\n  }\n}",
+          "id": "java_l17",
+          "introduction": "Follow how an object's fields change across method calls. Tracing state step by step helps explain what a real progress tracker will report.",
+          "introductionAr": "تتبّع تغيّر حقول الكائن عبر استدعاءات الدوال. تساعدك متابعة الحالة خطوة بخطوة على فهم ما سيعرضه متتبّع تقدّم حقيقي.",
+          "keyTakeaway": "An object's state persists between method calls; trace each field update in order to determine its current value.",
+          "keyTakeawayAr": "تستمر حالة الكائن بين استدعاءات الدوال؛ تتبّع تحديث كل حقل بالترتيب لتحديد قيمته الحالية.",
+          "name": "Tracing Mutable Program State",
+          "nameAr": "تتبّع حالة البرنامج المتغيرة",
+          "questions": [
+            {
+              "code": "class Progress {\n  int page;\n  void add(int pages) { if (pages > 0) page += pages; }\n}\nclass Main {\n  public static void main(String[] args) {\n    Progress p = new Progress();\n    p.add(3);\n    p.add(2);\n    System.out.println(p.page);\n  }\n}",
+              "correctAnswer": "5",
+              "difficulty": 1,
+              "explanation": "The first call changes page from 0 to 3, and the second changes it from 3 to 5.",
+              "hint": "Track the value of page after each add call.",
+              "id": "java_q17_1",
+              "options": [
+                "5",
+                "3",
+                "2",
+                "0"
+              ],
+              "questionText": "What does this program print?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": "class Progress {\n  int page;\n  void add(int pages) { if (pages > 0) page += pages; }\n}\nclass Main {\n  public static void main(String[] args) {\n    Progress p = new Progress();\n    p.add(8);\n    p.add(-2);\n    System.out.println(p.page);\n  }\n}",
+              "correctAnswer": "8",
+              "difficulty": 2,
+              "explanation": "The method ignores negative increments, so the second call leaves page unchanged at 8.",
+              "hint": "Check the condition before applying the second update.",
+              "id": "java_q17_2",
+              "options": [
+                "8",
+                "6",
+                "-2",
+                "0"
+              ],
+              "questionText": "What does this program print?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": null,
+              "correctAnswer": "True",
+              "difficulty": 1,
+              "explanation": "Each call to new Progress() creates its own object, including its own page field.",
+              "hint": "Ask whether page is an instance field or a static field.",
+              "id": "java_q17_3",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "Two separately constructed Progress objects have independent instance fields.",
+              "type": "trueFalse"
+            },
+            {
+              "code": null,
+              "correctAnswer": "20",
+              "difficulty": 2,
+              "explanation": "Each positive argument is added to the existing page: 10 + 4 + 6 = 20.",
+              "hint": "Start with the initial value and apply both calls in sequence.",
+              "id": "java_q17_4",
+              "options": [
+                "20",
+                "16",
+                "14",
+                "10"
+              ],
+              "questionText": "A tracker calls `progress.advance(4)` and then `progress.advance(6)`. If page starts at 10, what is the current page?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": "class Progress {\n  int page;\n  void add(int pages) { if (pages > 0) page += pages; }\n}\nclass Main {\n  public static void main(String[] args) {\n    Progress a = new Progress();\n    Progress b = new Progress();\n    a.add(7);\n    System.out.println(b.page);\n  }\n}",
+              "correctAnswer": "0",
+              "difficulty": 2,
+              "explanation": "The call updates object a, not object b. A new int field starts at 0.",
+              "hint": "Keep track of which object receives the method call.",
+              "id": "java_q17_5",
+              "options": [
+                "0",
+                "7",
+                "-7",
+                "Compilation error"
+              ],
+              "questionText": "What does this program print?",
+              "type": "outputPrediction"
+            }
+          ],
+          "xpReward": 20
+        },
+        {
+          "exampleCode": "static double average(int total, int count) {\n  if (count == 0) {\n    throw new IllegalArgumentException(\"count must not be zero\");\n  }\n  return (double) total / count;\n}",
+          "id": "java_l18",
+          "introduction": "A report that averages whole-number totals can silently lose its fractional part. Inspect the calculation and make its numeric types match the result the application needs.",
+          "introductionAr": "قد يفقد التقرير الذي يحسب متوسط أعداد صحيحة الجزء الكسري بصمت. افحص العملية واجعل الأنواع الرقمية مناسبة للنتيجة التي يحتاجها التطبيق.",
+          "keyTakeaway": "When a calculation needs a fractional result, convert an operand before integer division; also define how invalid inputs are handled.",
+          "keyTakeawayAr": "إذا احتاج الحساب إلى نتيجة كسرية، فحوّل أحد المعاملات قبل القسمة الصحيحة، وحدد أيضًا كيفية التعامل مع المدخلات غير الصالحة.",
+          "name": "Fixing a Real Average Bug",
+          "nameAr": "إصلاح خلل واقعي في حساب المتوسط",
+          "questions": [
+            {
+              "code": "int average = total / count;",
+              "correctAnswer": "double average = (double) total / count;",
+              "difficulty": 2,
+              "explanation": "Casting total to double makes the division produce a fractional result, and the double variable can store it.",
+              "hint": "Both the calculation and the destination type must allow a fractional value.",
+              "id": "java_q18_1",
+              "options": [
+                "double average = (double) total / count;",
+                "int average = total * count;",
+                "double average = total % count;",
+                "int average = (double) total / count;"
+              ],
+              "questionText": "The average of 5 units across 2 days should retain its fractional part. Which replacement fixes the integer-division bug?",
+              "type": "bugFixing"
+            },
+            {
+              "code": "int total = 5;\nint count = 2;\ndouble average = (double) total / count;\nSystem.out.println(average);",
+              "correctAnswer": "2.5",
+              "difficulty": 2,
+              "explanation": "Casting before division promotes the operation to double arithmetic, so 5 divided by 2 is 2.5.",
+              "hint": "The cast happens before the division operator is evaluated.",
+              "id": "java_q18_2",
+              "options": [
+                "2.5",
+                "2",
+                "3",
+                "Error"
+              ],
+              "questionText": "What value does this corrected calculation produce?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": "static double average(int total, int count) {\n  return (double) total / count;\n}",
+              "correctAnswer": "static double average(int total, int count) { if (count == 0) throw new IllegalArgumentException(\"count\"); return (double) total / count; }",
+              "difficulty": 3,
+              "explanation": "The guard throws a clear exception for a zero count before the calculation is attempted.",
+              "hint": "The invalid case is count equal to zero, not nonzero.",
+              "id": "java_q18_3",
+              "options": [
+                "static double average(int total, int count) { if (count == 0) throw new IllegalArgumentException(\"count\"); return (double) total / count; }",
+                "static double average(int total, int count) { if (count != 0) throw new IllegalArgumentException(\"count\"); return (double) total / count; }",
+                "static double average(int total, int count) { return (double) total * count; }",
+                "static int average(int total, int count) { if (count == 0) return total; return total / count; }"
+              ],
+              "questionText": "This service divides by count even when no records were processed. Which change explicitly rejects the empty input before division?",
+              "type": "bugFixing"
+            },
+            {
+              "code": null,
+              "correctAnswer": "False",
+              "difficulty": 2,
+              "explanation": "The division is performed using integer arithmetic first; assigning its truncated result to double cannot restore the lost fraction.",
+              "hint": "The types of the operands determine the division before assignment.",
+              "id": "java_q18_4",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "Writing `double average = total / count;` preserves a fractional result when both total and count are int values.",
+              "type": "trueFalse"
+            },
+            {
+              "code": null,
+              "correctAnswer": "Convert an operand to double before dividing",
+              "difficulty": 2,
+              "explanation": "Converting before division selects floating-point arithmetic rather than truncating integer division.",
+              "hint": "Changing the destination type alone is too late if division already truncated the value.",
+              "id": "java_q18_5",
+              "options": [
+                "Convert an operand to double before dividing",
+                "Assign the int division result to a double",
+                "Use the remainder operator instead of division",
+                "Round the integer quotient up unconditionally"
+              ],
+              "questionText": "A calculation must keep cents when dividing a total amount across several people. Which approach avoids losing fractional precision from integer division?",
+              "type": "multipleChoice"
+            }
+          ],
+          "xpReward": 20
+        },
+        {
+          "exampleCode": "import org.junit.jupiter.params.ParameterizedTest;\nimport org.junit.jupiter.params.provider.ValueSource;\nimport static org.junit.jupiter.api.Assertions.*;\n\nclass ScoreValidatorTest {\n  @ParameterizedTest\n  @ValueSource(ints = {0, 100})\n  void acceptsBoundaryScores(int score) {\n    assertTrue(score >= 0 && score <= 100);\n  }\n}",
+          "id": "java_l19",
+          "introduction": "A passing example is not enough to establish that a rule works. Use JUnit to check boundary values and cover representative cases with clear, repeatable assertions.",
+          "introductionAr": "لا يكفي نجاح مثال واحد للتأكد من صحة القاعدة. استخدم JUnit للتحقق من القيم الحدية وتغطية حالات ممثلة بتأكيدات واضحة قابلة للتكرار.",
+          "keyTakeaway": "Choose tests that cover boundary values and distinct behavior, then assert an explicit expected result for each case.",
+          "keyTakeawayAr": "اختر اختبارات تغطي القيم الحدية والسلوكيات المختلفة، ثم تحقّق من نتيجة متوقعة وصريحة لكل حالة.",
+          "name": "Boundary Testing and Reliable Checks",
+          "nameAr": "اختبار الحدود والتحقق الموثوق",
+          "questions": [
+            {
+              "code": null,
+              "correctAnswer": "0 and 100",
+              "difficulty": 2,
+              "explanation": "The inclusive lower and upper limits are the most important boundary values to check directly.",
+              "hint": "Choose the endpoints that are allowed by the rule.",
+              "id": "java_q19_1",
+              "options": [
+                "0 and 100",
+                "40 and 60",
+                "-50 and 150",
+                "1 and 50"
+              ],
+              "questionText": "A score is valid from 0 through 100 inclusive. Which pair best targets the boundaries?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": "int score = 100;\nboolean valid = score >= 0 && score <= 100;\nSystem.out.println(valid);",
+              "correctAnswer": "true",
+              "difficulty": 1,
+              "explanation": "Both comparisons are true at the inclusive upper boundary, so the conjunction is true.",
+              "hint": "Check each side of && separately.",
+              "id": "java_q19_2",
+              "options": [
+                "true",
+                "false",
+                "100",
+                "Compilation error"
+              ],
+              "questionText": "What does this validation expression evaluate to for score equal to 100?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": null,
+              "correctAnswer": "False",
+              "difficulty": 1,
+              "explanation": "A middle value does not reveal mistakes such as using < instead of <= at a boundary.",
+              "hint": "Consider whether the middle case exercises the edge conditions.",
+              "id": "java_q19_3",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "Testing only a typical middle value is enough to verify both inclusive endpoints of a range.",
+              "type": "trueFalse"
+            },
+            {
+              "code": "assertEquals(101, ScoreValidator.normalize(100));",
+              "correctAnswer": "assertEquals(100, ScoreValidator.normalize(100));",
+              "difficulty": 2,
+              "explanation": "For this rule, the boundary input 100 should remain accepted as 100, so the expected value must be 100.",
+              "hint": "The expected value is the first argument; compare it with the stated behavior for input 100.",
+              "id": "java_q19_4",
+              "options": [
+                "assertEquals(100, ScoreValidator.normalize(100));",
+                "assertEquals(0, ScoreValidator.normalize(100));",
+                "assertEquals(101, ScoreValidator.normalize(0));",
+                "assertTrue(ScoreValidator.normalize(100) < 0);"
+              ],
+              "questionText": "The rule accepts scores from 0 through 100, but this test expects 101 for the upper boundary. Which assertion fixes the test?",
+              "type": "bugFixing"
+            },
+            {
+              "code": null,
+              "correctAnswer": "Run the same test logic with several input values",
+              "difficulty": 2,
+              "explanation": "Parameterized tests reuse one test method with a set of inputs, reducing duplication while checking multiple cases.",
+              "hint": "The same test can receive each value from a source annotation.",
+              "id": "java_q19_5",
+              "options": [
+                "Run the same test logic with several input values",
+                "Run tests only when the application starts",
+                "Replace assertions with print statements",
+                "Make every test share mutable state"
+              ],
+              "questionText": "What is the main benefit of JUnit's parameterized tests for boundary cases?",
+              "type": "multipleChoice"
+            }
+          ],
+          "xpReward": 20
+        },
+        {
+          "exampleCode": "import java.util.LinkedHashSet;\nimport java.util.Set;\n\nclass ReadingList {\n  private final Set<String> titles = new LinkedHashSet<>();\n  boolean addTitle(String title) {\n    return titles.add(title);\n  }\n  int size() { return titles.size(); }\n}\n\nclass Main {\n  public static void main(String[] args) {\n    ReadingList list = new ReadingList();\n    list.addTitle(\"Java Basics\");\n    list.addTitle(\"Java Basics\");\n    System.out.println(list.size());\n  }\n}",
+          "id": "java_l20",
+          "introduction": "Build a small reading-list feature that records a title only once and reports whether it was newly added. A LinkedHashSet combines uniqueness with predictable insertion order.",
+          "introductionAr": "أنشئ ميزة صغيرة لقائمة قراءة تسجل كل عنوان مرة واحدة وتبيّن ما إذا أُضيف حديثًا. يجمع LinkedHashSet بين فرادة العناصر والحفاظ على ترتيب إدخالها.",
+          "keyTakeaway": "Compose a small feature from a focused class, a collection that matches its rules, and methods whose return values make the outcome easy to verify.",
+          "keyTakeawayAr": "ركّب ميزة صغيرة من صنف محدد المسؤولية ومجموعة تناسب قواعدها ودوال تُظهر قيم إرجاعها النتيجة بوضوح.",
+          "name": "Mini Feature: A Duplicate-Safe Reading List",
+          "nameAr": "ميزة مصغّرة: قائمة قراءة تمنع التكرار",
+          "questions": [
+            {
+              "code": "import java.util.LinkedHashSet;\nimport java.util.Set;\nclass Main {\n  public static void main(String[] args) {\n    Set<String> titles = new LinkedHashSet<>();\n    titles.add(\"Java Basics\");\n    titles.add(\"Java Basics\");\n    System.out.println(titles.size());\n  }\n}",
+              "correctAnswer": "1",
+              "difficulty": 1,
+              "explanation": "A Set keeps unique values, so adding the same title twice leaves one element.",
+              "hint": "The second add uses a value already present.",
+              "id": "java_q20_1",
+              "options": [
+                "1",
+                "2",
+                "0",
+                "Compilation error"
+              ],
+              "questionText": "What does this program print?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": null,
+              "correctAnswer": "It keeps titles unique and preserves insertion order",
+              "difficulty": 2,
+              "explanation": "LinkedHashSet is a Set implementation that preserves insertion order while rejecting duplicate elements.",
+              "hint": "Consider both the no-duplicates rule and the order titles were added.",
+              "id": "java_q20_2",
+              "options": [
+                "It keeps titles unique and preserves insertion order",
+                "It maps each title to an integer index automatically",
+                "It allows duplicate titles and sorts them alphabetically",
+                "It stores only primitive values"
+              ],
+              "questionText": "Why is `LinkedHashSet<String>` a suitable collection for this feature?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": "import java.util.LinkedHashSet;\nimport java.util.Set;\nclass Main {\n  public static void main(String[] args) {\n    Set<String> titles = new LinkedHashSet<>();\n    boolean first = titles.add(\"Clean Code\");\n    boolean second = titles.add(\"Clean Code\");\n    System.out.println(first + \" \" + second);\n  }\n}",
+              "correctAnswer": "true false",
+              "difficulty": 2,
+              "explanation": "The first add inserts a new title and returns true; the duplicate add makes no change and returns false.",
+              "hint": "The boolean result tells whether each call added a new element.",
+              "id": "java_q20_3",
+              "options": [
+                "true false",
+                "true true",
+                "false false",
+                "false true"
+              ],
+              "questionText": "What does this program print?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": null,
+              "correctAnswer": "False",
+              "difficulty": 1,
+              "explanation": "Like other Set implementations, LinkedHashSet does not keep duplicate equal elements.",
+              "hint": "The Set contract enforces uniqueness.",
+              "id": "java_q20_4",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "A `LinkedHashSet` can contain two equal String titles as separate elements.",
+              "type": "trueFalse"
+            },
+            {
+              "code": "boolean addTitle(String title) {\n  titles.add(title);\n  return true;\n}",
+              "correctAnswer": "boolean addTitle(String title) { return titles.add(title); }",
+              "difficulty": 2,
+              "explanation": "Set.add returns true when it inserts a new element and false when the element was already present.",
+              "hint": "Use the collection method's boolean result instead of always returning a fixed value.",
+              "id": "java_q20_5",
+              "options": [
+                "boolean addTitle(String title) { return titles.add(title); }",
+                "boolean addTitle(String title) { titles.add(title); return false; }",
+                "boolean addTitle(String title) { return titles.contains(title); }",
+                "boolean addTitle(String title) { titles.clear(); return titles.add(title); }"
+              ],
+              "questionText": "A reading-list method should return true only when a new title is stored. Which implementation follows that contract?",
+              "type": "bugFixing"
+            }
+          ],
+          "xpReward": 20
         }
       ],
       "checkpoint": {

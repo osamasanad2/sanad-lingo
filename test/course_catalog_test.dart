@@ -24,6 +24,15 @@ const _courseIds = [
   'typescript',
 ];
 
+bool _isAddedLesson(String courseId, String lessonId) {
+  final firstNewNumber = courseId == 'swift' ? 18 : 17;
+  final lastNewNumber = courseId == 'swift' ? 21 : 20;
+  for (var number = firstNewNumber; number <= lastNewNumber; number++) {
+    if (lessonId == '${courseId}_l$number') return true;
+  }
+  return false;
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -45,7 +54,7 @@ void main() {
 
         expect(course.id, courseId);
         expect(course.units, hasLength(6));
-        expect(course.totalLessons, 16);
+        expect(course.totalLessons, 20);
         expect(
           course.totalLessons,
           course.units.fold<int>(
@@ -71,13 +80,28 @@ void main() {
           expect(lessonIds.add(unit.checkpoint.id), isTrue);
 
           for (final lesson in unit.lessons) {
-            // 5 hand-written questions plus the generated mastery bank
-            // (56-72 per lesson) in every track.
-            expect(
-              lesson.questions.length,
-              greaterThanOrEqualTo(61),
-              reason: '$courseId/${lesson.id}',
-            );
+            if (_isAddedLesson(courseId, lesson.id)) {
+              expect(
+                lesson.questions,
+                hasLength(5),
+                reason: '$courseId/${lesson.id}',
+              );
+              expect(
+                lesson.questions.any(
+                  (question) =>
+                      RegExp(r'^[a-z]+_m_l\d+_\d+$').hasMatch(question.id),
+                ),
+                isFalse,
+                reason: '$courseId/${lesson.id}',
+              );
+            } else {
+              // Existing lessons have a generated mastery bank.
+              expect(
+                lesson.questions.length,
+                greaterThanOrEqualTo(61),
+                reason: '$courseId/${lesson.id}',
+              );
+            }
             expect(lesson.nameAr, isNotEmpty, reason: '$courseId/${lesson.id}');
             expect(
               lesson.introductionAr,
@@ -167,7 +191,7 @@ void main() {
                   );
                 }
                 if (question.type == QuestionType.multipleChoice) {
-                  // The multiple-choice widget does not render code blocks.
+                  // Mastery choices do not use a separate code snippet.
                   expect(
                     question.code,
                     isNull,
@@ -237,6 +261,7 @@ void main() {
           );
           for (final unit in course.units) {
             for (final lesson in unit.lessons) {
+              if (_isAddedLesson(courseId, lesson.id)) continue;
               expect(
                 lesson.questions
                     .where((question) => masteryPattern.hasMatch(question.id))

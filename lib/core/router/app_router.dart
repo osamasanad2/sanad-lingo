@@ -102,27 +102,33 @@ final appRouter = GoRouter(
     ),
     GoRoute(
       path: AppRoutes.lesson,
-      builder: (context, state) {
+      pageBuilder: (context, state) {
         final lessonId = state.pathParameters['lessonId'] ?? '';
         final courseId = state.pathParameters['courseId'] ?? '';
-        return LessonScreen(lessonId: lessonId, courseId: courseId);
+        return _gameTransitionPage(
+          state,
+          LessonScreen(lessonId: lessonId, courseId: courseId),
+        );
       },
     ),
     GoRoute(
       path: AppRoutes.quiz,
-      builder: (context, state) {
+      pageBuilder: (context, state) {
         final lessonId = state.pathParameters['lessonId'] ?? '';
         final courseId = state.pathParameters['courseId'] ?? '';
         final authService = context.read<AuthService>();
         final firestoreService = context.read<FirestoreService>();
         final courseDataService = context.read<CourseDataService>();
-        return BlocProvider(
-          create: (_) => QuizBloc(
-            courseDataService: courseDataService,
-            firestoreService: firestoreService,
-            authService: authService,
+        return _gameTransitionPage(
+          state,
+          BlocProvider(
+            create: (_) => QuizBloc(
+              courseDataService: courseDataService,
+              firestoreService: firestoreService,
+              authService: authService,
+            ),
+            child: QuizScreen(lessonId: lessonId, courseId: courseId),
           ),
-          child: QuizScreen(lessonId: lessonId, courseId: courseId),
         );
       },
     ),
@@ -146,38 +152,44 @@ final appRouter = GoRouter(
     ),
     GoRoute(
       path: AppRoutes.checkpoint,
-      builder: (context, state) {
+      pageBuilder: (context, state) {
         final courseId = state.pathParameters['courseId'] ?? '';
         final unitId = state.pathParameters['unitId'] ?? '';
-        return BlocProvider(
-          create: (_) => QuizBloc(
-            courseDataService: context.read<CourseDataService>(),
-            firestoreService: context.read<FirestoreService>(),
-            authService: context.read<AuthService>(),
-          ),
-          child: QuizScreen(
-            courseId: courseId,
-            lessonId: '',
-            unitId: unitId,
-            mode: QuizMode.checkpoint,
+        return _gameTransitionPage(
+          state,
+          BlocProvider(
+            create: (_) => QuizBloc(
+              courseDataService: context.read<CourseDataService>(),
+              firestoreService: context.read<FirestoreService>(),
+              authService: context.read<AuthService>(),
+            ),
+            child: QuizScreen(
+              courseId: courseId,
+              lessonId: '',
+              unitId: unitId,
+              mode: QuizMode.checkpoint,
+            ),
           ),
         );
       },
     ),
     GoRoute(
       path: AppRoutes.finalExam,
-      builder: (context, state) {
+      pageBuilder: (context, state) {
         final courseId = state.pathParameters['courseId'] ?? '';
-        return BlocProvider(
-          create: (_) => QuizBloc(
-            courseDataService: context.read<CourseDataService>(),
-            firestoreService: context.read<FirestoreService>(),
-            authService: context.read<AuthService>(),
-          ),
-          child: QuizScreen(
-            courseId: courseId,
-            lessonId: '',
-            mode: QuizMode.finalExam,
+        return _gameTransitionPage(
+          state,
+          BlocProvider(
+            create: (_) => QuizBloc(
+              courseDataService: context.read<CourseDataService>(),
+              firestoreService: context.read<FirestoreService>(),
+              authService: context.read<AuthService>(),
+            ),
+            child: QuizScreen(
+              courseId: courseId,
+              lessonId: '',
+              mode: QuizMode.finalExam,
+            ),
           ),
         );
       },
@@ -199,6 +211,35 @@ final appRouter = GoRouter(
     ),
   ],
 );
+
+CustomTransitionPage<void> _gameTransitionPage(
+  GoRouterState state,
+  Widget child,
+) {
+  return CustomTransitionPage<void>(
+    key: state.pageKey,
+    transitionDuration: const Duration(milliseconds: 420),
+    reverseTransitionDuration: const Duration(milliseconds: 260),
+    child: child,
+    transitionsBuilder: (context, animation, secondaryAnimation, child) {
+      final curved = CurvedAnimation(
+        parent: animation,
+        curve: Curves.easeOutCubic,
+        reverseCurve: Curves.easeInCubic,
+      );
+      return FadeTransition(
+        opacity: curved,
+        child: SlideTransition(
+          position: Tween<Offset>(
+            begin: const Offset(0, 0.035),
+            end: Offset.zero,
+          ).animate(curved),
+          child: child,
+        ),
+      );
+    },
+  );
+}
 
 class ScaffoldWithNavBar extends StatelessWidget {
   final Widget child;

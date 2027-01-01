@@ -6,8 +6,8 @@
   "color": "#00599C",
   "category": "systems",
   "difficulty": "beginner",
-  "totalLessons": 16,
-  "totalXP": 475,
+  "totalLessons": 20,
+  "totalXP": 555,
   "skills": [
     "cout",
     "variables",
@@ -1770,6 +1770,370 @@
               "difficulty": 3
             }
           ]
+        },
+        {
+          "exampleCode": "#include <iostream>\n#include <vector>\nusing namespace std;\nint main() {\n  vector<int> readings = {4, 7, 3};\n  int total = 0, alerts = 0;\n  for (int value : readings) { total += value; if (value < 5) alerts++; }\n  cout << total << ':' << alerts;\n}",
+          "id": "cpp_l17",
+          "introduction": "Trace how a small C++ program processes sensor readings, updates its running total, and counts readings below a threshold.",
+          "introductionAr": "تتبّع كيف يعالج برنامج C++ صغير قراءات مستشعر، ويحدّث مجموعها، ويحصي القراءات التي تقل عن حدّ معين.",
+          "keyTakeaway": "Track each loop iteration and update to understand a program's final state and output.",
+          "keyTakeawayAr": "تتبّع كل دورة من الحلقة والتحديثات التي تجري فيها لتفهم الحالة النهائية للبرنامج ومخرجاته.",
+          "name": "Tracing a Sensor Batch",
+          "nameAr": "تتبّع نتائج دفعة من قراءات المستشعر",
+          "questions": [
+            {
+              "code": "vector<int> readings = {4, 7, 3};",
+              "correctAnswer": "2",
+              "difficulty": 1,
+              "explanation": "The values 4 and 3 are below 5, so the alert counter increases twice.",
+              "hint": "Check each value against 5; equality would not satisfy the less-than condition.",
+              "id": "cpp_q17_1",
+              "options": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "questionText": "How many readings are counted as alerts by the condition value < 5?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": "int total = 0, alerts = 0;\nfor (int value : readings) { total += value; if (value < 5) alerts++; }\ncout << total << ':' << alerts;",
+              "correctAnswer": "14:2",
+              "difficulty": 2,
+              "explanation": "The total is 4 + 7 + 3 = 14, and two readings are below 5.",
+              "hint": "Compute the sum and alert count separately.",
+              "id": "cpp_q17_2",
+              "options": [
+                "14:2",
+                "14:3",
+                "11:2",
+                "7:1"
+              ],
+              "questionText": "What does the program print after processing all three readings?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": "for (int value : readings) { total += value; }",
+              "correctAnswer": "False",
+              "difficulty": 2,
+              "explanation": "value is a copy here; updating total does not modify the vector elements.",
+              "hint": "Notice that the loop variable is not declared as a reference.",
+              "id": "cpp_q17_3",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "True or False: the range-based loop changes the elements stored in readings.",
+              "type": "trueFalse"
+            },
+            {
+              "code": "vector<int> readings = {4, 7, 3};\ncout << readings[1];",
+              "correctAnswer": "7",
+              "difficulty": 1,
+              "explanation": "Vector indexing starts at zero, so index 1 refers to the second element, 7.",
+              "hint": "Count the first element as index 0.",
+              "id": "cpp_q17_4",
+              "options": [
+                "4",
+                "7",
+                "3",
+                "1"
+              ],
+              "questionText": "What value is read from the vector at index 1?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": "vector<int> readings = {4, 7, 3};\nint total = 0;\nfor (int value : readings) total += value;",
+              "correctAnswer": "14",
+              "difficulty": 2,
+              "explanation": "Each element is added once: 4 + 7 + 3 gives 14.",
+              "hint": "Follow total after each of the three iterations.",
+              "id": "cpp_q17_5",
+              "options": [
+                "4",
+                "7",
+                "14",
+                "15"
+              ],
+              "questionText": "After the loop finishes, what is the value of total?",
+              "type": "multipleChoice"
+            }
+          ],
+          "xpReward": 20
+        },
+        {
+          "exampleCode": "#include <iostream>\nusing namespace std;\nint main() {\n  int stock = 6, requested = 8;\n  if (requested <= stock) stock -= requested;\n  cout << stock;\n}",
+          "id": "cpp_l18",
+          "introduction": "Diagnose an inventory bug: a comparison written in the wrong direction can allow an order larger than the available stock.",
+          "introductionAr": "شخّص خللًا في المخزون: قد تؤدي كتابة المقارنة بالاتجاه الخاطئ إلى قبول طلب يتجاوز الكمية المتاحة.",
+          "keyTakeaway": "Check that a requested quantity is no greater than available stock before subtracting it.",
+          "keyTakeawayAr": "تحقّق من أن الكمية المطلوبة لا تتجاوز المخزون المتاح قبل طرحها منه.",
+          "name": "Fixing a Stock Check",
+          "nameAr": "إصلاح التحقق من المخزون",
+          "questions": [
+            {
+              "code": "if (requested >= stock) { stock -= requested; }",
+              "correctAnswer": "if (requested <= stock) { stock -= requested; }",
+              "difficulty": 2,
+              "explanation": "An order can be fulfilled when requested is less than or equal to stock; the original comparison also admits requests larger than stock.",
+              "hint": "Permit equality, but reject any request greater than stock.",
+              "id": "cpp_q18_1",
+              "options": [
+                "if (requested <= stock) { stock -= requested; }",
+                "if (requested < 0) { stock -= requested; }",
+                "if (requested == stock) { stock += requested; }",
+                "if (stock <= 0) { stock -= requested; }"
+              ],
+              "questionText": "Fix the condition so stock is reduced only when the requested quantity is available.",
+              "type": "bugFixing"
+            },
+            {
+              "code": "int stock = 6, requested = 8;\nif (requested <= stock) stock -= requested;\ncout << stock;",
+              "correctAnswer": "6",
+              "difficulty": 2,
+              "explanation": "The condition 8 <= 6 is false, so stock remains 6.",
+              "hint": "Evaluate the if condition before applying the subtraction.",
+              "id": "cpp_q18_2",
+              "options": [
+                "-2",
+                "0",
+                "6",
+                "8"
+              ],
+              "questionText": "With the corrected check, what does this program print when the request exceeds stock?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": "if (requested <= stock) stock -= requested;",
+              "correctAnswer": "True",
+              "difficulty": 1,
+              "explanation": "The <= operator includes equality, so an exact-stock request passes the check.",
+              "hint": "The comparison includes equality as well as smaller values.",
+              "id": "cpp_q18_3",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "True or False: with the corrected condition, a request equal to available stock is accepted.",
+              "type": "trueFalse"
+            },
+            {
+              "code": null,
+              "correctAnswer": "The recorded stock can become negative",
+              "difficulty": 1,
+              "explanation": "Subtracting a larger request from a smaller stock count produces a negative value that misrepresents available inventory.",
+              "hint": "Consider stock = 6 and requested = 8.",
+              "id": "cpp_q18_4",
+              "options": [
+                "The recorded stock can become negative",
+                "The program automatically restocks the item",
+                "The requested value becomes a string",
+                "The stock variable is deleted"
+              ],
+              "questionText": "What is the practical risk of subtracting requested from stock without checking availability?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": "int stock = 6;\nint requested = -2;",
+              "correctAnswer": "requested > 0 && requested <= stock",
+              "difficulty": 3,
+              "explanation": "A valid request must be positive and no greater than stock, so both checks must hold using &&.",
+              "hint": "Require a positive amount and enforce the stock limit at the same time.",
+              "id": "cpp_q18_5",
+              "options": [
+                "requested > 0 && requested <= stock",
+                "requested >= 0 || requested <= stock",
+                "requested < stock || requested < 0",
+                "requested != stock"
+              ],
+              "questionText": "Choose a condition that prevents a negative order as well as an order exceeding stock.",
+              "type": "bugFixing"
+            }
+          ],
+          "xpReward": 20
+        },
+        {
+          "exampleCode": "#include <iostream>\nusing namespace std;\nint clampToZero(int value) { return value < 0 ? 0 : value; }\nint main() { cout << clampToZero(-3) << ' ' << clampToZero(5); }",
+          "id": "cpp_l19",
+          "introduction": "Improve C++ reliability by choosing edge-case tests and using compiler warnings and sanitizers to catch problems early.",
+          "introductionAr": "حسّن موثوقية C++ باختيار اختبارات للحالات الحدّية واستخدام تحذيرات المترجم وأدوات كشف أخطاء الذاكرة مبكرًا.",
+          "keyTakeaway": "Test boundary and unusual inputs, and combine careful review with compiler diagnostics and sanitizers.",
+          "keyTakeawayAr": "اختبر القيم الحدّية والمدخلات غير المعتادة، واستعن بمراجعة دقيقة وتحذيرات المترجم وأدوات كشف الأخطاء.",
+          "name": "Checking Quality at the Edges",
+          "nameAr": "فحص الجودة عند الحالات الحدّية",
+          "questions": [
+            {
+              "code": "int clampToZero(int value) { return value < 0 ? 0 : value; }",
+              "correctAnswer": "-1 and 0",
+              "difficulty": 2,
+              "explanation": "Testing -1 checks the negative case, while 0 checks the exact boundary where the condition changes.",
+              "hint": "Choose values immediately around the condition value 0.",
+              "id": "cpp_q19_1",
+              "options": [
+                "-1 and 0",
+                "5 and 8",
+                "2 and 3",
+                "10 and 20"
+              ],
+              "questionText": "For clampToZero, which pair best checks behavior on both sides of its boundary at zero?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": null,
+              "correctAnswer": "-Wall -Wextra -Wpedantic",
+              "difficulty": 2,
+              "explanation": "These commonly used options enable many useful warnings and stricter standards-related diagnostics.",
+              "hint": "Look for the familiar -W warning-option prefix.",
+              "id": "cpp_q19_2",
+              "options": [
+                "-Wall -Wextra -Wpedantic",
+                "-run -fast -quiet",
+                "-O0 -g0 -no-warn",
+                "-include-all -skip-checks"
+              ],
+              "questionText": "Which compiler option set commonly enables broad warnings with GCC or Clang?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": null,
+              "correctAnswer": "Out-of-bounds memory access",
+              "difficulty": 2,
+              "explanation": "AddressSanitizer helps detect memory errors such as out-of-bounds access and use-after-free.",
+              "hint": "This sanitizer focuses on unsafe memory operations in a running program.",
+              "id": "cpp_q19_3",
+              "options": [
+                "Out-of-bounds memory access",
+                "Incorrect user-facing wording",
+                "A missing product description",
+                "Slow network responses"
+              ],
+              "questionText": "What kind of problem is AddressSanitizer especially useful for detecting during testing?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": null,
+              "correctAnswer": "False",
+              "difficulty": 1,
+              "explanation": "One successful example cannot cover all input classes; boundary cases need their own checks.",
+              "hint": "A typical input does not exercise every possible branch or edge.",
+              "id": "cpp_q19_4",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "True or False: a program that passes one normal-input test is guaranteed to handle every boundary case correctly.",
+              "type": "trueFalse"
+            },
+            {
+              "code": null,
+              "correctAnswer": "During testing, with representative inputs",
+              "difficulty": 2,
+              "explanation": "Sanitizers help reveal runtime errors while the program is exercised during development and testing.",
+              "hint": "They need to observe the program executing relevant paths.",
+              "id": "cpp_q19_5",
+              "options": [
+                "During testing, with representative inputs",
+                "Only after shipping, on users' computers",
+                "Instead of compiling the program",
+                "Only when no source code is available"
+              ],
+              "questionText": "When should a sanitizer-enabled C++ build usually be run?",
+              "type": "multipleChoice"
+            }
+          ],
+          "xpReward": 20
+        },
+        {
+          "exampleCode": "#include <iostream>\n#include <vector>\nusing namespace std;\nint feeForGrams(int grams) {\n  if (grams <= 0) return -1;\n  if (grams <= 500) return 5;\n  return 9;\n}\nint main() {\n  vector<int> parcels = {250, 700};\n  for (int grams : parcels) cout << feeForGrams(grams) << ' ';\n}",
+          "id": "cpp_l20",
+          "introduction": "Build a small parcel-fee feature by combining a function, input validation, conditional pricing, a vector, and a loop.",
+          "introductionAr": "أنشئ ميزة صغيرة لحساب رسوم الطرود، واجمع فيها دالة والتحقق من المدخلات والتسعير الشرطي ومتجهًا وحلقة تكرار.",
+          "keyTakeaway": "Break a small feature into a function with clear cases, then apply it consistently across a collection of inputs.",
+          "keyTakeawayAr": "قسّم الميزة الصغيرة إلى دالة ذات حالات واضحة، ثم طبّقها باتساق على مجموعة من المدخلات.",
+          "name": "Mini Feature: Parcel Fee Quotes",
+          "nameAr": "ميزة مصغّرة: حساب رسوم الطرود",
+          "questions": [
+            {
+              "code": "vector<int> parcels = {250, 700};\nfor (int grams : parcels) cout << feeForGrams(grams) << ' ';",
+              "correctAnswer": "5 9 ",
+              "difficulty": 2,
+              "explanation": "250 grams uses the fee of 5, while 700 grams uses the fee of 9; each is followed by a space.",
+              "hint": "Apply each condition in feeForGrams to each weight in order.",
+              "id": "cpp_q20_1",
+              "options": [
+                "5 9 ",
+                "9 5 ",
+                "5 5 ",
+                "9 9 "
+              ],
+              "questionText": "What does the parcel feature print for the two weights in the vector?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": "int feeForGrams(int grams) { if (grams <= 0) return -1; if (grams <= 500) return 5; return 9; }",
+              "correctAnswer": "-1",
+              "difficulty": 1,
+              "explanation": "The first condition grams <= 0 is true for zero, so the function returns -1 first.",
+              "hint": "Evaluate the first if condition in order.",
+              "id": "cpp_q20_2",
+              "options": [
+                "-1",
+                "0",
+                "5",
+                "9"
+              ],
+              "questionText": "What does feeForGrams return for a weight of 0 grams?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": "if (grams <= 500) return 5;\nreturn 9;",
+              "correctAnswer": "True",
+              "difficulty": 1,
+              "explanation": "The <= comparison includes 500, so the lower fee applies at exactly that weight.",
+              "hint": "Check whether 500 satisfies grams <= 500.",
+              "id": "cpp_q20_3",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "True or False: a parcel weighing exactly 500 grams receives a fee of 5.",
+              "type": "trueFalse"
+            },
+            {
+              "code": "if (grams < 500) return 5;\nreturn 9;",
+              "correctAnswer": "if (grams <= 500) return 5;",
+              "difficulty": 2,
+              "explanation": "Using <= includes a weight of exactly 500 grams in the lower-fee range.",
+              "hint": "The boundary value itself must satisfy the lower-fee condition.",
+              "id": "cpp_q20_4",
+              "options": [
+                "if (grams <= 500) return 5;",
+                "if (grams >= 500) return 5;",
+                "if (grams == 0) return 5;",
+                "if (grams > 500) return 5;"
+              ],
+              "questionText": "Fix the boundary so the lower fee covers weights up to and including 500 grams.",
+              "type": "bugFixing"
+            },
+            {
+              "code": null,
+              "correctAnswer": "It keeps the pricing rules in one reusable place",
+              "difficulty": 1,
+              "explanation": "A single function centralizes pricing logic so the same rules are applied consistently to each parcel.",
+              "hint": "Think about avoiding repeated pricing conditions inside the loop.",
+              "id": "cpp_q20_5",
+              "options": [
+                "It keeps the pricing rules in one reusable place",
+                "It makes the vector store only one element",
+                "It removes the need to check invalid weights",
+                "It automatically sorts parcels by weight"
+              ],
+              "questionText": "Why does the feature use a function to calculate the fee for each parcel?",
+              "type": "multipleChoice"
+            }
+          ],
+          "xpReward": 20
         }
       ],
       "checkpoint": {

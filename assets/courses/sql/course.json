@@ -6,8 +6,8 @@
   "color": "#4479A1",
   "category": "data",
   "difficulty": "beginner",
-  "totalLessons": 16,
-  "totalXP": 475,
+  "totalLessons": 20,
+  "totalXP": 555,
   "skills": [
     "SELECT",
     "WHERE",
@@ -1769,6 +1769,370 @@
               "difficulty": 3
             }
           ]
+        },
+        {
+          "exampleCode": "WITH recent_orders AS (\n  SELECT customer_id, total\n  FROM orders\n  WHERE created_at >= DATE '2026-01-01'\n)\nSELECT c.id, COUNT(ro.customer_id) AS order_count,\n       COALESCE(SUM(ro.total), 0) AS revenue\nFROM customers c\nLEFT JOIN recent_orders ro ON ro.customer_id = c.id\nGROUP BY c.id\nORDER BY revenue DESC;",
+          "id": "sql_l17",
+          "introduction": "Trace a practical report from its filtered order rows through a left join and grouping. Follow how SQL keeps every customer while counting and totaling only orders in the reporting period.",
+          "introductionAr": "تتبّع تقريرًا عمليًا بدءًا من تصفية الطلبات، مرورًا بربطها بالعملاء وتجميعها. لاحظ كيف يحتفظ الاستعلام بكل عميل، مع احتساب طلبات الفترة المحددة فقط.",
+          "keyTakeaway": "Trace each query stage: the CTE filters orders first, the LEFT JOIN preserves customers without recent orders, and the aggregates summarize each customer’s matches.",
+          "keyTakeawayAr": "تتبّع مراحل الاستعلام: يصفّي التعبير المشترك الطلبات أولًا، ويحافظ LEFT JOIN على العملاء بلا طلبات حديثة، ثم تلخّص دوال التجميع الطلبات المطابقة لكل عميل.",
+          "name": "Trace a Customer Activity Report",
+          "nameAr": "تتبّع تقرير نشاط العملاء",
+          "questions": [
+            {
+              "code": "SELECT c.id, COUNT(ro.customer_id) AS order_count\nFROM customers c\nLEFT JOIN recent_orders ro ON ro.customer_id = c.id\nGROUP BY c.id;",
+              "correctAnswer": "0",
+              "difficulty": 2,
+              "explanation": "Customer 2 has no order in recent_orders because the older order was filtered out. The left join still returns the customer, and COUNT ignores the NULL joined value.",
+              "hint": "Check which rows made it into recent_orders before counting joined customer IDs.",
+              "id": "sql_q17_1",
+              "options": [
+                "0",
+                "1",
+                "2",
+                "The query returns no row for customer 2"
+              ],
+              "questionText": "The recent_orders CTE contains two orders for customer 1, one old order for customer 2, and none for customer 3. What order_count does the report show for customer 2?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": null,
+              "correctAnswer": "To keep customers who have no recent matching order",
+              "difficulty": 1,
+              "explanation": "LEFT JOIN retains each row from customers and supplies NULLs for order columns when no recent order matches.",
+              "hint": "Consider what happens to a left-table row with no match.",
+              "id": "sql_q17_2",
+              "options": [
+                "To keep customers who have no recent matching order",
+                "To remove every customer who has an order",
+                "To sort customers by their ID",
+                "To combine rows only when both tables have identical columns"
+              ],
+              "questionText": "Why does the report use LEFT JOIN from customers to recent_orders?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": "WITH recent_orders AS (\n  SELECT customer_id, total FROM orders\n  WHERE created_at >= DATE '2026-01-01'\n)\nSELECT c.id, COUNT(ro.customer_id)\nFROM customers c\nLEFT JOIN recent_orders ro ON ro.customer_id = c.id\nGROUP BY c.id;",
+              "correctAnswer": "True",
+              "difficulty": 2,
+              "explanation": "The CTE filters out old orders, but the LEFT JOIN still preserves every customer row from customers.",
+              "hint": "Separate the filtering of right-side rows from the preservation behavior of LEFT JOIN.",
+              "id": "sql_q17_3",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "True or False: Filtering orders inside the CTE allows a customer with only older orders to remain in the final report when the query uses this LEFT JOIN.",
+              "type": "trueFalse"
+            },
+            {
+              "code": "COALESCE(SUM(ro.total), 0) AS revenue",
+              "correctAnswer": "0",
+              "difficulty": 1,
+              "explanation": "SUM over the absent joined order values is NULL; COALESCE substitutes 0.",
+              "hint": "COALESCE returns the first argument that is not NULL.",
+              "id": "sql_q17_4",
+              "options": [
+                "0",
+                "NULL",
+                "1",
+                "The customer is omitted"
+              ],
+              "questionText": "A customer has no matching recent orders. What revenue does COALESCE return for that customer?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": "WHERE created_at >= DATE '2026-01-01'",
+              "correctAnswer": "Orders dated January 1, 2026 or later",
+              "difficulty": 1,
+              "explanation": "The greater-than-or-equal comparison includes the boundary date as well as later dates.",
+              "hint": "Read >= as ‘greater than or equal to.’",
+              "id": "sql_q17_5",
+              "options": [
+                "Orders dated January 1, 2026 or later",
+                "Orders dated before January 1, 2026 only",
+                "Only orders dated exactly January 1, 2026",
+                "All orders, regardless of date"
+              ],
+              "questionText": "Which rows can appear in recent_orders?",
+              "type": "multipleChoice"
+            }
+          ],
+          "xpReward": 20
+        },
+        {
+          "exampleCode": "WITH item_totals AS (\n  SELECT order_id, SUM(quantity * unit_price) AS item_total\n  FROM order_items\n  GROUP BY order_id\n),\npayment_totals AS (\n  SELECT order_id, SUM(amount) AS paid_total\n  FROM payments\n  GROUP BY order_id\n)\nSELECT o.id, i.item_total, p.paid_total\nFROM orders o\nLEFT JOIN item_totals i ON i.order_id = o.id\nLEFT JOIN payment_totals p ON p.order_id = o.id;",
+          "id": "sql_l18",
+          "introduction": "A report can silently overstate totals when it joins two one-to-many tables before aggregating. Diagnose the row multiplication, then aggregate each detail table by order before joining the summaries.",
+          "introductionAr": "قد يبالغ التقرير في الإجماليات دون ظهور خطأ نحوي عندما يربط جدولين فرعيين متعددَي الصفوف بالطلب نفسه قبل التجميع. اكتشف تضاعف الصفوف، ثم اجمع كل جدول تفاصيل حسب الطلب قبل ربط الملخصين.",
+          "keyTakeaway": "When multiple one-to-many tables can multiply rows, aggregate each child table to one row per parent before joining the summaries.",
+          "keyTakeawayAr": "عندما يؤدي ربط عدة جداول فرعية متعددة الصفوف إلى تكرار الصفوف، اجمع كل جدول فرعي إلى صف واحد لكل سجل أب قبل ربط الملخصات.",
+          "name": "Repairing Inflated Totals After Joins",
+          "nameAr": "إصلاح الإجماليات المتضخمة بعد الربط",
+          "questions": [
+            {
+              "code": "SELECT o.id, SUM(oi.quantity * oi.unit_price) AS item_total\nFROM orders o\nJOIN order_items oi ON oi.order_id = o.id\nJOIN payments p ON p.order_id = o.id\nWHERE o.id = 42\nGROUP BY o.id;",
+              "correctAnswer": "100",
+              "difficulty": 3,
+              "explanation": "The join creates four combinations. Each item value appears twice, so the flawed sum is 30 + 30 + 20 + 20 = 100.",
+              "hint": "Count how many times each item row is repeated by the two matching payments.",
+              "id": "sql_q18_1",
+              "options": [
+                "100",
+                "50",
+                "70",
+                "20"
+              ],
+              "questionText": "Order 42 has two item rows worth 30 and 20, and two payment rows of 30 and 20. What item_total does the flawed query produce after joining both detail tables and summing?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": "-- order_items and payments can each have multiple rows per order\nSELECT o.id, SUM(oi.quantity * oi.unit_price), SUM(p.amount)\nFROM orders o\nJOIN order_items oi ON oi.order_id = o.id\nJOIN payments p ON p.order_id = o.id\nGROUP BY o.id;",
+              "correctAnswer": "Aggregate order_items and payments separately by order_id, then join those one-row-per-order results",
+              "difficulty": 3,
+              "explanation": "Pre-aggregating each detail table ensures the final join has at most one summary row from each side per order, avoiding fan-out in the totals.",
+              "hint": "Reduce each many-row child relation to one row per order before joining the two summaries.",
+              "id": "sql_q18_2",
+              "options": [
+                "Aggregate order_items and payments separately by order_id, then join those one-row-per-order results",
+                "Add DISTINCT to the final SELECT without changing either SUM",
+                "Sort both detail tables by order_id before joining them",
+                "Replace both SUM functions with COUNT(*)"
+              ],
+              "questionText": "Which repair prevents the two detail tables from multiplying each other’s rows before totals are calculated?",
+              "type": "bugFixing"
+            },
+            {
+              "code": "FROM orders o\nJOIN order_items oi ON oi.order_id = o.id\nJOIN payments p ON p.order_id = o.id",
+              "correctAnswer": "4",
+              "difficulty": 2,
+              "explanation": "Each of the two item rows pairs with each of the two payment rows, producing 2 × 2 = 4 joined rows.",
+              "hint": "Pair every item row with every matching payment row.",
+              "id": "sql_q18_3",
+              "options": [
+                "4",
+                "2",
+                "3",
+                "1"
+              ],
+              "questionText": "With two matching item rows and two matching payment rows for one order, how many rows does the direct join produce?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": null,
+              "correctAnswer": "False",
+              "difficulty": 3,
+              "explanation": "Distinct can incorrectly discard separate legitimate rows that happen to have the same amount. Avoid fan-out by aggregating each detail table before joining.",
+              "hint": "Could two different valid payments have the same amount?",
+              "id": "sql_q18_4",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "True or False: Replacing SUM(amount) with SUM(DISTINCT amount) is a generally safe fix for join fan-out.",
+              "type": "trueFalse"
+            },
+            {
+              "code": "SELECT o.id, i.item_total, p.paid_total\nFROM orders o\nLEFT JOIN item_totals i ON i.order_id = o.id\nLEFT JOIN payment_totals p ON p.order_id = o.id\nWHERE o.id = 42;",
+              "correctAnswer": "item_total = 50, paid_total = 50",
+              "difficulty": 2,
+              "explanation": "Each CTE produces one row for order 42, with the two item values summed to 50 and the two payment values summed to 50.",
+              "hint": "Calculate each table’s total independently before considering the final join.",
+              "id": "sql_q18_5",
+              "options": [
+                "item_total = 50, paid_total = 50",
+                "item_total = 100, paid_total = 100",
+                "item_total = 50, paid_total = 100",
+                "item_total = 100, paid_total = 50"
+              ],
+              "questionText": "After aggregating both tables by order before joining, what item_total and paid_total are returned for order 42? Its item values are 30 and 20, and its payment amounts are 30 and 20.",
+              "type": "outputPrediction"
+            }
+          ],
+          "xpReward": 20
+        },
+        {
+          "exampleCode": "SELECT id, email\nFROM users\nWHERE email IS NULL OR TRIM(email) = '';",
+          "id": "sql_l19",
+          "introduction": "Use read-only queries as repeatable data-quality checks. A useful check identifies invalid rows or duplicate values so a test can compare actual findings with the expected result.",
+          "introductionAr": "استخدم استعلامات القراءة فقط كفحوص قابلة للتكرار لجودة البيانات. يكشف الفحص المفيد الصفوف غير الصالحة أو القيم المكررة، كي تقارن نتائج الاختبار بما تتوقعه.",
+          "keyTakeaway": "Define the condition that violates a data rule and inspect the returned rows; a clean dataset should produce no violations for that check.",
+          "keyTakeawayAr": "حدّد الشرط الذي يخالف قاعدة البيانات وافحص الصفوف الناتجة؛ ينبغي أن تخلو البيانات السليمة من مخالفات ذلك الفحص.",
+          "name": "Testing Data Quality with SQL Checks",
+          "nameAr": "اختبار جودة البيانات باستعلامات SQL",
+          "questions": [
+            {
+              "code": "SELECT id, email\nFROM users\nWHERE email IS NULL OR TRIM(email) = '';",
+              "correctAnswer": "2 and 3",
+              "difficulty": 2,
+              "explanation": "Row 2 has a NULL email and row 3 has an email that becomes an empty string after TRIM. The other values are nonempty.",
+              "hint": "Evaluate the two sides of OR separately: NULL, or blank after trimming spaces.",
+              "id": "sql_q19_1",
+              "options": [
+                "2 and 3",
+                "1 and 4",
+                "2 only",
+                "All four IDs"
+              ],
+              "questionText": "The users table has (1, 'ana@example.com'), (2, NULL), (3, '   '), and (4, 'lee@example.com'). Which IDs does the check return?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": "SELECT id FROM users WHERE email IS NULL;",
+              "correctAnswer": "The query returns zero rows",
+              "difficulty": 1,
+              "explanation": "This SELECT reports rows that violate the non-NULL rule. No returned rows means the check found no missing email values.",
+              "hint": "This query finds violations; a passing check has none to report.",
+              "id": "sql_q19_2",
+              "options": [
+                "The query returns zero rows",
+                "The query returns every user",
+                "The query returns one row per email character",
+                "The query changes NULL values to empty strings"
+              ],
+              "questionText": "In a repeatable check for missing email values, what result indicates that no rows violate the rule?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": "SELECT email, COUNT(*)\nFROM users\nGROUP BY email\nHAVING COUNT(*) > 1;",
+              "correctAnswer": "Add WHERE email IS NOT NULL before GROUP BY",
+              "difficulty": 3,
+              "explanation": "Filtering NULL emails before grouping limits the duplicate check to actual email values, while HAVING keeps groups with more than one row.",
+              "hint": "Exclude missing values at the row-filtering stage, before groups are formed.",
+              "id": "sql_q19_3",
+              "options": [
+                "Add WHERE email IS NOT NULL before GROUP BY",
+                "Replace GROUP BY email with ORDER BY email",
+                "Change HAVING COUNT(*) > 1 to WHERE COUNT(*) > 1",
+                "Remove COUNT(*) and select every user ID"
+              ],
+              "questionText": "This duplicate-email check can report a group of NULL emails as a duplicate. Which repair checks repeated non-NULL email values only?",
+              "type": "bugFixing"
+            },
+            {
+              "code": null,
+              "correctAnswer": "True",
+              "difficulty": 1,
+              "explanation": "A SELECT reads and returns data; unlike INSERT, UPDATE, or DELETE, it does not change the inspected rows.",
+              "hint": "Look at whether the statement contains a data-changing command.",
+              "id": "sql_q19_4",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "True or False: A read-only SELECT check can be run repeatedly without modifying the rows it inspects.",
+              "type": "trueFalse"
+            },
+            {
+              "code": null,
+              "correctAnswer": "So its returned rows can be compared with the expected test outcome",
+              "difficulty": 2,
+              "explanation": "A test needs a clear rule and an expected result, such as zero missing-email rows or a known set of violations.",
+              "hint": "Think of what makes a test result verifiable.",
+              "id": "sql_q19_5",
+              "options": [
+                "So its returned rows can be compared with the expected test outcome",
+                "So the check automatically repairs every violation",
+                "So SQL can skip reading the table",
+                "So the query creates a constraint without a schema change"
+              ],
+              "questionText": "Why should a data-quality check define its violation condition explicitly?",
+              "type": "multipleChoice"
+            }
+          ],
+          "xpReward": 20
+        },
+        {
+          "exampleCode": "WITH order_totals AS (\n  SELECT order_id, SUM(quantity * unit_price) AS total\n  FROM order_items\n  GROUP BY order_id\n)\nSELECT c.id, c.name, COUNT(o.id) AS completed_orders,\n       SUM(ot.total) AS lifetime_value\nFROM customers c\nJOIN orders o ON o.customer_id = c.id\nJOIN order_totals ot ON ot.order_id = o.id\nWHERE o.status = 'completed'\nGROUP BY c.id, c.name\nORDER BY lifetime_value DESC;",
+          "id": "sql_l20",
+          "introduction": "Build a small customer sales report by totaling order lines first, joining those totals to orders and customers, then summarizing completed purchases per customer.",
+          "introductionAr": "أنشئ تقريرًا صغيرًا لمبيعات العملاء: اجمع بنود كل طلب أولًا، ثم اربط إجمالياتها بالطلبات والعملاء، وبعدها لخّص المشتريات المكتملة لكل عميل.",
+          "keyTakeaway": "Build a reliable summary in stages: calculate each order’s line total, filter to completed orders, and then aggregate those orders for each customer.",
+          "keyTakeawayAr": "أنشئ الملخص على مراحل موثوقة: احسب إجمالي بنود كل طلب، وصفِّ الطلبات المكتملة، ثم اجمعها لكل عميل.",
+          "name": "Mini Feature: Customer Sales Summary",
+          "nameAr": "ميزة مصغّرة: ملخص مبيعات العملاء",
+          "questions": [
+            {
+              "code": "SELECT c.id, c.name, COUNT(o.id) AS completed_orders,\n       SUM(ot.total) AS lifetime_value\nFROM customers c\nJOIN orders o ON o.customer_id = c.id\nJOIN order_totals ot ON ot.order_id = o.id\nWHERE o.status = 'completed'\nGROUP BY c.id, c.name;",
+              "correctAnswer": "completed_orders = 1, lifetime_value = 25",
+              "difficulty": 2,
+              "explanation": "The WHERE condition excludes the pending order. The completed order has a line total of 20 + 5 = 25, and COUNT counts one order row.",
+              "hint": "Apply the status filter before summing the customer’s order totals.",
+              "id": "sql_q20_1",
+              "options": [
+                "completed_orders = 1, lifetime_value = 25",
+                "completed_orders = 2, lifetime_value = 65",
+                "completed_orders = 1, lifetime_value = 65",
+                "completed_orders = 2, lifetime_value = 25"
+              ],
+              "questionText": "Customer Mira has one completed order with two lines worth 20 and 5, plus one pending order worth 40. What completed_orders and lifetime_value appear in the report?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": null,
+              "correctAnswer": "To produce one summed line-total row per order before joining",
+              "difficulty": 2,
+              "explanation": "Grouping by order_id calculates one total for each order, which can then be joined without multiplying individual line rows.",
+              "hint": "The CTE’s output should summarize the line items at the order level.",
+              "id": "sql_q20_2",
+              "options": [
+                "To produce one summed line-total row per order before joining",
+                "To exclude every order with more than one item",
+                "To sort all customers by name",
+                "To change pending orders into completed orders"
+              ],
+              "questionText": "Why does the order_totals CTE group order_items by order_id?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": "WHERE o.status = 'completed'",
+              "correctAnswer": "True",
+              "difficulty": 2,
+              "explanation": "The WHERE condition filters out rows whose status is not completed before the outer query groups and aggregates them.",
+              "hint": "Check what rows remain before GROUP BY is applied.",
+              "id": "sql_q20_3",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "True or False: The WHERE clause in the report excludes a customer's pending orders from the customer-level count and total.",
+              "type": "trueFalse"
+            },
+            {
+              "code": "FROM customers c\nJOIN orders o ON o.customer_id = c.id\nJOIN order_totals ot ON ot.order_id = o.id\nWHERE o.status = 'completed'",
+              "correctAnswer": "Customers with no completed order that has a matching order total",
+              "difficulty": 2,
+              "explanation": "Both joins are inner joins and the status filter keeps completed orders only, so customers without a qualifying joined order do not appear.",
+              "hint": "An INNER JOIN requires a match, and the WHERE clause further restricts the order rows.",
+              "id": "sql_q20_4",
+              "options": [
+                "Customers with no completed order that has a matching order total",
+                "Customers with at least one completed order and a matching total",
+                "Orders whose customer ID matches a customer row",
+                "Orders whose ID matches an order_totals row"
+              ],
+              "questionText": "Which output does the INNER JOIN-based report omit?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": "SELECT c.id, c.name, COUNT(o.id) AS completed_orders\nFROM customers c\nJOIN orders o ON o.customer_id = c.id\nWHERE o.status = 'completed'\nGROUP BY c.id;",
+              "correctAnswer": "Change the clause to GROUP BY c.id, c.name",
+              "difficulty": 3,
+              "explanation": "Every selected non-aggregate expression is explicitly included in the GROUP BY list, so the query’s grouping is valid and clear.",
+              "hint": "The selected customer name is neither grouped nor aggregated in the provided query.",
+              "id": "sql_q20_5",
+              "options": [
+                "Change the clause to GROUP BY c.id, c.name",
+                "Change the clause to ORDER BY c.id",
+                "Remove c.name from GROUP BY and add it to WHERE",
+                "Replace GROUP BY with DISTINCT c.name"
+              ],
+              "questionText": "In PostgreSQL, the report selects c.name but groups only by c.id. Which correction makes the grouping explicit and valid without relying on functional-dependency handling?",
+              "type": "bugFixing"
+            }
+          ],
+          "xpReward": 20
         }
       ],
       "checkpoint": {

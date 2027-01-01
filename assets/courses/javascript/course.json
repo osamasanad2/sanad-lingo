@@ -6,8 +6,8 @@
   "color": "#F7DF1E",
   "category": "web",
   "difficulty": "beginner",
-  "totalLessons": 16,
-  "totalXP": 460,
+  "totalLessons": 20,
+  "totalXP": 540,
   "skills": [
     "console.log",
     "variables",
@@ -1778,6 +1778,370 @@
               "difficulty": 2
             }
           ]
+        },
+        {
+          "exampleCode": "const orders = [\n  { id: \"A\", state: \"paid\", units: 2 },\n  { id: \"B\", state: \"pending\", units: 4 },\n  { id: \"C\", state: \"paid\", units: 3 }\n];\nlet packedUnits = 0;\nlet skipped = 0;\nfor (const order of orders) {\n  if (order.state !== \"paid\") {\n    skipped++;\n    continue;\n  }\n  packedUnits += order.units;\n}\nconsole.log(`${packedUnits}:${skipped}`);",
+          "id": "javascript_l17",
+          "introduction": "Trace a small fulfillment routine by following each order's state and the updates to shared counters. Practice connecting loop control to a realistic batch summary.",
+          "introductionAr": "تتبّع إجراءً صغيرًا لتجهيز الطلبات عبر متابعة حالة كل طلب وتحديث العدّادات المشتركة. طبّق فهمك لانتقال التحكم داخل الحلقة على ملخص واقعي لدفعة تجهيز.",
+          "keyTakeaway": "Trace state one iteration at a time: `continue` skips the rest of the current iteration, while updates made before it remain in effect.",
+          "keyTakeawayAr": "تتبّع الحالة تكرارًا بعد آخر: تتجاوز continue بقية التكرار الحالي، أما التحديثات التي حدثت قبله فتبقى نافذة.",
+          "name": "Trace a Fulfillment Batch",
+          "nameAr": "تتبّع دفعة تجهيز الطلبات",
+          "questions": [
+            {
+              "code": "const orders = [\n  { id: \"A\", state: \"paid\", units: 2 },\n  { id: \"B\", state: \"pending\", units: 4 },\n  { id: \"C\", state: \"paid\", units: 3 }\n];\nlet packedUnits = 0;\nlet skipped = 0;\nfor (const order of orders) {\n  if (order.state !== \"paid\") {\n    skipped++;\n    continue;\n  }\n  packedUnits += order.units;\n}\nconsole.log(`${packedUnits}:${skipped}`);",
+              "correctAnswer": "5:1",
+              "difficulty": 2,
+              "explanation": "Orders A and C are paid, so their units add to 2 + 3 = 5. The pending order increments `skipped` once.",
+              "hint": "Follow the `state` check for each order, then add units only for paid orders.",
+              "id": "javascript_q17_1",
+              "options": [
+                "5:1",
+                "6:0",
+                "3:1",
+                "5:2"
+              ],
+              "questionText": "What does the fulfillment batch print?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": "const batches = [2, 5, 1];\nlet remaining = 10;\nfor (const batch of batches) {\n  remaining -= batch;\n}\nconsole.log(remaining);",
+              "correctAnswer": "2",
+              "difficulty": 1,
+              "explanation": "The loop subtracts each batch: 10 - 2 - 5 - 1 = 2.",
+              "hint": "Start at 10 and subtract the three values in order.",
+              "id": "javascript_q17_2",
+              "options": [
+                "2",
+                "4",
+                "8",
+                "18"
+              ],
+              "questionText": "What is the value of `remaining` after the loop?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": null,
+              "correctAnswer": "Order B",
+              "difficulty": 1,
+              "explanation": "Order B is pending, so the conditional increments `skipped` and `continue` prevents its units from being added.",
+              "hint": "Find the order whose state is not `paid`.",
+              "id": "javascript_q17_3",
+              "options": [
+                "Order B",
+                "Order A",
+                "Order C",
+                "No order"
+              ],
+              "questionText": "In the example batch, which order changes `skipped` but does not add its units to `packedUnits`?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": "const events = [\"arrived\", \"damaged\", \"arrived\"];\nlet arrivals = 0;\nfor (const event of events) {\n  if (event === \"arrived\") arrivals++;\n}\nconsole.log(arrivals);",
+              "correctAnswer": "2",
+              "difficulty": 1,
+              "explanation": "The value `arrivals` increases for the first and third events, both of which are `arrived`.",
+              "hint": "Count only the entries that exactly match `arrived`.",
+              "id": "javascript_q17_4",
+              "options": [
+                "2",
+                "1",
+                "3",
+                "0"
+              ],
+              "questionText": "What does this status-tracking code print?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": "if (order.state !== \"paid\") {\n  skipped++;\n  continue;\n}\npackedUnits += order.units;",
+              "correctAnswer": "True",
+              "difficulty": 2,
+              "explanation": "`continue` starts the next loop iteration immediately, so the addition below it is skipped for that order.",
+              "hint": "Does execution reach the statement after `continue` in the same iteration?",
+              "id": "javascript_q17_5",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "In the example batch, `continue` prevents the pending order's units from being added to `packedUnits`.",
+              "type": "trueFalse"
+            }
+          ],
+          "xpReward": 20
+        },
+        {
+          "exampleCode": "function subtotal(lines) {\n  let total = 0;\n  for (let i = 0; i < lines.length; i++) {\n    total += lines[i].price;\n  }\n  return total;\n}\nconsole.log(subtotal([{ price: 4 }, { price: 6 }]));",
+          "id": "javascript_l18",
+          "introduction": "Small logic mistakes can break ordinary JavaScript data workflows. Diagnose an off-by-one loop and a missing return, then choose fixes that preserve the intended behavior.",
+          "introductionAr": "قد تعطل أخطاء منطقية صغيرة تدفقات البيانات المعتادة في JavaScript. شخّص خطأ تجاوز حدود الحلقة وغياب return، ثم اختر إصلاحات تحافظ على السلوك المطلوب.",
+          "keyTakeaway": "Check boundary conditions and return paths when debugging: valid array indexes stop at `length - 1`, and a function must return the result its caller needs.",
+          "keyTakeawayAr": "تحقق من الحدود ومسارات الإرجاع عند تصحيح الأخطاء: تنتهي فهارس المصفوفة الصالحة عند length - 1، ويجب أن تعيد الدالة النتيجة التي يحتاجها مستدعيها.",
+          "name": "Find and Fix Real-World Logic Bugs",
+          "nameAr": "اكتشاف أخطاء المنطق الواقعية وإصلاحها",
+          "questions": [
+            {
+              "code": "function subtotal(lines) {\n  let total = 0;\n  for (let i = 0; i <= lines.length; i++) {\n    total += lines[i].price;\n  }\n  return total;\n}",
+              "correctAnswer": "i < lines.length",
+              "difficulty": 2,
+              "explanation": "The last valid index is `lines.length - 1`. Using `i < lines.length` visits every valid line and never reads `lines[lines.length]`.",
+              "hint": "The loop should stop before its index becomes equal to the array length.",
+              "id": "javascript_q18_1",
+              "options": [
+                "i < lines.length",
+                "i <= lines.length",
+                "i < lines.length - 1",
+                "i > lines.length"
+              ],
+              "questionText": "The subtotal function throws when it reaches past the last line. Which loop condition fixes the off-by-one bug?",
+              "type": "bugFixing"
+            },
+            {
+              "code": "function firstPending(tasks) {\n  tasks.find(task => task.status === \"pending\");\n}",
+              "correctAnswer": "return tasks.find(task => task.status === \"pending\");",
+              "difficulty": 2,
+              "explanation": "`find` produces the first matching task, but the function must return that result for its caller to receive it.",
+              "hint": "The lookup result is computed, but where does the function send it back?",
+              "id": "javascript_q18_2",
+              "options": [
+                "return tasks.find(task => task.status === \"pending\");",
+                "return tasks.filter(task => task.status === \"pending\");",
+                "return tasks.some(task => task.status === \"pending\");",
+                "tasks.find(task => task.status === \"pending\"); return undefined;"
+              ],
+              "questionText": "This helper always returns `undefined`, even when a pending task exists. Which fix returns the matching task?",
+              "type": "bugFixing"
+            },
+            {
+              "code": null,
+              "correctAnswer": "Check whether the report counts duplicate IDs more than once",
+              "difficulty": 2,
+              "explanation": "The symptom is tied to duplicate identifiers, so inspect how records are selected or counted before changing unrelated code.",
+              "hint": "Compare the condition that triggers the error with how the report identifies a unique order.",
+              "id": "javascript_q18_3",
+              "options": [
+                "Check whether the report counts duplicate IDs more than once",
+                "Replace every `const` with `let`",
+                "Add a timeout before calculating the total",
+                "Remove all order records with zero prices"
+              ],
+              "questionText": "A report total is too high only when a list contains duplicate order IDs. What is the most useful first check?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": "function subtotal(lines) {\n  let total = 0;\n  for (let i = 0; i < lines.length; i++) {\n    total += lines[i].price;\n  }\n  return total;\n}\nconsole.log(subtotal([{ price: 4 }, { price: 6 }]));",
+              "correctAnswer": "10",
+              "difficulty": 1,
+              "explanation": "The function adds both line prices, 4 and 6, then returns their sum: 10.",
+              "hint": "Add each price once; the loop visits indexes 0 and 1.",
+              "id": "javascript_q18_4",
+              "options": [
+                "10",
+                "24",
+                "6",
+                "undefined"
+              ],
+              "questionText": "What does the corrected subtotal function print?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": null,
+              "correctAnswer": "False",
+              "difficulty": 1,
+              "explanation": "Array indexes start at 0, so the elements are at indexes 0, 1, and 2. Index 3 is past the end.",
+              "hint": "The first element is at index 0; count forward from there.",
+              "id": "javascript_q18_5",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "If an array has length 3, index 3 refers to its third element.",
+              "type": "trueFalse"
+            }
+          ],
+          "xpReward": 20
+        },
+        {
+          "exampleCode": "function isValidQuantity(quantity) {\n  return Number.isInteger(quantity) && quantity > 0;\n}\nconsole.log(isValidQuantity(3));\nconsole.log(isValidQuantity(0));",
+          "id": "javascript_l19",
+          "introduction": "Build confidence in small JavaScript helpers by checking boundary inputs, keeping tests repeatable, and recording a regression test for each repaired defect. These practices complement unit tests without depending on live services.",
+          "introductionAr": "عزّز الثقة بالدوال الصغيرة في JavaScript عبر اختبار المدخلات الحدّية، وجعل الاختبارات قابلة للتكرار، وإضافة اختبار انحدار لكل خلل جرى إصلاحه. تكمل هذه الممارسات اختبارات الوحدة دون الاعتماد على خدمات مباشرة.",
+          "keyTakeaway": "A useful test suite checks normal inputs and meaningful boundaries, and a regression test keeps a fixed bug from returning.",
+          "keyTakeawayAr": "تختبر مجموعة الاختبارات المفيدة المدخلات المعتادة والحدود المهمة، ويحافظ اختبار الانحدار على عدم عودة الخلل بعد إصلاحه.",
+          "name": "Test Boundaries and Prevent Regressions",
+          "nameAr": "اختبار الحدود ومنع عودة الأخطاء",
+          "questions": [
+            {
+              "code": "function isValidQuantity(quantity) {\n  return Number.isInteger(quantity) && quantity > 0;\n}",
+              "correctAnswer": "-1, 0, 1, and 1.5",
+              "difficulty": 2,
+              "explanation": "These inputs check a negative value, the zero boundary, a valid positive integer, and a positive non-integer.",
+              "hint": "Cover values just outside the valid range, the boundary, and a valid value.",
+              "id": "javascript_q19_1",
+              "options": [
+                "-1, 0, 1, and 1.5",
+                "2, 3, and 4 only",
+                "100, 200, and 300 only",
+                "\"1\", \"2\", and \"3\" only"
+              ],
+              "questionText": "For `isValidQuantity`, which set of inputs best checks the important boundaries as well as a normal case?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": "function isValidQuantity(quantity) {\n  return Number.isInteger(quantity) && quantity > 0;\n}\nconsole.log(isValidQuantity(0));\nconsole.log(isValidQuantity(2));\nconsole.log(isValidQuantity(2.5));",
+              "correctAnswer": "false, true, false",
+              "difficulty": 2,
+              "explanation": "Zero is not greater than zero, 2 is a positive integer, and 2.5 is not an integer.",
+              "hint": "The function requires both an integer and a value greater than zero.",
+              "id": "javascript_q19_2",
+              "options": [
+                "false, true, false",
+                "true, true, false",
+                "false, false, true",
+                "true, false, true"
+              ],
+              "questionText": "What values are printed, in order?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": null,
+              "correctAnswer": "When the same behavior should be checked with several input-and-expected-result pairs",
+              "difficulty": 2,
+              "explanation": "Parameterized tests run the same assertion pattern over multiple cases, making boundary coverage easier to read and maintain.",
+              "hint": "Think of repeating one test shape with different inputs.",
+              "id": "javascript_q19_3",
+              "options": [
+                "When the same behavior should be checked with several input-and-expected-result pairs",
+                "When tests need to call a live production API",
+                "When every case needs a different test runner",
+                "When the function should run only once in the whole test suite"
+              ],
+              "questionText": "When is a parameterized test such as `it.each` especially useful?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": null,
+              "correctAnswer": "False",
+              "difficulty": 2,
+              "explanation": "Line coverage shows which lines ran, not whether every behavior and expected result is correct.",
+              "hint": "Executing a line does not guarantee its result was checked adequately.",
+              "id": "javascript_q19_4",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "Reaching 100% line coverage proves that a program has no bugs.",
+              "type": "trueFalse"
+            },
+            {
+              "code": null,
+              "correctAnswer": "To detect if a future change makes zero valid again",
+              "difficulty": 1,
+              "explanation": "A regression test preserves the case that exposed a defect, so a future change that reintroduces it is caught.",
+              "hint": "The test guards against an old problem returning.",
+              "id": "javascript_q19_5",
+              "options": [
+                "To detect if a future change makes zero valid again",
+                "To make the function execute faster",
+                "To replace all tests for positive values",
+                "To guarantee the browser will render the right layout"
+              ],
+              "questionText": "After fixing a defect that caused a zero quantity to be accepted, what is the purpose of adding a regression test for zero?",
+              "type": "multipleChoice"
+            }
+          ],
+          "xpReward": 20
+        },
+        {
+          "exampleCode": "function buildReceipt(items) {\n  const lines = items\n    .filter(item => item.qty > 0)\n    .map(({ name, price, qty }) => ({ name, amount: price * qty }));\n  const subtotal = lines.reduce((sum, line) => sum + line.amount, 0);\n  return { lines, subtotal, freeShipping: subtotal >= 50 };\n}\nconst receipt = buildReceipt([\n  { name: \"Mug\", price: 12, qty: 2 },\n  { name: \"Sticker\", price: 3, qty: 1 },\n  { name: \"Zero\", price: 5, qty: 0 }\n]);\nconsole.log(receipt.subtotal);",
+          "id": "javascript_l20",
+          "introduction": "Combine JavaScript functions, array transformations, object destructuring, and a final total to build a small receipt from cart data. The feature stays in plain JavaScript and can be tested without a browser or external service.",
+          "introductionAr": "اجمع بين الدوال وتحويل المصفوفات وتفكيك الكائنات وحساب الإجمالي لإنشاء إيصال صغير من بيانات السلة. تبقى الميزة ضمن JavaScript الصرف ويمكن اختبارها دون متصفح أو خدمة خارجية.",
+          "keyTakeaway": "Compose small transformations into a feature: filter invalid cart lines, map each item to a receipt line, reduce those lines to a subtotal, and return a result callers can inspect.",
+          "keyTakeawayAr": "ركّب التحويلات الصغيرة لبناء ميزة متكاملة: صفِّ أسطر السلة غير الصالحة، وحوّل كل عنصر إلى سطر إيصال، واختزل الأسطر إلى مجموع فرعي، ثم أعد نتيجة يمكن لمستدعي الدالة فحصها.",
+          "name": "Build a Mini Cart Receipt",
+          "nameAr": "إنشاء إيصال مصغّر لسلة التسوق",
+          "questions": [
+            {
+              "code": "function buildReceipt(items) {\n  const lines = items\n    .filter(item => item.qty > 0)\n    .map(({ name, price, qty }) => ({ name, amount: price * qty }));\n  const subtotal = lines.reduce((sum, line) => sum + line.amount, 0);\n  return { lines, subtotal, freeShipping: subtotal >= 50 };\n}\nconst receipt = buildReceipt([\n  { name: \"Mug\", price: 12, qty: 2 },\n  { name: \"Sticker\", price: 3, qty: 1 },\n  { name: \"Zero\", price: 5, qty: 0 }\n]);\nconsole.log(`${receipt.subtotal}:${receipt.freeShipping}`);",
+              "correctAnswer": "27:false",
+              "difficulty": 3,
+              "explanation": "The zero-quantity item is filtered out. The remaining amounts are 12 × 2 = 24 and 3 × 1 = 3, for a subtotal of 27, which is below 50.",
+              "hint": "Exclude the zero-quantity item, calculate each remaining line amount, and compare the sum with 50.",
+              "id": "javascript_q20_1",
+              "options": [
+                "27:false",
+                "32:false",
+                "27:true",
+                "50:true"
+              ],
+              "questionText": "What does this receipt calculation print?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": null,
+              "correctAnswer": "Filter positive quantities, map items to line amounts, then reduce the amounts",
+              "difficulty": 2,
+              "explanation": "The feature first removes zero-quantity items, transforms each remaining item into a line amount, then adds those amounts into one subtotal.",
+              "hint": "Follow the chained methods from left to right.",
+              "id": "javascript_q20_2",
+              "options": [
+                "Filter positive quantities, map items to line amounts, then reduce the amounts",
+                "Reduce all items first, filter the final number, then map it",
+                "Map items to names only, then filter the subtotal",
+                "Sort the items, then return the first line amount"
+              ],
+              "questionText": "Which sequence of operations in `buildReceipt` creates the subtotal from valid cart lines?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": "const line = { name, amount: price + qty };",
+              "correctAnswer": "price * qty",
+              "difficulty": 1,
+              "explanation": "A line total is the per-item price multiplied by the number of units. Addition combines the two values instead of calculating the cost of multiple units.",
+              "hint": "For several identical units, repeat the per-item price `qty` times mathematically.",
+              "id": "javascript_q20_3",
+              "options": [
+                "price * qty",
+                "price + qty",
+                "price - qty",
+                "price / qty"
+              ],
+              "questionText": "The receipt shows the wrong line amount. Which expression correctly calculates the cost for `qty` units?",
+              "type": "bugFixing"
+            },
+            {
+              "code": "return { lines, subtotal, freeShipping: subtotal >= 50 };",
+              "correctAnswer": "True",
+              "difficulty": 1,
+              "explanation": "The function returns an object with both properties, so its caller can read them from the returned value.",
+              "hint": "A returned object can be stored in a variable and its properties accessed.",
+              "id": "javascript_q20_4",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "Returning the receipt object lets the caller inspect both `subtotal` and `freeShipping` without printing them inside the function.",
+              "type": "trueFalse"
+            },
+            {
+              "code": "const items = [\n  { name: \"Tea\", price: 8, qty: 2 },\n  { name: \"Tin\", price: 20, qty: 1 },\n  { name: \"Sample\", price: 1, qty: 0 }\n];\nconst names = items\n  .filter(item => item.qty > 0)\n  .map(item => item.name);\nconsole.log(names.join(\", \"));",
+              "correctAnswer": "Tea, Tin",
+              "difficulty": 2,
+              "explanation": "The filter keeps Tea and Tin because their quantities are positive; Sample is removed before the names are mapped and joined.",
+              "hint": "Apply the quantity test first, then keep the names from only the remaining items.",
+              "id": "javascript_q20_5",
+              "options": [
+                "Tea, Tin",
+                "Tea, Tin, Sample",
+                "Sample",
+                "Tin, Sample"
+              ],
+              "questionText": "Which item names are printed after zero-quantity items are filtered out?",
+              "type": "outputPrediction"
+            }
+          ],
+          "xpReward": 20
         }
       ],
       "checkpoint": {

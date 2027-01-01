@@ -6,8 +6,8 @@
   "color": "#777BB4",
   "category": "web",
   "difficulty": "beginner",
-  "totalLessons": 16,
-  "totalXP": 475,
+  "totalLessons": 20,
+  "totalXP": 555,
   "skills": [
     "echo",
     "variables",
@@ -1770,6 +1770,370 @@
               "difficulty": 2
             }
           ]
+        },
+        {
+          "exampleCode": "<?php\n$orders = array('new' => 0, 'returned' => 0);\n$orders['new']++;\n$orders['returned'] += 2;\necho $orders['new'] + $orders['returned'];",
+          "id": "php_l17",
+          "introduction": "Trace how a small order counter changes as a real PHP script processes events. Follow each assignment in sequence to determine the final state and output.",
+          "introductionAr": "تتبّع كيف تتغير عدّادات الطلبات في برنامج PHP صغير أثناء معالجة الأحداث. تابع كل إسناد بالترتيب لتعرف الحالة النهائية والناتج.",
+          "keyTakeaway": "Track each variable update in order; array entries keep independent parts of an application's state.",
+          "keyTakeawayAr": "تابع تحديثات المتغيرات بالترتيب؛ فكل مدخل في المصفوفة يحتفظ بجزء مستقل من حالة التطبيق.",
+          "name": "Tracing Application State",
+          "nameAr": "تتبّع حالة التطبيق",
+          "questions": [
+            {
+              "code": "<?php\n$orders = array('new' => 0, 'returned' => 0);\n$orders['new']++;\n$orders['returned'] += 2;\necho $orders['new'] + $orders['returned'];",
+              "correctAnswer": "3",
+              "difficulty": 1,
+              "explanation": "The new count becomes 1 and the returned count becomes 2, so their sum is 3.",
+              "hint": "Update each array entry before adding the two values.",
+              "id": "php_q17_1",
+              "options": [
+                "3",
+                "2",
+                "1",
+                "0"
+              ],
+              "questionText": "What does this order-counter script print?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": "$orders = array('new' => 0, 'returned' => 0);\n$orders['new']++;",
+              "correctAnswer": "1",
+              "difficulty": 1,
+              "explanation": "The postfix increment increases the existing value by one.",
+              "hint": "Start from the initial value assigned to the 'new' key.",
+              "id": "php_q17_2",
+              "options": [
+                "0",
+                "1",
+                "2",
+                "null"
+              ],
+              "questionText": "After the first increment, what is the value of $orders['new']?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": "<?php\n$orders = array('new' => 4, 'returned' => 1);\n$orders['new']--;\n$orders['returned'] += 3;\necho $orders['new'] . ':' . $orders['returned'];",
+              "correctAnswer": "3:4",
+              "difficulty": 2,
+              "explanation": "The new count decreases from 4 to 3, while the returned count rises from 1 to 4; the dot joins them with a colon.",
+              "hint": "Apply the decrement and addition separately, then read the concatenation order.",
+              "id": "php_q17_3",
+              "options": [
+                "3:4",
+                "4:4",
+                "3:3",
+                "5:4"
+              ],
+              "questionText": "What is the value printed after these updates?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": "$orders = array('new' => 1, 'returned' => 2);\n$orders['returned'] += 1;",
+              "correctAnswer": "False",
+              "difficulty": 1,
+              "explanation": "Each key refers to its own value; changing 'returned' does not update 'new'.",
+              "hint": "The two counters occupy separate array keys.",
+              "id": "php_q17_4",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "True or False: Updating $orders['returned'] changes the value stored under the 'new' key.",
+              "type": "trueFalse"
+            },
+            {
+              "code": "$orders = array('new' => 0, 'returned' => 0);\n$orders['new'] += 2;\n$orders['returned']++;",
+              "correctAnswer": "'new' is 2 and 'returned' is 1",
+              "difficulty": 2,
+              "explanation": "The first statement adds two to 'new'; the increment adds one to 'returned'.",
+              "hint": "Match each update to the key it names.",
+              "id": "php_q17_5",
+              "options": [
+                "Both entries are 2",
+                "'new' is 2 and 'returned' is 1",
+                "'new' is 1 and 'returned' is 2",
+                "Both entries are 1"
+              ],
+              "questionText": "Which statement accurately describes the final state of this array?",
+              "type": "multipleChoice"
+            }
+          ],
+          "xpReward": 20
+        },
+        {
+          "exampleCode": "<?php\n$prices = array(12, 8);\n$total = 0;\nforeach ($prices as $price) {\n    $total += $price;\n}\necho $total;",
+          "id": "php_l18",
+          "introduction": "Debug realistic PHP mistakes by tracing what the code actually does, comparing it with the intended behavior, and making the smallest safe correction.",
+          "introductionAr": "اكتشف أخطاء PHP الواقعية بتتبّع ما ينفذه البرنامج فعلياً، ومقارنته بالسلوك المطلوب، ثم إجراء أصغر تصحيح مناسب.",
+          "keyTakeaway": "When accumulating values, preserve the running total with +=; inspect assignments and boundary comparisons when results are wrong.",
+          "keyTakeawayAr": "عند جمع القيم تدريجياً، حافظ على المجموع الجاري باستخدام +=؛ وافحص الإسناد والمقارنات الحدّية عند ظهور نتيجة خاطئة.",
+          "name": "Repairing Logic Bugs",
+          "nameAr": "إصلاح أخطاء المنطق",
+          "questions": [
+            {
+              "code": "$prices = array(12, 8);\n$total = 0;\nforeach ($prices as $price) {\n    $total = $price;\n}\necho $total;",
+              "correctAnswer": "$total += $price;",
+              "difficulty": 2,
+              "explanation": "Adding each price to the running total preserves earlier values, producing 20 instead of replacing the total on every iteration.",
+              "hint": "The total must accumulate each price rather than be overwritten.",
+              "id": "php_q18_1",
+              "options": [
+                "$total = $price;",
+                "$total += $price;",
+                "$total == $price;",
+                "$price += $total;"
+              ],
+              "questionText": "The code should total every price, but it prints only the last one. Which line fixes the bug?",
+              "type": "bugFixing"
+            },
+            {
+              "code": "$quantity = 0;\nif ($quantity = 0) {\n    echo 'Empty';\n}",
+              "correctAnswer": "if ($quantity === 0)",
+              "difficulty": 2,
+              "explanation": "The strict comparison operator === checks whether quantity is the integer zero without assigning a new value.",
+              "hint": "Use a comparison operator, not the assignment operator.",
+              "id": "php_q18_2",
+              "options": [
+                "if ($quantity = 0)",
+                "if ($quantity === 0)",
+                "if ($quantity += 0)",
+                "if ($quantity != 0)"
+              ],
+              "questionText": "A zero-quantity check should test the value without changing it. Which condition corrects the assignment bug?",
+              "type": "bugFixing"
+            },
+            {
+              "code": "<?php\n$quantity = 0;\nif ($quantity === 0) {\n    echo 'Empty';\n} else {\n    echo 'Available';\n}",
+              "correctAnswer": "Empty",
+              "difficulty": 1,
+              "explanation": "The integer value is exactly zero, so the strict comparison is true and the first branch prints Empty.",
+              "hint": "Evaluate the comparison before choosing a branch.",
+              "id": "php_q18_3",
+              "options": [
+                "Empty",
+                "Available",
+                "0",
+                "Nothing"
+              ],
+              "questionText": "After fixing the condition to use ===, what does this code print?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": "$total = 0;\nforeach ($prices as $price) {\n    $total = $price;\n}",
+              "correctAnswer": "False",
+              "difficulty": 2,
+              "explanation": "That assignment replaces the previous total on every pass; use += to accumulate the values.",
+              "hint": "Ask whether the previous total is retained after each iteration.",
+              "id": "php_q18_4",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "True or False: In a loop that totals prices, setting $total = $price on each pass keeps the sum of all prices.",
+              "type": "trueFalse"
+            },
+            {
+              "code": "$prices = array(5, 7, 9);\nfor ($i = 0; $i < count($prices) - 1; $i++) {\n    echo $prices[$i];\n}",
+              "correctAnswer": "$i <= count($prices) - 1",
+              "difficulty": 3,
+              "explanation": "Valid indexes run from zero through count($prices) - 1, inclusive, so the loop must include that final index.",
+              "hint": "The final valid index is one less than the number of items.",
+              "id": "php_q18_5",
+              "options": [
+                "$i < count($prices) - 1",
+                "$i <= count($prices) - 1",
+                "$i < count($prices) - 2",
+                "$i <= count($prices)"
+              ],
+              "questionText": "The report must include the item priced at the last array index. Which loop condition fixes the off-by-one error?",
+              "type": "bugFixing"
+            }
+          ],
+          "xpReward": 20
+        },
+        {
+          "exampleCode": "use PHPUnit\\Framework\\Attributes\\DataProvider;\nuse PHPUnit\\Framework\\TestCase;\n\nfinal class ShippingFeeTest extends TestCase\n{\n    #[DataProvider('feeCases')]\n    public function testFee(int $items, int $expected): void\n    {\n        $this->assertSame($expected, shippingFee($items));\n    }\n\n    public static function feeCases(): array\n    {\n        return [[0, 5], [2, 5], [3, 0]];\n    }\n}",
+          "id": "php_l19",
+          "introduction": "Improve confidence in PHP behavior by testing several boundary cases with one PHPUnit test method and a data provider. Keep the tested calculation small and deterministic.",
+          "introductionAr": "عزّز الثقة بسلوك PHP باختبار عدة حالات حدّية عبر دالة اختبار واحدة ومزوّد بيانات في PHPUnit. اجعل العملية المختبرة صغيرة وحتمية.",
+          "keyTakeaway": "Use a data provider to run the same strict assertion against ordinary and boundary inputs, keeping each case explicit and repeatable.",
+          "keyTakeawayAr": "استخدم مزوّد البيانات لتطبيق التحقق الصارم نفسه على المدخلات العادية والحدّية، مع إبقاء كل حالة واضحة وقابلة للتكرار.",
+          "name": "Boundary Tests with PHPUnit Data Providers",
+          "nameAr": "اختبار الحالات الحدّية بمزوّدات PHPUnit",
+          "questions": [
+            {
+              "code": "public static function feeCases(): array\n{\n    return [[0, 5], [2, 5], [3, 0]];\n}",
+              "correctAnswer": "3",
+              "difficulty": 1,
+              "explanation": "The returned array contains three separate rows, so PHPUnit can invoke the test with three data sets.",
+              "hint": "Count the inner arrays returned by the method.",
+              "id": "php_q19_1",
+              "options": [
+                "2",
+                "3",
+                "4",
+                "5"
+              ],
+              "questionText": "How many input cases does feeCases() provide to the test?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": null,
+              "correctAnswer": "True",
+              "difficulty": 1,
+              "explanation": "Each data set from the provider is passed to the same test method as a separate case.",
+              "hint": "Consider how the three rows in feeCases() are used.",
+              "id": "php_q19_2",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "True or False: A PHPUnit data provider lets one test method check multiple input-and-expected-value pairs.",
+              "type": "trueFalse"
+            },
+            {
+              "code": "function shippingFee(int $items): int\n{\n    return $items > 3 ? 0 : 5;\n}",
+              "correctAnswer": "return $items >= 3 ? 0 : 5;",
+              "difficulty": 2,
+              "explanation": "The >= comparison includes the threshold itself, so three or more items receive the free-shipping value of zero.",
+              "hint": "The rule includes the threshold, not only values greater than it.",
+              "id": "php_q19_3",
+              "options": [
+                "return $items > 3 ? 0 : 5;",
+                "return $items >= 3 ? 0 : 5;",
+                "return $items < 3 ? 0 : 5;",
+                "return $items === 3 ? 5 : 0;"
+              ],
+              "questionText": "The free-shipping rule starts at three items, including exactly three. Which condition fixes this boundary bug?",
+              "type": "bugFixing"
+            },
+            {
+              "code": "$cases = [[0, 5], [2, 5], [3, 0]];\necho $cases[1][1];",
+              "correctAnswer": "5",
+              "difficulty": 2,
+              "explanation": "The second row is [2, 5]; its second value is at index 1 and equals 5.",
+              "hint": "Array indexes start at zero; select row 1, then value 1.",
+              "id": "php_q19_4",
+              "options": [
+                "0",
+                "2",
+                "3",
+                "5"
+              ],
+              "questionText": "What value does this provider return for the two-item case?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": null,
+              "correctAnswer": "Its result can be checked reliably from each input without database or network state",
+              "difficulty": 2,
+              "explanation": "A deterministic calculation returns predictable results for given inputs, making failures easier to reproduce and diagnose.",
+              "hint": "Prefer tests whose outcome does not depend on external services.",
+              "id": "php_q19_5",
+              "options": [
+                "Its result can be checked reliably from each input without database or network state",
+                "It guarantees that every test passes without assertions",
+                "It replaces the need to define expected results",
+                "It makes the test depend on a live production server"
+              ],
+              "questionText": "Why is a small deterministic function a useful target for these boundary tests?",
+              "type": "multipleChoice"
+            }
+          ],
+          "xpReward": 20
+        },
+        {
+          "exampleCode": "<?php\nfunction lowStockNames(array $items, int $limit): array\n{\n    $low = array();\n    foreach ($items as $item) {\n        if ($item['stock'] <= $limit) {\n            $low[] = $item['name'];\n        }\n    }\n    return $low;\n}\n\n$items = array(\n    array('name' => 'Tea', 'stock' => 2),\n    array('name' => 'Rice', 'stock' => 8),\n    array('name' => 'Beans', 'stock' => 3)\n);\necho implode(', ', lowStockNames($items, 3));",
+          "id": "php_l20",
+          "introduction": "Build a compact inventory report by passing an array to a function, looping through its records, applying a condition, and returning matching item names.",
+          "introductionAr": "أنشئ تقريراً موجزاً للمخزون بتمرير مصفوفة إلى دالة، ثم المرور على سجلاتها وتطبيق شرط وإرجاع أسماء العناصر المطابقة.",
+          "keyTakeaway": "Combine functions, arrays, loops, and conditions to turn application data into a focused result; return the completed collection after processing every record.",
+          "keyTakeawayAr": "اجمع بين الدوال والمصفوفات والحلقات والشروط لتحويل بيانات التطبيق إلى نتيجة محددة؛ وأعد المجموعة بعد معالجة جميع السجلات.",
+          "name": "Mini Feature: Low-Stock Report",
+          "nameAr": "ميزة مصغّرة: تقرير المخزون المنخفض",
+          "questions": [
+            {
+              "code": "<?php\n$items = array(\n    array('name' => 'Tea', 'stock' => 2),\n    array('name' => 'Rice', 'stock' => 8),\n    array('name' => 'Beans', 'stock' => 3)\n);\nfunction lowStockNames(array $items, int $limit): array\n{\n    $low = array();\n    foreach ($items as $item) {\n        if ($item['stock'] <= $limit) {\n            $low[] = $item['name'];\n        }\n    }\n    return $low;\n}\necho implode(', ', lowStockNames($items, 3));",
+              "correctAnswer": "Tea, Beans",
+              "difficulty": 2,
+              "explanation": "Tea has stock 2 and Beans has stock 3, so both satisfy the inclusive limit; Rice has 8 and is omitted. Their original order is preserved.",
+              "hint": "Include stock values less than or equal to 3, retaining the input order.",
+              "id": "php_q20_1",
+              "options": [
+                "Tea, Beans",
+                "Rice",
+                "Tea, Rice, Beans",
+                "Beans, Tea"
+              ],
+              "questionText": "What does the low-stock report print for a limit of 3?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": "function lowStockNames(array $items, int $limit): array\n{\n    $low = array();\n    foreach ($items as $item) {\n        if ($item['stock'] <= $limit) {\n            $low[] = $item['name'];\n        }\n    }\n    return $low;\n}",
+              "correctAnswer": "An empty array",
+              "difficulty": 1,
+              "explanation": "The result array starts empty and receives names only when an item satisfies the condition.",
+              "hint": "If the condition is never true, nothing is appended to $low.",
+              "id": "php_q20_2",
+              "options": [
+                "An empty array",
+                "The limit as an integer",
+                "The first item name",
+                "A syntax error"
+              ],
+              "questionText": "What does the function return when no item meets the stock limit?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": "foreach ($items as $item) {\n    if ($item['stock'] <= $limit) {\n        $low[] = $item['name'];\n    }\n    return $low;\n}",
+              "correctAnswer": "Move return $low; after the foreach loop",
+              "difficulty": 2,
+              "explanation": "Returning from inside the loop ends the function on its first iteration; returning after the loop allows every item to be processed.",
+              "hint": "The function should finish examining all records before it returns the collection.",
+              "id": "php_q20_3",
+              "options": [
+                "Keep return $low; inside the if block",
+                "Move return $low; after the foreach loop",
+                "Move return $low; before the foreach loop",
+                "Replace return $low; with echo $low;"
+              ],
+              "questionText": "This version returns immediately after the first matching item. Where should return $low; go so every item can be checked?",
+              "type": "bugFixing"
+            },
+            {
+              "code": "$items = array(\n    array('name' => 'Tea', 'stock' => 2),\n    array('name' => 'Rice', 'stock' => 8),\n    array('name' => 'Beans', 'stock' => 3)\n);\n$low = array();\nforeach ($items as $item) {\n    if ($item['stock'] <= 3) {\n        $low[] = $item['name'];\n    }\n}\necho count($low);",
+              "correctAnswer": "2",
+              "difficulty": 2,
+              "explanation": "Tea and Beans meet the condition, while Rice does not, so the result array contains two names.",
+              "hint": "Count the records whose stock is at most 3.",
+              "id": "php_q20_4",
+              "options": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "questionText": "How many names are added to $low when the limit is 3?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": "if ($item['stock'] <= $limit) {\n    $low[] = $item['name'];\n}",
+              "correctAnswer": "True",
+              "difficulty": 1,
+              "explanation": "The less-than-or-equal operator includes values equal to the limit as well as values below it.",
+              "hint": "The operator combines less-than with equality.",
+              "id": "php_q20_5",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "True or False: The <= comparison includes an item whose stock is exactly equal to the limit.",
+              "type": "trueFalse"
+            }
+          ],
+          "xpReward": 20
         }
       ],
       "checkpoint": {

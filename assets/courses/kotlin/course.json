@@ -6,8 +6,8 @@
   "color": "#7F52FF",
   "category": "mobile",
   "difficulty": "beginner",
-  "totalLessons": 16,
-  "totalXP": 475,
+  "totalLessons": 20,
+  "totalXP": 555,
   "skills": [
     "println",
     "val",
@@ -1765,6 +1765,370 @@
               "difficulty": 2
             }
           ]
+        },
+        {
+          "exampleCode": "data class CartItem(val name: String, val price: Int, val quantity: Int)\nfun total(items: List<CartItem>): Int = items.sumOf { it.price * it.quantity }\nval cart = listOf(CartItem(\"Tea\", 3, 2), CartItem(\"Bread\", 4, 1))\nval updatedCart = cart + CartItem(\"Milk\", 2, 1)\nprintln(\"${total(cart)} -> ${total(updatedCart)}\")",
+          "id": "kotlin_l17",
+          "introduction": "Trace how a small cart program calculates a total, creates an updated list, and reports the new total. Follow the values through each statement instead of guessing from the final line.",
+          "introductionAr": "تتبّع كيفية حساب برنامج صغير لإجمالي السلة، وإنشاء قائمة محدّثة، ثم عرض الإجمالي الجديد. اتبع القيم في كل تعليمة بدلًا من تخمين نتيجة السطر الأخير.",
+          "keyTakeaway": "Trace the original collection and any derived collection separately; adding an item with + creates a new list and does not change the original list.",
+          "keyTakeawayAr": "تتبّع القائمة الأصلية وأي قائمة مشتقة منها كلًّا على حدة؛ فإضافة عنصر باستخدام + تنشئ قائمة جديدة ولا تغيّر القائمة الأصلية.",
+          "name": "Trace a Shopping Cart Update",
+          "nameAr": "تتبّع تحديث سلة التسوق",
+          "questions": [
+            {
+              "code": "data class CartItem(val name: String, val price: Int, val quantity: Int)\nfun total(items: List<CartItem>): Int = items.sumOf { it.price * it.quantity }\nval cart = listOf(CartItem(\"Tea\", 3, 2), CartItem(\"Bread\", 4, 1))\nval updatedCart = cart + CartItem(\"Milk\", 2, 1)\nprintln(\"${total(cart)} -> ${total(updatedCart)}\")",
+              "correctAnswer": "10 -> 12",
+              "difficulty": 2,
+              "explanation": "Tea contributes 3 × 2 = 6 and Bread contributes 4, so the original total is 10. Milk adds 2, making the updated total 12.",
+              "hint": "Calculate each item's price times its quantity, then include Milk only in the updated list.",
+              "id": "kotlin_q17_1",
+              "options": [
+                "10 -> 12",
+                "12 -> 10",
+                "9 -> 11",
+                "10 -> 10"
+              ],
+              "questionText": "What does the example print?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": "val cart = listOf(\"Tea\", \"Bread\")\nval updatedCart = cart + \"Milk\"\nprintln(updatedCart.size)",
+              "correctAnswer": "3",
+              "difficulty": 1,
+              "explanation": "The original list has two items. The + operation returns a list containing those two items and Milk, so its size is 3.",
+              "hint": "Count the original entries and the one appended entry.",
+              "id": "kotlin_q17_2",
+              "options": [
+                "2",
+                "3",
+                "4",
+                "0"
+              ],
+              "questionText": "How many items are in updatedCart after this statement?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": "val cart = listOf(\"Tea\", \"Bread\")\nval updatedCart = cart + \"Milk\"",
+              "correctAnswer": "True",
+              "difficulty": 2,
+              "explanation": "The + operation creates a new list result. It does not mutate the read-only cart list.",
+              "hint": "Compare creating a new list with modifying an existing mutable collection.",
+              "id": "kotlin_q17_3",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "After creating updatedCart with cart + a new item, cart itself still contains only its original items.",
+              "type": "trueFalse"
+            },
+            {
+              "code": "fun total(items: List<CartItem>): Int = items.sumOf { it.price * it.quantity }",
+              "correctAnswer": "The item's contribution to the cart total",
+              "difficulty": 2,
+              "explanation": "For each item, price multiplied by quantity gives that item's subtotal, and sumOf adds those subtotals together.",
+              "hint": "Think about how a price and a quantity combine into a line-item amount.",
+              "id": "kotlin_q17_4",
+              "options": [
+                "The item's contribution to the cart total",
+                "The number of items in the list",
+                "The item's position in the list",
+                "The sum of all item quantities"
+              ],
+              "questionText": "In total(items), what does it.price * it.quantity calculate for each CartItem?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": "data class CartItem(val name: String, val price: Int, val quantity: Int)\nfun total(items: List<CartItem>): Int = items.sumOf { it.price * it.quantity }\nval cart = listOf(CartItem(\"Mug\", 5, 2), CartItem(\"Tea\", 3, 1))\nprintln(total(cart))",
+              "correctAnswer": "13",
+              "difficulty": 2,
+              "explanation": "The Mug subtotal is 5 × 2 = 10 and Tea contributes 3, so the total is 13.",
+              "hint": "Multiply each price by its own quantity, then add the results.",
+              "id": "kotlin_q17_5",
+              "options": [
+                "13",
+                "16",
+                "10",
+                "8"
+              ],
+              "questionText": "What is printed by total(cart) in this smaller example?",
+              "type": "outputPrediction"
+            }
+          ],
+          "xpReward": 20
+        },
+        {
+          "exampleCode": "fun discount(price: Int, percent: Int): Int = price - price * percent / 100\nprintln(discount(250, 20))",
+          "id": "kotlin_l18",
+          "introduction": "A checkout calculation can look reasonable yet fail because integer division discards fractions. Inspect the expression, reproduce its behavior, and correct the operation order for percentage discounts.",
+          "introductionAr": "قد يبدو حساب السعر عند الدفع معقولًا، لكنه يفشل لأن القسمة الصحيحة تحذف الكسور. افحص التعبير، وتتبع نتيجته، ثم صحّح ترتيب العمليات لحساب الخصم المئوي.",
+          "keyTakeaway": "Multiply the price by the percentage before dividing by 100; dividing an Int percentage by 100 first can turn a value such as 20 into zero.",
+          "keyTakeawayAr": "اضرب السعر في نسبة الخصم قبل القسمة على 100؛ فقسمة نسبة صحيحة مثل 20 على 100 أولًا قد تجعل الناتج صفرًا.",
+          "name": "Fix a Percentage Discount Bug",
+          "nameAr": "إصلاح خلل في حساب الخصم المئوي",
+          "questions": [
+            {
+              "code": "fun discount(price: Int, percent: Int): Int = price - percent / 100 * price",
+              "correctAnswer": "price - price * percent / 100",
+              "difficulty": 2,
+              "explanation": "Multiplication happens before integer division, so 250 * 20 / 100 is 50, and subtracting that discount gives 200. In the original expression percent / 100 is evaluated first and becomes 0 for 20.",
+              "hint": "Ensure the multiplication by percent happens before the division by 100.",
+              "id": "kotlin_q18_1",
+              "options": [
+                "price - price * percent / 100",
+                "price - percent / 100 * price",
+                "price - price / 100 * percent",
+                "price - price * (100 / percent)"
+              ],
+              "questionText": "Choose the corrected expression so a 20% discount on 250 returns 200. The percent is an Int from 0 through 100.",
+              "type": "bugFixing"
+            },
+            {
+              "code": "fun discount(price: Int, percent: Int): Int = price - percent / 100 * price\nprintln(discount(250, 20))",
+              "correctAnswer": "250",
+              "difficulty": 2,
+              "explanation": "Because percent and 100 are Int values, 20 / 100 evaluates to 0. The function therefore subtracts 0 × 250 from 250.",
+              "hint": "Evaluate the integer division percent / 100 before the remaining operations.",
+              "id": "kotlin_q18_2",
+              "options": [
+                "250",
+                "200",
+                "50",
+                "0"
+              ],
+              "questionText": "What does the buggy function print for these inputs?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": null,
+              "correctAnswer": "True",
+              "difficulty": 1,
+              "explanation": "Integer division discards the fractional part, so 20 divided by 100 gives 0 as an Int.",
+              "hint": "The result type is Int, not a decimal type.",
+              "id": "kotlin_q18_3",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "With Int operands, 20 / 100 evaluates to 0 in Kotlin.",
+              "type": "trueFalse"
+            },
+            {
+              "code": "val amountOff = 250 * 20 / 100",
+              "correctAnswer": "50",
+              "difficulty": 1,
+              "explanation": "250 multiplied by 20 and divided by 100 equals 50, which is the amount removed from the original price.",
+              "hint": "Find the discount amount first; do not confuse it with the final price.",
+              "id": "kotlin_q18_4",
+              "options": [
+                "50",
+                "20",
+                "200",
+                "5"
+              ],
+              "questionText": "After correcting the expression, what discount amount is subtracted from a price of 250 at 20%?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": null,
+              "correctAnswer": "assertEquals(200, discount(250, 20))",
+              "difficulty": 2,
+              "explanation": "The final price is 250 minus the 50 discount, which equals 200. In assertEquals, the expected value is the first argument.",
+              "hint": "Subtract the 50 discount from 250, and put the expected result first.",
+              "id": "kotlin_q18_5",
+              "options": [
+                "assertEquals(200, discount(250, 20))",
+                "assertEquals(50, discount(250, 20))",
+                "assertEquals(250, discount(250, 20))",
+                "assertEquals(20, discount(250, 20))"
+              ],
+              "questionText": "Which test assertion checks that the fixed function returns the expected final price for a 20% discount on 250?",
+              "type": "multipleChoice"
+            }
+          ],
+          "xpReward": 20
+        },
+        {
+          "exampleCode": "import kotlin.test.Test\nimport kotlin.test.assertEquals\nfun remaining(stock: Int, sold: Int): Int = (stock - sold).coerceAtLeast(0)\nclass InventoryTest {\n  @Test fun clampsOverSaleToZero() {\n    assertEquals(0, remaining(3, 5))\n  }\n}",
+          "id": "kotlin_l19",
+          "introduction": "Unit tests can verify pure Kotlin logic without a database, network, or coroutine scheduler. Use kotlin.test assertions to check both an ordinary result and a boundary case where a calculation must not go below zero.",
+          "introductionAr": "تتحقق اختبارات الوحدة من منطق Kotlin الصرف دون قاعدة بيانات أو شبكة أو مجدول للروتينات المتزامنة. استخدم تأكيدات kotlin.test لفحص نتيجة اعتيادية وحالة حدّية يجب ألا يقل فيها الحساب عن الصفر.",
+          "keyTakeaway": "Test expected behavior at boundaries as well as typical inputs; assertEquals(expected, actual) makes the intended result explicit.",
+          "keyTakeawayAr": "اختبر السلوك المتوقع عند الحالات الحدّية إلى جانب المدخلات المعتادة؛ فالدالة assertEquals(expected, actual) توضّح النتيجة المقصودة.",
+          "name": "Test Boundary Behavior with kotlin.test",
+          "nameAr": "اختبار الحالات الحدّية باستخدام kotlin.test",
+          "questions": [
+            {
+              "code": "assertEquals(0, remaining(3, 5))",
+              "correctAnswer": "The expected value",
+              "difficulty": 1,
+              "explanation": "kotlin.test.assertEquals takes the expected value first and the actual value second.",
+              "hint": "Read the assertion arguments from left to right as expected, then actual.",
+              "id": "kotlin_q19_1",
+              "options": [
+                "The expected value",
+                "The actual value",
+                "The test function name",
+                "The number of assertions"
+              ],
+              "questionText": "In assertEquals(expected, actual), which argument comes first?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": "fun remaining(stock: Int, sold: Int): Int = (stock - sold).coerceAtLeast(0)\nprintln(remaining(3, 5))",
+              "correctAnswer": "0",
+              "difficulty": 2,
+              "explanation": "The subtraction gives -2, and coerceAtLeast(0) raises that result to the minimum allowed value, 0.",
+              "hint": "First subtract sold from stock, then apply the lower bound of zero.",
+              "id": "kotlin_q19_2",
+              "options": [
+                "0",
+                "-2",
+                "2",
+                "3"
+              ],
+              "questionText": "What value does remaining(3, 5) return?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": null,
+              "correctAnswer": "True",
+              "difficulty": 1,
+              "explanation": "A boundary case such as selling more than the available stock exercises behavior that an ordinary input may not reveal.",
+              "hint": "Consider whether the test covers values near or beyond the limit.",
+              "id": "kotlin_q19_3",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "A test that checks only a typical input can miss a bug that appears when sold is greater than stock.",
+              "type": "trueFalse"
+            },
+            {
+              "code": "fun remaining(stock: Int, sold: Int): Int = stock - sold",
+              "correctAnswer": "fun remaining(stock: Int, sold: Int): Int = (stock - sold).coerceAtLeast(0)",
+              "difficulty": 2,
+              "explanation": "coerceAtLeast(0) preserves nonnegative subtraction results and changes negative results to zero, matching the requirement.",
+              "hint": "Apply a lower bound of zero to the subtraction result.",
+              "id": "kotlin_q19_4",
+              "options": [
+                "fun remaining(stock: Int, sold: Int): Int = (stock - sold).coerceAtLeast(0)",
+                "fun remaining(stock: Int, sold: Int): Int = (stock - sold).coerceAtMost(0)",
+                "fun remaining(stock: Int, sold: Int): Int = stock + sold",
+                "fun remaining(stock: Int, sold: Int): Int = sold - stock"
+              ],
+              "questionText": "The requirement is that remaining stock must never be negative. Which implementation fixes the function?",
+              "type": "bugFixing"
+            },
+            {
+              "code": null,
+              "correctAnswer": "They check ordinary behavior and the below-zero boundary",
+              "difficulty": 2,
+              "explanation": "The first case checks a normal remaining-stock calculation, while the second checks the rule for overselling.",
+              "hint": "One input leaves stock; the other makes the raw subtraction negative.",
+              "id": "kotlin_q19_5",
+              "options": [
+                "They check ordinary behavior and the below-zero boundary",
+                "They both check the same ordinary result",
+                "They make the function run asynchronously",
+                "They replace the need for expected values"
+              ],
+              "questionText": "Why include both remaining(10, 4) and remaining(3, 5) in the test cases?",
+              "type": "multipleChoice"
+            }
+          ],
+          "xpReward": 20
+        },
+        {
+          "exampleCode": "data class Book(val title: String, val available: Boolean, val rating: Int)\nfun featuredTitles(books: List<Book>): List<String> =\n  books.filter { it.available && it.rating >= 4 }.map { it.title }.sorted()\nval books = listOf(Book(\"Kotlin\", true, 5), Book(\"Design\", false, 5), Book(\"Testing\", true, 3))\nprintln(featuredTitles(books))",
+          "id": "kotlin_l20",
+          "introduction": "Combine a data class, a function, and collection operations to build a tiny catalog feature. The function selects available, highly rated books, converts them to titles, and sorts the result for display.",
+          "introductionAr": "اجمع بين صنف بيانات ودالة وعمليات على المجموعات لبناء ميزة صغيرة لفهرس كتب. تختار الدالة الكتب المتاحة ذات التقييم المرتفع، وتحولها إلى عناوين، ثم ترتبها لعرضها.",
+          "keyTakeaway": "Compose filter, map, and sorted to select matching records, transform them into display values, and return a stable alphabetical list.",
+          "keyTakeawayAr": "ركّب filter وmap وsorted لاختيار السجلات المطابقة، وتحويلها إلى قيم قابلة للعرض، وإرجاع قائمة مرتبة أبجديًا.",
+          "name": "Build a Filtered Book Catalog",
+          "nameAr": "إنشاء فهرس كتب مُرشَّح",
+          "questions": [
+            {
+              "code": "data class Book(val title: String, val available: Boolean, val rating: Int)\nfun featuredTitles(books: List<Book>): List<String> = books.filter { it.available && it.rating >= 4 }.map { it.title }.sorted()\nval books = listOf(Book(\"Kotlin\", true, 5), Book(\"Design\", false, 5), Book(\"Testing\", true, 3))\nprintln(featuredTitles(books))",
+              "correctAnswer": "[Kotlin]",
+              "difficulty": 2,
+              "explanation": "Kotlin is available and rated at least 4. Design is unavailable, and Testing has a rating below 4, so neither is included.",
+              "hint": "A book must meet both conditions: available and rating of at least 4.",
+              "id": "kotlin_q20_1",
+              "options": [
+                "[Kotlin]",
+                "[Design, Kotlin]",
+                "[Kotlin, Testing]",
+                "[Design, Testing]"
+              ],
+              "questionText": "What does the example print?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": "fun featuredTitles(books: List<Book>): List<String> = books.filter { it.available }.map { it.title }.sorted()",
+              "correctAnswer": "A list of strings",
+              "difficulty": 1,
+              "explanation": "The function's declared return type is List<String>, and map converts each selected Book into its title String.",
+              "hint": "Read the return type and notice what the map operation produces.",
+              "id": "kotlin_q20_2",
+              "options": [
+                "A list of strings",
+                "A list of Book values",
+                "A single Boolean",
+                "A single Int"
+              ],
+              "questionText": "What type does featuredTitles return?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": "books.filter { it.available && it.rating >= 4 }",
+              "correctAnswer": "True",
+              "difficulty": 1,
+              "explanation": "The Boolean AND operator && is true only when both conditions are true.",
+              "hint": "A book must pass each side of the && operator.",
+              "id": "kotlin_q20_3",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "The filter condition with && requires both availability and the minimum rating to be true for a book to pass.",
+              "type": "trueFalse"
+            },
+            {
+              "code": "books.filter { it.available || it.rating >= 4 }",
+              "correctAnswer": "books.filter { it.available && it.rating >= 4 }",
+              "difficulty": 2,
+              "explanation": "The requirement says both conditions must hold, so the filter uses &&. With ||, a book would pass by meeting just one condition.",
+              "hint": "Use the Boolean operator that requires both requirements to be satisfied.",
+              "id": "kotlin_q20_4",
+              "options": [
+                "books.filter { it.available && it.rating >= 4 }",
+                "books.filter { it.available || it.rating >= 4 }",
+                "books.filter { !it.available && it.rating >= 4 }",
+                "books.filter { it.available && it.rating < 4 }"
+              ],
+              "questionText": "The catalog should return titles only for available books rated 4 or higher. Which filter fixes this incorrect condition?",
+              "type": "bugFixing"
+            },
+            {
+              "code": "data class Book(val title: String, val available: Boolean, val rating: Int)\nval books = listOf(Book(\"Zebra Kotlin\", true, 4), Book(\"Alpha Kotlin\", true, 5))\nval titles = books.filter { it.available && it.rating >= 4 }.map { it.title }.sorted()\nprintln(titles)",
+              "correctAnswer": "[Alpha Kotlin, Zebra Kotlin]",
+              "difficulty": 2,
+              "explanation": "Both books pass the filter, map produces their title strings, and sorted orders the strings alphabetically.",
+              "hint": "Keep both titles, then compare their first letters after sorting.",
+              "id": "kotlin_q20_5",
+              "options": [
+                "[Alpha Kotlin, Zebra Kotlin]",
+                "[Zebra Kotlin, Alpha Kotlin]",
+                "[Alpha Kotlin]",
+                "[Zebra Kotlin]"
+              ],
+              "questionText": "What is the result after selecting titles and sorting them alphabetically?",
+              "type": "outputPrediction"
+            }
+          ],
+          "xpReward": 20
         }
       ],
       "checkpoint": {

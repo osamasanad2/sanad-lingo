@@ -21,8 +21,9 @@ import '../bloc/home_bloc.dart';
 import '../bloc/home_event.dart';
 import '../bloc/home_state.dart';
 import '../widgets/course_selection_grid.dart';
-import '../widgets/lesson_node_widget.dart';
+import '../widgets/learning_progress_card.dart';
 import '../widgets/top_bar_widget.dart';
+import '../widgets/unit_journey_map.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -208,18 +209,60 @@ class HomeView extends StatelessWidget {
       );
     }
 
+    final allLessons = selectedCourse.units
+        .expand((unit) => unit.lessons)
+        .toList(growable: false);
+    final nextLessonIndex = allLessons.indexWhere(
+      (lesson) => !completedLessons.contains(lesson.id),
+    );
+    final nextLesson = nextLessonIndex < 0
+        ? null
+        : allLessons[nextLessonIndex];
+    final completedCount = allLessons
+        .where((lesson) => completedLessons.contains(lesson.id))
+        .length;
+
     return Column(
       children: [
         _buildCourseTabs(context, state),
-        _buildReviewExamAndCapstoneCards(
-          context,
-          state,
-          selectedCourse,
-          progress,
-        ),
         Expanded(
           child: CustomScrollView(
             slivers: [
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    AppConstants.defaultPadding,
+                    14,
+                    AppConstants.defaultPadding,
+                    0,
+                  ),
+                  child: LearningProgressCard(
+                    course: selectedCourse,
+                    completedCount: completedCount,
+                    nextLessonName: nextLesson == null
+                        ? null
+                        : Localizations.localeOf(context).languageCode == 'ar'
+                        ? nextLesson.nameAr ?? nextLesson.name
+                        : nextLesson.name,
+                    onContinue: nextLesson == null
+                        ? null
+                        : () => context.push(
+                            AppRoutes.lessonPath(
+                              selectedCourse.id,
+                              nextLesson.id,
+                            ),
+                          ),
+                  ),
+                ),
+              ),
+              SliverToBoxAdapter(
+                child: _buildReviewExamAndCapstoneCards(
+                  context,
+                  state,
+                  selectedCourse,
+                  progress,
+                ),
+              ),
               SliverPadding(
                 padding: const EdgeInsets.symmetric(
                   horizontal: AppConstants.defaultPadding,
@@ -458,14 +501,23 @@ class HomeView extends StatelessWidget {
 
     return Column(
       children: [
-        _buildUnitHeader(unit, isArabic: isArabic),
+        _buildUnitHeader(
+          unit,
+          unitIndex: unitIndex,
+          progress: progress,
+          isUnlocked: isUnlocked,
+          isArabic: isArabic,
+        ),
         const SizedBox(height: 16),
         if (isUnlocked) ...[
-          ..._buildLessonNodes(
-            context: context,
+          UnitJourneyMap(
             unit: unit,
-            courseId: courseId,
-            completedLessons: completedLessons,
+            unitIndex: unitIndex,
+            completedLessonIds: completedLessons.toSet(),
+            isArabic: isArabic,
+            onLessonSelected: (lesson) => context.push(
+              AppRoutes.lessonPath(courseId, lesson.id),
+            ),
           ),
           const SizedBox(height: 8),
           SizedBox(
@@ -526,115 +578,183 @@ class HomeView extends StatelessWidget {
     );
   }
 
-  Widget _buildUnitHeader(dynamic unit, {required bool isArabic}) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppConstants.defaultPadding,
-        vertical: 12,
-      ),
-      decoration: BoxDecoration(
-        color: AppColors.primary.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Row(
-        children: [
-          Container(
-            width: 36,
-            height: 36,
-            decoration: BoxDecoration(
-              color: AppColors.primary,
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: const Icon(
-              Icons.star_rounded,
-              color: Colors.white,
-              size: 20,
-            ),
+  Widget _buildUnitHeader(
+    UnitModel unit, {
+    required int unitIndex,
+    required CourseProgress? progress,
+    required bool isUnlocked,
+    required bool isArabic,
+  }) {
+    final localizations = AppLocalizations.of(context);
+    final completedCount = unit.lessons
+        .where((lesson) => progress?.completedLessons.contains(lesson.id) ?? false)
+        .length;
+    final total = unit.lessons.length;
+    final completion = total == 0 ? 0.0 : completedCount / total;
+    final isComplete = UnitMastery.isUnitCompleted(unit, progress);
+    final isMastered = UnitMastery.isUnitMastered(unit, progress);
+    final statusKey = !isUnlocked
+        ? 'stage_locked'
+        : isMastered
+        ? 'stage_completed'
+        : isComplete
+        ? 'take_checkpoint'
+        : 'stage_ready';
+    final markerColor = !isUnlocked
+        ? AppColors.textSecondaryLight
+        : isMastered
+        ? AppColors.primary
+        : isComplete
+        ? AppColors.accentDark
+        : AppColors.secondaryDark;
+    final markerIcon = !isUnlocked
+        ? Icons.lock_rounded
+        : isMastered
+        ? Icons.emoji_events_rounded
+        : isComplete
+        ? Icons.flag_rounded
+        : Icons.auto_awesome_rounded;
+    final unitNumber = localizations.translate(
+      'unit_number',
+      params: {'number': '${unitIndex + 1}'},
+    );
+    final progressLabel = localizations.translate(
+      'lesson_progress',
+      params: {'completed': '$completedCount', 'total': '$total'},
+    );
+
+    return Semantics(
+      container: true,
+      label: '$unitNumber, ${isArabic ? unit.nameAr ?? unit.name : unit.name}',
+      value: '$progressLabel. ${localizations.translate(statusKey)}',
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 280),
+        width: double.infinity,
+        padding: const EdgeInsets.all(AppConstants.defaultPadding),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(
+            color: isUnlocked
+                ? markerColor.withValues(alpha: 0.25)
+                : AppColors.borderLight,
           ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+          boxShadow: [
+            BoxShadow(
+              color: markerColor.withValues(alpha: isUnlocked ? 0.08 : 0.03),
+              blurRadius: 14,
+              offset: const Offset(0, 4),
+            ),
+          ],
+        ),
+        child: Column(
+          children: [
+            Row(
               children: [
-                Text(
-                  isArabic ? unit.nameAr ?? unit.name : unit.name,
-                  style: GoogleFonts.nunito(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w800,
-                    color: AppColors.textPrimaryLight,
+                AnimatedContainer(
+                  duration: const Duration(milliseconds: 280),
+                  width: 48,
+                  height: 48,
+                  decoration: BoxDecoration(
+                    color: markerColor.withValues(alpha: 0.12),
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: Icon(markerIcon, color: markerColor, size: 24),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        unitNumber.toUpperCase(),
+                        style: GoogleFonts.nunito(
+                          fontSize: 10,
+                          fontWeight: FontWeight.w900,
+                          letterSpacing: 0.8,
+                          color: markerColor,
+                        ),
+                      ),
+                      Text(
+                        isArabic ? unit.nameAr ?? unit.name : unit.name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: GoogleFonts.nunito(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w900,
+                          color: AppColors.textPrimaryLight,
+                        ),
+                      ),
+                      Text(
+                        isArabic
+                            ? unit.descriptionAr ?? unit.description
+                            : unit.description,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: GoogleFonts.nunito(
+                          fontSize: 12,
+                          height: 1.25,
+                          color: AppColors.textSecondaryLight,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-                Text(
-                  isArabic
-                      ? unit.descriptionAr ?? unit.description
-                      : unit.description,
-                  style: GoogleFonts.nunito(
-                    fontSize: 12,
-                    color: AppColors.textSecondaryLight,
+                const SizedBox(width: 8),
+                Container(
+                  constraints: const BoxConstraints(maxWidth: 92),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 9,
+                    vertical: 6,
+                  ),
+                  decoration: BoxDecoration(
+                    color: markerColor.withValues(alpha: 0.1),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Text(
+                    localizations.translate(statusKey),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.center,
+                    style: GoogleFonts.nunito(
+                      fontSize: 10,
+                      fontWeight: FontWeight.w800,
+                      height: 1.1,
+                      color: markerColor,
+                    ),
                   ),
                 ),
               ],
             ),
-          ),
-        ],
+            const SizedBox(height: 14),
+            Row(
+              children: [
+                Expanded(
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(99),
+                    child: LinearProgressIndicator(
+                      value: completion,
+                      minHeight: 7,
+                      backgroundColor: AppColors.borderLight,
+                      valueColor: AlwaysStoppedAnimation<Color>(markerColor),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Text(
+                  '$completedCount/$total',
+                  style: GoogleFonts.nunito(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w900,
+                    color: markerColor,
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
-  }
-
-  List<Widget> _buildLessonNodes({
-    required BuildContext context,
-    required dynamic unit,
-    required String courseId,
-    required List<String> completedLessons,
-  }) {
-    final nodes = <Widget>[];
-    final lessons = unit.lessons;
-    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
-
-    for (int i = 0; i < lessons.length; i++) {
-      final lesson = lessons[i];
-      final isCompleted = completedLessons.contains(lesson.id);
-      final isCurrent =
-          !isCompleted &&
-          _isLessonAvailable(
-            lessons: lessons,
-            index: i,
-            completedLessons: completedLessons,
-          );
-      final isLocked = !isCompleted && !isCurrent;
-
-      nodes.add(
-        LessonNodeWidget(
-          lessonName: isArabic ? lesson.nameAr ?? lesson.name : lesson.name,
-          isCompleted: isCompleted,
-          isCurrent: isCurrent,
-          isLocked: isLocked,
-          onTap: () {
-            if (isCompleted || isCurrent) {
-              context.push(AppRoutes.lessonPath(courseId, lesson.id));
-            }
-          },
-        ),
-      );
-
-      if (i < lessons.length - 1) {
-        nodes.add(
-          CustomPaint(size: const Size(4, 32), painter: _DashedLinePainter()),
-        );
-      }
-    }
-
-    return nodes;
-  }
-
-  bool _isLessonAvailable({
-    required List lessons,
-    required int index,
-    required List<String> completedLessons,
-  }) {
-    if (index == 0) return true;
-    return completedLessons.contains(lessons[index - 1].id);
   }
 
   Widget _buildPracticeFab(BuildContext context) {
@@ -746,32 +866,6 @@ class HomeView extends StatelessWidget {
       ),
     );
   }
-}
-
-class _DashedLinePainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = AppColors.dividerLight
-      ..strokeWidth = 2
-      ..style = PaintingStyle.stroke;
-
-    const dashHeight = 4.0;
-    const gapHeight = 4.0;
-    double startY = 0;
-
-    while (startY < size.height) {
-      canvas.drawLine(
-        Offset(size.width / 2, startY),
-        Offset(size.width / 2, startY + dashHeight),
-        paint,
-      );
-      startY += dashHeight + gapHeight;
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
 /// Spaced-repetition entry point showing how many questions are due

@@ -6,8 +6,8 @@
   "color": "#E34F26",
   "category": "web",
   "difficulty": "beginner",
-  "totalLessons": 16,
-  "totalXP": 475,
+  "totalLessons": 20,
+  "totalXP": 555,
   "skills": [
     "elements",
     "headings",
@@ -1769,6 +1769,370 @@
               "difficulty": 3
             }
           ]
+        },
+        {
+          "exampleCode": "<form action=\"/tickets\" method=\"post\">\n  <label for=\"topic\">Topic</label>\n  <select id=\"topic\" name=\"topic\">\n    <option value=\"account\">Account</option>\n    <option value=\"billing\" selected>Billing</option>\n  </select>\n  <label for=\"details\">Details</label>\n  <textarea id=\"details\" name=\"details\">Invoice question</textarea>\n  <label><input type=\"checkbox\" name=\"urgent\" checked> Urgent</label>\n  <button type=\"submit\">Send</button>\n</form>",
+          "id": "html_l17",
+          "introduction": "Trace a realistic HTML support form from its initial markup to the values a user sees before submitting. Distinguish default selections and checked controls from values that require user input; this is a markup walkthrough, not program execution.",
+          "introductionAr": "تتبّع نموذج بلاغ دعم واقعيًا من خلال قراءة ترميزه، وحدد الاختيارات الافتراضية وعناصر التحكم المحددة قبل الإرسال. هذا تدريب على فهم HTML كما كُتب، وليس تشغيلًا لبرنامج.",
+          "keyTakeaway": "When tracing an HTML form, read each control's attributes and initial content carefully: selected, checked, and textarea text describe the starting state, while name identifies submitted controls.",
+          "keyTakeawayAr": "عند تتبّع نموذج HTML، افحص سمات عناصر التحكم ومحتواها الأولي: تحدد selected وchecked ونص textarea الحالة الابتدائية، بينما يحدد name اسم الحقل المرسل.",
+          "name": "Tracing a Ticket Form",
+          "nameAr": "تتبّع حالة نموذج بلاغ",
+          "questions": [
+            {
+              "code": "<select name=\"topic\"><option value=\"account\">Account</option><option value=\"billing\" selected>Billing</option></select>",
+              "correctAnswer": "Billing",
+              "difficulty": 1,
+              "explanation": "The selected attribute marks Billing as the option selected initially.",
+              "hint": "Find the option that contains the selected attribute.",
+              "id": "html_q17_1",
+              "options": [
+                "Billing",
+                "Account",
+                "Both topics",
+                "No option is selected"
+              ],
+              "questionText": "Before the user changes anything, which topic is selected in the form?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": "<select id=\"topic\" name=\"topic\">...</select>",
+              "correctAnswer": "name",
+              "difficulty": 1,
+              "explanation": "The name attribute supplies the control's field name; id is used to identify the element and associate its label.",
+              "hint": "Look for the attribute that labels a submitted form field.",
+              "id": "html_q17_2",
+              "options": [
+                "name",
+                "id",
+                "selected",
+                "action"
+              ],
+              "questionText": "In the lesson form, which attribute names the topic control's value for form submission?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": "<input type=\"checkbox\" name=\"urgent\" checked>",
+              "correctAnswer": "True",
+              "difficulty": 1,
+              "explanation": "The boolean checked attribute makes this checkbox checked initially.",
+              "hint": "Check whether the boolean checked attribute is present.",
+              "id": "html_q17_3",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "True or False: In the example, the urgent checkbox starts checked before any interaction.",
+              "type": "trueFalse"
+            },
+            {
+              "code": "<textarea name=\"details\">Invoice question</textarea>",
+              "correctAnswer": "Invoice question",
+              "difficulty": 1,
+              "explanation": "A textarea's initial text is placed between its opening and closing tags.",
+              "hint": "Read the content between the textarea tags.",
+              "id": "html_q17_4",
+              "options": [
+                "Invoice question",
+                "Details",
+                "The text area is empty",
+                "name=details"
+              ],
+              "questionText": "What initial text appears inside the Details text area?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": "<form action=\"/tickets\" method=\"post\">",
+              "correctAnswer": "POST",
+              "difficulty": 2,
+              "explanation": "The method attribute is explicitly set to post; HTML method values are case-insensitive.",
+              "hint": "Read the method attribute on the opening form tag.",
+              "id": "html_q17_5",
+              "options": [
+                "POST",
+                "GET",
+                "PUT",
+                "No method is specified"
+              ],
+              "questionText": "Which method does the example form specify for submitting the ticket?",
+              "type": "multipleChoice"
+            }
+          ],
+          "xpReward": 20
+        },
+        {
+          "exampleCode": "<label for=\"phone\">Phone</label>\n<input id=\"phone\" name=\"phone\" type=\"tel\">",
+          "id": "html_l18",
+          "introduction": "Practice diagnosing markup that is valid HTML but behaves poorly for people or form users. Repair label associations, button behavior, and missing structural relationships by changing the HTML that causes the defect.",
+          "introductionAr": "تدرّب على اكتشاف ترميز قد يكون صحيحًا نحويًا لكنه يسبب تجربة سيئة للمستخدمين. أصلح ربط التسميات وسلوك الأزرار والعلاقات البنيوية بتعديل HTML المسؤول عن الخلل.",
+          "keyTakeaway": "A page can parse as HTML and still have real defects. Match label for values to control ids, and choose explicit button types so form actions behave as intended.",
+          "keyTakeawayAr": "قد يُحلَّل HTML دون أخطاء نحوية مع بقاء عيوب حقيقية. طابق قيمة for في التسمية مع id عنصر التحكم، وحدد نوع الزر صراحةً كي يعمل النموذج كما هو مقصود.",
+          "name": "Repairing Real-World Markup Defects",
+          "nameAr": "إصلاح عيوب واقعية في ترميز HTML",
+          "questions": [
+            {
+              "code": "<label for=\"phone\">Phone</label>\n<input id=\"mobile\" name=\"phone\" type=\"tel\">",
+              "correctAnswer": "<label for=\"mobile\">Phone</label>\n<input id=\"mobile\" name=\"phone\" type=\"tel\">",
+              "difficulty": 2,
+              "explanation": "The label's for value must match the associated input's id. The first option makes both values mobile.",
+              "hint": "Compare the label's for value with the input's id.",
+              "id": "html_q18_1",
+              "options": [
+                "<label for=\"mobile\">Phone</label>\n<input id=\"mobile\" name=\"phone\" type=\"tel\">",
+                "<label for=\"phone\">Phone</label>\n<input id=\"mobile\" name=\"phone\" type=\"tel\">",
+                "<label for=\"mobile\">Phone</label>\n<input id=\"phone\" name=\"phone\" type=\"tel\">",
+                "<label>Phone</label>\n<input id=\"mobile\" name=\"phone\" type=\"tel\">"
+              ],
+              "questionText": "The visible label does not identify its input because the for value and id do not match. Which repair fixes the association?",
+              "type": "bugFixing"
+            },
+            {
+              "code": "<form action=\"/profile\" method=\"post\">\n  <button>Cancel</button>\n</form>",
+              "correctAnswer": "<form action=\"/profile\" method=\"post\">\n  <button type=\"button\">Cancel</button>\n</form>",
+              "difficulty": 2,
+              "explanation": "A button inside a form submits by default. Setting type=\"button\" prevents it from submitting the form.",
+              "hint": "Specify the button type that does not submit a form.",
+              "id": "html_q18_2",
+              "options": [
+                "<form action=\"/profile\" method=\"post\">\n  <button type=\"button\">Cancel</button>\n</form>",
+                "<form action=\"/profile\" method=\"post\">\n  <button type=\"submit\">Cancel</button>\n</form>",
+                "<form action=\"/profile\" method=\"post\">\n  <input type=\"button\" value=\"Cancel\">\n</form>",
+                "<form action=\"/profile\" method=\"post\">\n  <button name=\"button\">Cancel</button>\n</form>"
+              ],
+              "questionText": "This form has a button labeled Cancel that unintentionally submits the form. Which change gives it non-submit button behavior?",
+              "type": "bugFixing"
+            },
+            {
+              "code": "<h1>Guide</h1>\n<h4>Prepare</h4>",
+              "correctAnswer": "Use <h2>Prepare</h2> for the subsection",
+              "difficulty": 2,
+              "explanation": "A subsection directly under the h1 topic should normally use h2, preserving a meaningful heading outline.",
+              "hint": "Choose the heading level that follows the document hierarchy.",
+              "id": "html_q18_3",
+              "options": [
+                "Use <h2>Prepare</h2> for the subsection",
+                "Keep h4 because heading levels are only visual sizes",
+                "Replace h4 with <p>Prepare</p>",
+                "Add role=\"heading\" to the h4"
+              ],
+              "questionText": "A heading hierarchy jumps directly from h1 to h4, even though the next section is a subsection. What is the best markup repair?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": "<form id=\"signup\" action=\"/signup\" method=\"post\">\n  <input name=\"email\" type=\"email\">\n</form>\n<button type=\"submit\">Join</button>",
+              "correctAnswer": "<form id=\"signup\" action=\"/signup\" method=\"post\">\n  <input name=\"email\" type=\"email\">\n</form>\n<button type=\"submit\" form=\"signup\">Join</button>",
+              "difficulty": 3,
+              "explanation": "The form attribute on a button can associate it with a form elsewhere in the same document by matching the form's id.",
+              "hint": "Match the button's form attribute to the form element's id.",
+              "id": "html_q18_4",
+              "options": [
+                "<form id=\"signup\" action=\"/signup\" method=\"post\">\n  <input name=\"email\" type=\"email\">\n</form>\n<button type=\"submit\" form=\"signup\">Join</button>",
+                "<form id=\"signup\" action=\"/signup\" method=\"post\">\n  <input name=\"email\" type=\"email\">\n</form>\n<button type=\"button\" form=\"signup\">Join</button>",
+                "<form id=\"signup\" action=\"/signup\" method=\"post\">\n  <input name=\"email\" type=\"email\">\n</form>\n<button type=\"submit\" form=\"email\">Join</button>",
+                "<form id=\"signup\" action=\"/signup\" method=\"post\">\n  <input name=\"email\" type=\"email\">\n</form>\n<button type=\"submit\" id=\"signup\">Join</button>"
+              ],
+              "questionText": "A signup form's submit button is outside the form, so it is not associated with that form. Which snippet fixes the relationship without moving the button?",
+              "type": "bugFixing"
+            },
+            {
+              "code": "<label for=\"email\">Email</label>\n<input id=\"contact\" name=\"email\" type=\"email\">",
+              "correctAnswer": "True",
+              "difficulty": 2,
+              "explanation": "The markup is syntactically valid, but the for and id values differ, so the label is not programmatically associated with this input.",
+              "hint": "Separate whether markup parses from whether its controls are correctly connected.",
+              "id": "html_q18_5",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "True or False: An input can have valid HTML syntax while still being unusable because its label is associated with a different id.",
+              "type": "trueFalse"
+            }
+          ],
+          "xpReward": 20
+        },
+        {
+          "exampleCode": "<!doctype html>\n<html lang=\"en\">\n  <head><title>Event details</title></head>\n  <body><main><h1>Event details</h1></main></body>\n</html>",
+          "id": "html_l19",
+          "introduction": "Review an HTML document systematically before release. Check that the document declares its language, identifiers are unique, form controls are labeled, and markup is validated with a conforming HTML checker rather than assumed correct from appearance alone.",
+          "introductionAr": "راجع مستند HTML منهجيًا قبل نشره. تحقق من إعلان لغة المستند، وتفرّد المعرّفات، وارتباط التسميات بعناصر النماذج، واستخدم مدقق HTML مناسبًا بدل افتراض صحة الترميز لمجرد أن الصفحة تبدو سليمة.",
+          "keyTakeaway": "Good HTML quality combines conformance checks with semantic and accessibility review; a page that looks right is not proof that its markup or relationships are correct.",
+          "keyTakeawayAr": "تجمع جودة HTML بين فحص المطابقة ومراجعة الدلالات وإمكانية الوصول؛ فالمظهر السليم وحده لا يثبت صحة الترميز أو علاقاته.",
+          "name": "HTML Validation and Quality Checks",
+          "nameAr": "التحقق من HTML وفحوص الجودة",
+          "questions": [
+            {
+              "code": null,
+              "correctAnswer": "Run the document through a standards-aware HTML validator and review its reported errors",
+              "difficulty": 2,
+              "explanation": "Browsers often recover from markup problems, so visual rendering alone does not establish conformance. A validator can identify many markup errors for review.",
+              "hint": "Use a tool that checks HTML conformance, not only visual appearance.",
+              "id": "html_q19_1",
+              "options": [
+                "Run the document through a standards-aware HTML validator and review its reported errors",
+                "Assume it is valid if the browser displays it",
+                "Check only whether every line ends with a semicolon",
+                "Rename the file with an .html extension"
+              ],
+              "questionText": "Which approach is most reliable for checking an HTML document for conformance issues?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": "<section id=\"updates\">Latest updates</section>\n<section id=\"updates\">Older updates</section>",
+              "correctAnswer": "True",
+              "difficulty": 2,
+              "explanation": "An id is intended to identify one element uniquely in a document; duplicate ids can make references ambiguous.",
+              "hint": "An id should identify one element, not a group of elements.",
+              "id": "html_q19_2",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "True or False: Two elements in the same HTML document should not share the same id value.",
+              "type": "trueFalse"
+            },
+            {
+              "code": "<html lang=\"en\">",
+              "correctAnswer": "It identifies the document's primary language as English",
+              "difficulty": 1,
+              "explanation": "The lang attribute helps browsers and assistive technologies interpret the primary language of document content.",
+              "hint": "Think of what the language tag communicates to assistive technology.",
+              "id": "html_q19_3",
+              "options": [
+                "It identifies the document's primary language as English",
+                "It sets the page's text direction to right-to-left",
+                "It chooses the browser's default font",
+                "It translates the page automatically"
+              ],
+              "questionText": "What should a reviewer confirm about the html element's lang attribute on an English-language page?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": "<label>Email</label>\n<input id=\"email\" name=\"email\" type=\"email\">",
+              "correctAnswer": "<label for=\"email\">Email</label>\n<input id=\"email\" name=\"email\" type=\"email\">",
+              "difficulty": 2,
+              "explanation": "The explicit association uses a label for value equal to the input id. Here both are email.",
+              "hint": "The label's for attribute should match the input's id exactly.",
+              "id": "html_q19_4",
+              "options": [
+                "<label for=\"email\">Email</label>\n<input id=\"email\" name=\"email\" type=\"email\">",
+                "<label id=\"email\">Email</label>\n<input id=\"email\" name=\"email\" type=\"email\">",
+                "<label name=\"email\">Email</label>\n<input id=\"email\" name=\"email\" type=\"email\">",
+                "<label for=\"contact\">Email</label>\n<input id=\"email\" name=\"email\" type=\"email\">"
+              ],
+              "questionText": "A quality review finds a form control with no programmatically associated label. Which repair correctly connects the visible label to the input?",
+              "type": "bugFixing"
+            },
+            {
+              "code": null,
+              "correctAnswer": "Check that each internal link destination exists and that fragment targets match element ids",
+              "difficulty": 2,
+              "explanation": "Internal paths can become stale, and a fragment such as #schedule must correspond to an element whose id is schedule.",
+              "hint": "Review both the destination path and any fragment identifier.",
+              "id": "html_q19_5",
+              "options": [
+                "Check that each internal link destination exists and that fragment targets match element ids",
+                "Verify only that each link has visible text",
+                "Replace every relative URL with a heading",
+                "Check only external links because internal links cannot break"
+              ],
+              "questionText": "Which release-review practice best catches broken internal links in a collection of HTML pages?",
+              "type": "multipleChoice"
+            }
+          ],
+          "xpReward": 20
+        },
+        {
+          "exampleCode": "<main>\n  <h1>Workshop signup</h1>\n  <details>\n    <summary>What to bring</summary>\n    <p>Bring a laptop and charger.</p>\n  </details>\n  <form action=\"/workshops\" method=\"post\">\n    <fieldset>\n      <legend>Session</legend>\n      <label><input type=\"radio\" name=\"session\" value=\"morning\" required> Morning</label>\n      <label><input type=\"radio\" name=\"session\" value=\"afternoon\"> Afternoon</label>\n    </fieldset>\n    <label for=\"email\">Email</label>\n    <input id=\"email\" name=\"email\" type=\"email\" required>\n    <button type=\"submit\">Sign up</button>\n  </form>\n</main>",
+          "id": "html_l20",
+          "introduction": "Bring familiar HTML techniques together in a small event signup feature. Organize the page with semantic regions, group related choices, provide clear labels and required fields, and add an accessible disclosure for event information.",
+          "introductionAr": "اجمع تقنيات HTML المألوفة في ميزة صغيرة للتسجيل في فعالية. نظّم الصفحة بعناصر دلالية، واجمع الخيارات المرتبطة، وأضف تسميات وحقولًا مطلوبة بوضوح، مع قسم معلومات قابل للكشف.",
+          "keyTakeaway": "A small HTML feature becomes clearer when each element has a focused role: semantic regions organize content, fieldsets group related controls, labels name inputs, and native required attributes express constraints.",
+          "keyTakeawayAr": "تصبح الميزة الصغيرة أوضح عندما يؤدي كل عنصر دورًا محددًا: تنظّم العناصر الدلالية المحتوى، وتجمع fieldset عناصر التحكم المرتبطة، وتسمّي التسميات الحقول، وتعبّر required عن القيود الأصلية.",
+          "name": "Build a Mini Event Signup Feature",
+          "nameAr": "إنشاء ميزة مصغرة للتسجيل في فعالية",
+          "questions": [
+            {
+              "code": "<fieldset><legend>Session</legend>...</fieldset>",
+              "correctAnswer": "Group the related session controls and provide their group caption",
+              "difficulty": 2,
+              "explanation": "fieldset groups related form controls, and legend gives that group a caption.",
+              "hint": "Consider how the two elements work together around related controls.",
+              "id": "html_q20_1",
+              "options": [
+                "Group the related session controls and provide their group caption",
+                "Create a table with a header row",
+                "Make the group submit separately",
+                "Hide the controls until selected"
+              ],
+              "questionText": "In the signup feature, what is the purpose of the fieldset and legend around the session choices?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": "<details>\n  <summary>What to bring</summary>\n  <p>Bring a laptop and charger.</p>\n</details>",
+              "correctAnswer": "The summary is shown, and the paragraph is disclosed when the section is opened",
+              "difficulty": 2,
+              "explanation": "Without the open attribute, details starts closed: its summary remains visible and its remaining content can be disclosed by activating it.",
+              "hint": "Check whether the details element has an open attribute.",
+              "id": "html_q20_2",
+              "options": [
+                "The summary is shown, and the paragraph is disclosed when the section is opened",
+                "The paragraph is always shown and cannot be hidden",
+                "The section submits its text with the signup form",
+                "The summary becomes a form label"
+              ],
+              "questionText": "What does the details section show initially in this example?",
+              "type": "outputPrediction"
+            },
+            {
+              "code": "<input type=\"radio\" name=\"session\" value=\"morning\">\n<input type=\"radio\" name=\"session\" value=\"afternoon\">",
+              "correctAnswer": "True",
+              "difficulty": 2,
+              "explanation": "Radio controls with the same name in a form belong to one group, allowing a single choice from that group.",
+              "hint": "Compare the name values on the two radio controls.",
+              "id": "html_q20_3",
+              "options": [
+                "True",
+                "False"
+              ],
+              "questionText": "True or False: The morning and afternoon radio inputs share one name, so they are choices in the same radio group.",
+              "type": "trueFalse"
+            },
+            {
+              "code": "<input id=\"email\" name=\"email\" type=\"email\" required>",
+              "correctAnswer": "A native constraint that the field must be completed before a valid form submission",
+              "difficulty": 2,
+              "explanation": "The required attribute enables browser-side constraint validation for a nonempty value; it does not itself verify ownership or save data.",
+              "hint": "Distinguish browser form validation from server actions.",
+              "id": "html_q20_4",
+              "options": [
+                "A native constraint that the field must be completed before a valid form submission",
+                "An automatic email message to the user",
+                "A guarantee that the address belongs to the user",
+                "A server-side database record"
+              ],
+              "questionText": "What does required on the email input provide in this static HTML feature?",
+              "type": "multipleChoice"
+            },
+            {
+              "code": "<form id=\"workshop\" action=\"/workshops\" method=\"post\">\n  <input name=\"email\" type=\"email\" required>\n</form>\n<button type=\"submit\">Sign up</button>",
+              "correctAnswer": "<form id=\"workshop\" action=\"/workshops\" method=\"post\">\n  <input name=\"email\" type=\"email\" required>\n</form>\n<button type=\"submit\" form=\"workshop\">Sign up</button>",
+              "difficulty": 3,
+              "explanation": "A submit button outside the form can be associated with it using form whose value matches that form's id.",
+              "hint": "Use the button's form attribute and match it to the existing form id.",
+              "id": "html_q20_5",
+              "options": [
+                "<form id=\"workshop\" action=\"/workshops\" method=\"post\">\n  <input name=\"email\" type=\"email\" required>\n</form>\n<button type=\"submit\" form=\"workshop\">Sign up</button>",
+                "<form id=\"workshop\" action=\"/workshops\" method=\"post\">\n  <input name=\"email\" type=\"email\" required>\n</form>\n<button type=\"button\" form=\"workshop\">Sign up</button>",
+                "<form id=\"workshop\" action=\"/workshops\" method=\"post\">\n  <input name=\"email\" type=\"email\" required>\n</form>\n<button type=\"submit\" form=\"signup\">Sign up</button>",
+                "<form id=\"workshop\" action=\"/workshops\" method=\"post\">\n  <input name=\"email\" type=\"email\" required>\n</form>\n<button type=\"submit\" id=\"workshop\">Sign up</button>"
+              ],
+              "questionText": "The form's submit button was placed outside its form by mistake. Which valid repair associates the button with the existing form while leaving it in place?",
+              "type": "bugFixing"
+            }
+          ],
+          "xpReward": 20
         }
       ],
       "checkpoint": {

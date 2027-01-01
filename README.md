@@ -6,40 +6,22 @@ SanadLingo is a Flutter learning app that turns programming fundamentals into bi
 
 ## Current status
 
-| Course | Units | Lessons |
-|---|---:|---:|
-| C++ | 3 | 7 |
-| C# | 3 | 7 |
-| CSS | 3 | 7 |
-| Dart | 3 | 7 |
-| Go | 3 | 7 |
-| HTML | 3 | 7 |
-| Java | 3 | 7 |
-| JavaScript | 3 | 7 |
-| Kotlin | 3 | 7 |
-| PHP | 3 | 7 |
-| Python | 3 | 7 |
-| Ruby | 3 | 7 |
-| Rust | 3 | 7 |
-| SQL | 3 | 7 |
-| Swift | 3 | 7 |
-| TypeScript | 3 | 7 |
-
-Each beginner track has five questions per lesson and a three-question checkpoint per unit: 112 lessons and 704 questions across the catalog. Lesson introductions and course structure include Arabic, while quiz prompts and explanations are currently in English. These are introductory paths, not complete language references.
+The catalog has 16 beginner programming tracks—C++, C#, CSS, Dart, Go, HTML, Java, JavaScript, Kotlin, PHP, Python, Ruby, Rust, SQL, Swift, and TypeScript. Each track has six units and 20 lessons, for 320 lessons overall. The standard lesson sets and unit checkpoints contain 1,888 questions total (five per lesson and three per checkpoint), alongside a separate 1,060-question mastery bank for each track. Lesson introductions and course structure include Arabic, while quiz prompts and explanations are currently in English. These are introductory paths, not complete language references.
 
 ## Learning experience
 
 - Short lessons with a briefing, code example, and key takeaway.
-- Interactive question formats, including multiple choice, fill-in-the-blank, true/false, and output prediction.
-- Unit checkpoints and lesson progression.
+- Interactive question formats, including multiple choice, fill-in-the-blank, true/false, output prediction, and bug fixing.
+- A colorful learning-path card with course completion, the next lesson, and a continue action.
+- Unit checkpoints and lesson progression, with code snippets shown in relevant quiz questions.
 - XP and crown-based progress, saved locally in demo mode.
-- English and Arabic application interface.
+- English, Arabic, Spanish, and French application interface.
 
 ## Run on Linux
 
 ### Requirements
 
-- Flutter SDK 3.16 or later
+- Flutter SDK 3.41 or later
 - A Linux desktop environment with Flutter desktop support enabled
 
 ### Start the app
